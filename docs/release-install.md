@@ -15,17 +15,27 @@ python3 -m http.server 8080 --directory ChinaStudyFree-site
 
 打开 http://localhost:8080/。Windows 将 `python3` 换成 `py -3`。这是 HTTP 本地预览；正式托管时使用支持 MP3 和 HTTP Range 的静态服务器（例如 Nginx 或对象存储/CDN），跟读录音需要 HTTPS 或 localhost。
 
-安装器会下载、验证完整附件的 SHA-256，再在临时目录解压并逐文件核验后安装。资源较大，请为下载、安装前的暂存、现有站点和备份预留充足空间，建议至少 40 GB。安装期间保持现有服务停止，安装完成后再启动。
+仓库中的新版安装器先获取 `manifest.json` 和 `files.jsonl`，比对本地文件的大小与 SHA-256，只下载需要更新的分包，再在临时目录解压并逐文件核验后安装。首次安装仍需完整资源；请为下载、安装前的暂存、现有站点和备份预留充足空间，首次完整安装建议至少 40 GB。安装期间保持现有服务停止，安装完成后再启动。
 
 ## 已有旧版：原目录升级
 
-先备份自定义文件或数据，并从新版 Release 下载新版安装器。不要用旧安装器安装新版分包。
+先备份自定义文件或数据。增量更新需使用[仓库当前安装器](https://raw.githubusercontent.com/wuwangzhang1216/congcong-school/main/scripts/install-release.py)（可另存为 `install-release.py`）；已发布 v1.7.0 附件中的旧安装器仍会全量下载。新版安装器兼容现有 v1.7.0 分包及清单，不要求重新发布资源。
 
 ```sh
 python3 install-release.py --tag v1.7.0 --mode static --root /path/to/existing-site
 ```
 
-此命令覆盖已有页面、配套数据、音频和缓存文件，包括旧 GPT 音频的同名兼容文件；不会因音频目录已存在而跳过更新。未包含在材料包中的自定义文件会保留，旧版遗留文件也不会自动删除。浏览器学习记录保存在原来的浏览器存储中；继续使用相同域名、协议和端口可以保留该存储。
+默认执行**按分包增量更新**：只有包内全部文件均与目标版本一致时才跳过该包，不仅判断目录是否存在，也不依赖 `ASSETS-VERSION.json`。即使旧版没有安装记录，也可以复用一致的音频和图片；缺失、损坏、内容变化的文件会触发对应分包重新下载。比对需要读取本地资源，较慢磁盘可能需要几分钟。
+
+可以先预览所需包及总字节数（只获取清单，不下载资源包、不写入安装目录）：
+
+```sh
+python3 install-release.py --tag v1.7.0 --mode static --root /path/to/existing-site --dry-run
+```
+
+分包内只要有一个文件变化，就仍需下载整个分包；当前不提供跨版本的逐文件差量补丁。没有逐文件清单的旧 schema 1 发布仍全量安装。需要强制重新下载并安装全部所选包时加 `--full-download`。
+
+需要更新的包会覆盖对应页面、配套数据、音频和缓存文件，包括旧 GPT 音频的同名兼容文件。未包含在材料包中的自定义文件会保留，旧版遗留文件也不会自动删除。浏览器学习记录保存在原来的浏览器存储中；继续使用相同域名、协议和端口可以保留该存储。
 
 如果是源码部署，先备份本地代码修改；希望安装本版匹配源码与所有资源时执行：
 
@@ -69,7 +79,24 @@ macOS/Linux 可额外验证所有下载附件：
 shasum -a 256 -c SHA256SUMS --ignore-missing
 ```
 
-`SHA256SUMS` 覆盖所有平台，`--ignore-missing` 只核验已下载文件；所选模式应有的包是否完整由安装器检查。`--verify-only` 只检查，不修改文件。任意分包缺失、校验和不符、归档内容不符、安装路径被符号链接指向外部时，安装器明确失败，不会跳过问题继续宣告成功。
+离线增量更新也会跳过本地一致的包，下载目录只需清单和实际需要更新的分包；全新安装或 `--full-download` 需要所选模式的全部包。
+
+`SHA256SUMS` 覆盖所有平台，`--ignore-missing` 只核验已下载文件。新版 `--verify-only` 只根据已验证的逐文件清单检查安装结果，不下载或检查归档、不修改文件；因此校验安装结果无需保留大型 ZIP。需要核验下载包时另用上述 `shasum` 命令。任意需要的分包缺失、校验和不符、归档内容不符、安装路径被符号链接指向外部时，安装器明确失败，不会跳过问题继续宣告成功。
+
+## 单独下载与覆盖资源
+
+[下载导航](https://github.com/wuwangzhang1216/congcong-school/blob/main/docs/releases/v1.7.0-downloads.md)提供音频、数据、配图、课本原页和网站页面的独立下载链接。只需更新某类资源时，也可以让安装器自动选择、校验并覆盖该类资源，例如：
+
+```sh
+# 静态站点：页面和配套 JSON 一起更新，保留现有音频及图片
+python3 install-release.py --tag v1.7.0 --mode static --root /path/to/existing-site --asset-kind web --asset-kind data
+# 源码部署：只更新配图
+python3 install-release.py --tag v1.7.0 --root /path/to/ChinaTextbookStudyFree --asset-kind story-images --asset-kind textbook-pages
+```
+
+可选资源类型及安装目录由目标版本清单决定，常用类型为 `audio-original`、`audio-web`、`data`、`story-images`、`textbook-pages`；静态站点另有 `web`，源码模式另有 `source-data`、`build-cache`。选择性更新不会检查未选资源是否匹配；若新页面或数据引用了新音频、图片，需要同步更新相关类型。一般升级建议省略 `--asset-kind`，让安装器检查全部资源并自动跳过一致的包。
+
+手动覆盖前先备份并停止服务，从同一目标版本的下载导航选包，验证校验和后按下表解压到对应目录。源码模式中的音频解压至 `apps/web/public/`，JSON 解压至 `apps/web/public/data/`，图片解压至 `apps/web/public/story-images/` 或 `apps/web/public/textbook-pages/`。覆盖完成后刷新站点/CDN 缓存；源码部署还需重新构建。手动操作建议随后用新版安装器的 `--verify-only` 检查结果。
 
 ## 附件对应关系
 
