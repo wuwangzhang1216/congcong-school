@@ -1,4 +1,5 @@
 import XCTest
+import UIKit
 @testable import ChinaTextbookStudy
 
 private func q(
@@ -332,6 +333,27 @@ final class SubjectsTests: XCTestCase {
 // MARK: - Cosmetics
 
 final class CosmeticsTests: XCTestCase {
+    func testEveryOutfitHasDedicatedArtworkForEveryPose() throws {
+        var registered = Set<String>()
+        for skin in Cosmetics.mascotSkins {
+            for pose in MascotPose.allCases {
+                let name = pose.artwork(skin: skin.id)
+                XCTAssertTrue(registered.insert(name).inserted, "Shared artwork for \(skin.id), \(pose)")
+                let image = try XCTUnwrap(UIImage(named: name)?.cgImage, name)
+                XCTAssertGreaterThanOrEqual(image.height, 600, name)
+                XCTAssertGreaterThanOrEqual(image.width, 400, name)
+                XCTAssertLessThan(image.width, image.height * 11 / 10, "Expected an individual pose")
+            }
+        }
+    }
+
+    func testUnknownOrMissingOutfitFallsBackToMatchingOriginalPose() {
+        XCTAssertEqual(MascotPose(mood: .happy).artwork(skin: "skin_future"), "PandaWave")
+        XCTAssertEqual(MascotPose(mood: .embarrassed).artwork(skin: ""), "PandaOops")
+        XCTAssertEqual(MascotPose(mood: .proud).artwork(skin: "theme_ocean"), "PandaCheer")
+    }
+
+
     func testStartersHaveZeroCost() {
         for c in Cosmetics.starters {
             XCTAssertEqual(c.cost, 0, "\(c.id) is starter but costs \(c.cost)")
@@ -348,5 +370,146 @@ final class CosmeticsTests: XCTestCase {
         XCTAssertEqual(Cosmetics.items(of: .mascotSkin).count, Cosmetics.mascotSkins.count)
         XCTAssertEqual(Cosmetics.items(of: .uiTheme).count, Cosmetics.uiThemes.count)
         XCTAssertEqual(Cosmetics.items(of: .lessonBackdrop).count, Cosmetics.lessonBackdrops.count)
+    }
+}
+
+final class MascotMotionTests: XCTestCase {
+    func testRigCoversEntireCurrentCatalog() {
+        let outfits = Cosmetics.mascotSkins.filter { !$0.starter }
+        XCTAssertEqual(Set(outfits.map(\.id)), Set(MascotRig.outfits.keys))
+        for rig in [MascotRig.original] + Array(MascotRig.outfits.values) {
+            for eyes in [rig.wave, rig.think] {
+                XCTAssertGreaterThan(eyes.right.x - eyes.left.x, eyes.radius * 2)
+                XCTAssertGreaterThan(eyes.left.y, eyes.radius)
+            }
+            XCTAssertLessThan(rig.arm.palm.x, rig.arm.shoulder.x)
+            XCTAssertLessThan(rig.arm.palm.y, rig.arm.shoulder.y)
+        }
+    }
+
+    func testActionsSettleAndStayInBounds() {
+        for action in MascotAction.allCases {
+            for t in [0.0, 1.0] {
+                let sample = MascotMotionSample(action: action, progress: t)
+                XCTAssertEqual(sample.eyelid, 0)
+                XCTAssertEqual(sample.armAngle, 0, accuracy: 0.001)
+                XCTAssertEqual(sample.lift, 0, accuracy: 0.001)
+                XCTAssertEqual(sample.tilt, 0, accuracy: 0.001)
+            }
+            for step in 0...100 {
+                let sample = MascotMotionSample(action: action, progress: Double(step) / 100)
+                XCTAssertTrue((0...1).contains(sample.eyelid))
+                XCTAssertTrue((-30...0).contains(sample.armAngle))
+                XCTAssertLessThanOrEqual(abs(sample.lift), 0.15)
+            }
+        }
+    }
+
+    func testBlinkAndWaveAreIndependentAndVerdictsHaveTheirOwnPoses() {
+        let blink = MascotMotionSample(action: .blink, progress: 0.45)
+        XCTAssertEqual(blink.eyelid, 1)
+        XCTAssertEqual(blink.armAngle, 0)
+        XCTAssertEqual(blink.pose(for: .think), .think)
+        let wave = MascotMotionSample(action: .wave, progress: 0.5)
+        XCTAssertLessThan(wave.armAngle, -25)
+        XCTAssertEqual(wave.eyelid, 0)
+        for pose in MascotPose.allCases {
+            let right = MascotMotionSample(action: MascotAction(.correct), progress: 0.3)
+            let wrong = MascotMotionSample(action: MascotAction(.wrong), progress: 0.3)
+            XCTAssertEqual(right.pose(for: pose), .cheer)
+            XCTAssertEqual(wrong.pose(for: pose), .oops)
+            XCTAssertGreaterThan(right.lift, 0)
+            XCTAssertLessThan(wrong.lift, 0)
+        }
+    }
+}
+
+final class LearningToolsTests: XCTestCase {
+    func testCountPromptsKeepUnrelatedNotationIntact() {
+        let count = CountingBoard.parse("数一数：△ ○ △，有几个三角形？")
+        XCTAssertEqual(count?.symbols, Array("△○△"))
+        XCTAssertEqual(count?.prompt, "有几个三角形？")
+        XCTAssertNil(CountingBoard.parse("● + ● = 2"))
+        XCTAssertNil(CountingBoard.parse("今天有几个小朋友？"))
+    }
+
+    func testNumberTrackDoesNotReplaceFractionOrTextEntry() {
+        XCTAssertTrue(MathTool.usesTrack(q(type: .calculation, answer: "20")))
+        for text in ["1/4", "12.1", "-8", "21", "02"] {
+            XCTAssertFalse(MathTool.usesTrack(q(type: .calculation, answer: text)))
+        }
+        XCTAssertFalse(MathTool.usesTrack(q(type: .fillBlankText, answer: "8")))
+        XCTAssertEqual(MathTool.mark(-4), 0)
+        XCTAssertEqual(MathTool.mark(22), 20)
+        XCTAssertEqual(MathTool.partition("1 和几组成 5？")?.first, 1)
+        XCTAssertEqual(MathTool.partition("10可以分成6和□")?.total, 10)
+        XCTAssertNil(MathTool.partition("1和几组成1？"))
+    }
+
+    func testOnlyUnambiguousVisualOptionsAreReplaced() {
+        let roof = q(type: .choice, answer: "黄色三角形纸片", options: ["两块圆柱积木", "黄色三角形纸片"])
+        XCTAssertEqual(MathTool.pieces(roof)?.map(\.kind), [.cylinder, .triangle])
+        XCTAssertNil(MathTool.pieces(q(type: .choice, answer: "球", options: ["皮球滚了几米", "球"])))
+        let floor = q(type: .choice, answer: "第2层", options: ["第2层", "第4层", "第1层", "第3层"])
+        XCTAssertTrue(SchoolFloors.matches(floor))
+        XCTAssertTrue(Grade.gradeAnswer(question: floor, userAnswer: "A"))
+        XCTAssertFalse(Grade.gradeAnswer(question: floor, userAnswer: "B"))
+    }
+
+    func testFocusIsBookScopedAndPicksOneFrequentWeakSkill() {
+        func entry(_ book: String, _ id: Int, _ point: String, _ box: Int = 1) -> MistakeEntry {
+            var question = q(type: .calculation, answer: "8")
+            question.knowledgePoint = point
+            question.id = id
+            var entry = SRS.newEntry(lessonId: book, question: question)
+            entry.box = box
+            return entry
+        }
+        let due = [entry("other", 0, "加法"), entry("this", 1, "加法")]
+            + (2...8).map { entry("this", $0, "减法") }
+            + (9...18).map { entry("this", $0, "加法", 2) }
+        XCTAssertEqual(SRS.focusRound(due, lessons: ["this"]).map(\.question.id), [2,3,4,5,6])
+        XCTAssertTrue(SRS.focusRound(due, lessons: ["none"]).isEmpty)
+        XCTAssertEqual(SRS.focusRound([entry("a", 1, ""), entry("b", 2, "")], lessons: ["a","b"]).count, 1)
+    }
+
+    func testSpeechAndGazeRangeAcrossEveryCostume() {
+        XCTAssertEqual(Set(MouthAnchor.skins.keys), Set(MascotRig.outfits.keys))
+        for anchors in [MouthAnchor.original] + Array(MouthAnchor.skins.values) {
+            for pose in MascotPose.allCases {
+                let mouth = anchors[pose]
+                XCTAssertTrue((350...620).contains(mouth.x) && (300...650).contains(mouth.y))
+                XCTAssertGreaterThan(mouth.width, 20)
+            }
+        }
+        XCTAssertEqual(AudioPlayer.openness(decibels: -160), 0)
+        XCTAssertEqual(AudioPlayer.openness(decibels: -29), 0.5)
+        XCTAssertEqual(AudioPlayer.openness(decibels: 0), 1)
+        XCTAssertEqual(MascotMotionSample(action: .glance, progress: 0.45).gaze, 1)
+        XCTAssertEqual(MascotMotionSample(action: .wink, progress: 0.45).eyelid, 1)
+    }
+
+    @MainActor
+    func testOfflineOpeningLessonDrivesSpeechAndStopsCleanly() async throws {
+        let audio = AudioPlayer.shared
+        let settings = SettingsStore.shared
+        let muted = settings.isMuted
+        defer { audio.stop(); settings.isMuted = muted }
+        settings.isMuted = false
+        let book = "g1up-2026"
+        let lesson = try DataLoader.shared.loadLesson(bookId: book, lessonId: "\(book)-u101-kp1")
+        let path = try XCTUnwrap(lesson.questions.first?.audio?.question)
+        XCTAssertNotNil(audio.resolve(path))
+        audio.play(path: path)
+        var peak = 0.0
+        for _ in 0..<50 {
+            try await Task.sleep(for: .milliseconds(32))
+            peak = max(peak, audio.speechLevel)
+            if peak > 0.1 { break }
+        }
+        XCTAssertGreaterThan(peak, 0.1)
+        settings.isMuted = true
+        XCTAssertFalse(audio.isPlaying)
+        XCTAssertEqual(audio.speechLevel, 0)
     }
 }

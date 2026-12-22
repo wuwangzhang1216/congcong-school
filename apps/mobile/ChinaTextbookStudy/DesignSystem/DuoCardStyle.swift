@@ -4,18 +4,15 @@ import SwiftUI
 enum OptionCardState: Equatable {
     case `default`    // neutral dark surface with thin border
     case selected     // blue fill + blue border
-    case correct      // green fill + green border + glow
-    case wrong        // red fill + red border + glow
+    case correct      // pale green face + green border and label
+    case wrong        // pale red face + red border and label
     case disabled     // grayed out, non-interactive
 }
 
-/// Duolingo-style option card modifier — dark night-mode palette.
-///
-/// Reference (Duolingo iOS dark):
-/// - surface: slightly lighter than page bg (#202F36 on #131F24)
-/// - border: 2pt thin line (#37464F)
-/// - no heavy shadow in default state; colored glow only when correct/wrong
+/// Flat option faces with a crisp 2pt border. State fills are opaque and
+/// adaptive; depth comes from the button's bottom ledge, never a blurred glow.
 struct OptionCardModifier: ViewModifier {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     let state: OptionCardState
 
     // ios-feel-19: 与 OptionCardButtonStyle 的底座圆角(Radius.card)统一，
@@ -24,65 +21,55 @@ struct OptionCardModifier: ViewModifier {
 
     func body(content: Content) -> some View {
         content
-            .font(.body.weight(.heavy))
+            .duoFont(.subhead, weight: .semibold)
             .foregroundStyle(foregroundColor)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .frame(minHeight: 60)
+            .frame(minHeight: 40)
             .padding(.horizontal, 16)
             .padding(.vertical, 14)
             .background(backgroundColor, in: .rect(cornerRadius: cornerRadius))
+            .background(DuoColors.surface, in: .rect(cornerRadius: cornerRadius))
             .overlay {
                 RoundedRectangle(cornerRadius: cornerRadius)
                     .strokeBorder(borderColor, lineWidth: borderWidth)
             }
-            .shadow(color: glowColor, radius: 4, x: 0, y: 0)
-            .animation(.spring(response: 0.25, dampingFraction: 0.7), value: state)
+            .animation(reduceMotion ? nil : Motion.press, value: state)
     }
 
     private var borderWidth: CGFloat {
-        switch state {
-        case .default, .disabled: return 2
-        default:                  return 2.5
-        }
+        2
     }
 
     private var borderColor: Color {
         switch state {
-        case .default:  return DuoColors.darkSurfaceAlt
-        case .selected: return DuoColors.secondary
-        case .correct:  return DuoColors.primary
-        case .wrong:    return DuoColors.danger
-        case .disabled: return DuoColors.darkSurfaceAlt.opacity(0.5)
+        case .default:  return DuoColors.border
+        case .selected: return DuoColors.selectedBorder
+        case .correct:  return DuoColors.correctBorder
+        case .wrong:    return DuoColors.wrongBorder
+        case .disabled: return DuoColors.border
         }
     }
 
     private var backgroundColor: Color {
         switch state {
         case .default:  return DuoColors.darkSurface
-        case .selected: return DuoColors.secondary.opacity(0.18)
-        case .correct:  return DuoColors.primary.opacity(0.22)
-        case .wrong:    return DuoColors.danger.opacity(0.20)
-        case .disabled: return DuoColors.darkSurface.opacity(0.5)
+        case .selected: return DuoColors.selectedFill
+        case .correct:  return DuoColors.correctFill
+        case .wrong:    return DuoColors.wrongFill
+        case .disabled: return DuoColors.surface
         }
     }
 
     private var foregroundColor: Color {
         switch state {
         case .default:  return DuoColors.darkInk
-        case .selected: return DuoColors.secondary
-        case .correct:  return DuoColors.primary
-        case .wrong:    return DuoColors.danger
+        case .selected: return DuoColors.linkInk
+        case .correct:  return DuoColors.successInk
+        case .wrong:    return DuoColors.errorInk
         case .disabled: return DuoColors.darkInkSofter
         }
     }
 
-    private var glowColor: Color {
-        switch state {
-        case .correct:  return DuoColors.primary.opacity(0.35)
-        case .wrong:    return DuoColors.danger.opacity(0.30)
-        default:        return .clear
-        }
-    }
 }
 
 extension View {
@@ -97,10 +84,10 @@ extension OptionCardState {
     var ledgeColor: Color {
         switch self {
         case .default:  return DuoColors.border
-        case .selected: return DuoColors.secondaryDark
-        case .correct:  return DuoColors.primaryDark
-        case .wrong:    return DuoColors.dangerDark
-        case .disabled: return DuoColors.border.opacity(0.5)
+        case .selected: return DuoColors.selectedBorder
+        case .correct:  return DuoColors.correctBorder
+        case .wrong:    return DuoColors.wrongBorder
+        case .disabled: return DuoColors.border
         }
     }
 }
@@ -109,6 +96,7 @@ extension OptionCardState {
 /// and a satisfying press-down (mirrors ChunkyButtonStyle for consistency).
 /// Pass the current `OptionCardState` so the ledge tints to match.
 struct OptionCardButtonStyle: ButtonStyle {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     let state: OptionCardState
     private let depth: CGFloat = 4
     private let radius: CGFloat = Radius.card
@@ -123,7 +111,7 @@ struct OptionCardButtonStyle: ButtonStyle {
                 .offset(y: pressed ? depth : 0)
         }
         .padding(.bottom, depth)
-        .animation(Motion.press, value: pressed)
+        .animation(reduceMotion ? nil : Motion.press, value: pressed)
     }
 }
 
@@ -133,6 +121,7 @@ struct OptionCardButtonStyle: ButtonStyle {
 /// 用法：label 自己画面（背景 + 边框），本样式在下面垫一层 `ledgeColor`
 /// 底座；按下时面片下沉到底座上，底座不动。
 struct ChunkyChipStyle: ButtonStyle {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     var ledgeColor: Color = DuoColors.border
     /// true = capsule 词块；false = Radius.card 圆角方块。
     var isCapsule: Bool = true
@@ -152,6 +141,6 @@ struct ChunkyChipStyle: ButtonStyle {
                 .offset(y: pressed ? depth : 0)
         }
         .padding(.bottom, depth)
-        .animation(Motion.press, value: pressed)
+        .animation(reduceMotion ? nil : Motion.press, value: pressed)
     }
 }

@@ -170,6 +170,20 @@ final class AudioPlayer: NSObject, ObservableObject {
         play(paths: [path], settings: settings, rate: rate)
     }
 
+    /// Sample the playing file on demand. Never read microphone input or
+    /// publish changes to the whole lesson on each animation frame.
+    var speechLevel: Double {
+        guard let player, player.isPlaying else { return 0 }
+        player.updateMeters()
+        return Self.openness(decibels: player.averagePower(forChannel: 0))
+    }
+
+    nonisolated static func openness(decibels: Float) -> Double {
+        guard decibels.isFinite else { return 0 }
+        let x = min(1, max(0, (Double(decibels) + 46) / 34))
+        return x * x * (3 - 2 * x)
+    }
+
     func stop() {
         player?.stop()
         player = nil
@@ -245,6 +259,7 @@ final class AudioPlayer: NSObject, ObservableObject {
 
     private func playNext() {
         guard !queue.isEmpty else {
+            player = nil
             let finishedNaturally = currentRunPlayedCount > 0
             currentRunPlayedCount = 0
             isPlaying = false
@@ -262,7 +277,8 @@ final class AudioPlayer: NSObject, ObservableObject {
             p.enableRate = true
             p.rate = currentRunRate
             p.prepareToPlay()
-            p.play()
+            p.isMeteringEnabled = true
+            guard p.play() else { playNext(); return }
             self.player = p
             self.isPlaying = true
             self.nowPlayingPath = next.url.lastPathComponent
@@ -278,6 +294,7 @@ final class AudioPlayer: NSObject, ObservableObject {
 extension AudioPlayer: AVAudioPlayerDelegate {
     nonisolated func audioPlayerDidFinishPlaying(_ player: AVAudioPlayer, successfully flag: Bool) {
         Task { @MainActor in
+            guard self.player === player else { return }
             self.playNext()
         }
     }

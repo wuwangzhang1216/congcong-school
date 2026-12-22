@@ -40,14 +40,20 @@ final class ProgressStore: ObservableObject {
         if ProcessInfo.processInfo.arguments.contains("-uitest") {
             var fresh = Self.freshProgress()
             fresh.gems = 500
-            fresh.hearts = Self.maxHearts
+            fresh.hearts = ProcessInfo.processInfo.arguments.contains("-uitest-zero-hearts") ? 0 : Self.maxHearts
+            if fresh.hearts == 0 { fresh.nextHeartAt = (Date().timeIntervalSince1970 + Self.heartRechargeSeconds) * 1000 }
             // Keep UI tests deterministic: no login-reward card popping over
             // the flows under test.
             fresh.lastDailyRewardDate = SRS.todayString()
             self.progress = fresh
             self.selectedGrade = 1
-            self.activeBookId = "g1up"
-            self.hasCompletedOnboarding = true
+            let args = ProcessInfo.processInfo.arguments
+            if let flag = args.firstIndex(of: "-uitest-book"), args.indices.contains(flag + 1) {
+                self.activeBookId = args[flag + 1]
+            } else {
+                self.activeBookId = "g1up"
+            }
+            self.hasCompletedOnboarding = !ProcessInfo.processInfo.arguments.contains("-uitest-onboarding")
             return
         }
         #endif
@@ -276,8 +282,13 @@ final class ProgressStore: ObservableObject {
     /// Add a mistaken question to the SRS bank if it isn't already there.
     func recordMistake(lessonId: String, lessonTitle: String?, question: Question, now: Date = Date()) {
         var p = progress
-        let exists = p.mistakesBank.contains { $0.lessonId == lessonId && $0.question.id == question.id }
-        if !exists {
+        if let index = p.mistakesBank.firstIndex(where: { $0.lessonId == lessonId && $0.question.id == question.id }) {
+            // Missing a previously learned skill brings it back to today's path.
+            var entry = SRS.review(entry: p.mistakesBank[index], isCorrect: false, now: now)
+            entry.graduated = false
+            entry.question = question
+            p.mistakesBank[index] = entry
+        } else {
             p.mistakesBank.append(SRS.newEntry(
                 lessonId: lessonId,
                 lessonTitle: lessonTitle,
@@ -336,6 +347,8 @@ final class ProgressStore: ObservableObject {
 
     /// Mark first-run onboarding complete.
     func completeOnboarding() {
+        // The first daily reward is already credited. Keep the welcome lesson uninterrupted.
+        pendingDailyReward = nil
         hasCompletedOnboarding = true
         persistPrefs()
     }

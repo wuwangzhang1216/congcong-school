@@ -1,0 +1,1366 @@
+{
+  "generatedAt": "2026-11-02T04:23:49.035465+00:00",
+  "aacBitrate": "24k",
+  "books": [
+    {
+      "bookId": "chinese-g1down",
+      "audioRefCount": 3447,
+      "data": {
+        "name": "data-chinese-g1down.zip",
+        "bytes": 43568776,
+        "sha256": "11a5878072e7df9e666f5c17af3bb4a3d12360c4491689c41daad1d034c6e133",
+        "release_tag": "v1.8.0-ios-resources"
+      },
+      "audio": {
+        "name": "audio-ios-chinese-g1down.zip",
+        "bytes": 56723852,
+        "sha256": "08abd40f39545a778cf4f905ea54ec0dfcde9895455d9b55ed87ddea0147d048",
+        "release_tag": "v1.8.0-ios-resources"
+      }
+    },
+    {
+      "bookId": "chinese-g1up",
+      "audioRefCount": 2533,
+      "data": {
+        "name": "data-chinese-g1up.zip",
+        "bytes": 41570699,
+        "sha256": "03b1ad3480beb2a0c4c42cee140ec6d985bb56c4c7ecf99678798d8ac15c39fc",
+        "release_tag": "v1.8.0-ios-resources"
+      },
+      "audio": {
+        "name": "audio-ios-chinese-g1up.zip",
+        "bytes": 34102255,
+        "sha256": "79dfbb6d4269a6a3450028d6d4105566a6d0415a0562b2ee0a9464e023da7a51",
+        "release_tag": "v1.8.0-ios-resources"
+      }
+    },
+    {
+      "bookId": "chinese-g2down",
+      "audioRefCount": 4282,
+      "data": {
+        "name": "data-chinese-g2down.zip",
+        "bytes": 48957879,
+        "sha256": "4fa709602a45344e02c4bdc65a6041e8a81fc458935937514d903509605c41df",
+        "release_tag": "v1.8.0-ios-resources"
+      },
+      "audio": {
+        "name": "audio-ios-chinese-g2down.zip",
+        "bytes": 81681972,
+        "sha256": "31b40ef73a5472e1fa90321c4c5200a758f91c3c3ba21a316b5eb0c068dc357d",
+        "release_tag": "v1.8.0-ios-resources"
+      }
+    },
+    {
+      "bookId": "chinese-g2up-2026",
+      "audioRefCount": 2020,
+      "data": {
+        "name": "data-chinese-g2up-2026.zip",
+        "bytes": 48699761,
+        "sha256": "c8bccb4eb2e858d8d00123af1d0e979b9173de7d365e51808d59538a0545ddf5",
+        "release_tag": "v1.8.0-ios-resources"
+      },
+      "audio": {
+        "name": "audio-ios-chinese-g2up-2026.zip",
+        "bytes": 32145200,
+        "sha256": "2149d824a7dc1728c8849612489a344b67c5ca9035d347422550ad9c732a2115",
+        "release_tag": "v1.8.0-ios-resources"
+      }
+    },
+    {
+      "bookId": "chinese-g2up",
+      "audioRefCount": 3552,
+      "data": {
+        "name": "data-chinese-g2up.zip",
+        "bytes": 43953761,
+        "sha256": "1cada1a170a1b5a11f80950018409d1dfdc5f75ccb64744374b0760d0819da3d",
+        "release_tag": "v1.8.0-ios-resources"
+      },
+      "audio": {
+        "name": "audio-ios-chinese-g2up.zip",
+        "bytes": 60179663,
+        "sha256": "64d23cb5ee7cb7c14a5cb21baae811a0234fb144a49d9139196d9a5e5f73ede6",
+        "release_tag": "v1.8.0-ios-resources"
+      }
+    },
+    {
+      "bookId": "chinese-g3down",
+      "audioRefCount": 5321,
+      "data": {
+        "name": "data-chinese-g3down.zip",
+        "bytes": 48703026,
+        "sha256": "f72e12461c31a1fd0cfa0649637c0e151749e170ddf10fc7e1c8a951a77f9e2b",
+        "release_tag": "v1.8.0-ios-resources"
+      },
+      "audio": {
+        "name": "audio-ios-chinese-g3down.zip",
+        "bytes": 114874232,
+        "sha256": "379f4de3ff8ed1932553fed0b999920765a162cdcfcbbed6ddc7bf7d418f11cb",
+        "release_tag": "v1.8.0-ios-resources"
+      }
+    },
+    {
+      "bookId": "chinese-g3up-2026",
+      "audioRefCount": 2237,
+      "data": {
+        "name": "data-chinese-g3up-2026.zip",
+        "bytes": 47700625,
+        "sha256": "304aec92e5ab9886b39a88024446f0c65ae550ac134cec466db7f06851f031b2",
+        "release_tag": "v1.8.0-ios-resources"
+      },
+      "audio": {
+        "name": "audio-ios-chinese-g3up-2026.zip",
+        "bytes": 38455985,
+        "sha256": "d2a30ecef6fcc35c8881bcb2e38328b8e5e90d5dbb2879b568cc02090c3ed9d2",
+        "release_tag": "v1.8.0-ios-resources"
+      }
+    },
+    {
+      "bookId": "chinese-g3up",
+      "audioRefCount": 4982,
+      "data": {
+        "name": "data-chinese-g3up.zip",
+        "bytes": 51383732,
+        "sha256": "f11d6a4fcf904b33f27a0aff4b5a8d18ce12d6a425e030d9b49711c1ed3f7fc8",
+        "release_tag": "v1.8.0-ios-resources"
+      },
+      "audio": {
+        "name": "audio-ios-chinese-g3up.zip",
+        "bytes": 99953998,
+        "sha256": "28b0efc64bc95e389c3143148581f55fc490540939544fe76bfd3a9eed45b261",
+        "release_tag": "v1.8.0-ios-resources"
+      }
+    },
+    {
+      "bookId": "chinese-g4down",
+      "audioRefCount": 6069,
+      "data": {
+        "name": "data-chinese-g4down.zip",
+        "bytes": 46017883,
+        "sha256": "3a14eb09da68ef47a60d3c68fbec3ee7f389edbdfc78529d728920ac072c9da9",
+        "release_tag": "v1.8.0-ios-resources"
+      },
+      "audio": {
+        "name": "audio-ios-chinese-g4down.zip",
+        "bytes": 108263063,
+        "sha256": "d121259c08910c3991f141b92de04db77a33f99bf0fe84ba64dc77afbea1ec90",
+        "release_tag": "v1.8.0-ios-resources"
+      }
+    },
+    {
+      "bookId": "chinese-g4up",
+      "audioRefCount": 3983,
+      "data": {
+        "name": "data-chinese-g4up.zip",
+        "bytes": 45560168,
+        "sha256": "93e2973e4890a62fa59ed23b8e250e3c9273c1682c14d76f10668a42f4858018",
+        "release_tag": "v1.8.0-ios-resources"
+      },
+      "audio": {
+        "name": "audio-ios-chinese-g4up.zip",
+        "bytes": 71654721,
+        "sha256": "0eb5fb01f4e4cf32175272b785a41e48c331d7ea458f1ae374fc145b17fb96bd",
+        "release_tag": "v1.8.0-ios-resources"
+      }
+    },
+    {
+      "bookId": "chinese-g5down",
+      "audioRefCount": 5257,
+      "data": {
+        "name": "data-chinese-g5down.zip",
+        "bytes": 50810154,
+        "sha256": "543532e76179ef9de859bf224464940050f46213302a577e66753097a7264e8e",
+        "release_tag": "v1.8.0-ios-resources"
+      },
+      "audio": {
+        "name": "audio-ios-chinese-g5down.zip",
+        "bytes": 113041970,
+        "sha256": "fe48270f9505a08107c6092f3af9dfa0fe49cffdffc95f40f17954837f99630a",
+        "release_tag": "v1.8.0-ios-resources"
+      }
+    },
+    {
+      "bookId": "chinese-g5up-2026",
+      "audioRefCount": 2573,
+      "data": {
+        "name": "data-chinese-g5up-2026.zip",
+        "bytes": 63837812,
+        "sha256": "d27cf9cfd73d5786ab496d3d2d848c86f0d63b3be7c6475ddf1458b2df6bc382",
+        "release_tag": "v1.8.0-ios-resources"
+      },
+      "audio": {
+        "name": "audio-ios-chinese-g5up-2026.zip",
+        "bytes": 51995625,
+        "sha256": "2dcf58bdd9ee7bb474452eae19c6b8f9b6d5224380c658049ffdee7f0e45b5e4",
+        "release_tag": "v1.8.0-ios-resources"
+      }
+    },
+    {
+      "bookId": "chinese-g5up",
+      "audioRefCount": 4321,
+      "data": {
+        "name": "data-chinese-g5up.zip",
+        "bytes": 49061645,
+        "sha256": "6621d7a57362d3b2a56a1cdf008da9f59dbb8ed800d174809ff81dbdcb544e3b",
+        "release_tag": "v1.8.0-ios-resources"
+      },
+      "audio": {
+        "name": "audio-ios-chinese-g5up.zip",
+        "bytes": 87323109,
+        "sha256": "a4ca88ed889361777aeec6ae01c59fb126ca68ea176518cd6f9c3b61498acff2",
+        "release_tag": "v1.8.0-ios-resources"
+      }
+    },
+    {
+      "bookId": "chinese-g6down",
+      "audioRefCount": 3788,
+      "data": {
+        "name": "data-chinese-g6down.zip",
+        "bytes": 40582291,
+        "sha256": "1521d111cb65babe686c3dc99f3b62d7ea489a1a0d6bd6fc5c364cd11f1c39e1",
+        "release_tag": "v1.8.0-ios-resources"
+      },
+      "audio": {
+        "name": "audio-ios-chinese-g6down.zip",
+        "bytes": 76601549,
+        "sha256": "746557cc165a3c3c6317042b9bf67faf230556c83a83978fc33892b710d1bb06",
+        "release_tag": "v1.8.0-ios-resources"
+      }
+    },
+    {
+      "bookId": "chinese-g6up",
+      "audioRefCount": 4439,
+      "data": {
+        "name": "data-chinese-g6up.zip",
+        "bytes": 47412168,
+        "sha256": "e56f7acbd8bc0328e6eb2b45d8a1ced0ccd361218413ca86c139b0b66760a861",
+        "release_tag": "v1.8.0-ios-resources"
+      },
+      "audio": {
+        "name": "audio-ios-chinese-g6up.zip",
+        "bytes": 86270951,
+        "sha256": "3b46d3bb3808804d1ca60dbed526af7617259afdf063c0d25fe51d7c37d6ece4",
+        "release_tag": "v1.8.0-ios-resources"
+      }
+    },
+    {
+      "bookId": "english-g3down",
+      "audioRefCount": 1954,
+      "data": {
+        "name": "data-english-g3down.zip",
+        "bytes": 20263074,
+        "sha256": "ed132f062f9554a8495499224c2de3b693e749780d0594f98edaaaef73f5086a",
+        "release_tag": "v1.8.0-ios-resources"
+      },
+      "audio": {
+        "name": "audio-ios-english-g3down.zip",
+        "bytes": 23386266,
+        "sha256": "dc73072aa3bbcd54a30ed8f2ab81e027a2cd3fe2304ce72676362a7bc6eb1e82",
+        "release_tag": "v1.8.0-ios-resources"
+      }
+    },
+    {
+      "bookId": "english-g3up-2026",
+      "audioRefCount": 1392,
+      "data": {
+        "name": "data-english-g3up-2026.zip",
+        "bytes": 34739843,
+        "sha256": "0c955471f7722dcf324592ca4d0562ed315e3fa8f4c1b8ea104464180e8ff230",
+        "release_tag": "v1.8.0-ios-resources"
+      },
+      "audio": {
+        "name": "audio-ios-english-g3up-2026.zip",
+        "bytes": 18317127,
+        "sha256": "9d7894283ada0a4bc6115c0f9a1fbdaa98a83d7646aee61862a176330d1cab16",
+        "release_tag": "v1.8.0-ios-resources"
+      }
+    },
+    {
+      "bookId": "english-g3up",
+      "audioRefCount": 2140,
+      "data": {
+        "name": "data-english-g3up.zip",
+        "bytes": 21993731,
+        "sha256": "cc07f06f2fb5b2138fc1683cb48dad7083a35c5f9193b596a788b72d5f22ef3f",
+        "release_tag": "v1.8.0-ios-resources"
+      },
+      "audio": {
+        "name": "audio-ios-english-g3up.zip",
+        "bytes": 30062513,
+        "sha256": "4be841ea2a4c63f5b6af5be446472df1d24c5aadf12d6cb79dbd515c6ee68d9d",
+        "release_tag": "v1.8.0-ios-resources"
+      }
+    },
+    {
+      "bookId": "english-g4down",
+      "audioRefCount": 2668,
+      "data": {
+        "name": "data-english-g4down.zip",
+        "bytes": 24821311,
+        "sha256": "677dbf38f68b2d93d9b00f38e75e6e2c8eb9624ade2d32b8c1ef3db6a879a1a1",
+        "release_tag": "v1.8.0-ios-resources"
+      },
+      "audio": {
+        "name": "audio-ios-english-g4down.zip",
+        "bytes": 37365112,
+        "sha256": "70c2d1c067592c45e3c50548f2908f83d798e627f34e9c5810c306d4e5d06c70",
+        "release_tag": "v1.8.0-ios-resources"
+      }
+    },
+    {
+      "bookId": "english-g4up",
+      "audioRefCount": 3340,
+      "data": {
+        "name": "data-english-g4up.zip",
+        "bytes": 25835317,
+        "sha256": "8a74e0edda53daec456e348ce3cb038643cddc36a45f962f21454578d6ecc1f6",
+        "release_tag": "v1.8.0-ios-resources"
+      },
+      "audio": {
+        "name": "audio-ios-english-g4up.zip",
+        "bytes": 51524296,
+        "sha256": "d70480c51012fda966094bcbd81e97961e824cce3af926d23ec7b3949278a3c2",
+        "release_tag": "v1.8.0-ios-resources"
+      }
+    },
+    {
+      "bookId": "english-g5down",
+      "audioRefCount": 2842,
+      "data": {
+        "name": "data-english-g5down.zip",
+        "bytes": 27695972,
+        "sha256": "6565129f01205ad95ff0bb765484c443d9fe382290a242d0706cd87f92bba6a4",
+        "release_tag": "v1.8.0-ios-resources"
+      },
+      "audio": {
+        "name": "audio-ios-english-g5down.zip",
+        "bytes": 41726863,
+        "sha256": "ef811ba837357144f714bab6153bba520fb1b3abe8b9206b32be89357f8d6c76",
+        "release_tag": "v1.8.0-ios-resources"
+      }
+    },
+    {
+      "bookId": "english-g5up",
+      "audioRefCount": 2192,
+      "data": {
+        "name": "data-english-g5up.zip",
+        "bytes": 26538334,
+        "sha256": "679d89dc1089fa9246a094526b7de60ea885e30e6e03041f748934ff0711f2ef",
+        "release_tag": "v1.8.0-ios-resources"
+      },
+      "audio": {
+        "name": "audio-ios-english-g5up.zip",
+        "bytes": 27824629,
+        "sha256": "e40a185b8ca7efb4d78b7ae85fa6ad7d672da30332bcacd3c5641871bc118893",
+        "release_tag": "v1.8.0-ios-resources"
+      }
+    },
+    {
+      "bookId": "english-g6down",
+      "audioRefCount": 3699,
+      "data": {
+        "name": "data-english-g6down.zip",
+        "bytes": 21671070,
+        "sha256": "52745a36ced98f444a8651cd50abfd4c4d3d92afa16f28e1417ac32b0c456ae5",
+        "release_tag": "v1.8.0-ios-resources"
+      },
+      "audio": {
+        "name": "audio-ios-english-g6down.zip",
+        "bytes": 63865208,
+        "sha256": "f4130c443c85f4468f1b44a339feadef4a3b586f198ed0f05923e11faac5cb9a",
+        "release_tag": "v1.8.0-ios-resources"
+      }
+    },
+    {
+      "bookId": "english-g6up",
+      "audioRefCount": 4618,
+      "data": {
+        "name": "data-english-g6up.zip",
+        "bytes": 30632291,
+        "sha256": "e9daf2559190a86161b54b0ce9ec1a0e38ab0b23ddff612d863f03c3523c868a",
+        "release_tag": "v1.8.0-ios-resources"
+      },
+      "audio": {
+        "name": "audio-ios-english-g6up.zip",
+        "bytes": 78307026,
+        "sha256": "9bd1f66d1d23553bc55c7117a37768856cc3bbd145194664fb41e2e3fc0d11d4",
+        "release_tag": "v1.8.0-ios-resources"
+      }
+    },
+    {
+      "bookId": "g1down-2026",
+      "audioRefCount": 1164,
+      "data": {
+        "name": "data-g1down-2026.zip",
+        "bytes": 130538,
+        "sha256": "95098df4cc85b4f00a72df8c43bd7912c16e358fbf971f0283c10a873b69647d",
+        "release_tag": "v1.8.0-ios-resources"
+      },
+      "audio": {
+        "name": "audio-ios-g1down-2026.zip",
+        "bytes": 21306310,
+        "sha256": "ad31afe038bdb1e5ff6f25ad3f9c90948363c054d96e69b78e492cc6b2faed6a",
+        "release_tag": "v1.8.0-ios-resources"
+      }
+    },
+    {
+      "bookId": "g1down",
+      "audioRefCount": 1123,
+      "data": {
+        "name": "data-g1down.zip",
+        "bytes": 105638,
+        "sha256": "754b6ba3b7741ca8662a6923de9ad7466ae565815a7bd97b04021f75c6b1340d",
+        "release_tag": "v1.8.0-ios-resources"
+      },
+      "audio": {
+        "name": "audio-ios-g1down.zip",
+        "bytes": 17622379,
+        "sha256": "368b37425baedc1763fe035f5cedfc296a1bfda18759f1f8a75722226a994f1d",
+        "release_tag": "v1.8.0-ios-resources"
+      }
+    },
+    {
+      "bookId": "g1up-2026",
+      "audioRefCount": 1140,
+      "data": {
+        "name": "data-g1up-2026.zip",
+        "bytes": 122808,
+        "sha256": "f67e1d8c29776d1f22fbc068ecdc04b65c485083af6aed1252924563c4cf8bc1",
+        "release_tag": "v1.8.0-ios-resources"
+      },
+      "audio": {
+        "name": "audio-ios-g1up-2026.zip",
+        "bytes": 19864712,
+        "sha256": "fe9258234f67c59fb033447412ac51f917b74cf14b47631d332dc12ad3aac507",
+        "release_tag": "v1.8.0-ios-resources"
+      }
+    },
+    {
+      "bookId": "g1up",
+      "audioRefCount": 1390,
+      "data": {
+        "name": "data-g1up.zip",
+        "bytes": 133656,
+        "sha256": "70ce9066a116381823e295dc4b620e74b6c72b6d06d4bb56a6b2b477869cb663",
+        "release_tag": "v1.8.0-ios-resources"
+      },
+      "audio": {
+        "name": "audio-ios-g1up.zip",
+        "bytes": 23527122,
+        "sha256": "0f3f9b70e1ded45a68b09d4f3a6f8008875f9b38665005d916537309812d83bd",
+        "release_tag": "v1.8.0-ios-resources"
+      }
+    },
+    {
+      "bookId": "g2down-2026",
+      "audioRefCount": 1462,
+      "data": {
+        "name": "data-g2down-2026.zip",
+        "bytes": 143275,
+        "sha256": "2cb56329bbe693c25562c86bf3cf1c42e2284eda20d3290917e52e72235d7463",
+        "release_tag": "v1.8.0-ios-resources"
+      },
+      "audio": {
+        "name": "audio-ios-g2down-2026.zip",
+        "bytes": 26584566,
+        "sha256": "365545a18618fdeb7d963180c4245759c17e38a67f9f2f41303fc118ab95dd64",
+        "release_tag": "v1.8.0-ios-resources"
+      }
+    },
+    {
+      "bookId": "g2down",
+      "audioRefCount": 1663,
+      "data": {
+        "name": "data-g2down.zip",
+        "bytes": 154861,
+        "sha256": "c3fa2bb05d5ebab0b0cf8f1fc9af6ec1fb827e58f48fcea33e96366f591aa8da",
+        "release_tag": "v1.8.0-ios-resources"
+      },
+      "audio": {
+        "name": "audio-ios-g2down.zip",
+        "bytes": 30493853,
+        "sha256": "286f4bd13a7a13ffd798c00c178917dfa10c8d88a38ea8a9efb645c8c7fdb648",
+        "release_tag": "v1.8.0-ios-resources"
+      }
+    },
+    {
+      "bookId": "g2up-2026",
+      "audioRefCount": 615,
+      "data": {
+        "name": "data-g2up-2026.zip",
+        "bytes": 55363,
+        "sha256": "aad11a57c5ead8a3fb4f676956f2fb277eeea76e95cc5ff01aefa1c741aaf51e",
+        "release_tag": "v1.8.0-ios-resources"
+      },
+      "audio": {
+        "name": "audio-ios-g2up-2026.zip",
+        "bytes": 6095621,
+        "sha256": "f212b1facb001afce11b8ad667b1bf1726f7020fe8727d8fa42c511284debcda",
+        "release_tag": "v1.8.0-ios-resources"
+      }
+    },
+    {
+      "bookId": "g2up",
+      "audioRefCount": 1389,
+      "data": {
+        "name": "data-g2up.zip",
+        "bytes": 129123,
+        "sha256": "8257e04dfb4de993d872d9a76472538f7e9683794d0cf2db813227c35209d44d",
+        "release_tag": "v1.8.0-ios-resources"
+      },
+      "audio": {
+        "name": "audio-ios-g2up.zip",
+        "bytes": 22993860,
+        "sha256": "87aeeeae20a31a7c8dd2fed79f53fca16350d65a1265a81d1acb85007b9a1245",
+        "release_tag": "v1.8.0-ios-resources"
+      }
+    },
+    {
+      "bookId": "g3down-2026",
+      "audioRefCount": 1362,
+      "data": {
+        "name": "data-g3down-2026.zip",
+        "bytes": 138453,
+        "sha256": "159f6f35e526ba67f468e2ea7ebb29cb368f41318f4767c6dcbb7e9978142e06",
+        "release_tag": "v1.8.0-ios-resources"
+      },
+      "audio": {
+        "name": "audio-ios-g3down-2026.zip",
+        "bytes": 26299227,
+        "sha256": "4c5d1eb51ce7240bd58087a1f7eb6a3b614dc3444a28a330418f5bebfc35e090",
+        "release_tag": "v1.8.0-ios-resources"
+      }
+    },
+    {
+      "bookId": "g3down",
+      "audioRefCount": 1506,
+      "data": {
+        "name": "data-g3down.zip",
+        "bytes": 137468,
+        "sha256": "4623c6f0778875e8dece2c910da24f57aad61f763f4f34c65621007212f09d4e",
+        "release_tag": "v1.8.0-ios-resources"
+      },
+      "audio": {
+        "name": "audio-ios-g3down.zip",
+        "bytes": 28381612,
+        "sha256": "b554a94c947af26711a34c044ee8b56a5312baffa5089b0085cf7304635009f6",
+        "release_tag": "v1.8.0-ios-resources"
+      }
+    },
+    {
+      "bookId": "g3up-2026",
+      "audioRefCount": 971,
+      "data": {
+        "name": "data-g3up-2026.zip",
+        "bytes": 100898,
+        "sha256": "6e22fec2ed3a1ef74b985fff9fe0729907fd10ce0738ee28d1bfd37a21425677",
+        "release_tag": "v1.8.0-ios-resources"
+      },
+      "audio": {
+        "name": "audio-ios-g3up-2026.zip",
+        "bytes": 17762710,
+        "sha256": "8d7d04fdc888c10b138f8a430d4eb592116748c196ef924de29b93bf34aad6df",
+        "release_tag": "v1.8.0-ios-resources"
+      }
+    },
+    {
+      "bookId": "g3up",
+      "audioRefCount": 1570,
+      "data": {
+        "name": "data-g3up.zip",
+        "bytes": 142867,
+        "sha256": "1b1cf7519b061d3758c6db68385115a412d98a30ad90582116103f09a16a7c36",
+        "release_tag": "v1.8.0-ios-resources"
+      },
+      "audio": {
+        "name": "audio-ios-g3up.zip",
+        "bytes": 27025034,
+        "sha256": "485bf6727be3178c852aebb1a09a11f3e939a066db292aef4d7cf685ab52c77f",
+        "release_tag": "v1.8.0-ios-resources"
+      }
+    },
+    {
+      "bookId": "g4down",
+      "audioRefCount": 1769,
+      "data": {
+        "name": "data-g4down.zip",
+        "bytes": 165844,
+        "sha256": "7d395301c48b9991be9d12bb3efffef2683dd5d89d0103e7e77be39f0ba68725",
+        "release_tag": "v1.8.0-ios-resources"
+      },
+      "audio": {
+        "name": "audio-ios-g4down.zip",
+        "bytes": 37897331,
+        "sha256": "69d13ff91ac982b5075ee8e0b8ffe740aeb090d9555224afcb54d69a9207397e",
+        "release_tag": "v1.8.0-ios-resources"
+      }
+    },
+    {
+      "bookId": "g4up-2026",
+      "audioRefCount": 1404,
+      "data": {
+        "name": "data-g4up-2026.zip",
+        "bytes": 145651,
+        "sha256": "b9e27c73ae3ad778c0beadc8697f3451425c0f0d2402001b075267fe58b861e3",
+        "release_tag": "v1.8.0-ios-resources"
+      },
+      "audio": {
+        "name": "audio-ios-g4up-2026.zip",
+        "bytes": 30291078,
+        "sha256": "02063e67c20fc5e86ce7f5a7d5a11bf3854be30f375ea787caeb92d4c329460e",
+        "release_tag": "v1.8.0-ios-resources"
+      }
+    },
+    {
+      "bookId": "g4up",
+      "audioRefCount": 1433,
+      "data": {
+        "name": "data-g4up.zip",
+        "bytes": 133575,
+        "sha256": "a3dde952af756321364662bcf3251ba273ec6455aad46d9767e9c93c919f0e3c",
+        "release_tag": "v1.8.0-ios-resources"
+      },
+      "audio": {
+        "name": "audio-ios-g4up.zip",
+        "bytes": 27600839,
+        "sha256": "bea2da28312b12c83f9c0b4d7c3514bd3ec693f0e5b8ea5ee55056b4576d286b",
+        "release_tag": "v1.8.0-ios-resources"
+      }
+    },
+    {
+      "bookId": "g5down",
+      "audioRefCount": 1502,
+      "data": {
+        "name": "data-g5down.zip",
+        "bytes": 150308,
+        "sha256": "e6a886e4db7528e8f54c328bd9bddf1221193e8814307289805de32ac0a49457",
+        "release_tag": "v1.8.0-ios-resources"
+      },
+      "audio": {
+        "name": "audio-ios-g5down.zip",
+        "bytes": 32994590,
+        "sha256": "14838791b91bfad3732a11c2a794fe33c349d626d5cba42538ee4ee4ee6445be",
+        "release_tag": "v1.8.0-ios-resources"
+      }
+    },
+    {
+      "bookId": "g5up-2026",
+      "audioRefCount": 1848,
+      "data": {
+        "name": "data-g5up-2026.zip",
+        "bytes": 189587,
+        "sha256": "2107924303cea94644808ff5777514ff05f102028af0f1dd9c186c42d7233f48",
+        "release_tag": "v1.8.0-ios-resources"
+      },
+      "audio": {
+        "name": "audio-ios-g5up-2026.zip",
+        "bytes": 39325080,
+        "sha256": "48fac511f96045423382fd0e24113fa1d635745d8a9ee4b900238e9d28063903",
+        "release_tag": "v1.8.0-ios-resources"
+      }
+    },
+    {
+      "bookId": "g5up",
+      "audioRefCount": 1354,
+      "data": {
+        "name": "data-g5up.zip",
+        "bytes": 129067,
+        "sha256": "0d272aa316a4ed424d13bdb4d1c114c6137901815f401ae10eb9dab1652fab0b",
+        "release_tag": "v1.8.0-ios-resources"
+      },
+      "audio": {
+        "name": "audio-ios-g5up.zip",
+        "bytes": 27453324,
+        "sha256": "a87118e65e92aced1d283ca7622b99c2ff95cb89c765d3a836b0b74e949b15e0",
+        "release_tag": "v1.8.0-ios-resources"
+      }
+    },
+    {
+      "bookId": "g6down",
+      "audioRefCount": 964,
+      "data": {
+        "name": "data-g6down.zip",
+        "bytes": 95579,
+        "sha256": "2c73cd582acd9f4e313b074d1e8806cf7af3bd0a476dad3208afc039db9267ad",
+        "release_tag": "v1.8.0-ios-resources"
+      },
+      "audio": {
+        "name": "audio-ios-g6down.zip",
+        "bytes": 19833547,
+        "sha256": "f86bc2f894e7ecdc62b268f944230d86c5a3fe62230bac957726b78bf09ee948",
+        "release_tag": "v1.8.0-ios-resources"
+      }
+    },
+    {
+      "bookId": "g6up-2026",
+      "audioRefCount": 1746,
+      "data": {
+        "name": "data-g6up-2026.zip",
+        "bytes": 182104,
+        "sha256": "8cc142d5fc34a469170f7b3507e344b54ad7606e85ff8ca5e11c1e9e4c6f3e94",
+        "release_tag": "v1.8.0-ios-resources"
+      },
+      "audio": {
+        "name": "audio-ios-g6up-2026.zip",
+        "bytes": 35628335,
+        "sha256": "2c0574859cd3ff24c60d729057a69675765c1657bc9bea1bae456d1311e954cb",
+        "release_tag": "v1.8.0-ios-resources"
+      }
+    },
+    {
+      "bookId": "g6up",
+      "audioRefCount": 1415,
+      "data": {
+        "name": "data-g6up.zip",
+        "bytes": 130881,
+        "sha256": "9da9d973e1f98f17cef6f5bf57533866517e900776b15305d9de2d4deadf1e1a",
+        "release_tag": "v1.8.0-ios-resources"
+      },
+      "audio": {
+        "name": "audio-ios-g6up.zip",
+        "bytes": 26527316,
+        "sha256": "5e9896fc85be3dc20c1380fa6cf2c2147e4ca92bf33a28844f608c356d1fa810",
+        "release_tag": "v1.8.0-ios-resources"
+      }
+    },
+    {
+      "bookId": "science-g1down",
+      "audioRefCount": 950,
+      "data": {
+        "name": "data-science-g1down.zip",
+        "bytes": 89837,
+        "sha256": "2f47df61f8807daa8f043772a4ba9aad975497b8c0b1b43b03f2beede36580a3",
+        "release_tag": "v1.8.0-ios-resources"
+      },
+      "audio": {
+        "name": "audio-ios-science-g1down.zip",
+        "bytes": 15113132,
+        "sha256": "ab59c8b33d0975c4ef85054bcaf07b1e929fe00ed3a5576e039552da0103a3a3",
+        "release_tag": "v1.8.0-ios-resources"
+      }
+    },
+    {
+      "bookId": "science-g1up",
+      "audioRefCount": 1048,
+      "data": {
+        "name": "data-science-g1up.zip",
+        "bytes": 102434,
+        "sha256": "597c47118b41c8e4dc31c4720d0287c86b649b558029aa1bc16f1cccf0ed78f5",
+        "release_tag": "v1.8.0-ios-resources"
+      },
+      "audio": {
+        "name": "audio-ios-science-g1up.zip",
+        "bytes": 18285636,
+        "sha256": "ca7f4b474125a5055732203ee63d758dd1ee7a0dc7d8cee7f11f44efcca666d0",
+        "release_tag": "v1.8.0-ios-resources"
+      }
+    },
+    {
+      "bookId": "science-g2down",
+      "audioRefCount": 471,
+      "data": {
+        "name": "data-science-g2down.zip",
+        "bytes": 42821,
+        "sha256": "6d4b284b2b4713771c1470c2afc4964c24b9c634701f978cdec495345dc731a9",
+        "release_tag": "v1.8.0-ios-resources"
+      },
+      "audio": {
+        "name": "audio-ios-science-g2down.zip",
+        "bytes": 7315331,
+        "sha256": "c3599d062aae74bccadb7f6f49f2cec80736b10f031e3fcf8938993faf64999d",
+        "release_tag": "v1.8.0-ios-resources"
+      }
+    },
+    {
+      "bookId": "science-g2up",
+      "audioRefCount": 503,
+      "data": {
+        "name": "data-science-g2up.zip",
+        "bytes": 47070,
+        "sha256": "483727ede20ce5183d6a1f5460601a533af987a3d9afc2ba613867986762a87e",
+        "release_tag": "v1.8.0-ios-resources"
+      },
+      "audio": {
+        "name": "audio-ios-science-g2up.zip",
+        "bytes": 7682072,
+        "sha256": "8b02aa699e707ed8ed506d3703da79e933d6c4e535196694e7371cdd8fac7bb1",
+        "release_tag": "v1.8.0-ios-resources"
+      }
+    },
+    {
+      "bookId": "science-g3down",
+      "audioRefCount": 1121,
+      "data": {
+        "name": "data-science-g3down.zip",
+        "bytes": 108156,
+        "sha256": "683dd03a6f98ef34ddcd1f8e814be9ed8f95d29fa3fc29968f3a04900ca0c736",
+        "release_tag": "v1.8.0-ios-resources"
+      },
+      "audio": {
+        "name": "audio-ios-science-g3down.zip",
+        "bytes": 20172116,
+        "sha256": "1ff899252b5b1cd3da7aa5f09d04c5818f55fb537205f08d7e61ae423dd73495",
+        "release_tag": "v1.8.0-ios-resources"
+      }
+    },
+    {
+      "bookId": "science-g3up-2026",
+      "audioRefCount": 883,
+      "data": {
+        "name": "data-science-g3up-2026.zip",
+        "bytes": 85230,
+        "sha256": "a6a4a494b052b8643aae8d2df47676c8994daae63188962d058483629ebfdb24",
+        "release_tag": "v1.8.0-ios-resources"
+      },
+      "audio": {
+        "name": "audio-ios-science-g3up-2026.zip",
+        "bytes": 13887701,
+        "sha256": "fe49c7f37ca443e56026ddc629d643b036b9a61a7aa70315dd301a288803aba2",
+        "release_tag": "v1.8.0-ios-resources"
+      }
+    },
+    {
+      "bookId": "science-g3up",
+      "audioRefCount": 1114,
+      "data": {
+        "name": "data-science-g3up.zip",
+        "bytes": 109981,
+        "sha256": "a1629912d4f38ac053727b300bff6917ecfe2a802230558d6c768e0e25b3cab2",
+        "release_tag": "v1.8.0-ios-resources"
+      },
+      "audio": {
+        "name": "audio-ios-science-g3up.zip",
+        "bytes": 20296322,
+        "sha256": "1a239f6ef8e6351da8e702c7e57a23e5336b387e2274c4acda74c5eddd4bc6e6",
+        "release_tag": "v1.8.0-ios-resources"
+      }
+    },
+    {
+      "bookId": "science-g4down",
+      "audioRefCount": 1475,
+      "data": {
+        "name": "data-science-g4down.zip",
+        "bytes": 153894,
+        "sha256": "5c36201bd33e2d59c88025dbe677f4c60d8d746594a2c09cbdc788e69b64b972",
+        "release_tag": "v1.8.0-ios-resources"
+      },
+      "audio": {
+        "name": "audio-ios-science-g4down.zip",
+        "bytes": 29676746,
+        "sha256": "87787a35a8550472c0248b54a0ec6e186fb4d90147f021b15a398535e20b12ae",
+        "release_tag": "v1.8.0-ios-resources"
+      }
+    },
+    {
+      "bookId": "science-g4up",
+      "audioRefCount": 1709,
+      "data": {
+        "name": "data-science-g4up.zip",
+        "bytes": 174022,
+        "sha256": "bc5b8406ce745025166b46fb9d105f1d2b3106feed637882dfb151bb8d9e05cd",
+        "release_tag": "v1.8.0-ios-resources"
+      },
+      "audio": {
+        "name": "audio-ios-science-g4up.zip",
+        "bytes": 34254377,
+        "sha256": "b2fe974b853da46c9fd9d4c8aca383e11865fc020bcfe813e9eae09cb8b31638",
+        "release_tag": "v1.8.0-ios-resources"
+      }
+    },
+    {
+      "bookId": "science-g5down",
+      "audioRefCount": 2265,
+      "data": {
+        "name": "data-science-g5down.zip",
+        "bytes": 239392,
+        "sha256": "863f2d7833df6de32ef3170401bcadfb68f1cdb00c3adc731e3f3851ac38c3d1",
+        "release_tag": "v1.8.0-ios-resources"
+      },
+      "audio": {
+        "name": "audio-ios-science-g5down.zip",
+        "bytes": 46985574,
+        "sha256": "cb2f666938fa0de68208e89a13d336053ee372a3a083b5ee0e37b7eb4b35f85a",
+        "release_tag": "v1.8.0-ios-resources"
+      }
+    },
+    {
+      "bookId": "science-g5up",
+      "audioRefCount": 1669,
+      "data": {
+        "name": "data-science-g5up.zip",
+        "bytes": 168628,
+        "sha256": "35cb5120e1e4848ba10e3f8bcf392868bf2d202c3a31036a8fd82ab97f2423b3",
+        "release_tag": "v1.8.0-ios-resources"
+      },
+      "audio": {
+        "name": "audio-ios-science-g5up.zip",
+        "bytes": 33376935,
+        "sha256": "6d5eb8ffc4218598a0d53b8b5c7352b254b2016048fad22685a0f9b3fe7e8aee",
+        "release_tag": "v1.8.0-ios-resources"
+      }
+    },
+    {
+      "bookId": "science-g6down",
+      "audioRefCount": 1209,
+      "data": {
+        "name": "data-science-g6down.zip",
+        "bytes": 119959,
+        "sha256": "f88f3cdb406e877bf8cfc01463339aff568694d31f13012fedba3e8d8919cf19",
+        "release_tag": "v1.8.0-ios-resources"
+      },
+      "audio": {
+        "name": "audio-ios-science-g6down.zip",
+        "bytes": 22525545,
+        "sha256": "6758105f2b8cd049e15e94bacbb6a942276cfd8461683eccdb84df96b659074b",
+        "release_tag": "v1.8.0-ios-resources"
+      }
+    },
+    {
+      "bookId": "science-g6up",
+      "audioRefCount": 1417,
+      "data": {
+        "name": "data-science-g6up.zip",
+        "bytes": 140959,
+        "sha256": "26d09319573ee476d6f94c77efc2633d6e78095c0387a12188576f7e0c876457",
+        "release_tag": "v1.8.0-ios-resources"
+      },
+      "audio": {
+        "name": "audio-ios-science-g6up.zip",
+        "bytes": 27347058,
+        "sha256": "51b0127dc2396a4d58af4f3e69b455a173c163b22a717c70d17a887af29f8937",
+        "release_tag": "v1.8.0-ios-resources"
+      }
+    },
+    {
+      "bookId": "english-g3down-54-luke",
+      "audioRefCount": 1346,
+      "data": {
+        "name": "data-english-g3down-54-luke.zip",
+        "bytes": 12726610,
+        "sha256": "229105dd140f2997de5188e1cd87064a688935c49894ce08d4ddd2aff49f2039",
+        "release_tag": "v1.8.0-ios-resources"
+      },
+      "audio": {
+        "name": "audio-ios-english-g3down-54-luke.zip",
+        "bytes": 23300803,
+        "sha256": "b3ba2af3df3ece2e7bbcce69bd206ffc120787af088266ffcfce08be68ff2591",
+        "release_tag": "v1.8.0-ios-resources"
+      }
+    },
+    {
+      "bookId": "english-g3up-54-luke",
+      "audioRefCount": 1347,
+      "data": {
+        "name": "data-english-g3up-54-luke.zip",
+        "bytes": 15468926,
+        "sha256": "90069f950f9a50aed37ddd7b9514b8a5881de286f75248f1288fbbb36f04808a",
+        "release_tag": "v1.8.0-ios-resources"
+      },
+      "audio": {
+        "name": "audio-ios-english-g3up-54-luke.zip",
+        "bytes": 25013941,
+        "sha256": "f5d3e95bccc52d94d6884c5e21e2a6ae6ac49c76445d3c85629fd4400292cd7d",
+        "release_tag": "v1.8.0-ios-resources"
+      }
+    },
+    {
+      "bookId": "english-g4down-54-luke",
+      "audioRefCount": 1707,
+      "data": {
+        "name": "data-english-g4down-54-luke.zip",
+        "bytes": 17368568,
+        "sha256": "5a65cbc1bd689fffa66b190e98aa825052b672134c5cc2ffd74a87e337ab348f",
+        "release_tag": "v1.8.0-ios-resources"
+      },
+      "audio": {
+        "name": "audio-ios-english-g4down-54-luke.zip",
+        "bytes": 29691373,
+        "sha256": "afad0b237500e525104ceb4aa72809d6547769da9c7ec225d26c1ee74cf1c0f9",
+        "release_tag": "v1.8.0-ios-resources"
+      }
+    },
+    {
+      "bookId": "english-g4up-54-luke",
+      "audioRefCount": 1822,
+      "data": {
+        "name": "data-english-g4up-54-luke.zip",
+        "bytes": 16321838,
+        "sha256": "294522a43150c04c419ec93079be062aa424631f5502905b02ef849cd46c3aa2",
+        "release_tag": "v1.8.0-ios-resources"
+      },
+      "audio": {
+        "name": "audio-ios-english-g4up-54-luke.zip",
+        "bytes": 31528663,
+        "sha256": "b30a3c5152b705ae49cd75dbd5b5c4e5d9e58b66d417ddfcb2a4cedcce10aa9c",
+        "release_tag": "v1.8.0-ios-resources"
+      }
+    },
+    {
+      "bookId": "english-g5down-54-luke",
+      "audioRefCount": 2032,
+      "data": {
+        "name": "data-english-g5down-54-luke.zip",
+        "bytes": 11948048,
+        "sha256": "6ba59fa1b8b0e394406b72f72c35f197345a4d139ecb84687ca80afc663d2cb8",
+        "release_tag": "v1.8.0-ios-resources"
+      },
+      "audio": {
+        "name": "audio-ios-english-g5down-54-luke.zip",
+        "bytes": 33617203,
+        "sha256": "65e6766499437ffed0ad1d0b1bd0e8870fae10e13942a1ac6b8dbe5682acbe2e",
+        "release_tag": "v1.8.0-ios-resources"
+      }
+    },
+    {
+      "bookId": "english-g5up-54-luke",
+      "audioRefCount": 2196,
+      "data": {
+        "name": "data-english-g5up-54-luke.zip",
+        "bytes": 14899600,
+        "sha256": "a0ed8f3421f24d813b9e4742d1674c5f6d254d5140e8181bbac4cb0ca6a301b0",
+        "release_tag": "v1.8.0-ios-resources"
+      },
+      "audio": {
+        "name": "audio-ios-english-g5up-54-luke.zip",
+        "bytes": 37246219,
+        "sha256": "9a91998673addf2a7749d98394bd89313f30ec6a9fecc284867305faa8d8badf",
+        "release_tag": "v1.8.0-ios-resources"
+      }
+    },
+    {
+      "bookId": "g1down-54-qingdao",
+      "audioRefCount": 2684,
+      "data": {
+        "name": "data-g1down-54-qingdao.zip",
+        "bytes": 317947,
+        "sha256": "daa4112095fe0712d1f293cb7a1b7b808995ccfc0932a4136e5d041f76ce6c94",
+        "release_tag": "v1.8.0-ios-resources"
+      },
+      "audio": {
+        "name": "audio-ios-g1down-54-qingdao.zip",
+        "bytes": 60702036,
+        "sha256": "ea898e93dba6d4bfaa362c74f0cdbbbc7a41697b3b069ad997359935f2e5e6fe",
+        "release_tag": "v1.8.0-ios-resources"
+      }
+    },
+    {
+      "bookId": "g1up-54-qingdao",
+      "audioRefCount": 2568,
+      "data": {
+        "name": "data-g1up-54-qingdao.zip",
+        "bytes": 307159,
+        "sha256": "701e737594bae6283b7bd9a1d50f63ca90cbb6a0b7dc110bada295eeced142e1",
+        "release_tag": "v1.8.0-ios-resources"
+      },
+      "audio": {
+        "name": "audio-ios-g1up-54-qingdao.zip",
+        "bytes": 55422420,
+        "sha256": "f270c2bb735f343699b85c9a2bc79e7831518be67869cf6105e1fd04fbdc6118",
+        "release_tag": "v1.8.0-ios-resources"
+      }
+    },
+    {
+      "bookId": "g2down-54-qingdao",
+      "audioRefCount": 3358,
+      "data": {
+        "name": "data-g2down-54-qingdao.zip",
+        "bytes": 398961,
+        "sha256": "84ce814fd6b648d4469c09ff1df31701ec31d26acac37fff38c93865b18e487a",
+        "release_tag": "v1.8.0-ios-resources"
+      },
+      "audio": {
+        "name": "audio-ios-g2down-54-qingdao.zip",
+        "bytes": 81911014,
+        "sha256": "b8a55ae69c38791bf9b1be7367201b13148e63ad3dbeefac5d3e23748b3f32d0",
+        "release_tag": "v1.8.0-ios-resources"
+      }
+    },
+    {
+      "bookId": "g2up-54-qingdao",
+      "audioRefCount": 2830,
+      "data": {
+        "name": "data-g2up-54-qingdao.zip",
+        "bytes": 339868,
+        "sha256": "b460c2a4197631588719a1aff743016392f7c6046b8e5310d9d1a7acee74a4c5",
+        "release_tag": "v1.8.0-ios-resources"
+      },
+      "audio": {
+        "name": "audio-ios-g2up-54-qingdao.zip",
+        "bytes": 65124327,
+        "sha256": "c477b4f41f2b80ee9103ba1c0f91f731941036c4d5531de5234f0888583d0769",
+        "release_tag": "v1.8.0-ios-resources"
+      }
+    },
+    {
+      "bookId": "g3down-54-qingdao",
+      "audioRefCount": 3978,
+      "data": {
+        "name": "data-g3down-54-qingdao.zip",
+        "bytes": 473103,
+        "sha256": "2b9dc0d128ca7d1ea36b924638375fa5faa7550a3c4aa73c9301648fcc150a35",
+        "release_tag": "v1.8.0-ios-resources"
+      },
+      "audio": {
+        "name": "audio-ios-g3down-54-qingdao.zip",
+        "bytes": 100371178,
+        "sha256": "2b475446424d6a4bab9fdcdcba17725f62a6ad833412de0fde2e085267a4a54b",
+        "release_tag": "v1.8.0-ios-resources"
+      }
+    },
+    {
+      "bookId": "g3up-54-qingdao",
+      "audioRefCount": 3650,
+      "data": {
+        "name": "data-g3up-54-qingdao.zip",
+        "bytes": 438728,
+        "sha256": "a7e1ab58cb193578fc7f83ec45a0db0b742441a44f104718d6d51a3bac339537",
+        "release_tag": "v1.8.0-ios-resources"
+      },
+      "audio": {
+        "name": "audio-ios-g3up-54-qingdao.zip",
+        "bytes": 90527492,
+        "sha256": "4efae0c7301977a8766b3d5fb39697986a352e7c15a200dfcd531ad112736dcb",
+        "release_tag": "v1.8.0-ios-resources"
+      }
+    },
+    {
+      "bookId": "g4down-54-qingdao",
+      "audioRefCount": 3319,
+      "data": {
+        "name": "data-g4down-54-qingdao.zip",
+        "bytes": 396686,
+        "sha256": "c7dce28328eff007572f3d3b75d8c84e07a0cc4c9c8b923c58930483f170b930",
+        "release_tag": "v1.8.0-ios-resources"
+      },
+      "audio": {
+        "name": "audio-ios-g4down-54-qingdao.zip",
+        "bytes": 84709611,
+        "sha256": "6f96dc80dd60d04b918595576e598972c7effbb68ca53ea984227a9fdb778ce5",
+        "release_tag": "v1.8.0-ios-resources"
+      }
+    },
+    {
+      "bookId": "g4up-54-qingdao",
+      "audioRefCount": 3764,
+      "data": {
+        "name": "data-g4up-54-qingdao.zip",
+        "bytes": 446668,
+        "sha256": "a149208884bb780b7fa76eaff566d61ab40cecd8dccd2e37c55c2133abc2b709",
+        "release_tag": "v1.8.0-ios-resources"
+      },
+      "audio": {
+        "name": "audio-ios-g4up-54-qingdao.zip",
+        "bytes": 98674389,
+        "sha256": "bdb02c89aac183fe543c2ef3f3e9923ff3a682aff063e6df5fc8345f6e317bdb",
+        "release_tag": "v1.8.0-ios-resources"
+      }
+    },
+    {
+      "bookId": "g5down-54-qingdao",
+      "audioRefCount": 3417,
+      "data": {
+        "name": "data-g5down-54-qingdao.zip",
+        "bytes": 415706,
+        "sha256": "5546cdae62f011f7c4ba237e9b67c4bc2afe114c58dce5bf7f97e237044880fe",
+        "release_tag": "v1.8.0-ios-resources"
+      },
+      "audio": {
+        "name": "audio-ios-g5down-54-qingdao.zip",
+        "bytes": 94719572,
+        "sha256": "0c31c14ae9af44a9a76e5782134bf6a78ea4c3a5dddebed73bec4e21186d9996",
+        "release_tag": "v1.8.0-ios-resources"
+      }
+    },
+    {
+      "bookId": "g5up-54-qingdao",
+      "audioRefCount": 3254,
+      "data": {
+        "name": "data-g5up-54-qingdao.zip",
+        "bytes": 402453,
+        "sha256": "24822614eef6bd7abac08d3c84c1c51336e35fb4682e96c42e1a524563f7146d",
+        "release_tag": "v1.8.0-ios-resources"
+      },
+      "audio": {
+        "name": "audio-ios-g5up-54-qingdao.zip",
+        "bytes": 91581699,
+        "sha256": "ff2a7ab9af1eb1a1b0dc6792df407642d8895d18b9f18188f89778a6c4a992e3",
+        "release_tag": "v1.8.0-ios-resources"
+      }
+    },
+    {
+      "bookId": "science-g1down-54-qingdao",
+      "audioRefCount": 847,
+      "data": {
+        "name": "data-science-g1down-54-qingdao.zip",
+        "bytes": 94784,
+        "sha256": "43f2fca911558814153fc693c862767deca2d3c731daff274fb9badabb03da2c",
+        "release_tag": "v1.8.0-ios-resources"
+      },
+      "audio": {
+        "name": "audio-ios-science-g1down-54-qingdao.zip",
+        "bytes": 16066737,
+        "sha256": "0c5f642862ff5fba9b8669474ff345373b73d4bab44a275cac23a8646b3be7aa",
+        "release_tag": "v1.8.0-ios-resources"
+      }
+    },
+    {
+      "bookId": "science-g1up-54-qingdao",
+      "audioRefCount": 815,
+      "data": {
+        "name": "data-science-g1up-54-qingdao.zip",
+        "bytes": 93334,
+        "sha256": "a65a4dfa7afa8ce02c63a179593309b695de8e3c2a437c2495bcbdf448049817",
+        "release_tag": "v1.8.0-ios-resources"
+      },
+      "audio": {
+        "name": "audio-ios-science-g1up-54-qingdao.zip",
+        "bytes": 15542208,
+        "sha256": "033c8faf7c3f351e1bef01f25d32ba3e6c5f7fe057a7c263223567526420bd75",
+        "release_tag": "v1.8.0-ios-resources"
+      }
+    },
+    {
+      "bookId": "science-g2down-54-qingdao",
+      "audioRefCount": 827,
+      "data": {
+        "name": "data-science-g2down-54-qingdao.zip",
+        "bytes": 97800,
+        "sha256": "ca4f5e00874e3e725c3e0dc6f484c9a90c50ed0f7f22a50c6cb8922c1f53377b",
+        "release_tag": "v1.8.0-ios-resources"
+      },
+      "audio": {
+        "name": "audio-ios-science-g2down-54-qingdao.zip",
+        "bytes": 17387840,
+        "sha256": "594988e029a0b83e24abe271bf87a866807dc96ef8b7197bf874c125b9bae5fa",
+        "release_tag": "v1.8.0-ios-resources"
+      }
+    },
+    {
+      "bookId": "science-g2up-54-qingdao",
+      "audioRefCount": 811,
+      "data": {
+        "name": "data-science-g2up-54-qingdao.zip",
+        "bytes": 92177,
+        "sha256": "f157ff5c601c495d7e6cd84807456830b23987ba4476118f578bb6cf7d40ef1d",
+        "release_tag": "v1.8.0-ios-resources"
+      },
+      "audio": {
+        "name": "audio-ios-science-g2up-54-qingdao.zip",
+        "bytes": 15800144,
+        "sha256": "afb09bbdcb1c083a8d082e89dbd404fd4882ac8c1384225241ff57536e570787",
+        "release_tag": "v1.8.0-ios-resources"
+      }
+    },
+    {
+      "bookId": "science-g3down-54-qingdao",
+      "audioRefCount": 1405,
+      "data": {
+        "name": "data-science-g3down-54-qingdao.zip",
+        "bytes": 166666,
+        "sha256": "7902dd0ef26f13f22d92ad3d06525d5c89f5083babe713af8b626511376d9cb9",
+        "release_tag": "v1.8.0-ios-resources"
+      },
+      "audio": {
+        "name": "audio-ios-science-g3down-54-qingdao.zip",
+        "bytes": 31029206,
+        "sha256": "b223f954c31b2a8b413c005317009db6bb359f217f19b3cf51caaacf99eeed7d",
+        "release_tag": "v1.8.0-ios-resources"
+      }
+    },
+    {
+      "bookId": "science-g3up-54-qingdao",
+      "audioRefCount": 1415,
+      "data": {
+        "name": "data-science-g3up-54-qingdao.zip",
+        "bytes": 166327,
+        "sha256": "4ed579869819797526e63a9541edd9dfdd886818b5930c2258338eb2db3a0bde",
+        "release_tag": "v1.8.0-ios-resources"
+      },
+      "audio": {
+        "name": "audio-ios-science-g3up-54-qingdao.zip",
+        "bytes": 31076883,
+        "sha256": "90ee8fe0556631b9cb13d0156dd77fad0f62450fc5fb0d7f61e136799a85d2d4",
+        "release_tag": "v1.8.0-ios-resources"
+      }
+    },
+    {
+      "bookId": "science-g4down-54-qingdao",
+      "audioRefCount": 1372,
+      "data": {
+        "name": "data-science-g4down-54-qingdao.zip",
+        "bytes": 163816,
+        "sha256": "975de7fe6bd4857ee908b05b8122e3f3438a172b921eb76f010df678c92c968d",
+        "release_tag": "v1.8.0-ios-resources"
+      },
+      "audio": {
+        "name": "audio-ios-science-g4down-54-qingdao.zip",
+        "bytes": 30939823,
+        "sha256": "152ad4d8d270d9b2a57c4a134d29c24c210394678557890a49bff9822ebb635d",
+        "release_tag": "v1.8.0-ios-resources"
+      }
+    },
+    {
+      "bookId": "science-g4up-54-qingdao",
+      "audioRefCount": 1518,
+      "data": {
+        "name": "data-science-g4up-54-qingdao.zip",
+        "bytes": 175683,
+        "sha256": "b94519d6937f67d8f83249d7f4a78e136ceeea84afa87a3beff65c672fc17019",
+        "release_tag": "v1.8.0-ios-resources"
+      },
+      "audio": {
+        "name": "audio-ios-science-g4up-54-qingdao.zip",
+        "bytes": 32161754,
+        "sha256": "4aba6067de2a9b601aaf70295cd890d809bbe199c4cb4e2684bdfc8d11d0b40c",
+        "release_tag": "v1.8.0-ios-resources"
+      }
+    },
+    {
+      "bookId": "science-g5down-54-qingdao",
+      "audioRefCount": 1539,
+      "data": {
+        "name": "data-science-g5down-54-qingdao.zip",
+        "bytes": 185399,
+        "sha256": "eda5674be7c4bc10d397e1d92a113fa1189364fd38cea4662fc18586376a6efe",
+        "release_tag": "v1.8.0-ios-resources"
+      },
+      "audio": {
+        "name": "audio-ios-science-g5down-54-qingdao.zip",
+        "bytes": 35287113,
+        "sha256": "ce938b7a67de83db88e2c0d0d097c3b69a05612426e0484d9d1ae662116c1655",
+        "release_tag": "v1.8.0-ios-resources"
+      }
+    },
+    {
+      "bookId": "science-g5up-54-qingdao",
+      "audioRefCount": 1600,
+      "data": {
+        "name": "data-science-g5up-54-qingdao.zip",
+        "bytes": 190697,
+        "sha256": "425714b3829260bec4ef35b16223490ed873177a02b78bf0d048174bbf8319e0",
+        "release_tag": "v1.8.0-ios-resources"
+      },
+      "audio": {
+        "name": "audio-ios-science-g5up-54-qingdao.zip",
+        "bytes": 37105865,
+        "sha256": "fb84e988bc4fa1069d029d9357f4890415b93a4009d0f63ecc165b26f9cd1306",
+        "release_tag": "v1.8.0-ios-resources"
+      }
+    },
+    {
+      "bookId": "english-g5up-jingtong-2026",
+      "audioRefCount": 1044,
+      "data": {
+        "name": "data-english-g5up-jingtong-2026.zip",
+        "bytes": 91545,
+        "sha256": "155a48ae98d633b3a5b5587be5cb55a7a551059cbe0e86e5f465e594a0fe7fd6",
+        "release_tag": "v1.8.3-ios-resources"
+      },
+      "audio": {
+        "name": "audio-ios-english-g5up-jingtong-2026.zip",
+        "bytes": 11641108,
+        "sha256": "739c81137e00cab962806f06c5f1a55182a455de8bf4307eb65ceb65cc583d7b",
+        "release_tag": "v1.8.3-ios-resources"
+      }
+    }
+  ]
+}

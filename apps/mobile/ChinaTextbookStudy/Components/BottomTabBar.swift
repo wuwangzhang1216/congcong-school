@@ -1,14 +1,21 @@
 import SwiftUI
 
-/// Duolingo-style bottom tab bar — flat, bold, single-tone glyphs.
-///
-/// - Adaptive background (white in light, navy in dark) with a top hairline.
-/// - Active tab: filled glyph in its brand color on a soft tinted capsule.
-/// - Inactive tab: the same glyph in muted gray (never a different shape).
-/// - The active glyph bounces when selected.
+struct NavigationBadge: View {
+    let text: String
+
+    var body: some View {
+        Text(text).duoNumeral(.micro).foregroundStyle(.white)
+            .padding(.horizontal, text.isEmpty ? 0 : 6)
+            .frame(minWidth: text.isEmpty ? 12 : 20, minHeight: text.isEmpty ? 12 : 20)
+            .background(Color(hex: 0xD32846), in: .capsule)
+            .overlay(Capsule().strokeBorder(DuoColors.bg, lineWidth: 2))
+    }
+}
+
 struct BottomTabBar: View {
     @Binding var activeTab: AppTab
     @ObservedObject var progressStore: ProgressStore
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         HStack(spacing: 0) {
@@ -16,9 +23,9 @@ struct BottomTabBar: View {
                 tabItem(tab)
             }
         }
-        .frame(height: 60)
-        .padding(.top, 6)
-        .background(DuoColors.bg)
+        .padding(.horizontal, 8)
+        .padding(.vertical, 6)
+        .background(DuoColors.bg.ignoresSafeArea(.container, edges: .bottom))
         .overlay(alignment: .top) {
             Rectangle().fill(DuoColors.border).frame(height: 1)
         }
@@ -27,91 +34,61 @@ struct BottomTabBar: View {
     @ViewBuilder
     private func tabItem(_ tab: AppTab) -> some View {
         let isActive = activeTab == tab
-        let badge = badge(for: tab)
-
+        let badge = tab.badge(in: progressStore)
         Button {
-            guard activeTab != tab else { return }
             HapticEngine.shared.tap()
-            withAnimation(Motion.press) { activeTab = tab }
+            activeTab = tab
         } label: {
-            ZStack(alignment: .topTrailing) {
-                ZStack {
-                    if isActive {
-                        RoundedRectangle(cornerRadius: Radius.card)
-                            .fill(tab.activeColor.opacity(0.14))
-                            .frame(width: 60, height: 40)
+            VStack(spacing: 4) {
+                StudyIcon(tab.icon, size: 34)
+                    .scaleEffect(isActive && !reduceMotion ? 1.09 : 1)
+                    .animation(reduceMotion ? nil : Motion.bounce, value: isActive)
+                    .frame(width: 54, height: 42)
+                    .background(isActive ? DuoColors.selectedFill : .clear, in: .rect(cornerRadius: 13))
+                    .overlay {
+                        if isActive {
+                            RoundedRectangle(cornerRadius: 13).strokeBorder(DuoColors.selectedBorder, lineWidth: 2)
+                        }
                     }
-                    Image(systemName: tab.symbol)
-                        .font(.system(size: 25, weight: .semibold))
-                        .foregroundStyle(isActive ? tab.activeColor : DuoColors.inkSofter)
-                        .symbolEffect(.bounce, value: isActive)
-                }
-                .frame(width: 64, height: 44)
-
-                if let count = badge?.count, count > 0 {
-                    Text(count > 99 ? "99+" : "\(count)")
-                        .duoFont(.micro, weight: .heavy)
-                        .foregroundStyle(.white)
-                        .padding(.horizontal, 5)
-                        .frame(minWidth: 18, minHeight: 18)
-                        .background(DuoColors.danger, in: .capsule)
-                        .overlay(Capsule().strokeBorder(DuoColors.bg, lineWidth: 2))
-                        .offset(x: 8, y: -2)
-                } else if badge?.dot == true {
-                    Circle()
-                        .fill(DuoColors.danger)
-                        .frame(width: 10, height: 10)
-                        .overlay(Circle().strokeBorder(DuoColors.bg, lineWidth: 2))
-                        .offset(x: 6, y: 0)
-                }
+                    .overlay(alignment: .topTrailing) {
+                        if let badge { NavigationBadge(text: badge).offset(x: 4, y: -3) }
+                    }
+                Text(tab.label).duoFont(.micro, weight: .bold)
+                    .foregroundStyle(isActive ? DuoColors.linkInk : DuoColors.inkMuted)
             }
-            .frame(maxWidth: .infinity)
+            .frame(maxWidth: .infinity, minHeight: 48)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .accessibilityLabel(accessibilityLabel(for: tab, badge: badge))
+        .accessibilityLabel(tab.label)
+        .accessibilityValue(tab.badgeDescription(in: progressStore))
         .accessibilityIdentifier("tab-\(tab.rawValue)")
-    }
-
-    /// VoiceOver reads the badge, not just the tab name — "我的，3 个奖励可领取".
-    private func accessibilityLabel(for tab: AppTab, badge: BadgeInfo?) -> String {
-        if let count = badge?.count, count > 0 {
-            switch tab {
-            case .review:  return "\(tab.label)，\(count) 道错题待复习"
-            case .profile: return "\(tab.label)，\(count) 个奖励可领取"
-            default:       return "\(tab.label)，\(count) 条新提醒"
-            }
-        }
-        if badge?.dot == true {
-            return "\(tab.label)，有新内容"
-        }
-        return tab.label
-    }
-
-    private struct BadgeInfo { var count: Int?; var dot: Bool? }
-
-    private func badge(for tab: AppTab) -> BadgeInfo? {
-        switch tab {
-        case .league:
-            // 上周结算结果还没看 → 红点提醒。
-            return progressStore.pendingLeagueResult != nil ? BadgeInfo(dot: true) : nil
-        case .review:
-            let due = progressStore.dueMistakes.count
-            return due > 0 ? BadgeInfo(count: due) : nil
-        case .profile:
-            // Claimable rewards waiting on the profile surfaces: finished
-            // daily quests + unlocked-but-unclaimed achievements.
-            let claimable = progressStore.claimableQuestCount + progressStore.claimableAchievementCount
-            return claimable > 0 ? BadgeInfo(count: claimable) : nil
-        default: return nil
-        }
+        .accessibilityAddTraits(isActive ? [.isSelected] : [])
     }
 }
 
-// MARK: - Tab Definition
-
 enum AppTab: String, CaseIterable {
     case learn, league, review, shop, profile
+
+    @MainActor func badge(in store: ProgressStore) -> String? {
+        let count: Int
+        switch self {
+        case .league: return store.pendingLeagueResult == nil ? nil : ""
+        case .review: count = store.dueMistakes.count
+        case .profile: count = store.claimableQuestCount + store.claimableAchievementCount
+        default: return nil
+        }
+        return count == 0 ? nil : (count > 99 ? "99+" : "\(count)")
+    }
+
+    @MainActor func badgeDescription(in store: ProgressStore) -> String {
+        guard let text = badge(in: store) else { return "" }
+        switch self {
+        case .review: return "\(text) 道错题待复习"
+        case .profile: return "\(text) 个奖励可领取"
+        default: return "有新内容"
+        }
+    }
 
     var label: String {
         switch self {
@@ -123,23 +100,13 @@ enum AppTab: String, CaseIterable {
         }
     }
 
-    var symbol: String {
+    var icon: StudyIcon.Kind {
         switch self {
-        case .learn:   return "house.fill"
-        case .league:  return "trophy.fill"
-        case .review:  return "book.fill"
-        case .shop:    return "bag.fill"
-        case .profile: return "person.crop.circle.fill"
-        }
-    }
-
-    var activeColor: Color {
-        switch self {
-        case .learn:   return DuoColors.primary       // green — the flagship tab
-        case .league:  return DuoColors.bee           // gold — the trophy tab
-        case .review:  return DuoColors.fox           // orange
-        case .shop:    return DuoColors.beetle        // purple
-        case .profile: return DuoColors.secondary     // blue
+        case .learn: return .home
+        case .league: return .trophy
+        case .review: return .book
+        case .shop: return .shop
+        case .profile: return .profile
         }
     }
 }

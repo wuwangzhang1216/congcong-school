@@ -9,6 +9,7 @@ struct BookDetailView: View {
     @ObservedObject var downloader: AssetDownloader
     @Binding var path: [AppRoute]
 
+    @Environment(\.dynamicTypeSize) private var typeSize
     @State private var outline: Outline?
     @State private var loadError: String?
     @State private var lessons: [PathLessonMeta] = []
@@ -28,17 +29,19 @@ struct BookDetailView: View {
         Group {
             if let outline {
                 content(outline: outline)
-            } else if let loadError {
-                VStack(spacing: 12) {
-                    Image(systemName: "tray.and.arrow.down").font(.largeTitle).foregroundStyle(.secondary)
-                    Text("这本书还没下载").font(.headline)
-                    Text(loadError).font(.footnote).foregroundStyle(.secondary)
-                    if let entry = downloader.manifest?.books.first(where: { $0.bookId == bookId }) {
-                        BookDownloadCard(entry: entry, downloader: downloader) { load() }
-                            .padding(.horizontal, 24)
+            } else if loadError != nil {
+                LearningCelebrationBody {
+                    VStack(spacing: Space.l) {
+                        MascotView(mood: .think, size: 110)
+                            .accessibilityHidden(true)
+                        Text("下载课本，开启学习路线")
+                            .duoFont(.heading).foregroundStyle(DuoColors.ink)
+                        Text("下载后就能离线练习。")
+                            .duoFont(.body).foregroundStyle(DuoColors.inkMuted)
+                        BookDownloadSection(bookId: bookId, downloader: downloader) { load() }
                     }
+                    .multilineTextAlignment(.center)
                 }
-                .padding()
             } else {
                 ProgressView()
             }
@@ -57,7 +60,10 @@ struct BookDetailView: View {
                 // Only shown for books that actually ship the content, so a
                 // math book no longer advertises empty 课文/故事 lists.
                 if hasPassages || hasStories {
-                    HStack(spacing: 12) {
+                    let layout = typeSize.isAccessibilitySize
+                        ? AnyLayout(VStackLayout(spacing: Space.s))
+                        : AnyLayout(HStackLayout(spacing: Space.m))
+                    layout {
                         if hasPassages {
                             sideEntry(label: "课文听读", icon: "text.book.closed.fill", tint: DuoColors.secondary) {
                                 path.append(.reading(bookId: bookId))
@@ -69,6 +75,7 @@ struct BookDetailView: View {
                             }
                         }
                     }
+                    .frame(maxWidth: LearningLayout.contentWidth)
                     .padding(.horizontal, 16)
                     .padding(.top, 8)
                     .padding(.bottom, 4)
@@ -114,7 +121,7 @@ struct BookDetailView: View {
         }
         // 0 心预拦截：先看倒计时/补心，别把孩子放进一节答不了错的课。
         .sheet(isPresented: $showZeroHeartsSheet) {
-            HeartGateSheet(progressStore: progressStore)
+            HeartDetailSheet(progressStore: progressStore)
                 .presentationDetents([.medium, .large])
                 .presentationDragIndicator(.visible)
         }
@@ -139,7 +146,7 @@ struct BookDetailView: View {
                     .font(.system(size: 18, weight: .bold))
                     .foregroundStyle(tint)
                 Text(label)
-                    .font(.system(size: 14, weight: .heavy))
+                    .duoFont(.caption)
                     .foregroundStyle(DuoColors.darkInk)
             }
             .frame(maxWidth: .infinity, minHeight: 48)
@@ -183,88 +190,4 @@ struct BookDetailView: View {
         }
     }
 
-}
-
-// MARK: - Heart gate sheet (ioslesson-2)
-
-/// 0 红心时挡在课程入口前的详情层：还剩几颗心、下一颗什么时候回来、
-/// 要不要用宝石补满。与首页的红心详情同一套内容与文案。
-private struct HeartGateSheet: View {
-    @ObservedObject var progressStore: ProgressStore
-    @Environment(\.dismiss) private var dismiss
-
-    @State private var tick = Date()
-    private let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
-
-    var body: some View {
-        ScrollView {
-            VStack(spacing: 22) {
-                Text("红心")
-                    .duoFont(.title, weight: .black)
-                    .foregroundStyle(DuoColors.darkInk)
-                    .padding(.top, 6)
-
-                HStack(spacing: 10) {
-                    ForEach(0..<ProgressStore.maxHearts, id: \.self) { i in
-                        Image(systemName: "heart.fill")
-                            .font(.system(size: 32, weight: .heavy))
-                            .foregroundStyle(i < progressStore.hearts ? DuoColors.danger : DuoColors.darkSurfaceAlt)
-                    }
-                }
-
-                if progressStore.hearts >= ProgressStore.maxHearts {
-                    Text("你的红心已满！")
-                        .duoFont(.body, weight: .heavy)
-                        .foregroundStyle(DuoColors.darkInkMuted)
-                } else if let next = progressStore.nextHeartAt {
-                    VStack(spacing: 4) {
-                        Text("下一颗红心还需")
-                            .duoFont(.caption, weight: .heavy)
-                            .foregroundStyle(DuoColors.darkInkMuted)
-                        Text(formatCountdown(to: next, now: tick))
-                            .font(.system(size: 40, weight: .black, design: .rounded))
-                            .foregroundStyle(DuoColors.danger)
-                            .monospacedDigit()
-                        Text("每 5 分钟恢复 1 颗红心")
-                            .duoFont(.micro)
-                            .foregroundStyle(DuoColors.darkInkMuted)
-                    }
-                }
-
-                Button {
-                    if progressStore.buyHeartRefill(cost: Economy.heartRefillCost) {
-                        HapticEngine.shared.success()
-                        SFXEngine.shared.play(.purchase)
-                    } else {
-                        HapticEngine.shared.wrong()
-                    }
-                } label: {
-                    HStack(spacing: 6) {
-                        Image(systemName: "diamond.fill").font(.system(size: 13, weight: .heavy))
-                        Text("补满红心  \(Economy.heartRefillCost)")
-                    }
-                }
-                .buttonStyle(ChunkyButtonStyle(
-                    (progressStore.hearts < ProgressStore.maxHearts && progressStore.gems >= Economy.heartRefillCost) ? .secondary : .disabled
-                ))
-                .disabled(progressStore.hearts >= ProgressStore.maxHearts || progressStore.gems < Economy.heartRefillCost)
-
-                Button("知道了") { dismiss() }
-                    .buttonStyle(ChunkyButtonStyle(.primary))
-            }
-            .padding(.horizontal, 20)
-            .padding(.bottom, 24)
-        }
-        .background(DuoColors.darkBg.ignoresSafeArea())
-        .accessibilityIdentifier("heart-gate-sheet")
-        .onReceive(timer) { _ in
-            tick = Date()
-            progressStore.tickHeartRecharge()
-        }
-    }
-
-    private func formatCountdown(to date: Date, now: Date) -> String {
-        let remaining = max(0, date.timeIntervalSince(now))
-        return String(format: "%d:%02d", Int(remaining) / 60, Int(remaining) % 60)
-    }
 }

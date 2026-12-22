@@ -1,3 +1,4 @@
+import SwiftUI
 import XCTest
 @testable import ChinaTextbookStudy
 
@@ -133,5 +134,24 @@ final class WaveFTests: XCTestCase {
         // The 2.0 record replaced the 1.0 ledger — count restarted at 1, so a
         // second 2.0 request is still available.
         XCTAssertTrue(ReviewPrompter.shouldRequest(version: "2.0", defaults: defaults))
+    }
+}
+
+final class ControlContrastTests: XCTestCase {
+    private func contrastWithWhite(_ color: Color) -> CGFloat {
+        var r: CGFloat = 0, g: CGFloat = 0, b: CGFloat = 0, a: CGFloat = 0
+        XCTAssertTrue(UIColor(color).getRed(&r, green: &g, blue: &b, alpha: &a))
+        func channel(_ value: CGFloat) -> CGFloat {
+            value <= 0.04045 ? value / 12.92 : pow((value + 0.055) / 1.055, 2.4)
+        }
+        let y = 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b)
+        return 1.05 / (y + 0.05)
+    }
+
+    func testWhiteCaptionsOnAllSubjectAndThemeColours() {
+        for color in Subjects.all.values.map(\.accent) + Cosmetics.uiThemes.map({ $0.data.primary }) {
+            XCTAssertGreaterThanOrEqual(contrastWithWhite(DuoColors.underWhite(color)), 4.499)
+        }
+        XCTAssertGreaterThanOrEqual(contrastWithWhite(DuoColors.actionFace), 3)
     }
 }

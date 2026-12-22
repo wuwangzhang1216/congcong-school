@@ -1,3 +1,4 @@
+import Combine
 import SwiftUI
 
 /// 排行 tab —— 本地模拟联赛（Wave E1）。
@@ -11,6 +12,9 @@ import SwiftUI
 /// bot 的 XP 随一天中的时间单调爬升（见 Domain/League.swift）。
 struct LeagueView: View {
     @ObservedObject var progressStore: ProgressStore
+    var onContinueLearning: (() -> Void)? = nil
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     /// 榜单的「现在」——每分钟刷新一次，bot XP 与倒计时随之推进。
     @State private var now = Date()
@@ -25,6 +29,8 @@ struct LeagueView: View {
                 lockedGuide
             }
         }
+        .navigationTitle("排行")
+        .navigationBarTitleDisplayMode(.inline)
         .onAppear {
             progressStore.refreshLeague(now: Date())
             now = Date()
@@ -53,44 +59,74 @@ struct LeagueView: View {
 
     private var lockedGuide: some View {
         let done = min(progressStore.totalCompletedLessons, League.unlockLessons)
-        return VStack(spacing: 18) {
-            Spacer()
+        return LearningCelebrationBody {
+            VStack(spacing: 18) {
+                Spacer()
 
-            ZStack {
-                Circle()
-                    .fill(DuoColors.bee.opacity(0.14))
-                    .frame(width: 130, height: 130)
-                Image(systemName: "trophy.fill")
-                    .font(.system(size: 64, weight: .heavy))
-                    .foregroundStyle(DuoColors.inkSofter)
-            }
+                ZStack(alignment: .bottom) {
+                    Circle().fill(DuoColors.bee.opacity(0.13)).frame(width: 196, height: 196)
+                    HStack(alignment: .bottom, spacing: Space.xs) {
+                        step(52, color: Color(hex: 0xAECADF), rank: 2)
+                        step(76, color: DuoColors.bee, rank: 1)
+                        step(40, color: Color(hex: 0xFFA56D), rank: 3)
+                    }
+                    MascotView(mood: .cheer, size: 152).offset(y: -67)
+                    StudyIcon(.trophy, size: 82).offset(x: 75, y: -42)
+                    StudyIcon(.star, size: 44).rotationEffect(.degrees(-15)).offset(x: -78, y: -98)
+                    StudyIcon(.star, size: 24).rotationEffect(.degrees(12)).offset(x: -95, y: -151)
+                }
+                .padding(.top, Space.xl)
+                .accessibilityHidden(true)
 
-            Text("排行榜还没解锁")
-                .duoFont(.title)
-                .foregroundStyle(DuoColors.ink)
+                Text("排行榜还没解锁")
+                    .duoFont(.title)
+                    .foregroundStyle(DuoColors.ink)
 
-            Text("完成 \(League.unlockLessons) 节课，就能和 15 位小伙伴\n一起比拼每周经验啦！")
-                .duoFont(.body)
-                .foregroundStyle(DuoColors.inkMuted)
-                .multilineTextAlignment(.center)
-
-            VStack(spacing: 8) {
-                StyledProgressBar(
-                    progress: Double(done) / Double(League.unlockLessons),
-                    height: 16,
-                    trackColor: DuoColors.surfaceAlt
-                )
-                Text("已完成 \(done) / \(League.unlockLessons) 节课")
-                    .duoFont(.caption)
+                Text("再完成 \(League.unlockLessons - done) 节课，就能参加每周挑战。\n与本机模拟的学伴一起积累经验。")
+                    .duoFont(.body)
                     .foregroundStyle(DuoColors.inkMuted)
-                    .monospacedDigit()
-            }
-            .padding(.horizontal, 48)
+                    .multilineTextAlignment(.center)
 
-            Spacer()
-            Spacer()
+                VStack(spacing: 8) {
+                    StyledProgressBar(
+                        progress: Double(done) / Double(League.unlockLessons),
+                        height: 16,
+                        trackColor: DuoColors.surfaceAlt
+                    )
+                    Text("已完成 \(done) / \(League.unlockLessons) 节课")
+                        .duoFont(.caption)
+                        .foregroundStyle(DuoColors.inkMuted)
+                        .monospacedDigit()
+                }
+                .padding(.vertical, Space.m)
+                .frame(maxWidth: 360)
+                .accessibilityElement(children: .combine)
+
+                if let onContinueLearning {
+                    Button("去学习", action: onContinueLearning)
+                        .buttonStyle(ChunkyButtonStyle(.primary))
+                        .frame(maxWidth: 360)
+                        .accessibilityIdentifier("league-continue")
+                }
+
+                Spacer()
+            }
         }
         .accessibilityIdentifier("league-locked")
+    }
+
+    private func step(_ height: CGFloat, color: Color, rank: Int) -> some View {
+        RoundedRectangle(cornerRadius: Radius.control)
+            .fill(color)
+            .frame(width: 74, height: height)
+            .overlay(alignment: .top) {
+                Capsule().fill(.white.opacity(0.4)).frame(height: 6).padding(5)
+            }
+            .overlay {
+                Text("\(rank)").font(.system(size: 25, weight: .black, design: .rounded))
+                    .foregroundStyle(DuoColors.navy).offset(y: 3)
+            }
+            .background(RoundedRectangle(cornerRadius: Radius.control).fill(DuoColors.darken(color)).offset(y: 5))
     }
 
     // MARK: - 已解锁：段位横幅 + 实时榜
@@ -118,27 +154,52 @@ struct LeagueView: View {
     private var unlockedContent: some View {
         let rows = standings
         let botList = bots
-        return ScrollView {
-            VStack(spacing: 16) {
-                tierBanner
-                    .padding(.top, 8)
-
-                VStack(spacing: 0) {
-                    ForEach(Array(rows.enumerated()), id: \.offset) { _, entry in
-                        standingRow(entry, bots: botList)
-                        if entry.rank == League.promoteZone && tier.id != .diamond {
-                            zoneSeparator(promote: true)
+        return ScrollViewReader { proxy in
+            ScrollView {
+                VStack(spacing: Space.l) {
+                    tierBanner
+                    if let me = rows.first(where: \.isUser) {
+                        Button {
+                            withAnimation(reduceMotion ? nil : Motion.reveal) {
+                                proxy.scrollTo(me.rank, anchor: .center)
+                            }
+                        } label: {
+                            HStack(spacing: Space.s) {
+                                Image(systemName: "scope").foregroundStyle(DuoColors.linkInk)
+                                Text("我在第 \(me.rank) 名").duoFont(.body, weight: .bold)
+                                Spacer(minLength: 0)
+                                Text("\(me.xp) XP").duoNumeral(.caption)
+                                Image(systemName: "arrow.down").font(.caption.bold())
+                            }
+                            .foregroundStyle(DuoColors.ink)
+                            .padding(.horizontal, Space.l)
+                            .frame(minHeight: 48)
+                            .background(DuoColors.selectedFill, in: .rect(cornerRadius: Radius.control))
                         }
-                        if entry.rank == League.groupSize - League.demoteZone && tier.id != .bronze {
-                            zoneSeparator(promote: false)
+                        .buttonStyle(.plain)
+                        .accessibilityHint("定位到我的排名")
+                        .accessibilityIdentifier("league-find-me")
+                    }
+
+                    Label("本机模拟学伴榜 · 没有真人参赛", systemImage: "info.circle")
+                        .duoFont(.caption).foregroundStyle(DuoColors.inkMuted)
+                    VStack(spacing: 0) {
+                        ForEach(rows, id: \.rank) { entry in
+                            standingRow(entry, bots: botList).id(entry.rank)
+                            if entry.rank == League.promoteZone && tier.id != .diamond {
+                                zoneSeparator(promote: true)
+                            } else if entry.rank == League.groupSize - League.demoteZone && tier.id != .bronze {
+                                zoneSeparator(promote: false)
+                            } else if entry.rank < rows.count {
+                                Rectangle().fill(DuoColors.border).frame(height: 1)
+                            }
                         }
                     }
                 }
-                .padding(.horizontal, 16)
-                .padding(.bottom, 24)
+                .learningContent()
             }
+            .accessibilityIdentifier("league-board")
         }
-        .accessibilityIdentifier("league-board")
     }
 
     // MARK: 段位横幅
@@ -150,13 +211,19 @@ struct LeagueView: View {
                 ForEach(League.tiers, id: \.id) { t in
                     let reached = t.order <= tier.order
                     let isCurrent = t.id == tier.id
-                    Image(systemName: "trophy.fill")
-                        .font(.system(size: isCurrent ? 34 : 22, weight: .heavy))
-                        .foregroundStyle(reached ? Color(hex: t.colorHex) : DuoColors.inkSofter.opacity(0.5))
-                        .shadow(
-                            color: isCurrent ? Color(hex: t.colorHex).opacity(0.55) : .clear,
-                            radius: 8
-                        )
+                    StudyIcon(.trophy, size: isCurrent ? 55 : 28)
+                        .saturation(reached ? 1 : 0)
+                        .opacity(reached ? 1 : 0.28)
+                        .background {
+                            if isCurrent {
+                                Circle()
+                                    .fill(Color(hex: t.colorHex).opacity(0.16))
+                                    .frame(width: 66, height: 66)
+                                    .overlay { Circle().strokeBorder(Color(hex: t.colorHex), lineWidth: 2) }
+                            }
+                        }
+                        .accessibilityHidden(false)
+                        .accessibilityElement(children: .ignore)
                         .accessibilityLabel("\(t.name)\(isCurrent ? "，当前段位" : "")")
                 }
             }
@@ -167,12 +234,13 @@ struct LeagueView: View {
                 .foregroundStyle(DuoColors.ink)
 
             HStack(spacing: 14) {
-                Label("前 \(League.promoteZone) 名晋级", systemImage: "arrow.up")
-                    .duoFont(.micro)
-                    .foregroundStyle(DuoColors.primary)
+                Label(tier.id == .diamond ? "最高段位" : "前 \(League.promoteZone) 名晋级",
+                      systemImage: tier.id == .diamond ? "crown.fill" : "arrow.up")
+                    .duoFont(.caption)
+                    .foregroundStyle(DuoColors.successInk)
                 Label(countdownText, systemImage: "clock.fill")
-                    .duoFont(.micro)
-                    .foregroundStyle(DuoColors.fox)
+                    .duoFont(.caption)
+                    .foregroundStyle(DuoColors.inkMuted)
                     .monospacedDigit()
             }
         }
@@ -184,7 +252,6 @@ struct LeagueView: View {
             RoundedRectangle(cornerRadius: Radius.large)
                 .strokeBorder(Color(hex: tier.colorHex).opacity(0.5), lineWidth: 2)
         }
-        .padding(.horizontal, 16)
     }
 
     /// 距下周一 00:00（结算时刻）的倒计时文案。
@@ -212,44 +279,48 @@ struct LeagueView: View {
         HStack(spacing: 12) {
             rankBadge(entry.rank)
 
-            HStack(spacing: 6) {
+            let layout = typeSize.isAccessibilitySize
+                ? AnyLayout(VStackLayout(alignment: .leading, spacing: 4))
+                : AnyLayout(HStackLayout(spacing: 6))
+            layout {
                 Text(name)
                     .duoFont(.subhead)
                     .foregroundStyle(DuoColors.ink)
-                    .lineLimit(1)
+                    .fixedSize(horizontal: false, vertical: true)
                 if entry.isUser {
                     Text("我")
                         .duoFont(.micro)
-                        .foregroundStyle(.white)
+                        .foregroundStyle(DuoColors.successInk)
                         .padding(.horizontal, 7)
                         .padding(.vertical, 2)
-                        .background(DuoColors.primary, in: .capsule)
+                        .background(DuoColors.correctFill, in: .capsule)
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
 
             HStack(spacing: 3) {
-                Image(systemName: "bolt.fill")
-                    .font(.system(size: 12, weight: .heavy))
+                StudyIcon(.bolt, size: 20)
                 Text("\(entry.xp)")
                     .duoNumeral(.body)
             }
-            .foregroundStyle(entry.isUser ? DuoColors.secondary : DuoColors.inkMuted)
+            .foregroundStyle(entry.isUser ? DuoColors.linkInk : DuoColors.inkMuted)
+            .fixedSize(horizontal: true, vertical: false)
         }
         .padding(.horizontal, 12)
         .padding(.vertical, 10)
         .background(
-            entry.isUser ? DuoColors.primary.opacity(0.12) : DuoColors.surface,
+            entry.isUser ? DuoColors.primary.opacity(0.12) : Color.clear,
             in: .rect(cornerRadius: Radius.card)
         )
         .overlay {
             RoundedRectangle(cornerRadius: Radius.card)
                 .strokeBorder(
-                    entry.isUser ? DuoColors.primary.opacity(0.6) : DuoColors.border,
+                    entry.isUser ? DuoColors.primary.opacity(0.6) : Color.clear,
                     lineWidth: 2
                 )
         }
         .padding(.vertical, 3)
+        .accessibilityElement(children: .ignore)
         .accessibilityIdentifier(entry.isUser ? "league-row-me" : "league-row-\(entry.rank)")
         .accessibilityLabel("第 \(entry.rank) 名，\(name)，\(entry.xp) 经验")
     }
@@ -269,7 +340,8 @@ struct LeagueView: View {
                 .frame(width: 32, height: 32)
             Text("\(rank)")
                 .duoNumeral(.body)
-                .foregroundStyle(medal != nil ? .white : DuoColors.inkMuted)
+                .dynamicTypeSize(...DynamicTypeSize.xxLarge)
+                .foregroundStyle(medal != nil ? DuoColors.navy : DuoColors.inkMuted)
         }
     }
 
@@ -285,7 +357,7 @@ struct LeagueView: View {
                 Text(promote ? "晋级区" : "降级区")
                     .duoFont(.micro)
             }
-            .foregroundStyle(promote ? DuoColors.primary : DuoColors.danger)
+            .foregroundStyle(promote ? DuoColors.successInk : DuoColors.errorInk)
             Rectangle()
                 .fill((promote ? DuoColors.primary : DuoColors.danger).opacity(0.4))
                 .frame(height: 2)
@@ -303,6 +375,7 @@ struct LeagueResultView: View {
     let result: LeagueWeekResult
     let onDismiss: () -> Void
 
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var showConfetti = false
 
     private var tierBefore: League.Tier { League.tier(result.tierBefore) }
@@ -334,18 +407,16 @@ struct LeagueResultView: View {
                 .ignoresSafeArea()
                 .allowsHitTesting(false)
 
-            VStack(spacing: 18) {
+            LearningCelebrationBody {
+              VStack(spacing: 18) {
                 Spacer()
 
                 MascotView(mood: mascotMood, size: 100, reactTo: result.promoted ? .levelup : .correct)
 
-                Image(systemName: "trophy.fill")
-                    .font(.system(size: 72, weight: .heavy))
-                    .foregroundStyle(Color(hex: tierAfter.colorHex))
-                    .shadow(color: Color(hex: tierAfter.colorHex).opacity(0.55), radius: 18)
+                StudyIcon(.trophy, size: 84)
 
                 Text(headline)
-                    .font(.system(size: 30, weight: .black))
+                    .duoFont(.title)
                     .foregroundStyle(DuoColors.ink)
 
                 Text("上周你在「\(tierBefore.name)」拿到第 \(result.rank) 名")
@@ -373,8 +444,7 @@ struct LeagueResultView: View {
 
                 if result.gems > 0 {
                     HStack(spacing: 6) {
-                        Image(systemName: "diamond.fill")
-                            .font(.system(size: 18, weight: .heavy))
+                        StudyIcon(.gem, size: 26)
                         Text("+\(result.gems)")
                             .font(.system(size: 24, weight: .black))
                             .monospacedDigit()
@@ -394,17 +464,19 @@ struct LeagueResultView: View {
 
                 Spacer()
 
-                Button("继续加油！") { onDismiss() }
-                    .buttonStyle(ChunkyButtonStyle(.primary))
-                    .padding(.horizontal, 24)
-                    .padding(.bottom, 28)
+              }
+            }
+        }
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            LearningActionDock {
+                Button("继续加油！") { onDismiss() }.buttonStyle(ChunkyButtonStyle(.primary))
                     .accessibilityIdentifier("league-result-continue")
             }
         }
         .onAppear {
             SFXEngine.shared.play(.complete)
             HapticEngine.shared.success()
-            if result.promoted || result.rank <= 3 {
+            if !reduceMotion, result.promoted || result.rank <= 3 {
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { showConfetti = true }
             }
         }

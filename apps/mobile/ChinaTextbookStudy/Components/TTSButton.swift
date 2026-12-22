@@ -18,7 +18,7 @@ struct TTSButton: View {
 
     var body: some View {
         if let path, resolvedExists {
-            Button {
+            ReaderPlayButton {
                 player.play(path: path, settings: settings)
             } label: {
                 Image(systemName: settings.isMuted ? "speaker.slash.fill" : "speaker.wave.2.fill")
@@ -50,8 +50,12 @@ struct MuteToggle: View {
             if settings.isMuted { player.stop() }
         } label: {
             Image(systemName: settings.isMuted ? "speaker.slash.fill" : "speaker.wave.2.fill")
+                .font(.system(size: 20, weight: .semibold))
+                .frame(width: 44, height: 44)
+                .contentShape(Rectangle())
         }
-        .accessibilityLabel(settings.isMuted ? "取消静音" : "静音")
+        .buttonStyle(.plain)
+        .accessibilityLabel(settings.isMuted ? "开启朗读" : "关闭朗读")
         .accessibilityIdentifier("mute-toggle")
     }
 }

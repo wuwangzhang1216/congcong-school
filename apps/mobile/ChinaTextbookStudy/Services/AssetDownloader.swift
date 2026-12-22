@@ -59,6 +59,7 @@ final class AssetDownloader: ObservableObject {
     @Published private(set) var manifest: IosManifest?
     @Published private(set) var bookProgress: [String: Double] = [:]   // bookId → 0...1
     @Published private(set) var inFlight: Set<String> = []
+    @Published private(set) var bookErrors: [String: String] = [:]
     @Published private(set) var lastError: String?
 
     private let session: URLSession = {
@@ -97,25 +98,29 @@ final class AssetDownloader: ObservableObject {
         return manifest
     }
 
-    /// Try to read a previously-cached manifest (offline launches).
+    /// Preserve the origin of old receipts before switching to the bundled release.
     func loadCachedManifest() -> IosManifest? {
-        let url = cacheRoot.appendingPathComponent("ios-manifest.json")
-        guard let data = try? Data(contentsOf: url),
-              let m = try? JSONDecoder().decode(IosManifest.self, from: data) else {
-            return nil
+        func read(_ url: URL) -> IosManifest? {
+            guard let data = try? Data(contentsOf: url) else { return nil }
+            return try? JSONDecoder().decode(IosManifest.self, from: data)
         }
-        // Bind legacy audio-only receipts to the manifest under which they were
-        // installed, before a newer network manifest replaces that evidence.
-        for entry in m.books where hasBookData(entry.bookId) {
-            let marker = audioMarkerURL(entry.bookId)
-            if let old = try? String(contentsOf: marker, encoding: .utf8),
-               old.trimmingCharacters(in: .whitespacesAndNewlines) == entry.audio.sha256 {
-                try? Self.bundleFingerprint(entry).write(to: marker, atomically: true, encoding: .utf8)
+        let cached = read(cacheRoot.appendingPathComponent("ios-manifest.json"))
+        let bundled = Bundle.main.url(forResource: "ios-manifest", withExtension: "json").flatMap(read)
+        guard let current = bundled ?? cached else { return nil }
+        if let m = cached {
+            // Bind legacy audio-only receipts to the manifest under which they were
+            // installed, before a newer network manifest replaces that evidence.
+            for entry in m.books where hasBookData(entry.bookId) {
+                let marker = audioMarkerURL(entry.bookId)
+                if let old = try? String(contentsOf: marker, encoding: .utf8),
+                   old.trimmingCharacters(in: .whitespacesAndNewlines) == entry.audio.sha256 {
+                    try? Self.bundleFingerprint(entry).write(to: marker, atomically: true, encoding: .utf8)
+                }
             }
         }
-        self.manifest = m
+        self.manifest = current
         audioReadyCache.removeAll()
-        return m
+        return current
     }
 
     // MARK: - Per-book download
@@ -150,7 +155,7 @@ final class AssetDownloader: ObservableObject {
             let marker = try? String(contentsOf: audioMarkerURL(bookId), encoding: .utf8)
             ok = marker?.trimmingCharacters(in: .whitespacesAndNewlines) == Self.bundleFingerprint(entry)
         } else {
-            ok = FileManager.default.fileExists(atPath: audioMarkerURL(bookId).path) || probeBookAudio(bookId)
+            ok = FileManager.default.fileExists(atPath: audioMarkerURL(bookId).path) || (Self.removable(bookId) && probeBookAudio(bookId))
         }
         audioReadyCache[bookId] = ok
         return ok
@@ -230,84 +235,248 @@ final class AssetDownloader: ObservableObject {
         return try? DataLoader.shared.loadLesson(bookId: bookId, lessonId: lessonId)
     }
 
-    /// Download both bundles for a book sequentially. Idempotent — if the
-    /// data already exists and SHA matches, the download is skipped.
-    ///
-    /// 音频包**解压成功之后**才写 per-book 落地标记(iosretention-6):数据包成功、
-    /// 音频包失败时这本书不会假装「已下载」,下载卡照样给重试入口。
-    func ensureBookDownloaded(_ entry: ManifestEntry) async throws {
-        if inFlight.contains(entry.bookId) { return }
-        inFlight.insert(entry.bookId)
-        defer { inFlight.remove(entry.bookId) }
-        bookProgress[entry.bookId] = 0
-        lastError = nil
-        // 上一轮失败留下的「音频不全」判断作废，重新探。
-        audioReadyCache.removeAll()
+    enum Phase: String {
+        case queued = "排队中", book = "下载课本", audio = "下载音频"
+        case checking = "校验并解压", installing = "正在安装", removing = "正在清理"
+    }
 
-        do {
-            try await downloadBundle(
-                bundle: entry.data,
-                extractTo: dataRoot,
-                weight: 0.2,
-                bookId: entry.bookId
-            )
-            try await downloadBundle(
-                bundle: entry.audio,
-                extractTo: audioRoot.deletingLastPathComponent(),  // zip already contains an `audio/` prefix
-                weight: 0.8,
-                bookId: entry.bookId
-            )
-            writeAudioMarker(entry)
-            audioReadyCache.removeAll()
-            bookProgress[entry.bookId] = 1
-            try? markExcludedFromBackup(dataRoot)
-            try? markExcludedFromBackup(audioRoot)
-        } catch {
-            audioReadyCache.removeAll()
-            lastError = (error as? LocalizedError)?.errorDescription ?? String(describing: error)
-            throw error
+    @Published private(set) var phases: [String: Phase] = [:]
+    @Published private(set) var libraryRevision = 0
+    private var queue: [ManifestEntry] = []
+    private var activeID: String?
+    private var transfer: URLSessionDownloadTask?
+    private var cancelled = false
+    private var transferID = UUID()
+    private let unfinishedKey = "cstf.pendingDownloads"
+
+    func recoverInterruptedDownloads() {
+        let ids = UserDefaults.standard.stringArray(forKey: unfinishedKey) ?? []
+        for id in ids where !inFlight.contains(id) && !isBookDownloaded(id) {
+            bookErrors[id] = "上次下载中断，点重试重新下载。"
         }
     }
 
-    /// Stream-download a zip with progress, verify SHA-256, then unzip in place.
-    private func downloadBundle(
-        bundle: ManifestBundle,
-        extractTo destination: URL,
-        weight: Double,
-        bookId: String
-    ) async throws {
-        let url = try bundle.downloadURL(relativeTo: releaseBaseURL)
-        let (tempURL, resp) = try await session.download(from: url) { [weak self] received, expected in
-            guard let self else { return }
-            // expected may be -1 on chunked responses; fall back to manifest bytes
-            let total = expected > 0 ? Double(expected) : Double(bundle.bytes)
-            let frac = total > 0 ? Double(received) / total : 0
-            Task { @MainActor in
-                self.bookProgress[bookId] = (self.bookProgress[bookId] ?? 0) * (1 - weight) + frac * weight
+    private func saveQueue() {
+        UserDefaults.standard.set(Array(inFlight.union(bookErrors.keys)), forKey: unfinishedKey)
+    }
+
+    func start(_ entry: ManifestEntry) {
+        let id = entry.bookId
+        guard !inFlight.contains(id), !isBookDownloaded(id) else { return }
+        bookProgress[id] = 0
+        bookErrors[id] = nil
+        phases[id] = .queued
+        inFlight.insert(id)
+        queue.append(entry)
+        saveQueue()
+        startNext()
+    }
+
+    func cancel(_ id: String) {
+        guard let phase = phases[id], phase != .installing && phase != .removing else { return }
+        if phase == .queued {
+            queue.removeAll { $0.bookId == id }
+            phases[id] = nil
+            inFlight.remove(id)
+            saveQueue()
+        } else if activeID == id {
+            cancelled = true
+            transfer?.cancel()
+        }
+    }
+
+    private func startNext() {
+        guard activeID == nil, !queue.isEmpty else { return }
+        let entry = queue.removeFirst()
+        activeID = entry.bookId
+        phases[entry.bookId] = .book
+        cancelled = false
+        Task { await performDownload(entry) }
+    }
+
+    private func finish(_ id: String) {
+        activeID = nil
+        transfer = nil
+        phases[id] = nil
+        inFlight.remove(id)
+        saveQueue()
+        startNext()
+    }
+
+    private func performDownload(_ entry: ManifestEntry) async {
+        let id = entry.bookId
+        let staging = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer {
+            finish(id)
+            Task.detached(priority: .utility) { try? FileManager.default.removeItem(at: staging) }
+        }
+        let total = max(1, Double(entry.audio.bytes + entry.data.bytes))
+        let split = 0.98 * Double(entry.data.bytes) / total
+        do {
+            guard !cancelled else { throw CancellationError() }
+            try await downloadBundle(entry.data, to: staging.appendingPathComponent("data"),
+                                     range: 0...split, bookId: id)
+            if entry.audio.bytes > 0 {
+                phases[id] = .audio
+                try await downloadBundle(entry.audio, to: staging, range: split...0.98, bookId: id)
+            }
+            phases[id] = .installing
+            let root = cacheRoot
+            try await Task.detached(priority: .utility) {
+                try Self.installBook(id, from: staging, into: root)
+            }.value
+            writeAudioMarker(entry)
+            audioReadyCache.removeAll()
+            bookProgress[id] = 1
+            try? markExcludedFromBackup(dataRoot)
+            try? markExcludedFromBackup(audioRoot)
+            libraryRevision += 1
+        } catch {
+            audioReadyCache.removeAll()
+            bookProgress[id] = 0
+            guard !cancelled else { return }
+            if case AssetDownloadError.sha256Mismatch = error {
+                bookErrors[id] = "资源校验未通过，请重新下载。"
+            } else if case AssetDownloadError.httpStatus(let code) = error {
+                bookErrors[id] = "资源暂时不可用（\(code)），请稍后重试。"
+            } else if let network = error as? URLError {
+                bookErrors[id] = network.code == .timedOut ? "下载超时，请重试。" : "网络连接中断，联网后可以重试。"
+            } else {
+                bookErrors[id] = "安装未完成，请检查可用空间后重试。"
             }
         }
+    }
+
+    func remove(_ id: String) {
+        guard activeID == nil, isBookDownloaded(id), Self.removable(id) else { return }
+        activeID = id
+        inFlight.insert(id)
+        phases[id] = .removing
+        bookProgress[id] = nil
+        let root = cacheRoot
+        Task {
+            defer { finish(id) }
+            do {
+                try await Task.detached(priority: .utility) {
+                    try Self.removeBook(id, from: root)
+                }.value
+                audioReadyCache.removeAll()
+                bookErrors[id] = nil
+                libraryRevision += 1
+            } catch {
+                bookErrors[id] = "清理未完成，请稍后重试。"
+            }
+        }
+    }
+
+    nonisolated static func removable(_ id: String) -> Bool {
+        !id.isEmpty && !["g1up", "g1up-2026"].contains(id)
+            && id.allSatisfy { $0.isLetter || $0.isNumber || $0 == "-" || $0 == "_" }
+    }
+
+    // Content-addressed recordings are shared. Compute the exact difference
+    // before removing anything. Preserve the two seed books and all progress.
+    nonisolated static func removeBook(_ id: String, from root: URL) throws {
+        guard removable(id) else { throw AssetDownloadError.unzipFailed("内置课本") }
+        let fm = FileManager.default
+        let books = root.appendingPathComponent("data/books")
+        let target = books.appendingPathComponent(id)
+        let pattern = try NSRegularExpression(pattern: #"/?audio/([a-zA-Z0-9_-]+/[a-zA-Z0-9_.-]+)\.(?:mp3|opus|m4a)"#)
+        func tracks(in dir: URL) throws -> Set<String> {
+            var result = Set<String>()
+            for url in try fm.contentsOfDirectory(at: dir, includingPropertiesForKeys: [.isDirectoryKey], options: .skipsHiddenFiles) {
+                if try url.resourceValues(forKeys: [.isDirectoryKey]).isDirectory == true {
+                    result.formUnion(try tracks(in: url))
+                } else if url.pathExtension == "json" {
+                    let text = try String(contentsOf: url, encoding: .utf8).replacingOccurrences(of: "\\/", with: "/")
+                    for match in pattern.matches(in: text, range: NSRange(text.startIndex..., in: text)) {
+                        if let r = Range(match.range(at: 1), in: text) { result.insert(String(text[r]) + ".m4a") }
+                    }
+                }
+            }
+            return result
+        }
+        var unique = try tracks(in: target)
+        for dir in try fm.contentsOfDirectory(at: books, includingPropertiesForKeys: [.isDirectoryKey], options: .skipsHiddenFiles)
+            where dir.lastPathComponent != id && !unique.isEmpty {
+            if try dir.resourceValues(forKeys: [.isDirectoryKey]).isDirectory == true {
+                unique.subtract(try tracks(in: dir))
+            }
+        }
+        try fm.removeItem(at: target)
+        for path in ["audio/.downloaded/\(id)", "data/story-images/\(id)", "data/textbook-pages/\(id)"] {
+            try? fm.removeItem(at: root.appendingPathComponent(path))
+        }
+        for name in unique { try? fm.removeItem(at: root.appendingPathComponent("audio/" + name)) }
+    }
+
+    /// Files are moved on the same volume. Only publish the outline after
+    /// shared media and the rest of the book have been installed.
+    nonisolated static func installBook(_ id: String, from staging: URL, into root: URL) throws {
+        let fm = FileManager.default
+        let book = "data/books/\(id)"
+        let outline = staging.appendingPathComponent("\(book)/outline.json")
+        guard fm.fileExists(atPath: outline.path) else { throw AssetDownloadError.unzipFailed("缺少目录") }
+        let audio = staging.appendingPathComponent("audio")
+        if fm.fileExists(atPath: audio.path) {
+            guard let files = fm.enumerator(at: audio, includingPropertiesForKeys: [.isRegularFileKey],
+                                      options: [.skipsHiddenFiles]) else { throw AssetDownloadError.unzipFailed("无法读取音频") }
+            for case let file as URL in files {
+                guard try file.resourceValues(forKeys: [.isRegularFileKey]).isRegularFile == true else { continue }
+                let relative = String(file.path.dropFirst(audio.path.count + 1))
+                let target = root.appendingPathComponent("audio/\(relative)")
+                try fm.createDirectory(at: target.deletingLastPathComponent(), withIntermediateDirectories: true)
+                do { try fm.moveItem(at: file, to: target) }
+                catch CocoaError.fileWriteFileExists { continue } // content-addressed, shared across books
+            }
+        }
+        for path in ["data/story-images/\(id)", "data/textbook-pages/\(id)", book] {
+            let source = staging.appendingPathComponent(path)
+            guard fm.fileExists(atPath: source.path) else { continue }
+            let target = root.appendingPathComponent(path)
+            try fm.createDirectory(at: target.deletingLastPathComponent(), withIntermediateDirectories: true)
+            if fm.fileExists(atPath: target.path) {
+                _ = try fm.replaceItemAt(target, withItemAt: source)
+            } else {
+                try fm.moveItem(at: source, to: target)
+            }
+        }
+    }
+
+    private func downloadBundle(_ bundle: ManifestBundle, to destination: URL,
+                                range: ClosedRange<Double>, bookId: String) async throws {
+        let url = try bundle.downloadURL(relativeTo: releaseBaseURL)
+        let generation = UUID()
+        transferID = generation
+        let (tempURL, resp) = try await session.download(from: url, started: { self.transfer = $0 }) { [weak self] received, expected in
+            let total = expected > 0 ? expected : bundle.bytes
+            let fraction = min(1, max(0, Double(received) / Double(max(1, total))))
+            let value = range.lowerBound + fraction * (range.upperBound - range.lowerBound)
+            Task { @MainActor in
+                guard let self, self.transferID == generation, self.inFlight.contains(bookId),
+                      value > (self.bookProgress[bookId] ?? 0) else { return }
+                self.bookProgress[bookId] = value
+            }
+        }
+        defer { try? FileManager.default.removeItem(at: tempURL) }
+        transfer = nil
+        guard !cancelled else { throw CancellationError() }
+        phases[bookId] = .checking
         if let http = resp as? HTTPURLResponse, http.statusCode != 200 {
             throw AssetDownloadError.httpStatus(http.statusCode)
         }
-
-        let actualSha = try sha256Hex(of: tempURL)
-        guard actualSha == bundle.sha256 else {
-            try? FileManager.default.removeItem(at: tempURL)
-            throw AssetDownloadError.sha256Mismatch(expected: bundle.sha256, actual: actualSha, file: bundle.name)
-        }
-
-        try FileManager.default.createDirectory(at: destination, withIntermediateDirectories: true)
-        do {
+        try await Task.detached(priority: .utility) {
+            let actual = try Self.sha256Hex(of: tempURL)
+            guard actual == bundle.sha256 else {
+                throw AssetDownloadError.sha256Mismatch(expected: bundle.sha256, actual: actual, file: bundle.name)
+            }
+            try FileManager.default.createDirectory(at: destination, withIntermediateDirectories: true)
             try Self.installArchive(tempURL, destination: destination)
-        } catch {
-            throw AssetDownloadError.unzipFailed(String(describing: error))
-        }
-        try? FileManager.default.removeItem(at: tempURL)
+        }.value
+        guard !cancelled else { throw CancellationError() }
+        bookProgress[bookId] = range.upperBound
     }
 
-    /// Unzip to an empty staging directory, then atomically replace each resource
-    /// file. Direct in-place unzip fails on existing files during a book update.
-    /// Learner progress lives separately and is never part of these archives.
     nonisolated static func installArchive(_ archive: URL, destination: URL) throws {
         let fm = FileManager.default
         let staging = fm.temporaryDirectory.appendingPathComponent("cstf-install-\(UUID().uuidString)")
@@ -328,6 +497,10 @@ final class AssetDownloader: ObservableObject {
         // Complete archive validation precedes any writes to installed resources.
         for (source, target) in files {
             try fm.createDirectory(at: target.deletingLastPathComponent(), withIntermediateDirectories: true)
+            if !fm.fileExists(atPath: target.path) {
+                try fm.moveItem(at: source, to: target)
+                continue
+            }
             let data = try Data(contentsOf: source)
             if (try? Data(contentsOf: target)) != data { try data.write(to: target, options: .atomic) }
         }
@@ -366,7 +539,7 @@ final class AssetDownloader: ObservableObject {
         dataRoot.deletingLastPathComponent()  // .../cstf/
     }
 
-    private func sha256Hex(of url: URL) throws -> String {
+    nonisolated private static func sha256Hex(of url: URL) throws -> String {
         let handle = try FileHandle(forReadingFrom: url)
         defer { try? handle.close() }
         var hasher = SHA256()
@@ -394,6 +567,7 @@ private extension URLSession {
     /// API in async/await so the call site stays clean.
     func download(
         from url: URL,
+        started: (URLSessionDownloadTask) -> Void,
         progress: @escaping (Int64, Int64) -> Void
     ) async throws -> (URL, URLResponse) {
         try await withCheckedThrowingContinuation { cont in
@@ -417,6 +591,7 @@ private extension URLSession {
             }
             // Keep the observation alive for the lifetime of the task
             objc_setAssociatedObject(task, &progressObservationKey, observation, .OBJC_ASSOCIATION_RETAIN)
+            started(task)
             task.resume()
         }
     }

@@ -1,14 +1,7 @@
 import SwiftUI
 
-/// Duolingo-style lesson path.
-///
-/// - Column-centered zig-zag with gentle offsets
-/// - Lesson glyphs cycle star/video with a trophy closing each unit; chest
-///   nodes are REAL reward slots (every 5th lesson, see `Chest.slots`) that
-///   the caller claims via `onTap`
-/// - Current node bobs gently, wears a real unit-progress ring + "开始" pill
-/// - Tapping a lesson opens an anchored start popup (title · lesson n/m · +XP)
-/// - Tapping a locked node shakes it and shows a hint
+/// Lazy, scrollable lesson trail. Unit headers pin natively, and a single
+/// action area swaps between the current lesson and the selected preview.
 struct PathMapView: View {
     let lessons: [PathMapNode]
     let onTap: (PathMapNode) -> Void
@@ -16,42 +9,32 @@ struct PathMapView: View {
     var onGuideTap: ((Int) -> Void)? = nil
     /// 锁定单元 banner 的「⚡ 跳到这里」（Wave E2）：发起跳级测试。
     var onJumpTap: ((Int) -> Void)? = nil
+    var focus: [MistakeEntry] = []
+    var onFocus: (() -> Void)? = nil
+    var footer: AnyView? = nil
 
-    private static let offsets: [CGFloat] = [0, 35, 45, 35, 0, -35, -45, -35]
-    private let nodeSize: CGFloat = 72
+    private let nodeSize: CGFloat = 82
     private let stepY: CGFloat = 96
-    private let bannerHeight: CGFloat = 72
-    private var stageWidth: CGFloat { 340 }
+    private static let offsets: [CGFloat] = [0, -0.7, -1, -0.7, 0, 0.7, 1, 0.7]
 
-    // MARK: - 单元主题色循环（Wave F ios-path-6）
-    //
-    // 6 色循环，banner / 当前节点 / 进度环 / 开始气泡同步换装。
-    // hex 对照（web 侧同色表）：
-    //   1 绿  top 0x58CC02  ledge 0x46A302
-    //   2 蓝  top 0x1CB0F6  ledge 0x1899D6
-    //   3 紫  top 0xCE82FF  ledge 0xA560E8
-    //   4 橙  top 0xFF9600  ledge 0xE08600
-    //   5 青  top 0x00CD9C  ledge 0x00B589
-    //   6 粉  top 0xEE5DA9  ledge 0xC94A8C
-    static let unitPalette: [(top: Color, ledge: Color)] = [
-        (Color(hex: 0x58CC02), Color(hex: 0x46A302)),
-        (Color(hex: 0x1CB0F6), Color(hex: 0x1899D6)),
-        (Color(hex: 0xCE82FF), Color(hex: 0xA560E8)),
-        (Color(hex: 0xFF9600), Color(hex: 0xE08600)),
-        (Color(hex: 0x00CD9C), Color(hex: 0x00B589)),
-        (Color(hex: 0xEE5DA9), Color(hex: 0xC94A8C)),
+    // Keep the introduction and first chapter in the same green landscape.
+    private static let palette: [(top: Color, ledge: Color)] = [
+        (Color(hex: 0x49CE4C), Color(hex: 0x179942)),
+        (Color(hex: 0x39BEF5), Color(hex: 0x138ECB)),
+        (Color(hex: 0xFFBD38), Color(hex: 0xE88B1B)),
+        (Color(hex: 0x28D3AB), Color(hex: 0x0CA583)),
+        (Color(hex: 0xFF9478), Color(hex: 0xE6675D))
     ]
 
-    /// 单元 → 主题色（1 号单元从绿色开始，往后 6 色循环）。
-    private func unitColors(_ unitNumber: Int) -> (top: Color, ledge: Color) {
-        let count = Self.unitPalette.count
-        let index = ((unitNumber - 1) % count + count) % count
-        return Self.unitPalette[index]
+    private func unitColors(_ number: Int) -> (top: Color, ledge: Color) {
+        Self.palette[(max(1, number) - 1) % Self.palette.count]
     }
 
+    @Environment(\.colorScheme) private var scheme
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     @State private var selectedIndex: Int?
+    @AccessibilityFocusState private var previewFocused: Bool
     @State private var lockedShake = 0
     @State private var lockedIndex: Int?
     @State private var showLockedToast = false
@@ -59,127 +42,131 @@ struct PathMapView: View {
     @State private var lockedToastText = "先完成前面的课程再解锁哦"
     /// 结算返回时，刚从 current 变 completed 的节点做完成庆祝（金色 bounce + 星粒）。
     @State private var celebrationId: String?
-    /// 「回到当前」浮动胶囊：当前节点在视口中的 y（视口坐标系；nil = 未知）。
-    @State private var currentNodeViewportY: CGFloat?
-    /// 视口高度（由外层 GeometryReader 提供）。
-    @State private var viewportHeight: CGFloat = 0
-    /// 内容滚动偏移（内容顶端到视口顶端的距离，>0 表示已向下滚动）。
-    @State private var scrollOffset: CGFloat = 0
+    @State private var offscreenDirection: String?
+    @State private var toastTask: Task<Void, Never>?
+
+    private struct UnitSection: Identifiable {
+        let id: Int
+        let first: PathMapNode
+        var rows: Range<Int>
+        var completed: Int
+        var total: Int
+        var locked: Bool
+        var lastLesson: Int?
+    }
+
+    /// Keep path order, including introductory activities whose unit numbers
+    /// are deliberately out of sequence. Aggregate progress in one pass.
+    private var units: [UnitSection] {
+        var result: [UnitSection] = []
+        for (index, node) in lessons.enumerated() {
+            if result.last?.id != node.unitNumber {
+                result.append(UnitSection(id: node.unitNumber, first: node, rows: index..<index,
+                                          completed: 0, total: 0, locked: true))
+            }
+            let i = result.count - 1
+            result[i].rows = result[i].rows.lowerBound..<(index + 1)
+            if node.kind == .lesson {
+                result[i].total += 1
+                result[i].lastLesson = index
+                if node.status == .completed { result[i].completed += 1 }
+                if node.status != .locked { result[i].locked = false }
+            }
+        }
+        return result
+    }
+
+    private var currentIndex: Int? {
+        lessons.firstIndex { $0.status == .current && $0.kind == .lesson }
+    }
 
     var body: some View {
-        GeometryReader { outer in
-            ScrollViewReader { proxy in
+        let current = currentIndex
+        let sections = units
+        ScrollViewReader { proxy in
+            GeometryReader { geometry in
+                let width = min(600, max(0, geometry.size.width - 32))
                 ScrollView {
-                    ZStack(alignment: .top) {
-                        decorations
-
-                        ForEach(unitBannerPositions, id: \.unitNumber) { banner in
-                            unitBannerView(banner)
-                                .position(x: stageWidth / 2, y: banner.y)
-                        }
-
-                        ForEach(Array(lessons.enumerated()), id: \.element.id) { index, node in
-                            nodeView(node: node, index: index)
-                                .position(nodePosition(at: index))
-                                .id(node.id)
-                        }
-
-                        // Dismiss layer + anchored start popup
-                        if let sel = selectedIndex, sel < lessons.count {
-                            Color.black.opacity(0.001)
-                                .frame(width: stageWidth, height: totalHeight)
-                                .contentShape(Rectangle())
-                                .onTapGesture { withAnimation(Motion.press) { selectedIndex = nil } }
-
-                            startPopup(index: sel)
-                                .position(
-                                    x: stageWidth / 2,
-                                    y: nodePosition(at: sel).y + nodeSize / 2 + 96
-                                )
-                                .transition(.scale(scale: 0.85, anchor: .top).combined(with: .opacity))
-                                .zIndex(10)
+                    LazyVStack(spacing: 0, pinnedViews: [.sectionHeaders]) {
+                        ForEach(sections) { unit in
+                            Section {
+                                ForEach(unit.rows, id: \.self) { index in
+                                    if index == (current ?? lessons.count - 1), let first = focus.first {
+                                        focusStop(first)
+                                    }
+                                    pathRow(index: index, unit: unit, width: width, current: current)
+                                        .id(lessons[index].id)
+                                }
+                            } header: {
+                                unitBannerView(unit)
+                            }
                         }
                     }
-                    .frame(width: stageWidth, height: totalHeight)
+                    .frame(width: width)
+                    .padding(.bottom, 32)
                     .frame(maxWidth: .infinity)
-                    // 汇报内容顶端在视口坐标系里的位置（驱动 sticky 头 + 回到当前）。
-                    .background {
-                        GeometryReader { g in
-                            Color.clear.preference(
-                                key: PathContentTopKey.self,
-                                value: g.frame(in: .named("pathViewport")).minY
-                            )
-                        }
-                    }
-                    .padding(.vertical, 20)
                 }
                 .coordinateSpace(name: "pathViewport")
-                .background(DuoColors.bg.ignoresSafeArea())
-                .overlay(alignment: .bottom) { lockedToast }
-                // 滚动跟随的 sticky 当前单元头（Wave F ios-path-9）。
-                .overlay(alignment: .top) { stickyUnitHeader }
-                // 「回到当前」浮动胶囊（Wave F ios-path-11）。
-                .overlay(alignment: .bottomTrailing) {
-                    backToCurrentButton(proxy: proxy)
-                        .padding(.trailing, 16)
-                        .padding(.bottom, 88)
-                }
-                .onPreferenceChange(PathContentTopKey.self) { top in
-                    scrollOffset = -top
-                    updateCurrentNodeViewportY(contentTop: top)
-                }
-                .onAppear {
-                    viewportHeight = outer.size.height
-                    scrollToCurrent(proxy, animated: false)
-                }
-                .onChange(of: outer.size.height) { _, h in viewportHeight = h }
-                // Follow the learner's progress, but only when the current node
-                // actually moves — a chest claim also mutates `lessons`, and
-                // yanking the viewport away from the chest would be jarring.
-                // 挑战节点解锁不抢占自动滚动的锚点（下一节普通课才是主线）。
-                //
-                // Wave F (ios-path-7)：结算返回时，先给刚完成的节点放一段
-                // 「current → completed」金色庆祝，再滚到新的当前节点。
-                .onChange(of: currentMainlineId) { oldId, _ in
-                    let justCompleted = oldId.flatMap { id in
-                        lessons.first { $0.id == id && $0.status == .completed }
+                .onPreferenceChange(VisibleRowsKey.self) { positions in
+                    guard let current else { offscreenDirection = nil; return }
+                    if let y = positions[current] {
+                        offscreenDirection = y < 115 ? "arrow.up" : y > geometry.size.height - 35 ? "arrow.down" : nil
+                    } else if let first = positions.keys.min() {
+                        offscreenDirection = current < first ? "arrow.up" : "arrow.down"
                     }
-                    if let done = justCompleted, !reduceMotion {
-                        celebrationId = done.id
-                        DispatchQueue.main.asyncAfter(deadline: .now() + 1.15) {
-                            celebrationId = nil
-                            scrollToCurrent(proxy, animated: true)
+                }
+                .overlay(alignment: .bottomTrailing) {
+                    if let direction = offscreenDirection, let current, selectedIndex == nil {
+                        Button {
+                            HapticEngine.shared.tap()
+                            scroll(proxy, to: current)
+                        } label: {
+                            Image(systemName: direction)
+                                .font(.system(size: 20, weight: .black))
+                                .foregroundStyle(DuoColors.linkInk)
+                                .frame(width: 48, height: 48)
+                                .background(DuoColors.surface, in: .rect(cornerRadius: Radius.card))
+                                .overlay { RoundedRectangle(cornerRadius: Radius.card).strokeBorder(DuoColors.border, lineWidth: 2) }
+                                .background { RoundedRectangle(cornerRadius: Radius.card).fill(DuoColors.border).offset(y: 3) }
                         }
-                    } else {
-                        scrollToCurrent(proxy, animated: true)
+                        .buttonStyle(.plain)
+                        .accessibilityIdentifier("back-to-current")
+                        .accessibilityLabel("回到当前课程")
+                        .padding(16)
+                    }
+                }
+                .overlay(alignment: .bottom) { lockedToast }
+                .onAppear {
+                    if let current, current > 1 { scroll(proxy, to: current, animated: false) }
+                }
+                .onChange(of: current) { old, new in
+                    selectedIndex = nil
+                    if let old, lessons.indices.contains(old), lessons[old].status == .completed, !reduceMotion {
+                        celebrationId = lessons[old].id
+                        DispatchQueue.main.asyncAfter(deadline: .now() + 0.85) {
+                            celebrationId = nil
+                            if let new { scroll(proxy, to: new) }
+                        }
+                    } else if let new {
+                        scroll(proxy, to: new)
                     }
                 }
             }
+            .safeAreaInset(edge: .bottom, spacing: 0) {
+                if let selectedIndex, lessons.indices.contains(selectedIndex) {
+                    LearningActionDock { startPopup(index: selectedIndex) }
+                } else if let footer {
+                    LearningActionDock { footer }
+                }
+            }
+            .background(DuoColors.bg)
         }
     }
 
-    /// 主线（非挑战）当前节点 id。
-    private var currentMainlineId: String? {
-        lessons.first(where: { $0.status == .current && $0.kind != .exam })?.id
-    }
-
-    /// 由内容顶端位置推算当前节点在视口中的 y。
-    private func updateCurrentNodeViewportY(contentTop: CGFloat) {
-        guard let id = currentMainlineId,
-              let idx = lessons.firstIndex(where: { $0.id == id }) else {
-            currentNodeViewportY = nil
-            return
-        }
-        // 内容坐标 → 视口坐标（preference 直接量的是 ZStack 顶端，含 padding）。
-        currentNodeViewportY = nodePosition(at: idx).y + contentTop
-    }
-
-    private func scrollToCurrent(_ proxy: ScrollViewProxy, animated: Bool) {
-        guard let current = lessons.first(where: { $0.status == .current && $0.kind != .exam }),
-              let idx = lessons.firstIndex(where: { $0.id == current.id }), idx > 1 else { return }
-        let scroll = { proxy.scrollTo(current.id, anchor: .center) }
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
-            if animated { withAnimation(.easeOut(duration: 0.4)) { scroll() } } else { scroll() }
+    private func scroll(_ proxy: ScrollViewProxy, to index: Int, animated: Bool = true) {
+        guard lessons.indices.contains(index) else { return }
+        withAnimation(animated && !reduceMotion ? .easeOut(duration: 0.35) : nil) {
+            proxy.scrollTo(lessons[index].id, anchor: .center)
         }
     }
 
@@ -191,49 +178,48 @@ struct PathMapView: View {
         let isExam = node.kind == .exam
         let unitNodes = lessons.filter { $0.kind == .lesson && $0.unitNumber == node.unitNumber }
         let lessonNo = (unitNodes.firstIndex(where: { $0.id == node.id }) ?? 0) + 1
-        let accent: Color = isExam
-            ? DuoColors.beetle
-            : (node.status == .completed ? DuoColors.bee : unitColors(node.unitNumber).top)
-        let subtitle: String = isExam
-            ? "\(node.questionCount) 道题 · ⚔️ 挑战双倍 XP · 最多 +\(maxXp(for: node)) XP"
-            : "第 \(lessonNo) / \(unitNodes.count) 节" +
-              (node.questionCount > 0 ? " · 最多 +\(maxXp(for: node)) XP" : "")
+        let subtitle = isExam ? "单元挑战 · \(node.questionCount) 道题" : "第 \(lessonNo) / \(unitNodes.count) 节"
+        let title = isExam ? (node.status == .completed ? "再战一次" : "开始挑战")
+                           : (node.status == .completed ? "再练一次" : "开始")
 
-        VStack(spacing: 0) {
-            CalloutTriangle().fill(accent).frame(width: 22, height: 11)
-            VStack(alignment: .leading, spacing: 12) {
-                Text(isExam ? "⚔️ \(node.title)" : node.title)
-                    .duoFont(.subhead)
-                    .foregroundStyle(.white)
-                    .lineLimit(2)
-                    .multilineTextAlignment(.leading)
-                Text(subtitle)
-                    .duoFont(.caption)
-                    .foregroundStyle(.white.opacity(0.9))
-                if isExam, node.status != .completed {
-                    Text("答对 80% 以上就能征服这个单元，赢得金色奖杯！")
-                        .duoFont(.micro)
-                        .foregroundStyle(.white.opacity(0.85))
+        VStack(alignment: .leading, spacing: 12) {
+            HStack(spacing: 12) {
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(subtitle + (node.questionCount > 0 ? " · 最多 +\(maxXp(for: node)) XP" : ""))
+                            .duoFont(.caption).foregroundStyle(DuoColors.inkMuted)
+                        Text(node.title)
+                            .duoFont(.subhead).foregroundStyle(DuoColors.ink)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .accessibilityElement(children: .combine)
+                    .accessibilityFocused($previewFocused)
+                    .task(id: node.id) { previewFocused = true }
                 }
-                Button {
-                    selectedIndex = nil
-                    onTap(node)
-                } label: {
-                    Text(isExam
-                         ? (node.status == .completed ? "再战一次" : "开始挑战")
-                         : (node.status == .completed ? "再练一次" : "开始"))
-                        .duoFont(.button)
-                        .foregroundStyle(accent)
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 13)
-                        .background(.white, in: .capsule)
+                .id(node.id)
+                .scrollBounceBehavior(.basedOnSize)
+                .frame(maxHeight: 144)
+                .fixedSize(horizontal: false, vertical: true)
+                Button { withAnimation(reduceMotion ? nil : Motion.press) { selectedIndex = nil } } label: {
+                    Image(systemName: "xmark").font(.system(size: 16, weight: .heavy))
+                        .foregroundStyle(DuoColors.inkMuted)
+                        .frame(width: 44, height: 44)
+                        .background(DuoColors.surfaceAlt, in: .circle)
                 }
                 .buttonStyle(.plain)
-                .accessibilityIdentifier(isExam ? "exam-start" : "lesson-start")
+                .accessibilityLabel("关闭课程预览")
             }
-            .padding(16)
-            .frame(width: stageWidth - 48)
-            .background(accent, in: .rect(cornerRadius: Radius.large))
+            if isExam, node.status != .completed {
+                Text("答对 80% 就能赢得金色奖杯，挑战经验翻倍！")
+                    .duoFont(.caption).foregroundStyle(DuoColors.inkMuted)
+            }
+            Button(title) {
+                selectedIndex = nil
+                onTap(node)
+            }
+            .buttonStyle(ChunkyButtonStyle(.primary))
+            .accessibilityIdentifier(isExam ? "exam-start" : "lesson-start")
         }
     }
 
@@ -250,187 +236,218 @@ struct PathMapView: View {
         )
     }
 
-    // MARK: - Layout calculations
-
-    private func bannerOffsetBefore(index: Int) -> CGFloat {
-        guard index > 0 else { return 0 }
-        var offset: CGFloat = 0
-        for i in 1..<min(index + 1, lessons.count) {
-            if lessons[i].unitNumber != lessons[i - 1].unitNumber {
-                offset += bannerHeight + 24
+    private func unitBannerView(_ unit: UnitSection) -> some View {
+        let colors = unitColors(unit.id)
+        let node = unit.first
+        return HStack(spacing: 10) {
+            VStack(alignment: .leading, spacing: 5) {
+                Text("\(node.displayLabel)  ·  \(unit.completed)/\(unit.total) 节")
+                    .duoNumeral(.caption, weight: .bold)
+                Text(node.unitTitle)
+                    .duoFont(.heading, weight: .heavy)
+                    .lineLimit(2).minimumScaleFactor(0.8)
             }
-        }
-        return offset
-    }
+            .foregroundStyle(.white)
+            .shadow(color: .black.opacity(0.14), radius: 0, y: 1)
+            .accessibilityElement(children: .combine)
+            .accessibilityAddTraits(.isHeader)
+            .frame(maxWidth: .infinity, alignment: .leading)
 
-    private func nodePosition(at index: Int) -> CGPoint {
-        let xOffset = Self.offsets[index % Self.offsets.count]
-        let extraY = bannerOffsetBefore(index: index)
-        return CGPoint(
-            x: stageWidth / 2 + xOffset,
-            y: nodeSize / 2 + CGFloat(index) * stepY + extraY + bannerHeight + 24
-        )
-    }
-
-    private var totalHeight: CGFloat {
-        guard let last = lessons.indices.last else { return nodeSize }
-        return nodePosition(at: last).y + nodeSize / 2 + 160
-    }
-
-    // MARK: - Unit banner
-
-    private struct BannerPosition: Hashable {
-        let unitNumber: Int
-        let unitTitle: String
-        let y: CGFloat
-        var unitLabel: String? = nil
-        var displayLabel: String { unitLabel ?? "第 \(unitNumber) 单元" }
-    }
-
-    private var unitBannerPositions: [BannerPosition] {
-        var result: [BannerPosition] = []
-        if let first = lessons.first {
-            result.append(BannerPosition(unitNumber: first.unitNumber, unitTitle: first.unitTitle, y: bannerHeight / 2 + 4, unitLabel: first.unitLabel))
-        }
-        for i in 1..<max(1, lessons.count) {
-            if lessons[i].unitNumber != lessons[i - 1].unitNumber {
-                let prevPos = nodePosition(at: i - 1)
-                let nextPos = nodePosition(at: i)
-                result.append(BannerPosition(unitNumber: lessons[i].unitNumber, unitTitle: lessons[i].unitTitle, y: (prevPos.y + nextPos.y) / 2, unitLabel: lessons[i].unitLabel))
-            }
-        }
-        return result
-    }
-
-    /// 该单元是否整体锁定（所有普通课都还没解锁）—— 跳级入口只挂在这种
-    /// banner 上；含当前节点的单元不满足。
-    private func isUnitLocked(_ unitNumber: Int) -> Bool {
-        let unitLessons = lessons.filter { $0.kind == .lesson && $0.unitNumber == unitNumber }
-        guard !unitLessons.isEmpty else { return false }
-        return unitLessons.allSatisfy { $0.status == .locked }
-    }
-
-    @ViewBuilder
-    private func unitBannerView(_ banner: BannerPosition) -> some View {
-        let showJump = onJumpTap != nil && isUnitLocked(banner.unitNumber)
-        let colors = unitColors(banner.unitNumber)
-
-        ZStack {
-            RoundedRectangle(cornerRadius: Radius.card)
-                .fill(colors.ledge)
-                .frame(width: stageWidth - 16, height: bannerHeight)
-                .offset(y: 4)
-
-            HStack(spacing: 0) {
-                VStack(alignment: .leading, spacing: showJump ? 6 : 4) {
-                    if showJump {
-                        // 锁定单元：标题压成一行，给「跳到这里」腾出空间。
-                        Text("\(banner.displayLabel) · \(banner.unitTitle)")
-                            .duoFont(.caption)
-                            .foregroundStyle(.white.opacity(0.9))
-                            .lineLimit(1)
-                            .minimumScaleFactor(0.7)
-                        Button {
-                            HapticEngine.shared.tap()
-                            SFXEngine.shared.play(.tap)
-                            onJumpTap?(banner.unitNumber)
-                        } label: {
-                            HStack(spacing: 5) {
-                                Text("⚡").font(.system(size: 12))
-                                Text("跳到这里")
-                                    .duoFont(.caption)
-                            }
-                            .foregroundStyle(colors.top)
-                            .padding(.horizontal, 12)
-                            .padding(.vertical, 5)
-                            .background(.white, in: .capsule)
-                        }
-                        .buttonStyle(.plain)
-                        .accessibilityIdentifier("jump-here-u\(banner.unitNumber)")
-                        .accessibilityLabel("跳级测试，跳到\(banner.displayLabel)")
-                    } else {
-                        Text("\(banner.displayLabel)")
-                            .duoFont(.micro)
-                            .tracking(1.2)
-                            .foregroundStyle(.white.opacity(0.85))
-                        Text(banner.unitTitle)
-                            .duoFont(.subhead)
-                            .foregroundStyle(.white)
-                            .lineLimit(1)
-                            .minimumScaleFactor(0.7)
-                    }
+            if unit.locked, let onJumpTap {
+                Button {
+                    HapticEngine.shared.tap()
+                    onJumpTap(unit.id)
+                } label: {
+                    Label("跳级", systemImage: "bolt.fill")
+                        .duoFont(.caption, weight: .bold)
+                        .padding(.horizontal, 8)
+                        .frame(minHeight: 44)
+                        .foregroundStyle(DuoColors.underWhite(colors.ledge))
+                        .background(.white, in: .rect(cornerRadius: Radius.control))
                 }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(.horizontal, 18)
-
-                Rectangle().fill(.white.opacity(0.25)).frame(width: 1).padding(.vertical, 14)
-
-                // 单元知识手册入口（ios-path-5 收尾）：从假图标变成真按钮。
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("jump-here-u\(unit.id)")
+                .accessibilityLabel("跳级测试，跳到\(node.displayLabel)")
+            }
+            if let onGuideTap {
                 Button {
                     HapticEngine.shared.tap()
                     SFXEngine.shared.play(.tap)
-                    onGuideTap?(banner.unitNumber)
+                    onGuideTap(unit.id)
                 } label: {
-                    Image(systemName: "list.bullet.rectangle.portrait.fill")
-                        .font(.system(size: 22, weight: .bold))
-                        .foregroundStyle(.white)
-                        .frame(width: 64, height: bannerHeight)
+                    PathEmblem(kind: .book)
+                        .frame(width: 42, height: 42)
+                        .frame(width: 56, height: 52)
+                        .background(.white.opacity(0.20), in: .rect(cornerRadius: 16))
+                        .overlay { RoundedRectangle(cornerRadius: 16).strokeBorder(.white.opacity(0.62), lineWidth: 2) }
+                        .background { RoundedRectangle(cornerRadius: 16).fill(colors.ledge.opacity(0.65)).offset(y: 4) }
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("unit-guide-u\(unit.id)")
+                .accessibilityLabel("\(node.displayLabel)知识手册")
+            }
+        }
+        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
+        .padding(.leading, 18)
+        .padding(.trailing, 12)
+        .padding(.vertical, 14)
+        .background { UnitLandscape(top: colors.top, ledge: colors.ledge) }
+        .padding(.top, 12)
+        .padding(.bottom, 12)
+        .background(DuoColors.bg)
+    }
+
+    private func pathRow(index: Int, unit: UnitSection, width: CGFloat, current: Int?) -> some View {
+        let row = index - unit.rows.lowerBound
+        let isCurrent = current == index
+        let offset = Self.offsets[row % Self.offsets.count] * width * 0.24
+        let next = Self.offsets[(row + 1) % Self.offsets.count] * width * 0.24
+        let node = lessons[index]
+        let progress = Double(unit.completed) / Double(max(1, unit.total))
+        let withPanda = current.map {
+            unit.rows.contains($0) && index == min($0 + 1, unit.rows.upperBound - 1)
+        } ?? false
+        let topInset: CGFloat = isCurrent ? 55 : 0
+        return ZStack {
+            if index < unit.rows.upperBound - 1 {
+                let distance = stepY + (index + 1 == current ? 55 : 0)
+                Path { path in
+                    let from = CGPoint(x: width / 2 + offset, y: stepY / 2)
+                    let to = CGPoint(x: width / 2 + next, y: stepY / 2 + distance)
+                    path.move(to: from)
+                    path.addCurve(to: to,
+                                  control1: CGPoint(x: from.x, y: from.y + distance / 2),
+                                  control2: CGPoint(x: to.x, y: to.y - distance / 2))
+                }
+                .stroke(node.status == .completed ? DuoColors.bee : DuoColors.border,
+                        style: StrokeStyle(lineWidth: 7, lineCap: .round, dash: [2, 13]))
+                .allowsHitTesting(false)
+            }
+            if row % 8 == 3 && !withPanda && width >= 286 {
+                TrailFlowers()
+                    .frame(width: min(78, width * 0.21), height: 56)
+                    .offset(x: width * 0.285, y: 0)
+            }
+            if row % 4 == 0 && !withPanda && width >= 286 {
+                GardenDetail()
+                    .frame(width: min(68, width * 0.19), height: 54)
+                    .offset(x: -width * 0.363, y: -12)
+            }
+            if withPanda || row % 4 == 2 {
+                let size = min(184, width * 0.46)
+                if withPanda {
+                    let pandaSize = offset == 0 ? min(size, width * 0.32) : size
+                    ZStack {
+                        BambooIsland()
+                        MascotView(mood: .wave, size: pandaSize * 0.76, allowsTap: true)
+                            .offset(y: -pandaSize * 0.04)
+                            .accessibilityLabel("熊猫聪聪")
+                    }
+                    .frame(width: pandaSize, height: pandaSize)
+                    .offset(x: offset == 0 ? width * 0.335 : (offset > 0 ? -1 : 1) * width * 0.27)
+                } else if current.map({ abs(index - $0) > 2 }) ?? true {
+                    BambooIsland()
+                        .frame(width: size * 0.56, height: size * 0.56)
+                        .offset(x: (offset > 0 ? -1 : 1) * width * 0.26)
+                }
+            }
+            nodeView(node: node, index: index, progress: progress, lastLesson: index == unit.lastLesson)
+                .offset(x: offset)
+            if isCurrent {
+                Button { togglePreview(index) } label: {
+                    Text(index == 0 ? "从这里开始" : "接着学")
+                        .duoFont(.body, weight: .heavy)
+                        .dynamicTypeSize(...DynamicTypeSize.xLarge)
+                        .foregroundStyle(DuoColors.successInk)
+                        .padding(.horizontal, 17)
+                        .padding(.bottom, 8)
+                        .frame(height: 46)
+                        .background { TrailSpeechBubble().fill(DuoColors.surface) }
+                        .background { TrailSpeechBubble().fill(DuoColors.border).offset(y: 3) }
+                        .overlay { TrailSpeechBubble().stroke(DuoColors.border, lineWidth: 2) }
                         .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
-                .disabled(onGuideTap == nil)
-                .accessibilityIdentifier("unit-guide-u\(banner.unitNumber)")
-                .accessibilityLabel("\(banner.displayLabel)知识手册")
+                .offset(x: offset, y: -77)
+                .accessibilityHidden(true)
             }
-            .frame(width: stageWidth - 16, height: bannerHeight)
-            .background(colors.top, in: .rect(cornerRadius: Radius.card))
         }
+        .frame(width: width, height: stepY)
+        .background {
+            GeometryReader { geometry in
+                Color.clear.preference(key: VisibleRowsKey.self,
+                                       value: [index: geometry.frame(in: .named("pathViewport")).midY])
+            }
+        }
+        .padding(.top, topInset)
     }
 
     // MARK: - Node rendering
 
-    enum NodeKind { case star, video, chest, trophy, exam }
+    private func focusStop(_ first: MistakeEntry) -> some View {
+        Button {
+            selectedIndex = nil
+            HapticEngine.shared.tap()
+            SFXEngine.shared.play(.tap)
+            onFocus?()
+        } label: {
+            HStack(spacing: 14) {
+                PathEmblem(kind: .practice).frame(width: 34, height: 34)
+                    .frame(width: 56, height: 56)
+                    .background(Color(hex: 0x7952D5), in: Circle())
+                    .shadow(color: Color(hex: 0x5432A5), radius: 0, y: 4)
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("专项练习 · \(focus.count) 题").duoFont(.subhead).foregroundStyle(DuoColors.ink)
+                    Text(first.question.knowledgePoint.isEmpty ? first.lessonTitle ?? "复习错题" : first.question.knowledgePoint)
+                        .duoFont(.body).foregroundStyle(DuoColors.inkMuted).lineLimit(2)
+                    Text("不扣红心").duoFont(.caption).foregroundStyle(DuoColors.linkInk)
+                }
+                Spacer(minLength: 0)
+                Image(systemName: "chevron.right").bold().foregroundStyle(DuoColors.linkInk)
+            }
+            .padding(14)
+            .multilineTextAlignment(.leading)
+            .background(DuoColors.selectedFill, in: .rect(cornerRadius: Radius.card))
+            .overlay { RoundedRectangle(cornerRadius: Radius.card).strokeBorder(DuoColors.selectedBorder, lineWidth: 2) }
+        }
+        .buttonStyle(ChunkyChipStyle(ledgeColor: DuoColors.selectedBorder, isCapsule: false))
+        .fixedSize(horizontal: false, vertical: true)
+        .accessibilityIdentifier("path-review")
+        .padding(.vertical, 12)
+    }
 
-    private func nodeKind(at index: Int, node: PathMapNode) -> NodeKind {
+    private func togglePreview(_ index: Int) {
+        HapticEngine.shared.tap()
+        SFXEngine.shared.play(.tap)
+        withAnimation(reduceMotion ? nil : Motion.reveal) {
+            selectedIndex = selectedIndex == index ? nil : index
+        }
+    }
+
+    private func nodeKind(at index: Int, node: PathMapNode, lastLesson: Bool) -> PathEmblem.Kind {
         if node.kind == .chest { return .chest }
         if node.kind == .exam { return .exam }
-        let hasLaterLessonInUnit = lessons[(index + 1)...].contains {
-            $0.kind == .lesson && $0.unitNumber == node.unitNumber
-        }
-        if !hasLaterLessonInUnit { return .trophy }
-        return index % 4 == 2 ? .video : .star
+        if lastLesson { return .finish }
+        return .star
     }
 
-    /// Whether the learner has zero progress in this book — the current (first)
-    /// node then wears a pulsing halo as an onboarding "start here" guide.
-    private var isFreshBook: Bool {
-        !lessons.contains { $0.status == .completed }
-    }
-
-    /// Fraction of the node's unit already completed (drives the current ring).
-    private func unitProgress(for node: PathMapNode) -> Double {
-        let unitNodes = lessons.filter { $0.kind == .lesson && $0.unitNumber == node.unitNumber }
-        guard !unitNodes.isEmpty else { return 0 }
-        let done = unitNodes.filter { $0.status == .completed }.count
-        return Double(done) / Double(unitNodes.count)
-    }
-
-    @ViewBuilder
-    private func nodeView(node: PathMapNode, index: Int) -> some View {
-        let kind = nodeKind(at: index, node: node)
+    private func nodeView(node: PathMapNode, index: Int, progress: Double, lastLesson: Bool) -> some View {
+        let kind = nodeKind(at: index, node: node, lastLesson: lastLesson)
         let isCurrent = node.status == .current
 
-        Button {
+        return Button {
             if node.status == .locked {
+                selectedIndex = nil
                 lockedIndex = index
                 HapticEngine.shared.wrong()
-                withAnimation(.linear(duration: 0.4)) { lockedShake += 1 }
+                if !reduceMotion { withAnimation(.linear(duration: 0.4)) { lockedShake += 1 } }
                 // 挑战节点的解锁条件是「本单元全通」，提示要说清楚。
                 lockedToastText = node.kind == .exam
                     ? "完成本单元全部课程，就能开启单元挑战啦"
                     : "先完成前面的课程再解锁哦"
                 showLockedHint()
             } else if node.kind == .chest {
+                selectedIndex = nil
                 // Unlocked chest: claim directly (no start popup). Already-
                 // opened chests just acknowledge the tap.
                 HapticEngine.shared.tap()
@@ -439,54 +456,51 @@ struct PathMapView: View {
                     onTap(node)
                 }
             } else {
-                HapticEngine.shared.tap(); SFXEngine.shared.play(.tap)
-                withAnimation(Motion.bounce) {
-                    selectedIndex = (selectedIndex == index) ? nil : index
-                }
+                togglePreview(index)
             }
         } label: {
-            VStack(spacing: 6) {
-                ZStack {
-                    // 新手引导（onboarding 收尾）：全书零进度时给第一个节点一圈
-                    // 脉冲光环，指着「从这里开始」。挑战节点不参与主线引导。
-                    // Reduce Motion 下换成静态光环。
-                    if isCurrent && isFreshBook && node.kind != .exam {
-                        PulseHalo(size: nodeSize, animated: !reduceMotion)
-                    }
-                    if isCurrent && node.kind != .exam {
-                        progressRing(
-                            progress: unitProgress(for: node),
-                            tint: unitColors(node.unitNumber).top
-                        )
-                    }
-
-                    // 3D 底座 —— 按压时底座不动，顶面下沉（ios-path-12）。
-                    Circle()
-                        .fill(nodeLedgeColor(for: node))
-                        .frame(width: nodeSize, height: nodeSize)
-                        .offset(y: 5)
-
-                    NodePressSink {
-                        ZStack {
-                            Circle()
-                                .fill(nodeTopColor(for: node))
-                                .frame(width: nodeSize, height: nodeSize)
-
-                            nodeIcon(node: node, kind: kind)
-                        }
-                    }
-
-                    // 结算返回的完成庆祝：金色光晕 + 星粒迸发（ios-path-7）。
-                    if celebrationId == node.id {
-                        NodeCompletionBurst(size: nodeSize)
-                    }
+            ZStack {
+                if isCurrent && node.kind == .lesson {
+                    progressRing(progress: progress, tint: unitColors(node.unitNumber).top)
                 }
-                if isCurrent {
-                    if node.kind == .exam { examPill } else { startPill(for: node) }
+
+                let locked = node.status == .locked || node.chestClaimed
+                let (face, edge) = stoneColors(node)
+                let diameter = isCurrent ? nodeSize : nodeSize - 6
+
+                Ellipse()
+                    .fill(edge.gradient)
+                    .frame(width: diameter, height: diameter * 0.855)
+                    .offset(y: 5)
+                    .shadow(color: edge.opacity(0.18), radius: 2, y: 4)
+                NodePressSink {
+                    ZStack {
+                        StoneFace(color: face, edge: edge, locked: locked)
+                            .frame(width: diameter, height: diameter * 0.855)
+                        PathEmblem(kind: kind, locked: locked, stars: node.stars,
+                                   checked: node.chestClaimed || (kind == .exam && node.status == .completed))
+                            .frame(width: diameter * 0.6, height: diameter * 0.6)
+                    }
+                    .offset(y: -3)
+                }
+                // 结算返回的完成庆祝：金色光晕 + 星粒迸发（ios-path-7）。
+                if celebrationId == node.id {
+                    NodeCompletionBurst(size: nodeSize)
                 }
             }
+            .overlay(alignment: .bottom) {
+                if node.kind == .exam && isCurrent {
+                    Text("挑战")
+                        .duoFont(.caption, weight: .heavy)
+                        .foregroundStyle(DuoColors.navy)
+                        .padding(.horizontal, 10)
+                        .padding(.vertical, 3)
+                        .background(DuoColors.bee, in: .capsule)
+                        .offset(y: 9)
+                }
+            }
+            .contentShape(Circle())
             .modifier(ShakeEffect(animatableData: CGFloat(lockedIndex == index ? lockedShake : 0)))
-            .modifier(IdleBob(active: isCurrent && !reduceMotion))
             .modifier(CelebrationPop(active: celebrationId == node.id))
         }
         .buttonStyle(PathNodeButtonStyle())
@@ -501,150 +515,35 @@ struct PathMapView: View {
             : "\(node.title), \(node.status == .completed ? "已完成" : node.status == .current ? "当前" : "未解锁")")
     }
 
-    /// 节点顶面颜色（挑战节点走紫金配色，征服后金色态；
-    /// 当前节点跟随单元主题色循环）。
-    private func nodeTopColor(for node: PathMapNode) -> Color {
-        if node.kind == .chest && node.chestClaimed { return DuoColors.lockedNodeTop }
-        if node.kind == .exam {
-            if node.status == .locked { return DuoColors.lockedNodeTop }
-            return node.conquered ? DuoColors.bee : DuoColors.beetle
+    private func stoneColors(_ node: PathMapNode) -> (Color, Color) {
+        if node.status == .locked || node.chestClaimed {
+            return scheme == .dark
+                ? (Color(hex: 0x394F5A), Color(hex: 0x172933))
+                : (Color(hex: 0xD9E6ED), Color(hex: 0xAFC7D3))
         }
-        switch node.status {
-        case .completed: return DuoColors.bee
-        case .current:   return unitColors(node.unitNumber).top
-        case .locked:    return DuoColors.lockedNodeTop
+        if node.kind == .exam && !node.conquered {
+            return (DuoColors.beetle, Color(hex: 0xA45FD6))
         }
-    }
-
-    /// 节点 3D 底座颜色。
-    private func nodeLedgeColor(for node: PathMapNode) -> Color {
-        if node.kind == .chest && node.chestClaimed { return DuoColors.lockedNodeLedge }
-        if node.kind == .exam {
-            if node.status == .locked { return DuoColors.lockedNodeLedge }
-            return node.conquered ? Color(hex: 0xCC9E00) : Color(hex: 0xA45FD6)
+        if node.status == .completed {
+            return (DuoColors.bee, Color(hex: 0xED982B))
         }
-        switch node.status {
-        case .completed: return Color(hex: 0xCC9E00)
-        case .current:   return unitColors(node.unitNumber).ledge
-        case .locked:    return DuoColors.lockedNodeLedge
-        }
+        return unitColors(node.unitNumber)
     }
 
     // MARK: - Node visuals
 
     private func progressRing(progress: Double, tint: Color) -> some View {
         ZStack {
-            Circle()
-                .stroke(DuoColors.surfaceAlt, style: StrokeStyle(lineWidth: 5, lineCap: .round, dash: [3, 6]))
-                .frame(width: nodeSize + 18, height: nodeSize + 18)
-            Circle()
-                .trim(from: 0, to: max(0.001, progress))
-                .stroke(tint, style: StrokeStyle(lineWidth: 5, lineCap: .round))
-                .frame(width: nodeSize + 18, height: nodeSize + 18)
+            Ellipse().fill(DuoColors.bg)
+            Ellipse().stroke(DuoColors.border, lineWidth: 6)
+            Ellipse()
+                .trim(from: 0, to: progress)
+                .stroke(tint, style: StrokeStyle(lineWidth: 6, lineCap: .round))
+                .frame(width: nodeSize + 8, height: nodeSize + 18)
                 .rotationEffect(.degrees(-90))
-                .animation(Motion.reveal, value: progress)
+                .animation(reduceMotion ? nil : Motion.reveal, value: progress)
         }
-    }
-
-    private func startPill(for node: PathMapNode) -> some View {
-        Text("开始")
-            .duoFont(.caption)
-            .tracking(0.6)
-            .foregroundStyle(unitColors(node.unitNumber).top)
-            .padding(.horizontal, 14)
-            .padding(.vertical, 6)
-            .background(DuoColors.bg, in: .capsule)
-            .overlay { Capsule().strokeBorder(DuoColors.border, lineWidth: 2) }
-            .offset(y: 6)
-    }
-
-    /// 解锁但未通关的挑战节点：紫色「挑战」小药丸。
-    private var examPill: some View {
-        Text("挑战")
-            .duoFont(.caption)
-            .tracking(0.6)
-            .foregroundStyle(DuoColors.beetle)
-            .padding(.horizontal, 14)
-            .padding(.vertical, 6)
-            .background(DuoColors.bg, in: .capsule)
-            .overlay { Capsule().strokeBorder(DuoColors.border, lineWidth: 2) }
-            .offset(y: 6)
-    }
-
-    @ViewBuilder
-    private func nodeIcon(node: PathMapNode, kind: NodeKind) -> some View {
-        let color: Color = node.status == .locked ? DuoColors.inkSofter : .white
-
-        switch kind {
-        case .star:
-            if node.status == .completed, node.stars > 0 {
-                VStack(spacing: 2) {
-                    Image(systemName: "crown.fill").font(.system(size: 18, weight: .bold)).foregroundStyle(color)
-                    HStack(spacing: 1) {
-                        ForEach(0..<3, id: \.self) { i in
-                            Image(systemName: i < node.stars ? "star.fill" : "star")
-                                .font(.system(size: 7))
-                                .foregroundStyle(color.opacity(i < node.stars ? 1 : 0.5))
-                        }
-                    }
-                }
-            } else {
-                Image(systemName: "star.fill").font(.system(size: 26, weight: .bold)).foregroundStyle(color)
-            }
-        case .video:
-            // Wave F：练习节点用中性的哑铃图标（video.fill 会被误会成看视频）。
-            Image(systemName: "dumbbell.fill").font(.system(size: 24, weight: .bold)).foregroundStyle(color)
-        case .chest:
-            if node.chestClaimed {
-                ZStack(alignment: .bottomTrailing) {
-                    Image(systemName: "shippingbox.fill")
-                        .font(.system(size: 24, weight: .bold))
-                        .foregroundStyle(DuoColors.bee.opacity(0.55))
-                    Image(systemName: "checkmark.circle.fill")
-                        .font(.system(size: 13, weight: .black))
-                        .foregroundStyle(DuoColors.primary)
-                        .offset(x: 5, y: 5)
-                }
-            } else {
-                Image(systemName: "shippingbox.fill").font(.system(size: 24, weight: .bold)).foregroundStyle(color)
-            }
-        case .trophy:
-            // Wave F：单元结尾用奖杯收束（替换旧 gearshape + 小旗）。
-            Image(systemName: "trophy.fill")
-                .font(.system(size: 28, weight: .bold))
-                .foregroundStyle(color)
-        case .exam:
-            // 紫金奖杯挑战节点：未解锁灰奖杯；可挑战紫底金奖杯；
-            // 通关未征服加小对勾；accuracy ≥ 0.8 征服 = 金底白奖杯 + 星星。
-            if node.status == .locked {
-                Image(systemName: "trophy.fill")
-                    .font(.system(size: 26, weight: .bold))
-                    .foregroundStyle(DuoColors.inkSofter)
-            } else if node.conquered {
-                VStack(spacing: 1) {
-                    Image(systemName: "trophy.fill")
-                        .font(.system(size: 24, weight: .bold))
-                        .foregroundStyle(.white)
-                    Image(systemName: "star.fill")
-                        .font(.system(size: 9, weight: .black))
-                        .foregroundStyle(.white)
-                }
-            } else if node.status == .completed {
-                ZStack(alignment: .bottomTrailing) {
-                    Image(systemName: "trophy.fill")
-                        .font(.system(size: 26, weight: .bold))
-                        .foregroundStyle(DuoColors.bee)
-                    Image(systemName: "checkmark.circle.fill")
-                        .font(.system(size: 13, weight: .black))
-                        .foregroundStyle(.white)
-                        .offset(x: 6, y: 5)
-                }
-            } else {
-                Image(systemName: "trophy.fill")
-                    .font(.system(size: 26, weight: .bold))
-                    .foregroundStyle(DuoColors.bee)
-            }
-        }
+        .frame(width: nodeSize + 18, height: nodeSize + 8)
     }
 
     // MARK: - Locked toast
@@ -654,7 +553,7 @@ struct PathMapView: View {
         if showLockedToast {
             Text(lockedToastText)
                 .duoFont(.caption)
-                .foregroundStyle(.white)
+                .foregroundStyle(DuoColors.bg)
                 .padding(.horizontal, 16)
                 .padding(.vertical, 10)
                 .background(DuoColors.ink.opacity(0.9), in: .capsule)
@@ -664,182 +563,344 @@ struct PathMapView: View {
     }
 
     private func showLockedHint() {
-        withAnimation(Motion.reveal) { showLockedToast = true }
-        DispatchQueue.main.asyncAfter(deadline: .now() + 1.8) {
-            withAnimation(.easeOut(duration: 0.3)) { showLockedToast = false }
-        }
-    }
-
-    // MARK: - Sticky current unit header (Wave F ios-path-9)
-
-    /// 视口顶端第一个（部分）可见的节点所属单元；未滚动或算不出时为 nil。
-    private var topVisibleUnit: PathMapNode? {
-        // 视口顶端在内容坐标系中的位置。
-        let topContentY = scrollOffset + 8
-        guard topContentY > bannerHeight + 24 else { return nil }   // 第一条 banner 还在视口里，不用 sticky
-        guard let idx = lessons.indices.first(where: { nodePosition(at: $0).y + nodeSize / 2 >= topContentY })
-        else { return nil }
-        let node = lessons[idx]
-        return node
-    }
-
-    @ViewBuilder
-    private var stickyUnitHeader: some View {
-        if let unit = topVisibleUnit {
-            let colors = unitColors(unit.unitNumber)
-            HStack(spacing: 10) {
-                VStack(alignment: .leading, spacing: 1) {
-                    Text("\(unit.displayLabel)")
-                        .duoFont(.micro)
-                        .tracking(1.0)
-                        .foregroundStyle(.white.opacity(0.85))
-                    Text(unit.unitTitle)
-                        .duoFont(.caption)
-                        .foregroundStyle(.white)
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.75)
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
-
-                if onGuideTap != nil {
-                    Button {
-                        HapticEngine.shared.tap()
-                        SFXEngine.shared.play(.tap)
-                        onGuideTap?(unit.unitNumber)
-                    } label: {
-                        Image(systemName: "list.bullet.rectangle.portrait.fill")
-                            .font(.system(size: 16, weight: .bold))
-                            .foregroundStyle(.white)
-                            .frame(width: 36, height: 32)
-                            .contentShape(Rectangle())
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityIdentifier("sticky-unit-guide")
-                    .accessibilityLabel("\(unit.displayLabel)知识手册")
-                }
-            }
-            .padding(.horizontal, 14)
-            .padding(.vertical, 8)
-            .background(colors.top, in: .rect(cornerRadius: Radius.card))
-            .overlay(alignment: .bottom) {
-                RoundedRectangle(cornerRadius: Radius.card)
-                    .strokeBorder(colors.ledge.opacity(0.5), lineWidth: 1.5)
-            }
-            .shadow(color: .black.opacity(0.12), radius: 6, y: 3)
-            .padding(.horizontal, 16)
-            .padding(.top, 6)
-            .transition(.move(edge: .top).combined(with: .opacity))
-            .animation(Motion.reveal, value: unit.unitNumber)
-            .accessibilityElement(children: .contain)
-            .accessibilityLabel("当前单元：\(unit.displayLabel) \(unit.unitTitle)")
-        }
-    }
-
-    // MARK: - Back-to-current capsule (Wave F ios-path-11)
-
-    /// current 节点在视口内（含少量余量）时不显示按钮。
-    private var isCurrentNodeVisible: Bool {
-        guard let y = currentNodeViewportY, viewportHeight > 0 else { return true }
-        return y > 40 && y < viewportHeight - 40
-    }
-
-    @ViewBuilder
-    private func backToCurrentButton(proxy: ScrollViewProxy) -> some View {
-        if let y = currentNodeViewportY, !isCurrentNodeVisible, currentMainlineId != nil {
-            let isAbove = y <= 40
-            Button {
-                HapticEngine.shared.tap()
-                SFXEngine.shared.play(.tap)
-                if let id = currentMainlineId {
-                    withAnimation(.easeOut(duration: 0.4)) {
-                        proxy.scrollTo(id, anchor: .center)
-                    }
-                }
-            } label: {
-                HStack(spacing: 6) {
-                    Image(systemName: isAbove ? "arrow.up" : "arrow.down")
-                        .font(.system(size: 13, weight: .heavy))
-                    Text("回到当前")
-                        .duoFont(.caption)
-                }
-                .foregroundStyle(.white)
-                .padding(.horizontal, 16)
-                .padding(.vertical, 10)
-                .background(DuoColors.secondary, in: .capsule)
-                .overlay { Capsule().strokeBorder(DuoColors.secondaryDark, lineWidth: 2) }
-                .shadow(color: .black.opacity(0.18), radius: 6, y: 3)
-            }
-            .buttonStyle(.plain)
-            .transition(.scale(scale: 0.8).combined(with: .opacity))
-            .accessibilityIdentifier("back-to-current")
-            .accessibilityLabel("回到当前课程")
-        }
-    }
-
-    // MARK: - Decorations
-
-    @ViewBuilder
-    private var decorations: some View {
-        if lessons.count >= 4 {
-            let starPos = nodePosition(at: min(3, lessons.count - 1))
-            HStack(spacing: 4) {
-                Image(systemName: "star.fill").font(.system(size: 14))
-                Image(systemName: "star.fill").font(.system(size: 16))
-                Image(systemName: "star.fill").font(.system(size: 14))
-            }
-            .foregroundStyle(DuoColors.surfaceAlt)
-            .position(x: stageWidth - 40, y: starPos.y + 4)
+        withAnimation(reduceMotion ? nil : Motion.reveal) { showLockedToast = true }
+        UIAccessibility.post(notification: .announcement, argument: lockedToastText)
+        toastTask?.cancel()
+        toastTask = Task {
+            try? await Task.sleep(for: .seconds(2))
+            guard !Task.isCancelled else { return }
+            withAnimation(.easeOut(duration: 0.2)) { showLockedToast = false }
         }
     }
 }
 
-// MARK: - Scroll metrics preference
-
-/// 内容顶端在视口坐标系中的 minY（驱动 sticky 单元头与「回到当前」）。
-private struct PathContentTopKey: PreferenceKey {
-    static var defaultValue: CGFloat = 0
-    static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) {
-        value = nextValue()
+/// Only the rows materialized by the lazy stack report their positions.
+private struct VisibleRowsKey: PreferenceKey {
+    static let defaultValue: [Int: CGFloat] = [:]
+    static func reduce(value: inout [Int: CGFloat], nextValue: () -> [Int: CGFloat]) {
+        value.merge(nextValue(), uniquingKeysWith: { _, new in new })
     }
 }
 
-// MARK: - Pulse halo (onboarding "start here" guide)
+private struct TrailSpeechBubble: Shape {
+    func path(in rect: CGRect) -> Path {
+        let y = rect.maxY - 8
+        let x = rect.midX
+        var p = Path()
+        p.move(to: CGPoint(x: rect.minX + 14, y: 0))
+        p.addLine(to: CGPoint(x: rect.maxX - 14, y: 0))
+        p.addQuadCurve(to: CGPoint(x: rect.maxX, y: 14), control: CGPoint(x: rect.maxX, y: 0))
+        p.addLine(to: CGPoint(x: rect.maxX, y: y - 14))
+        p.addQuadCurve(to: CGPoint(x: rect.maxX - 14, y: y), control: CGPoint(x: rect.maxX, y: y))
+        p.addLine(to: CGPoint(x: x + 9, y: y))
+        p.addLine(to: CGPoint(x: x + 2, y: y + 7))
+        p.addQuadCurve(to: CGPoint(x: x - 2, y: y + 7), control: CGPoint(x: x, y: y + 9))
+        p.addLine(to: CGPoint(x: x - 9, y: y))
+        p.addLine(to: CGPoint(x: 14, y: y))
+        p.addQuadCurve(to: CGPoint(x: 0, y: y - 14), control: CGPoint(x: 0, y: y))
+        p.addLine(to: CGPoint(x: 0, y: 14))
+        p.addQuadCurve(to: CGPoint(x: 14, y: 0), control: .zero)
+        p.closeSubpath()
+        return p
+    }
+}
 
-/// A soft ring that repeatedly swells out of the node — draws a brand-new
-/// learner's eye to the very first lesson.
-/// `animated == false`（Reduce Motion）时退化为一圈静态光环。
-private struct PulseHalo: View {
-    let size: CGFloat
-    var animated: Bool = true
-    @State private var pulsing = false
+/// The width of the landscape follows its banner. The sky and hills live
+/// behind the guide, leaving the text side calm even on very narrow windows.
+private struct UnitLandscape: View {
+    let top: Color
+    let ledge: Color
 
     var body: some View {
-        Circle()
-            .stroke(DuoColors.primary.opacity(pulsing ? 0 : 0.55), lineWidth: 4)
-            .frame(width: size + 8, height: size + 8)
-            .scaleEffect(pulsing ? 1.55 : 1.0)
-            .onAppear {
-                guard animated else { return }
-                withAnimation(.easeOut(duration: 1.4).repeatForever(autoreverses: false)) {
-                    pulsing = true
-                }
+        let shape = RoundedRectangle(cornerRadius: Radius.large, style: .continuous)
+        ZStack {
+            let shade = DuoColors.underWhite(ledge, minimum: 4.7)
+            shape.fill(DuoColors.darken(shade, by: 0.09)).offset(y: 5)
+            Canvas { ctx, size in
+                let w = size.width, h = size.height
+                let field = CGRect(origin: .zero, size: size)
+                ctx.fill(Path(field), with: .linearGradient(Gradient(colors: [top, ledge]), startPoint: .zero, endPoint: CGPoint(x: w * 1.45, y: h)))
+                ctx.fill(Path(ellipseIn: CGRect(x: w * 0.52, y: -h * 0.15, width: h * 1.65, height: h * 1.65)), with: .color(.white.opacity(0.08)))
+                ctx.fill(Path(ellipseIn: CGRect(x: w * 0.57, y: h * 0.10, width: h, height: h)), with: .color(.white.opacity(0.1)))
+                var far = Path()
+                far.move(to: CGPoint(x: w * 0.34, y: h))
+                far.addCurve(to: CGPoint(x: w, y: h * 0.3), control1: CGPoint(x: w * 0.58, y: h * 0.92), control2: CGPoint(x: w * 0.63, y: h * 0.02))
+                far.addLine(to: CGPoint(x: w, y: h))
+                far.closeSubpath()
+                ctx.fill(far, with: .color(ledge.opacity(0.6)))
+                var near = Path()
+                near.move(to: CGPoint(x: w * 0.18, y: h))
+                near.addCurve(to: CGPoint(x: w, y: h * 0.65), control1: CGPoint(x: w * 0.53, y: h * 0.38), control2: CGPoint(x: w * 0.68, y: h * 1.02))
+                near.addLine(to: CGPoint(x: w, y: h))
+                near.closeSubpath()
+                ctx.fill(near, with: .color(top.opacity(0.7)))
+                // Keep white captions on a solid field, with bright hills by the book.
+                let sky = Gradient(stops: [.init(color: shade, location: 0),
+                                           .init(color: shade, location: 0.40),
+                                           .init(color: .clear, location: 0.92)])
+                ctx.fill(Path(field), with: .linearGradient(sky, startPoint: .zero, endPoint: CGPoint(x: w, y: 0)))
             }
-            .allowsHitTesting(false)
+            .clipShape(shape)
+            shape.strokeBorder(.white.opacity(0.27), lineWidth: 2)
+        }
+        .allowsHitTesting(false).accessibilityHidden(true)
     }
 }
 
-// MARK: - Idle bob (current node breathes)
+private struct StoneFace: View {
+    let color: Color
+    let edge: Color
+    let locked: Bool
 
-private struct IdleBob: ViewModifier {
-    let active: Bool
-    @State private var up = false
-    func body(content: Content) -> some View {
-        content
-            .offset(y: active && up ? -6 : 0)
-            .onAppear {
-                guard active else { return }
-                withAnimation(.easeInOut(duration: 0.9).repeatForever(autoreverses: true)) { up = true }
+    var body: some View {
+        ZStack {
+            Ellipse().fill(LinearGradient(colors: [color, color, edge.opacity(0.64)], startPoint: .top, endPoint: .bottom))
+            Ellipse().fill(LinearGradient(colors: [.white.opacity(0.32), .clear], startPoint: .top, endPoint: .center))
+            Ellipse().strokeBorder(.white.opacity(locked ? 0.27 : 0.34), lineWidth: 2)
+            Canvas { context, size in
+                context.scaleBy(x: size.width / 100, y: size.height / 100)
+                var glint = Path()
+                glint.move(to: CGPoint(x: 17, y: 29))
+                glint.addQuadCurve(to: CGPoint(x: 44, y: 11), control: CGPoint(x: 26, y: 14))
+                context.stroke(glint, with: .color(.white.opacity(0.60)), style: StrokeStyle(lineWidth: 6, lineCap: .round))
+                context.fill(Path(ellipseIn: CGRect(x: 9, y: 36, width: 6, height: 8)), with: .color(.white.opacity(0.60)))
             }
+        }
+    }
+}
+
+/// All lesson emblems share the same 100-unit drawing surface. Raised edges
+/// and inset shading carry through from the path stones to the guide book.
+private struct PathEmblem: View {
+    enum Kind { case star, practice, chest, finish, exam, book }
+    let kind: Kind
+    var locked = false
+    var stars = 0
+    var checked = false
+    @Environment(\.colorScheme) private var scheme
+
+    var body: some View {
+        Canvas { ctx, size in
+            ctx.scaleBy(x: size.width / 100, y: size.height / 100)
+            let base = locked ? Color(hex: scheme == .dark ? 0xA0BBC7 : 0x94ACBA) : .white
+            let shadow = locked ? Color(hex: scheme == .dark ? 0x1C333F : 0x809EA9) : Color.black.opacity(0.17)
+            func rounded(_ x: CGFloat, _ y: CGFloat, _ w: CGFloat, _ h: CGFloat, _ radius: CGFloat) -> Path {
+                Path(roundedRect: CGRect(x: x, y: y, width: w, height: h), cornerRadius: radius)
+            }
+            func raised(_ path: Path, _ tint: Color, bevel: Color? = nil) {
+                ctx.fill(path.offsetBy(dx: 0, dy: 4), with: .color(bevel ?? shadow))
+                ctx.fill(path, with: .color(tint))
+            }
+            func line(_ path: Path, _ tint: Color, _ width: CGFloat) {
+                ctx.stroke(path, with: .color(tint), style: StrokeStyle(lineWidth: width, lineCap: .round, lineJoin: .round))
+            }
+            func star(_ x: CGFloat, _ y: CGFloat, _ r: CGFloat, _ tint: Color) {
+                var p = Path()
+                for i in 0..<10 {
+                    let angle = CGFloat(i) * .pi / 5 - .pi / 2
+                    let radius = i.isMultiple(of: 2) ? r : r * 0.53
+                    let pt = CGPoint(x: x + cos(angle) * radius, y: y + sin(angle) * radius)
+                    if i == 0 { p.move(to: pt) } else { p.addLine(to: pt) }
+                }
+                p.closeSubpath()
+                let expanded = p.strokedPath(StrokeStyle(lineWidth: r * 0.32, lineJoin: .round))
+                ctx.fill(p, with: .color(tint))
+                ctx.fill(expanded, with: .color(tint))
+            }
+            switch kind {
+            case .star:
+                if stars == 0 {
+                    star(50, 56, 36, shadow)
+                    star(50, 51, 36, base)
+                } else {
+                    star(50, 40, 28, shadow)
+                    star(50, 36, 28, base)
+                    for n in 0..<3 { star(26 + CGFloat(n) * 24, 83, 9, n < stars ? base : shadow) }
+                }
+            case .practice:
+                ctx.translateBy(x: 50, y: 50)
+                ctx.rotate(by: .degrees(-31))
+                ctx.translateBy(x: -50, y: -50)
+                raised(rounded(0, 43, 100, 14, 7), base)
+                for x: CGFloat in [10, 72] {
+                    raised(rounded(x, 20, 18, 60, 8), base)
+                    ctx.fill(rounded(x + 3, 25, 5, 44, 3), with: .color(.white.opacity(0.35)))
+                }
+            case .finish:
+                raised(rounded(15, 8, 12, 82, 6), base)
+                var flag = Path()
+                flag.move(to: CGPoint(x: 25, y: 14))
+                flag.addCurve(to: CGPoint(x: 86, y: 17), control1: CGPoint(x: 52, y: -6), control2: CGPoint(x: 67, y: 32))
+                flag.addLine(to: CGPoint(x: 86, y: 60))
+                flag.addCurve(to: CGPoint(x: 25, y: 57), control1: CGPoint(x: 61, y: 74), control2: CGPoint(x: 58, y: 38))
+                flag.closeSubpath()
+                raised(flag, base)
+                star(53, 32, 12, shadow)
+            case .book:
+                for side in 0..<2 {
+                    var page = Path()
+                    page.move(to: CGPoint(x: 50, y: 24))
+                    page.addQuadCurve(to: CGPoint(x: 9, y: 13), control: CGPoint(x: 36, y: 11))
+                    page.addLine(to: CGPoint(x: 9, y: 76))
+                    page.addQuadCurve(to: CGPoint(x: 50, y: 87), control: CGPoint(x: 37, y: 75))
+                    page.closeSubpath()
+                    if side == 1 { page = page.applying(CGAffineTransform(a: -1, b: 0, c: 0, d: 1, tx: 100, ty: 0)) }
+                    line(page.offsetBy(dx: 0, dy: 5), Color(hex: 0x156DA8), 10)
+                    raised(page, side == 0 ? .white : Color(hex: 0xDBF1FF), bevel: Color(hex: 0x75C9F9))
+                    for y: CGFloat in [33, 47, 61] {
+                        let x: CGFloat = side == 0 ? 19 : 81
+                        let end: CGFloat = side == 0 ? 40 : 60
+                        var rule = Path()
+                        rule.move(to: CGPoint(x: x, y: y))
+                        rule.addLine(to: CGPoint(x: end, y: y + 4))
+                        line(rule, Color(hex: 0x93C9DB), 5)
+                    }
+                }
+                ctx.fill(rounded(68, 10, 11, 28, 3), with: .color(Color(hex: 0xFF8336)))
+            case .exam:
+                let gold = locked ? base : Color(hex: 0xFFE052)
+                for x: CGFloat in [6, 62] {
+                    line(rounded(x, 17, 32, 36, 15), gold, 9)
+                }
+                raised(rounded(43, 56, 14, 26, 6), gold)
+                raised(rounded(23, 78, 54, 12, 6), gold)
+                var bowl = Path()
+                bowl.move(to: CGPoint(x: 20, y: 10))
+                bowl.addLine(to: CGPoint(x: 80, y: 10))
+                bowl.addCurve(to: CGPoint(x: 20, y: 10), control1: CGPoint(x: 80, y: 88), control2: CGPoint(x: 20, y: 88))
+                raised(bowl, gold)
+                raised(rounded(17, 6, 66, 10, 5), gold)
+                star(50, 35, 14, locked ? .white.opacity(0.65) : Color(hex: 0xF49E19))
+            case .chest:
+                let wood = locked ? base : Color(hex: 0xBD5833)
+                raised(rounded(9, 19, 82, 68, 15), wood)
+                raised(rounded(7, 43, 86, 13, 4), locked ? .white.opacity(0.5) : Color(hex: 0xFFDB52))
+                raised(rounded(37, 39, 26, 25, 6), locked ? base : Color(hex: 0xFFF4BD))
+                ctx.fill(rounded(45, 45, 10, 14, 5), with: .color(shadow))
+            }
+            if checked {
+                ctx.fill(Path(ellipseIn: CGRect(x: 64, y: 62, width: 36, height: 36)), with: .color(Color(hex: 0x118942)))
+                var check = Path()
+                check.move(to: CGPoint(x: 73, y: 79))
+                check.addLine(to: CGPoint(x: 80, y: 87))
+                check.addLine(to: CGPoint(x: 92, y: 73))
+                line(check, .white, 6)
+            }
+        }
+        .accessibilityHidden(true)
+    }
+}
+
+/// A few hand-drawn leaves, pebbles and flowers give the trail a sense of
+/// scale. They are intentionally decorative and never intercept touches.
+private struct TrailFlowers: View {
+    var body: some View {
+        Canvas { context, size in
+            context.scaleBy(x: size.width / 82, y: size.height / 56)
+            let shadow = Color(hex: 0x7CDB9C)
+            context.fill(Path(ellipseIn: CGRect(x: 8, y: 33, width: 59, height: 12)), with: .color(shadow.opacity(0.21)))
+            for (x, dx) in [(29.0, -16.0), (31, -4), (42, 12), (46, 17)] {
+                drawLeaf(&context, from: CGPoint(x: x, y: 38), dx: dx, dy: -16)
+            }
+            for (x, y, r) in [(23.0, 32.0, 3.0), (42, 23, 5), (56, 35, 3)] {
+                for i in 0..<5 {
+                    let angle = Double(i) * 2 * .pi / 5
+                    let bounds = CGRect(x: x + cos(angle) * r * 1.25 - r, y: y + sin(angle) * r * 1.25 - r,
+                                        width: r * 2, height: r * 2)
+                    context.fill(Path(ellipseIn: bounds), with: .color(DuoColors.bee))
+                }
+                context.fill(Path(ellipseIn: CGRect(x: x - r, y: y - r, width: r * 2, height: r * 2)), with: .color(.white))
+            }
+        }
+        .accessibilityHidden(true)
+        .allowsHitTesting(false)
+    }
+}
+
+private struct GardenDetail: View {
+    var body: some View {
+        Canvas { context, size in
+            context.scaleBy(x: size.width / 80, y: size.height / 64)
+            context.fill(Path(ellipseIn: CGRect(x: 8, y: 32, width: 58, height: 16)),
+                         with: .color(Color(hex: 0x69CE8A).opacity(0.18)))
+            for (x, y, w) in [(28.0, 28.0, 23.0), (47.0, 35.0, 15.0), (60.0, 45.0, 7.0)] {
+                let pebble = Path(roundedRect: CGRect(x: x, y: y, width: w, height: w * 0.62), cornerRadius: w * 0.30)
+                context.fill(pebble.offsetBy(dx: 0, dy: 3), with: .color(Color(hex: 0xA6C2CE)))
+                context.fill(pebble, with: .color(Color(hex: 0xC9DFE6)))
+                context.fill(Path(ellipseIn: CGRect(x: x + 4, y: y + 2, width: w * 0.42, height: w * 0.16)), with: .color(.white.opacity(0.72)))
+            }
+            for (x, y, dx, dy) in [(23.0, 36.0, -14.0, -13.0), (26, 36, -1, -22), (28, 35, 12, -16)] {
+                drawLeaf(&context, from: CGPoint(x: x, y: y), dx: dx, dy: dy)
+            }
+        }
+        .accessibilityHidden(true)
+        .allowsHitTesting(false)
+    }
+}
+
+private func drawLeaf(_ context: inout GraphicsContext, from p: CGPoint, dx: CGFloat, dy: CGFloat) {
+    let end = CGPoint(x: p.x + dx, y: p.y + dy)
+    let middle = CGPoint(x: p.x + dx * 0.5, y: p.y + dy * 0.5)
+    var leaf = Path()
+    leaf.move(to: p)
+    leaf.addQuadCurve(to: end, control: CGPoint(x: middle.x + dy * 0.46, y: middle.y - dx * 0.46))
+    leaf.addQuadCurve(to: p, control: CGPoint(x: middle.x - dy * 0.46, y: middle.y + dx * 0.46))
+    let colors = Gradient(colors: [Color(hex: 0x1EAA65), Color(hex: 0x88E359)])
+    context.fill(leaf, with: .linearGradient(colors, startPoint: p, endPoint: end))
+    var vein = Path()
+    vein.move(to: p)
+    vein.addLine(to: end)
+    vein.addQuadCurve(to: p, control: CGPoint(x: middle.x - dy * 0.46, y: middle.y + dx * 0.46))
+    context.fill(vein, with: .color(Color(hex: 0x087F54).opacity(0.23)))
+}
+
+struct BambooIsland: View {
+    var body: some View {
+        Canvas { context, size in
+            context.scaleBy(x: size.width / 160, y: size.height / 160)
+            let mint = Color(hex: 0xBCF377)
+            let green = Color(hex: 0x76D84C)
+            let deep = Color(hex: 0x219D5C)
+            func oval(_ x: CGFloat, _ y: CGFloat, _ w: CGFloat, _ h: CGFloat, _ color: Color) {
+                context.fill(Path(ellipseIn: CGRect(x: x, y: y, width: w, height: h)), with: .color(color))
+            }
+            oval(10, 116, 144, 32, deep.opacity(0.13))
+            oval(6, 110, 148, 33, deep)
+            oval(6, 106, 148, 34, green)
+            oval(6, 102, 148, 33, mint)
+            oval(25, 109, 110, 18, green.opacity(0.6))
+            oval(39, 111, 81, 15, deep.opacity(0.35))
+            for (x, y, count) in [(20.0, 59.0, 3), (123.0, 35.0, 4), (136.0, 66.0, 2)] {
+                for n in 0..<count {
+                    let yy = y + Double(n * 20)
+                    let rect = CGRect(x: x, y: yy, width: 10, height: 20)
+                    let colors = Gradient(colors: [green, deep])
+                    context.fill(Path(roundedRect: rect, cornerRadius: 2),
+                                 with: .linearGradient(colors, startPoint: rect.origin, endPoint: CGPoint(x: x + 10, y: yy)))
+                    context.fill(Path(roundedRect: CGRect(x: x + 1, y: yy + 3, width: 2, height: 14), cornerRadius: 1), with: .color(mint))
+                    oval(x - 1, yy, 12, 4, deep)
+                    oval(x - 1, yy - 1, 12, 3, mint)
+                }
+                let point = CGPoint(x: x + 5, y: y + 2)
+                drawLeaf(&context, from: point, dx: -19, dy: -9)
+                drawLeaf(&context, from: point, dx: 1, dy: -21)
+                drawLeaf(&context, from: point, dx: 18, dy: -14)
+            }
+            for (x, dx) in [(18.0, -13.0), (20, 3), (29, 10), (137, 14), (132, -6)] {
+                drawLeaf(&context, from: CGPoint(x: x, y: 114), dx: dx, dy: -23)
+            }
+            for (x, y) in [(16.0, 106.0), (31.0, 116.0), (132.0, 113.0)] {
+                oval(x - 7, y - 4, 14, 14, deep.opacity(0.28))
+                for i in 0..<5 {
+                    let angle = Double(i) * 2 * .pi / 5
+                    oval(x + cos(angle) * 5 - 4, y + sin(angle) * 5 - 4, 8, 8, .white)
+                }
+                oval(x - 3, y - 3, 6, 6, DuoColors.fox)
+                oval(x - 2, y - 3, 4, 4, DuoColors.bee)
+            }
+        }
+        .accessibilityHidden(true)
+        .allowsHitTesting(false)
     }
 }
 
@@ -872,7 +933,7 @@ private struct NodePressSink<Content: View>: View {
 
     var body: some View {
         content
-            .offset(y: pressed ? 5 : 0)
+            .offset(y: pressed ? 7 : 0)
             .animation(.easeOut(duration: 0.1), value: pressed)
     }
 }
@@ -931,19 +992,6 @@ private struct NodeCompletionBurst: View {
             HapticEngine.shared.success()
             withAnimation(.easeOut(duration: 0.85)) { burst = true }
         }
-    }
-}
-
-// MARK: - Callout triangle (shared by the start popup)
-
-struct CalloutTriangle: Shape {
-    func path(in rect: CGRect) -> Path {
-        var p = Path()
-        p.move(to: CGPoint(x: rect.midX, y: rect.minY))
-        p.addLine(to: CGPoint(x: rect.maxX, y: rect.maxY))
-        p.addLine(to: CGPoint(x: rect.minX, y: rect.maxY))
-        p.closeSubpath()
-        return p
     }
 }
 

@@ -33,7 +33,14 @@ final class SettingsStore: ObservableObject {
     static let shared = SettingsStore()
 
     @Published var isMuted: Bool {
-        didSet { defaults.set(isMuted, forKey: Keys.muted) }
+        didSet {
+            defaults.set(isMuted, forKey: Keys.muted)
+            if isMuted { AudioPlayer.shared.stop() }
+        }
+    }
+
+    @Published var effectsEnabled: Bool {
+        didSet { defaults.set(effectsEnabled, forKey: Keys.effects) }
     }
 
     @Published var autoNarrate: Bool {
@@ -69,6 +76,7 @@ final class SettingsStore: ObservableObject {
     private let defaults = UserDefaults.standard
 
     private enum Keys {
+        static let effects = "cstf.effectsEnabled"
         static let muted = "cstf.muted"
         static let autoNarrate = "cstf.autoNarrate"
         static let haptic = "cstf.hapticEnabled"
@@ -80,6 +88,9 @@ final class SettingsStore: ObservableObject {
 
     init() {
         self.isMuted = defaults.bool(forKey: Keys.muted)
+        // Migrate the former shared switch once. Later changes are independent.
+        let effects = defaults.object(forKey: Keys.effects) as? Bool
+        self.effectsEnabled = effects ?? !defaults.bool(forKey: Keys.muted)
         // Default ON — auto-narration is the whole point of the audio bundle.
         self.autoNarrate = defaults.object(forKey: Keys.autoNarrate) as? Bool ?? true
         self.hapticEnabled = defaults.object(forKey: Keys.haptic) as? Bool ?? true
@@ -91,6 +102,7 @@ final class SettingsStore: ObservableObject {
         self.reminderHour = (0...23).contains(hour) ? hour : Self.defaultReminderHour
         let minute = defaults.object(forKey: Keys.reminderMinute) as? Int ?? Self.defaultReminderMinute
         self.reminderMinute = (0...59).contains(minute) ? minute : Self.defaultReminderMinute
+        if effects == nil { defaults.set(effectsEnabled, forKey: Keys.effects) }
     }
 
     /// "20:00"-style label for the hint line under the reminder toggle.

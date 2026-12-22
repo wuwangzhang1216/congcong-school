@@ -1,107 +1,93 @@
 import SwiftUI
 
-/// Duolingo-style "chunky" 3D button — two-layer ZStack approach.
-///
-/// A darker rounded rect sits behind the main surface, peeking out 4px
-/// at the bottom. On press the main surface shifts down to meet it,
-/// creating the satisfying "click" feel. No `.shadow()` — no ghosting.
+/// Both button sizes use the same light direction as the map. Only the face
+/// moves. Keeping the hit region fixed prevents missed taps on quick presses.
+private struct PressedFace: ViewModifier {
+    let face: Color
+    let rim: Color
+    let raised: Bool
+    let pressed: Bool
+    var depth: CGFloat = 5
+    var radius: CGFloat = 17
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    func body(content: Content) -> some View {
+        let shape = RoundedRectangle(cornerRadius: radius, style: .continuous)
+        content
+            .background {
+                shape.fill(face)
+                if raised {
+                    shape.fill(LinearGradient(stops: [.init(color: .white.opacity(0.24), location: 0), .init(color: .clear, location: 0.3), .init(color: .clear, location: 1)],
+                                              startPoint: .top, endPoint: .bottom))
+                    shape.inset(by: 1.5)
+                        .strokeBorder(LinearGradient(colors: [.white.opacity(0.48), .clear, .black.opacity(0.04)],
+                                                     startPoint: .top, endPoint: .bottom), lineWidth: 2)
+                    Capsule().fill(.white.opacity(0.42))
+                        .frame(width: radius, height: 3)
+                        .rotationEffect(.degrees(-9))
+                        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+                        .padding(.top, 6).padding(.leading, 10)
+                } else {
+                    shape.strokeBorder(rim, lineWidth: 2)
+                }
+            }
+            .offset(y: pressed ? depth : 0)
+            .background(shape.fill(rim).offset(y: depth))
+            .padding(.bottom, depth)
+            .contentShape(shape)
+            .animation(reduceMotion ? nil : Motion.press, value: pressed)
+    }
+}
+
 struct ChunkyButtonStyle: ButtonStyle {
-    enum Variant {
-        case primary, secondary, danger, ghost, disabled
-    }
+    @Environment(\.isEnabled) private var isEnabled
+    enum Variant { case primary, secondary, danger, ghost, disabled }
+    let variant: Variant
 
-    var variant: Variant
-
-    init(_ variant: Variant = .primary) {
-        self.variant = variant
-    }
-
-    private let cornerRadius: CGFloat = Radius.card
-    private let depth: CGFloat = 4
+    init(_ variant: Variant = .primary) { self.variant = variant }
 
     func makeBody(configuration: Configuration) -> some View {
-        let isPressed = configuration.isPressed
-        let colors = resolveColors()
-        let pressOffset: CGFloat = isPressed ? depth : 0
-
-        ZStack {
-            // Bottom "depth" layer — always visible behind the surface.
-            // Same width + radius as the surface (no horizontal padding here:
-            // the surface's padding sits INSIDE its background, so padding the
-            // base would leave it 24pt short on each side).
-            RoundedRectangle(cornerRadius: cornerRadius)
-                .fill(isPressed ? colors.background : colors.shadow)
-                .frame(minHeight: 50)
-
-            // Main surface layer — shifts down on press
-            configuration.label
-                .font(.headline.weight(.heavy))
-                .foregroundStyle(colors.foreground)
-                .frame(maxWidth: .infinity)
-                .frame(minHeight: 50)
-                .padding(.horizontal, 24)
-                .background(colors.background, in: RoundedRectangle(cornerRadius: cornerRadius))
-                .overlay {
-                    if variant == .ghost {
-                        RoundedRectangle(cornerRadius: cornerRadius)
-                            .strokeBorder(DuoColors.border, lineWidth: 2)
-                    }
-                }
-                .offset(y: pressOffset - depth)
-        }
-        .frame(minHeight: 50 + depth)
-        .fixedSize(horizontal: false, vertical: true)
-        .scaleEffect(isPressed ? 0.99 : 1.0)
-        .animation(Motion.press, value: isPressed)
-        .allowsHitTesting(variant != .disabled)
-        .opacity(variant == .disabled ? 0.6 : 1.0)
+        let kind = isEnabled ? variant : .disabled
+        let colors = colors(for: kind)
+        return configuration.label
+            .duoFont(.button, weight: .heavy)
+            .foregroundStyle(colors.ink)
+            .shadow(color: colors.ink == .white ? Color.black.opacity(0.14) : .clear, radius: 0, y: 1)
+            .multilineTextAlignment(.center)
+            .padding(.horizontal, 18)
+            .padding(.vertical, 11)
+            .frame(maxWidth: .infinity, minHeight: 50)
+            .modifier(PressedFace(face: colors.face, rim: colors.rim,
+                                  raised: kind != .ghost && kind != .disabled,
+                                  pressed: configuration.isPressed && kind != .disabled,
+                                  depth: kind == .disabled ? 2 : 5))
+            .fixedSize(horizontal: false, vertical: true)
+            .allowsHitTesting(kind != .disabled)
     }
 
-    private struct ResolvedColors {
-        let background: Color
-        let foreground: Color
-        let shadow: Color
-    }
-
-    private func resolveColors() -> ResolvedColors {
-        switch variant {
-        case .primary:
-            return ResolvedColors(background: DuoColors.primary, foreground: .white, shadow: DuoColors.primaryDark)
-        case .secondary:
-            return ResolvedColors(background: DuoColors.secondary, foreground: .white, shadow: DuoColors.secondaryDark)
-        case .danger:
-            return ResolvedColors(background: DuoColors.danger, foreground: .white, shadow: DuoColors.dangerDark)
-        case .ghost:
-            return ResolvedColors(background: DuoColors.surface, foreground: DuoColors.inkLight, shadow: DuoColors.border)
-        case .disabled:
-            return ResolvedColors(background: DuoColors.bgSofter, foreground: DuoColors.inkSofter, shadow: DuoColors.bgSofter)
+    private func colors(for kind: Variant) -> (face: Color, ink: Color, rim: Color) {
+        switch kind {
+        case .primary: return (DuoColors.actionFace, .white, DuoColors.darken(DuoColors.actionFace, by: 0.15))
+        case .secondary: return (DuoColors.underWhite(DuoColors.secondary, minimum: 3.25), .white, DuoColors.darken(DuoColors.underWhite(DuoColors.secondary, minimum: 3.25)))
+        case .danger: return (Color(hex: 0xE73652), .white, Color(hex: 0xB6223E))
+        case .ghost: return (DuoColors.surface, DuoColors.linkInk, DuoColors.border)
+        case .disabled: return (DuoColors.bgSofter, DuoColors.inkMuted, DuoColors.bgSofter)
         }
     }
 }
 
-/// Small inline variant (e.g. review "我会了" buttons).
 struct ChunkySmallButtonStyle: ButtonStyle {
     var background: Color = DuoColors.primary
     var shadowColor: Color = DuoColors.primaryDark
-    private let depth: CGFloat = 3
-    private let cornerRadius: CGFloat = Radius.control
 
     func makeBody(configuration: Configuration) -> some View {
-        let isPressed = configuration.isPressed
-        ZStack {
-            RoundedRectangle(cornerRadius: cornerRadius)
-                .fill(isPressed ? background : shadowColor)
-                .frame(minHeight: 36)
-
-            configuration.label
-                .font(.caption.weight(.heavy))
-                .foregroundStyle(.white)
-                .padding(.horizontal, 12)
-                .frame(minHeight: 36)
-                .background(background, in: RoundedRectangle(cornerRadius: cornerRadius))
-                .offset(y: isPressed ? 0 : -depth)
-        }
-        .frame(minHeight: 36 + depth)
-        .animation(Motion.press, value: isPressed)
+        configuration.label
+            .duoFont(.caption, weight: .bold)
+            .foregroundStyle(.white)
+            .padding(.horizontal, 12)
+            .frame(minHeight: 44)
+            .modifier(PressedFace(face: DuoColors.underWhite(background), rim: DuoColors.underWhite(shadowColor, minimum: 6), raised: true,
+                                  pressed: configuration.isPressed, depth: 3, radius: 13))
+            .fixedSize(horizontal: true, vertical: true)
     }
 }

@@ -12,8 +12,7 @@ import ZIPFoundation
 ///
 /// Both subtrees are siblings of `cstf/`, matching what AssetDownloader writes
 /// for downloaded books. Already-downloaded books overlay the seed without
-/// collision because the seed only ships a single book + the audio for one
-/// of its lessons.
+/// collision because the installer only fills in missing files.
 enum SeedInstaller {
     static func installIfNeeded() {
         guard let zipURL = Bundle.main.url(forResource: "seed-data", withExtension: "zip") else {
@@ -48,6 +47,13 @@ enum SeedInstaller {
         let stage = cstfRoot.appendingPathComponent(".seed-install-\(UUID().uuidString)", isDirectory: true)
         defer { try? fm.removeItem(at: stage) }
         try fm.unzipItem(at: zipURL, to: stage)
+        try mergeExtractedSeed(from: stage, into: cstfRoot)
+        try bundledVersion.write(to: stampURL, atomically: true, encoding: .utf8)
+        return true
+    }
+
+    static func mergeExtractedSeed(from stage: URL, into cstfRoot: URL) throws {
+        let fm = FileManager.default
         guard let enumerator = fm.enumerator(at: stage, includingPropertiesForKeys: [.isRegularFileKey]) else {
             throw CocoaError(.fileReadUnknown)
         }
@@ -60,7 +66,5 @@ enum SeedInstaller {
             // Same-volume move publishes a complete extracted file atomically.
             try fm.moveItem(at: source, to: destination)
         }
-        try bundledVersion.write(to: stampURL, atomically: true, encoding: .utf8)
-        return true
     }
 }

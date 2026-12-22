@@ -47,9 +47,12 @@ final class SFXEngine {
     /// 主要供 `.correct` / `.pairMatch` 使用,其他事件传 0(默认值)即可。
     @MainActor
     func play(_ sfx: SFX, pitchStep: Int = 0) {
-        guard !SettingsStore.shared.isMuted else { return }
+        guard SettingsStore.shared.effectsEnabled else { return }
         ensureRunning()
         var events = buildEvents(for: sfx)
+        if AudioPlayer.shared.isPlaying {
+            for index in events.indices { events[index].volume *= 0.28 }
+        }
         let step = max(0, min(pitchStep, 8))
         if step > 0 {
             let ratio = pow(2.0, Double(step) / 12.0)
@@ -138,11 +141,11 @@ final class SFXEngine {
         case .wrong:
             // Gentle descending E4→D4 triangle + low sine pad
             return [
-                SynthEvent(startTime: 0, duration: 0.32, frequency: 329.63,
-                           endFrequency: 277.18, volume: 0.26, attack: 0.008,
+                SynthEvent(startTime: 0, duration: 0.21, frequency: 369.99,
+                           endFrequency: 329.63, volume: 0.15, attack: 0.014,
                            waveform: .triangle),
-                SynthEvent(startTime: 0, duration: 0.34, frequency: 164.81,
-                           endFrequency: 138.59, volume: 0.18, attack: 0.01),
+                SynthEvent(startTime: 0, duration: 0.24, frequency: 185,
+                           endFrequency: 164.81, volume: 0.09, attack: 0.01),
             ]
 
         case .tap:

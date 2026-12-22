@@ -13,8 +13,8 @@ enum Subjects {
     static let all: [SubjectId: SubjectConfig] = [
         .math: SubjectConfig(
             id: .math, label: "数学",
-            accent: Color(red: 0.345, green: 0.800, blue: 0.008),    // #58CC02
-            accentDark: Color(red: 0.345, green: 0.655, blue: 0)     // #58A700
+            accent: DuoColors.feather,
+            accentDark: DuoColors.treeFrog
         ),
         .chinese: SubjectConfig(
             id: .chinese, label: "语文",

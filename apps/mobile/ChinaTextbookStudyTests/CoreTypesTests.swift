@@ -28,11 +28,16 @@ final class CoreTypesTests: XCTestCase {
             XCTAssertNil(revised.supersededBy)
             XCTAssertEqual(revised.semester, legacy.semester)
         }
-        XCTAssertEqual(index.books.count, 84)
+        XCTAssertEqual(index.books.count, 85)
         let parallel = index.books.filter { $0.schoolSystem == "5-4" }
         XCTAssertEqual(parallel.count, 26)
-        XCTAssertEqual(index.books.filter { ($0.schoolSystem ?? "6-3") == "6-3" }.count, 58)
-        XCTAssertEqual(Set(index.books.map(\.id)).count, 84)
+        XCTAssertEqual(index.books.filter { ($0.schoolSystem ?? "6-3") == "6-3" }.count, 59)
+        let ids = Set(index.books.map(\.id))
+        XCTAssertEqual(ids.count, index.books.count)
+        let url = try XCTUnwrap(Bundle.main.url(forResource: "ios-manifest", withExtension: "json"))
+        let manifest = try JSONDecoder().decode(IosManifest.self, from: Data(contentsOf: url))
+        XCTAssertEqual(manifest.books.count, ids.count)
+        XCTAssertEqual(Set(manifest.books.map(\.bookId)), ids)
         XCTAssertEqual(parallel.filter { $0.subject == .math }.count, 10)
         XCTAssertEqual(parallel.filter { $0.subject == .science }.count, 10)
         XCTAssertEqual(parallel.filter { $0.subject == .english }.count, 6)
@@ -170,4 +175,26 @@ final class CoreTypesTests: XCTestCase {
         XCTAssertEqual(AudioPlayer.shared.resolve("/audio/ff/edition-audio-fixture.edge-abc.mp3?v=123"), versioned)
     }
 
+}
+
+final class AnswerMascotTests: XCTestCase {
+    func testOnlyTheVisibleMascotRespondsToGrading() {
+        for visible in [false, true] {
+            let placement = AnswerMascot(turn: 3, promptVisible: visible)
+            for inPrompt in [false, true] {
+                XCTAssertNil(placement.reaction(correct: nil, inPrompt: inPrompt))
+                XCTAssertEqual(placement.reaction(correct: true, inPrompt: inPrompt),
+                               inPrompt == visible ? .correct : nil)
+                XCTAssertEqual(placement.reaction(correct: false, inPrompt: inPrompt),
+                               inPrompt == visible ? .wrong : nil)
+            }
+        }
+    }
+
+    func testConsecutiveAnswersHaveIndependentReactionKeys() {
+        let first = AnswerMascot(turn: 0, promptVisible: true)
+        let second = AnswerMascot(turn: 1, promptVisible: true)
+        XCTAssertNotEqual(first.key(checked: false), first.key(checked: true))
+        XCTAssertNotEqual(first.key(checked: true), second.key(checked: true))
+    }
 }

@@ -5,8 +5,12 @@ import UniformTypeIdentifiers
 struct SettingsView: View {
     @ObservedObject var progressStore: ProgressStore
     @ObservedObject private var settings = SettingsStore.shared
+    @Environment(\.dynamicTypeSize) private var typeSize
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var showResetConfirm = false
     @State private var deniedHint = false
+    @State private var showReminderApproval = false
+    @State private var showPrivacy = false
 
     // Wave E2: 存档备份 & 报错列表
     @State private var showImportPicker = false
@@ -29,21 +33,36 @@ struct SettingsView: View {
     }
 
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: Space.xl) {
-                appearanceSection
-                reminderSection
-                soundSection
-                dataSection
-                aboutSection
+        GeometryReader { proxy in
+            let wide = proxy.size.width >= 730 && typeSize <= .xxLarge
+            let layout = wide
+                ? AnyLayout(HStackLayout(alignment: .top, spacing: Space.xl))
+                : AnyLayout(VStackLayout(spacing: Space.xl))
+            ScrollView {
+                layout {
+                    VStack(alignment: .leading, spacing: Space.xl) {
+                        appearanceSection
+                        reminderSection
+                        soundSection
+                    }
+                    .frame(maxWidth: .infinity)
+                    VStack(alignment: .leading, spacing: Space.xl) {
+                        DownloadEntryButton().learningCard()
+                        dataSection
+                        aboutSection
+                    }
+                    .frame(maxWidth: .infinity)
+                }
+                .frame(maxWidth: wide ? 970 : LearningLayout.contentWidth)
+                .padding(LearningLayout.pagePadding)
+                .frame(maxWidth: .infinity)
             }
-            .padding(20)
-            // Reserve space for the floating tab bar (see ProfileView note).
-            .padding(.bottom, 84)
         }
         .background(DuoColors.bg.ignoresSafeArea())
         .navigationTitle("设置")
         .navigationBarTitleDisplayMode(.inline)
+        .sheet(isPresented: $showPrivacy) { NavigationStack { PrivacyPolicyView() } }
+        .parentalApproval(isPresented: $showReminderApproval, reason: "开启学习提醒前，请家长确认。提醒只由这台设备发送，可以随时关闭。", onApprove: enableReminders)
         .confirmationDialog("确定要重置全部学习进度吗？此操作无法撤销。", isPresented: $showResetConfirm, titleVisibility: .visible) {
             Button("重置进度", role: .destructive) {
                 progressStore.resetProgress()
@@ -62,16 +81,26 @@ struct SettingsView: View {
                     let selected = settings.appearance == mode
                     Button {
                         HapticEngine.shared.tap()
-                        withAnimation(Motion.press) { settings.appearance = mode }
+                        withAnimation(reduceMotion ? nil : Motion.press) { settings.appearance = mode }
                     } label: {
-                        Text(mode.label)
-                            .duoFont(.caption)
-                            .foregroundStyle(selected ? .white : DuoColors.inkMuted)
-                            .frame(maxWidth: .infinity)
-                            .padding(.vertical, 12)
-                            .background(selected ? DuoColors.primary : DuoColors.surfaceAlt, in: .rect(cornerRadius: Radius.control))
+                        VStack(spacing: Space.s) {
+                            Image(systemName: mode == .system ? "circle.lefthalf.filled" : mode == .light ? "sun.max.fill" : "moon.fill")
+                                .font(.system(size: 20, weight: .bold))
+                                .accessibilityHidden(true)
+                            Text(mode.label).duoFont(.caption, weight: selected ? .bold : .medium)
+                        }
+                        .foregroundStyle(selected ? DuoColors.linkInk : DuoColors.inkMuted)
+                        .frame(maxWidth: .infinity, minHeight: 66)
+                        .padding(.vertical, Space.xs)
+                        .background(selected ? DuoColors.selectedFill : DuoColors.surfaceAlt,
+                                    in: .rect(cornerRadius: Radius.control))
+                        .overlay {
+                            RoundedRectangle(cornerRadius: Radius.control)
+                                .strokeBorder(selected ? DuoColors.selectedBorder : DuoColors.border, lineWidth: 2)
+                        }
                     }
                     .buttonStyle(.plain)
+                    .accessibilityAddTraits(selected ? .isSelected : [])
                 }
             }
         }
@@ -111,19 +140,7 @@ struct SettingsView: View {
                     get: { settings.streakReminderEnabled },
                     set: { wanted in
                         if wanted {
-                            Task {
-                                let granted = await NotificationService.shared.requestAuthorization()
-                                settings.streakReminderEnabled = granted
-                                if granted {
-                                    NotificationService.shared.rescheduleStreakReminder(
-                                        streak: progressStore.reminderStreak,
-                                        studiedToday: progressStore.studiedToday
-                                    )
-                                    HapticEngine.shared.success()
-                                } else {
-                                    deniedHint = true
-                                }
-                            }
+                            showReminderApproval = true
                         } else {
                             settings.streakReminderEnabled = false
                             NotificationService.shared.cancel()
@@ -147,10 +164,10 @@ struct SettingsView: View {
                     .padding(.vertical, 8)
                 }
                 Text(deniedHint
-                     ? "系统未授权通知，请到「设置 › 通知 › 课本学习」中开启。"
+                     ? "系统未授权通知，请到「设置 › 通知 › 聪聪学堂」中开启。"
                      : "每天 \(settings.reminderTimeLabel) 提醒你保住连胜；当天已学习则自动跳过。")
-                    .duoFont(.micro)
-                    .foregroundStyle(deniedHint ? DuoColors.danger : DuoColors.inkMuted)
+                    .duoFont(.caption)
+                    .foregroundStyle(deniedHint ? DuoColors.errorInk : DuoColors.inkMuted)
                     .padding(.horizontal, 2)
                     .padding(.bottom, 10)
             }
@@ -161,12 +178,29 @@ struct SettingsView: View {
         }
     }
 
+    private func enableReminders() {
+        Task {
+            let granted = await NotificationService.shared.requestAuthorization()
+            settings.streakReminderEnabled = granted
+            deniedHint = !granted
+            if granted {
+                NotificationService.shared.rescheduleStreakReminder(
+                    streak: progressStore.reminderStreak,
+                    studiedToday: progressStore.studiedToday
+                )
+                HapticEngine.shared.success()
+            }
+        }
+    }
+
     // MARK: - Sound & haptics
 
     private var soundSection: some View {
         section("声音与触感") {
             VStack(spacing: 0) {
-                toggleRow("音效", icon: "speaker.wave.2.fill", tint: DuoColors.secondary, isOn: Binding(
+                toggleRow("音效", icon: "speaker.wave.2.fill", tint: DuoColors.secondary, isOn: $settings.effectsEnabled)
+                divider
+                toggleRow("语音朗读", icon: "waveform", tint: DuoColors.linkInk, isOn: Binding(
                     get: { !settings.isMuted },
                     set: { settings.isMuted = !$0 }
                 ))
@@ -186,8 +220,10 @@ struct SettingsView: View {
         HStack(spacing: 12) {
             Image(systemName: icon).font(.system(size: 18, weight: .heavy)).foregroundStyle(tint).frame(width: 26)
             Text(title).duoFont(.body).foregroundStyle(DuoColors.ink)
+                .accessibilityHidden(true)
             Spacer()
-            Toggle("", isOn: isOn).labelsHidden().tint(DuoColors.primary)
+            Toggle(title, isOn: isOn).labelsHidden().tint(DuoColors.primary)
+                .accessibilityLabel(title)
         }
         .padding(.vertical, 12)
     }
@@ -207,17 +243,12 @@ struct SettingsView: View {
         section("数据") {
             VStack(spacing: 0) {
                 // 导出存档：ShareLink 临时 JSON 文件（分享时才落盘）。
-                ShareLink(
-                    item: BackupTransferFile(
-                        json: (try? progressStore.exportBackupData()) ?? Data(),
-                        filename: backupFilename
-                    ),
-                    preview: SharePreview(backupFilename)
-                ) {
+                ParentalShareButton(identifier: "backup-export", makeFile: {
+                    try ParentalShareFile.write(progressStore.exportBackupData(), filename: backupFilename)
+                }) {
                     dataRow(icon: "square.and.arrow.up.fill", tint: DuoColors.primary, title: "导出存档",
-                            subtitle: "保存一份 JSON 备份，网页版也能导入")
+                            subtitle: "家长确认后保存 JSON 备份，网页版也能导入")
                 }
-                .accessibilityIdentifier("backup-export")
 
                 divider
 
@@ -324,7 +355,7 @@ struct SettingsView: View {
                 .frame(width: 26)
             VStack(alignment: .leading, spacing: 2) {
                 Text(title).duoFont(.body).foregroundStyle(titleColor)
-                Text(subtitle).duoFont(.micro).foregroundStyle(DuoColors.inkMuted)
+                Text(subtitle).duoFont(.caption).foregroundStyle(DuoColors.inkMuted)
             }
             Spacer()
             Image(systemName: "chevron.right")
@@ -332,6 +363,7 @@ struct SettingsView: View {
                 .foregroundStyle(DuoColors.inkSofter)
         }
         .padding(.vertical, 12)
+        .multilineTextAlignment(.leading)
         .contentShape(Rectangle())
     }
 
@@ -406,6 +438,14 @@ struct SettingsView: View {
                     Spacer()
                     Text(appVersion).duoFont(.caption).foregroundStyle(DuoColors.inkMuted)
                 }
+                Button { showPrivacy = true } label: {
+                    Label("隐私政策与数据说明", systemImage: "hand.raised.fill")
+                        .duoFont(.body).foregroundStyle(DuoColors.linkInk)
+                        .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                        .contentShape(Rectangle())
+                }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("privacy-policy")
                 Text("教材内容版权归原出版方所有，客户端代码 MIT 开源。")
                     .duoFont(.micro)
                     .foregroundStyle(DuoColors.inkMuted)
@@ -420,7 +460,8 @@ struct SettingsView: View {
 
     private func section<Content: View>(_ title: String, @ViewBuilder content: () -> Content) -> some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text(title).duoFont(.caption).tracking(1).foregroundStyle(DuoColors.inkMuted)
+            Text(title).duoFont(.subhead).foregroundStyle(DuoColors.ink)
+                .accessibilityAddTraits(.isHeader)
             content()
         }
     }
@@ -471,13 +512,9 @@ struct ReportsListSheet: View {
                 Spacer()
                 if !progressStore.reports.isEmpty,
                    let data = try? progressStore.exportReportsData() {
-                    ShareLink(
-                        item: BackupTransferFile(
-                            json: data,
-                            filename: "题目报错-\(SRS.todayString()).json"
-                        ),
-                        preview: SharePreview("题目报错列表")
-                    ) {
+                    ParentalShareButton(identifier: "reports-export", makeFile: {
+                        try ParentalShareFile.write(data, filename: "题目报错-\(SRS.todayString()).json")
+                    }) {
                         HStack(spacing: 5) {
                             Image(systemName: "square.and.arrow.up")
                                 .font(.system(size: 13, weight: .heavy))
@@ -489,7 +526,7 @@ struct ReportsListSheet: View {
                         .padding(.vertical, 7)
                         .background(DuoColors.primary.opacity(0.12), in: .capsule)
                     }
-                    .accessibilityIdentifier("reports-export")
+
                 }
             }
             .padding(.top, 18)
@@ -545,12 +582,15 @@ struct ReportsListSheet: View {
                 }
             }
 
-            Button("知道了") { dismiss() }
-                .buttonStyle(ChunkyButtonStyle(.primary))
-                .padding(.bottom, 20)
         }
         .padding(.horizontal, 20)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            LearningActionDock {
+                Button("知道了") { dismiss() }.buttonStyle(ChunkyButtonStyle(.primary))
+                    .accessibilityIdentifier("dock-dismiss")
+            }
+        }
         .background(DuoColors.bg)
         .presentationDetents([.medium, .large])
         .presentationDragIndicator(.visible)

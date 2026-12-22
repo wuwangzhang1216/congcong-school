@@ -18,10 +18,9 @@ struct IntroCardView: View {
         let id: Int
         let tone: Tone
         let title: String
-        let icon: String
+        let icon: StudyIcon.Kind
         let accent: Color
         let mood: MascotMood
-        let bubble: String
         /// 本页按顺序自动播的 TTS 音频段。
         let audioPaths: [String?]
         /// 标题旁 TTSButton 的代表音频（多段页留空避免重复）。
@@ -32,27 +31,27 @@ struct IntroCardView: View {
         var result: [Page] = []
         if !knowledge.coreConcept.isEmpty {
             result.append(Page(
-                id: result.count, tone: .concept, title: "这是什么？",
-                icon: "book.fill", accent: DuoColors.secondary,
-                mood: .think, bubble: "一起学！",
+                id: result.count, tone: .concept, title: "先来认识一下",
+                icon: .book, accent: DuoColors.secondary,
+                mood: .think,
                 audioPaths: [knowledge.audio?.coreConcept],
                 titleAudio: knowledge.audio?.coreConcept
             ))
         }
         if !knowledge.keyFormula.isEmpty {
             result.append(Page(
-                id: result.count, tone: .rule, title: "记住这个！",
-                icon: "target", accent: DuoColors.primary,
-                mood: .wave, bubble: "超级重要!",
+                id: result.count, tone: .rule, title: "记住这个规律",
+                icon: .star, accent: DuoColors.primary,
+                mood: .wave,
                 audioPaths: [knowledge.audio?.keyFormula],
                 titleAudio: knowledge.audio?.keyFormula
             ))
         }
         if !knowledge.commonMistakes.isEmpty {
             result.append(Page(
-                id: result.count, tone: .mistake, title: "小心这些坑！",
-                icon: "xmark.circle.fill", accent: DuoColors.danger,
-                mood: .surprise, bubble: "别踩坑哦!",
+                id: result.count, tone: .mistake, title: "容易出错的地方",
+                icon: .shield, accent: DuoColors.danger,
+                mood: .think,
                 audioPaths: knowledge.audio?.commonMistakes ?? [],
                 titleAudio: nil
             ))
@@ -60,8 +59,8 @@ struct IntroCardView: View {
         if !knowledge.tips.isEmpty {
             result.append(Page(
                 id: result.count, tone: .tip, title: "学习小妙招",
-                icon: "bolt.fill", accent: DuoColors.bee,
-                mood: .cheer, bubble: "你最棒!",
+                icon: .bolt, accent: DuoColors.bee,
+                mood: .happy,
                 audioPaths: [knowledge.audio?.tips],
                 titleAudio: knowledge.audio?.tips
             ))
@@ -69,8 +68,10 @@ struct IntroCardView: View {
         return result
     }
 
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @AccessibilityFocusState private var focusTitle: Bool
     @State private var pageIdx = 0
-    @State private var mascotReactKey = 0
+    @State private var forward = true
 
     @ObservedObject private var settings = SettingsStore.shared
     @ObservedObject private var audioPlayer = AudioPlayer.shared
@@ -95,59 +96,45 @@ struct IntroCardView: View {
     @ViewBuilder
     private func content(pages all: [Page], current: Page) -> some View {
         VStack(spacing: 0) {
-            header(pages: all, current: current)
+            header(pages: all)
+                .frame(maxWidth: LearningLayout.contentWidth)
 
-            // 单元 & 课程标题（小）
-            VStack(spacing: 2) {
-                Text("第 \(lesson.unitNumber) 单元 · \(lesson.unitTitle)")
-                    .duoFont(.micro)
-                    .tracking(1)
-                    .foregroundStyle(DuoColors.inkSofter)
-                Text(lesson.title)
-                    .duoFont(.subhead)
-                    .foregroundStyle(DuoColors.inkMuted)
-                    .lineLimit(1)
-            }
-            .padding(.top, 8)
-            .padding(.horizontal, 20)
-
-            // 主内容：单页聚焦
-            ScrollView {
-                VStack(spacing: 16) {
-                    // 吉祥物 + 气泡
-                    HStack(alignment: .bottom, spacing: 8) {
-                        MascotView(mood: current.mood, size: 84, reactTo: .levelup, reactKey: mascotReactKey)
-                        SpeechBubbleView(text: current.bubble, mood: current.mood)
-                            .padding(.bottom, 14)
-                    }
-                    .padding(.top, 12)
-
-                    // 图标徽章
-                    ZStack {
-                        Circle()
-                            .fill(current.accent.opacity(0.15))
-                            .frame(width: 76, height: 76)
-                        Image(systemName: current.icon)
-                            .font(.system(size: 34, weight: .heavy))
-                            .foregroundStyle(current.accent)
-                    }
-
-                    // 标题 + 代表音频
-                    HStack(spacing: 10) {
-                        Text(current.title)
-                            .duoFont(.title)
-                            .foregroundStyle(DuoColors.ink)
-                        if let titleAudio = current.titleAudio {
-                            TTSButton(path: titleAudio)
+            LearningCelebrationBody {
+                VStack(alignment: .leading, spacing: 22) {
+                    HStack(spacing: 12) {
+                        MascotView(mood: current.mood, size: 88, narrates: true)
+                            .accessibilityHidden(true)
+                        VStack(alignment: .leading, spacing: 6) {
+                            Text("第 \(lesson.unitNumber) 单元 · \(lesson.unitTitle)")
+                                .duoFont(.caption)
+                                .foregroundStyle(DuoColors.inkMuted)
+                            Text(lesson.title)
+                                .duoFont(.heading, weight: .heavy)
+                                .foregroundStyle(DuoColors.ink)
                         }
                     }
-
-                    pageBody(current)
-                        .padding(.horizontal, 24)
-                        .padding(.bottom, 24)
+                    VStack(alignment: .leading, spacing: 16) {
+                        HStack(spacing: 12) {
+                            StudyIcon(current.icon, size: 42)
+                            Text(current.title)
+                                .duoFont(.subhead, weight: .heavy)
+                                .foregroundStyle(DuoColors.ink)
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                                .accessibilityAddTraits(.isHeader)
+                                .accessibilityFocused($focusTitle)
+                            TTSButton(path: current.titleAudio)
+                        }
+                        pageBody(current)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                    .learningCard()
+                    .onAppear { focusTitle = true }
                 }
-                .frame(maxWidth: .infinity)
             }
+            .id(current.id)
+            .transition(reduceMotion ? .identity : .asymmetric(
+                insertion: .offset(x: forward ? 32 : -32).combined(with: .opacity),
+                removal: .opacity))
 
             footer(pages: all)
         }
@@ -155,7 +142,7 @@ struct IntroCardView: View {
 
     // MARK: - 顶栏：关闭 + 进度点
 
-    private func header(pages all: [Page], current: Page) -> some View {
+    private func header(pages all: [Page]) -> some View {
         HStack(spacing: 12) {
             Button {
                 HapticEngine.shared.tap()
@@ -164,7 +151,7 @@ struct IntroCardView: View {
                 Image(systemName: "xmark")
                     .font(.system(size: 20, weight: .black))
                     .foregroundStyle(DuoColors.inkMuted)
-                    .frame(width: 36, height: 36)
+                    .frame(width: 44, height: 44)
             }
             .accessibilityLabel("退出课程")
 
@@ -172,16 +159,25 @@ struct IntroCardView: View {
                 ForEach(all) { p in
                     Capsule()
                         .fill(p.id <= pageIdx ? p.accent : DuoColors.surfaceAlt)
-                        .frame(width: p.id == pageIdx ? 24 : 8, height: 8)
-                        .animation(Motion.bounce, value: pageIdx)
+                        .frame(maxWidth: .infinity).frame(height: 10)
+                        .animation(reduceMotion ? nil : Motion.bounce, value: pageIdx)
                 }
             }
             .frame(maxWidth: .infinity)
+            .accessibilityHidden(true)
 
             Text("\(pageIdx + 1)/\(all.count)")
                 .duoNumeral(.caption)
-                .foregroundStyle(DuoColors.inkSofter)
-                .frame(width: 40, alignment: .trailing)
+                .foregroundStyle(DuoColors.inkMuted)
+                .fixedSize()
+
+            if !isLast {
+                Button("直接练习") { audioPlayer.stop(); onStart() }
+                    .duoFont(.caption, weight: .bold)
+                    .foregroundStyle(DuoColors.linkInk)
+                    .frame(minHeight: 44)
+                    .accessibilityIdentifier("intro-skip")
+            }
         }
         .padding(.horizontal, 18)
         .padding(.top, 6)
@@ -201,7 +197,7 @@ struct IntroCardView: View {
                 .duoFont(.subhead, weight: .medium)
                 .foregroundStyle(DuoColors.ink)
                 .lineSpacing(6)
-                .multilineTextAlignment(.center)
+                .multilineTextAlignment(.leading)
         case .rule:
             Text(MathText.render(knowledge.keyFormula))
                 .duoFont(.heading)
@@ -244,7 +240,7 @@ struct IntroCardView: View {
                 .duoFont(.subhead, weight: .medium)
                 .foregroundStyle(DuoColors.ink)
                 .lineSpacing(6)
-                .multilineTextAlignment(.center)
+                .multilineTextAlignment(.leading)
         }
     }
 
@@ -256,12 +252,13 @@ struct IntroCardView: View {
     // MARK: - 底部：上一步 + 主按钮
 
     private func footer(pages all: [Page]) -> some View {
-        HStack(spacing: 12) {
+        LearningActionDock {
+          HStack(spacing: 12) {
             if pageIdx > 0 {
                 Button {
                     HapticEngine.shared.tap()
-                    SFXEngine.shared.play(.tap)
-                    withAnimation(Motion.bounce) { pageIdx -= 1 }
+                    forward = false
+                    withAnimation(reduceMotion ? nil : Motion.reveal) { pageIdx -= 1 }
                     enterPage(all[pageIdx])
                 } label: {
                     Image(systemName: "chevron.left")
@@ -274,7 +271,8 @@ struct IntroCardView: View {
                                 .strokeBorder(DuoColors.border, lineWidth: 2)
                         }
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(ChunkyChipStyle(isCapsule: false))
+                .fixedSize(horizontal: true, vertical: true)
                 .accessibilityLabel("上一步")
             }
 
@@ -287,8 +285,8 @@ struct IntroCardView: View {
                     onStart()
                 } else {
                     HapticEngine.shared.tap()
-                    SFXEngine.shared.play(.tap)
-                    withAnimation(Motion.bounce) { pageIdx += 1 }
+                    forward = true
+                    withAnimation(reduceMotion ? nil : Motion.reveal) { pageIdx += 1 }
                     enterPage(all[pageIdx])
                 }
             } label: {
@@ -297,12 +295,6 @@ struct IntroCardView: View {
             .buttonStyle(ChunkyButtonStyle(.primary))
             .accessibilityIdentifier(isLast ? "intro-start" : "intro-next")
         }
-        .padding(.horizontal, 20)
-        .padding(.top, 12)
-        .padding(.bottom, 28)
-        .background(DuoColors.bg)
-        .overlay(alignment: .top) {
-            Rectangle().fill(DuoColors.border).frame(height: 1)
         }
     }
 
@@ -310,7 +302,7 @@ struct IntroCardView: View {
 
     private func enterPage(_ page: Page?) {
         guard let page else { return }
-        mascotReactKey += 1
+        audioPlayer.stop()
         SFXEngine.shared.play(.progressTick)
         guard settings.autoNarrate, !settings.isMuted else { return }
         let paths = page.audioPaths.compactMap { $0 }

@@ -1,6 +1,14 @@
 import SwiftUI
 import AVFoundation
 
+enum ReadingCollectionFilter: String, CaseIterable, Identifiable {
+    case all = "全部", unread = "未读", finished = "已读"
+    var id: String { rawValue }
+    func includes(done: Bool) -> Bool {
+        self == .all || (self == .finished ? done : !done)
+    }
+}
+
 extension PassageKind {
     var displayName: String {
         switch self {
@@ -22,6 +30,72 @@ extension PassageKind {
     }
 }
 
+/// Both libraries keep the same filters, search semantics and tablet grid.
+struct ReadingLibrary<Item: Identifiable, Card: View>: View {
+    let items: [Item]
+    let title: String
+    let matches: (Item, String) -> Bool
+    let completed: (Item) -> Bool
+    @ViewBuilder var card: (Item, Bool) -> Card
+    @State private var filter: ReadingCollectionFilter = .all
+    @State private var search = ""
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    var body: some View {
+        let done = Set(items.filter(completed).map(\.id))
+        let query = search.trimmingCharacters(in: .whitespacesAndNewlines)
+        let visible = items.filter {
+            filter.includes(done: done.contains($0.id)) && (query.isEmpty || matches($0, query))
+        }
+        VStack(alignment: .leading, spacing: Space.l) {
+            HStack(spacing: Space.m) {
+                VStack(alignment: .leading, spacing: Space.s) {
+                    Text(title).duoFont(.heading).foregroundStyle(DuoColors.ink)
+                        .accessibilityAddTraits(.isHeader)
+                    Text("已读 \(done.count) / \(items.count) 篇")
+                        .duoFont(.caption).foregroundStyle(DuoColors.inkMuted)
+                    StyledProgressBar(progress: Double(done.count) / Double(max(1, items.count)), height: 10)
+                        .accessibilityLabel("阅读进度")
+                }
+                if !typeSize.isAccessibilitySize {
+                    MascotView(mood: done.count == items.count ? .proud : .wave, size: 84, narrates: true)
+                        .accessibilityHidden(true)
+                }
+            }
+            Picker("阅读状态", selection: $filter) {
+                ForEach(ReadingCollectionFilter.allCases) { Text($0.rawValue).tag($0) }
+            }
+            .pickerStyle(.segmented)
+            if visible.isEmpty {
+                VStack(spacing: Space.m) {
+                    Text(query.isEmpty ? "这个分类里还没有内容。" : "没有找到匹配的内容。")
+                        .duoFont(.body).foregroundStyle(DuoColors.inkMuted)
+                    Button("查看全部") {
+                        filter = .all
+                        search = ""
+                    }
+                    .buttonStyle(ChunkySmallButtonStyle())
+                }
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, Space.xl)
+            } else {
+                LazyVGrid(columns: typeSize.isAccessibilitySize
+                          ? [GridItem(.flexible())]
+                          : [GridItem(.adaptive(minimum: 302), spacing: Space.l)], spacing: Space.l) {
+                    ForEach(visible) { item in
+                        card(item, done.contains(item.id))
+                    }
+                }
+            }
+        }
+        .frame(maxWidth: 920)
+        .padding(LearningLayout.pagePadding)
+        .frame(maxWidth: .infinity)
+        .searchable(text: $search, placement: .navigationBarDrawer(displayMode: .always),
+                    prompt: "搜索标题或正文")
+    }
+}
+
 /// Per-book passage list — illustrated cards with completion crowns.
 struct PassageListView: View {
     let bookId: String
@@ -34,27 +108,31 @@ struct PassageListView: View {
     var body: some View {
         ScrollView {
             if !passages.isEmpty {
-                VStack(spacing: 12) {
-                    ForEach(passages, id: \.id) { p in
-                        Button { path.append(.passageReader(bookId: bookId, passageId: p.id)) } label: {
-                            ReadingCard(
-                                title: p.title,
-                                subtitle: [p.curriculumRoleLabel, p.kind.displayName, "\(p.sentences.count) 句"].compactMap { $0 }.joined(separator: " · "),
-                                symbol: p.kind.symbol,
-                                tint: DuoColors.secondary,
-                                done: progressStore.isReadingCompleted(Reading.id(.listen, p.id)),
-                                rewardXP: Economy.ReadingXP.listen
-                            )
-                        }
-                        .buttonStyle(.plain)
+                ReadingLibrary(items: passages, title: "听课文，练跟读", matches: { passage, term in
+                    passage.title.localizedStandardContains(term)
+                        || passage.sentences.contains { $0.text.localizedStandardContains(term) }
+                }, completed: { passage in
+                    progressStore.isReadingCompleted(Reading.id(.listen, passage.id))
+                }) { p, done in
+                    Button { path.append(.passageReader(bookId: bookId, passageId: p.id)) } label: {
+                        ReadingCard(
+                            title: p.title,
+                            subtitle: [p.curriculumRoleLabel, p.kind.displayName, "\(p.sentences.count) 句"].compactMap { $0 }.joined(separator: " · "),
+                            symbol: p.kind.symbol,
+                            tint: DuoColors.secondary,
+                            done: done,
+                            rewardXP: Economy.ReadingXP.listen
+                        )
                     }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("passage-\(p.id)")
                 }
-                .padding(20)
             } else {
                 emptyState
             }
         }
-        .background(DuoColors.bg.ignoresSafeArea())
+        .background(DuoColors.canvas.ignoresSafeArea())
+        .scrollDismissesKeyboard(.interactively)
         .navigationTitle("课文听读")
         .navigationBarTitleDisplayMode(.inline)
         .task { load() }
@@ -87,6 +165,8 @@ struct ReadingCard: View {
     let done: Bool
     var rewardXP: Int = Economy.ReadingXP.listen
     var imageURL: URL? = nil
+    var variableReward = false
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         VStack(spacing: 0) {
@@ -99,26 +179,25 @@ struct ReadingCard: View {
                     .clipped()
             }
             HStack(spacing: 14) {
-                ZStack {
-                    RoundedRectangle(cornerRadius: Radius.control)
-                        .fill(LinearGradient(colors: [tint.opacity(0.85), tint], startPoint: .topLeading, endPoint: .bottomTrailing))
-                        .frame(width: 60, height: 60)
-                    Image(systemName: symbol).font(.system(size: 26, weight: .bold)).foregroundStyle(.white)
+                if !typeSize.isAccessibilitySize {
+                    Image(systemName: symbol).font(.system(size: 24, weight: .bold))
+                        .foregroundStyle(tint)
+                        .frame(width: 52, height: 52)
+                        .background(tint.opacity(0.13), in: .rect(cornerRadius: Radius.control))
                 }
                 VStack(alignment: .leading, spacing: 4) {
-                    Text(title).duoFont(.subhead).foregroundStyle(DuoColors.ink).lineLimit(2).multilineTextAlignment(.leading)
-                    HStack(spacing: 6) {
+                    Text(title).duoFont(.subhead).foregroundStyle(DuoColors.ink).multilineTextAlignment(.leading)
+                    VStack(alignment: .leading, spacing: 6) {
                         Text(subtitle).duoFont(.caption).foregroundStyle(DuoColors.inkMuted)
-                        if !done {
-                            HStack(spacing: 2) {
-                                Image(systemName: "bolt.fill").font(.system(size: 9, weight: .heavy))
-                                Text("+\(rewardXP)").duoFont(.micro)
-                            }
-                            .foregroundStyle(DuoColors.secondary)
+                        if done {
+                            Text("已读").duoFont(.caption, weight: .bold).foregroundStyle(DuoColors.successInk)
+                        } else {
+                            Label(variableReward ? "最高 \(rewardXP) XP" : "+\(rewardXP) XP", systemImage: "bolt.fill")
+                                .duoFont(.caption, weight: .bold).foregroundStyle(DuoColors.linkInk)
                         }
                     }
                 }
-                Spacer()
+                .frame(maxWidth: .infinity, alignment: .leading)
                 if done {
                     Image(systemName: "crown.fill").font(.system(size: 22)).foregroundStyle(DuoColors.bee)
                 } else {
@@ -127,6 +206,8 @@ struct ReadingCard: View {
             }
             .padding(14)
         }
+        .multilineTextAlignment(.leading)
+        .accessibilityElement(children: .combine)
         .background(DuoColors.surface, in: .rect(cornerRadius: Radius.card))
         .clipShape(.rect(cornerRadius: Radius.card))
         .overlay { RoundedRectangle(cornerRadius: Radius.card).strokeBorder(done ? DuoColors.bee.opacity(0.5) : DuoColors.border, lineWidth: 2) }
@@ -139,22 +220,28 @@ struct PassageReaderView: View {
     let bookId: String
     let passageId: String
     @State private var passage: Passage?
+    @State private var readerError: String?
     @ObservedObject private var audioPlayer = AudioPlayer.shared
+    @ObservedObject private var settings = SettingsStore.shared
     @ObservedObject private var progressStore = ProgressStore.shared
 
     // ---- 完成门槛（content-5）----
     /// True once the「朗读全文」queue has drained to its natural end.
     @State private var listenedWholeThing = false
-    /// Set while a read-all run started from this screen is in flight.
-    @State private var readAllRunActive = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     // ---- 跟读模式（content-3）----
     @StateObject private var followup = FollowupSession()
+    @State private var showMicrophoneApproval = false
+    @State private var showSettingsApproval = false
 
     var body: some View {
         Group {
             if let passage {
                 reader(passage)
+            } else if let readerError {
+                ContentUnavailableView("暂时无法打开课文", systemImage: "book.closed", description: Text(readerError))
             } else {
                 ProgressView().tint(DuoColors.primary)
             }
@@ -163,8 +250,21 @@ struct PassageReaderView: View {
         .navigationTitle(passage?.title ?? "")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { ToolbarItem(placement: .topBarTrailing) { MuteToggle() } }
+        .parentalApproval(isPresented: $showMicrophoneApproval, reason: "首次跟读需要家长允许使用麦克风。录音只临时保存在本机，不会上传。") {
+            if let passage { startApprovedFollowup(passage) }
+        }
+        .parentalApproval(isPresented: $showSettingsApproval, reason: "即将离开课堂，打开系统设置管理麦克风权限。", onApprove: openAppSettings)
         .task {
-            passage = (try? DataLoader.shared.loadPassages(bookId: bookId))?.passages.first { $0.id == passageId }
+            do {
+                passage = try DataLoader.shared.loadPassages(bookId: bookId)?.passages.first { $0.id == passageId }
+                if passage == nil { readerError = "返回课文列表，确认这本课本的资源已经下载。" }
+            } catch { readerError = error.localizedDescription }
+        }
+        .onChange(of: audioPlayer.isPlaying) { _, playing in
+            if playing { followup.stopPlayback() }
+        }
+        .onChange(of: settings.isMuted) { _, muted in
+            if muted { followup.stopPlayback() }
         }
         .onDisappear {
             AudioPlayer.shared.stop()
@@ -182,31 +282,12 @@ struct PassageReaderView: View {
         ScrollViewReader { proxy in
             ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
+                    LearningSectionTitle(title: passage.kind.displayName, detail: "\(passage.sentences.count) 句 · 听原文，也可以用自己的声音跟读")
                     if let author = passage.author, !author.isEmpty {
                         Text("—— \(author)").duoFont(.caption).foregroundStyle(DuoColors.inkMuted)
                     }
 
-                    HStack(spacing: 10) {
-                        ReadAllButton(
-                            sentences: passage.sentences,
-                            isPlaying: audioPlayer.isPlaying && !followup.isActive,
-                            onStarted: { readAllRunActive = true },
-                            onCompleted: {
-                                readAllRunActive = false
-                                withAnimation(Motion.reveal) { listenedWholeThing = true }
-                            }
-                        )
-                        .disabled(followup.isActive)
-                        followupButton(passage)
-                        SlowModeBadge()
-                    }
-
-                    // 错误态(麦克风被拒 / 录音起不来)也要出卡片,否则提示是死分支。
-                    if followup.isActive || followup.needsAttention {
-                        followupStatusCard(passage)
-                    }
-
-                    VStack(alignment: .leading, spacing: 10) {
+                    LazyVStack(alignment: .leading, spacing: 4) {
                         ForEach(Array(passage.sentences.enumerated()), id: \.offset) { idx, s in
                             sentenceRow(s, index: idx)
                                 .id(idx)
@@ -217,19 +298,45 @@ struct PassageReaderView: View {
                         FollowupCompareList(sentences: passage.sentences, followup: followup)
                     }
 
-                    completionButton(passage)
                 }
-                .padding(20)
+                .learningContent()
             }
-            .onChange(of: audioPlayer.nowPlayingIndex) { _, idx in
-                if let idx, idx < passage.sentences.count {
-                    withAnimation(Motion.reveal) { proxy.scrollTo(idx, anchor: .center) }
+            .safeAreaInset(edge: .top, spacing: 0) {
+                ReaderControlBar {
+                    if followup.isActive {
+                        followupButton(passage)
+                    } else {
+                        // Keep one ReadAllButton instance while resizing. Its local
+                        // run ID owns the whole-passage completion check.
+                        let layout = typeSize >= .xxLarge
+                            ? AnyLayout(VStackLayout(spacing: Space.s))
+                            : AnyLayout(HStackLayout(spacing: Space.s))
+                        layout {
+                            if typeSize <= .large {
+                                MascotView(mood: .think, size: 46, narrates: true)
+                            }
+                            ReadAllButton(sentences: passage.sentences,
+                                          isPlaying: audioPlayer.isPlaying,
+                                          onCompleted: { listenedWholeThing = true })
+                            HStack(spacing: Space.s) {
+                                followupButton(passage)
+                                SlowModeBadge()
+                            }
+                        }
+                    }
+                    if followup.isActive || followup.needsAttention {
+                        followupStatusCard(passage)
+                    }
                 }
             }
-            .onChange(of: followup.currentIndex) { _, idx in
-                if let idx {
-                    withAnimation(Motion.reveal) { proxy.scrollTo(idx, anchor: .center) }
+            .safeAreaInset(edge: .bottom, spacing: 0) {
+                if !followup.isActive {
+                    LearningActionDock { completionButton(passage) }
                 }
+            }
+            .onChange(of: highlightedIndex()) { _, idx in
+                guard let idx, passage.sentences.indices.contains(idx) else { return }
+                withAnimation(reduceMotion ? nil : Motion.reveal) { proxy.scrollTo(idx, anchor: .center) }
             }
         }
     }
@@ -237,6 +344,9 @@ struct PassageReaderView: View {
     /// Highlight: follow-up的当前句优先，否则用播放器发布的索引（content-12）。
     private func highlightedIndex() -> Int? {
         if followup.isActive { return followup.currentIndex }
+        // Replaying a line from the comparison list must keep that list in
+        // view. AudioPlayer indexes a single-file queue from zero.
+        if followup.comparisonRunID == audioPlayer.currentRunId { return nil }
         return audioPlayer.nowPlayingIndex
     }
 
@@ -245,32 +355,41 @@ struct PassageReaderView: View {
         let recording = followup.stage == .recording(index)
         return HStack(alignment: .top, spacing: 10) {
             Text(s.text)
-                .font(.system(size: 20, weight: active ? .heavy : .regular, design: .rounded))
-                .foregroundStyle(active ? (recording ? DuoColors.fox : DuoColors.primary) : DuoColors.ink)
+                .duoFont(.heading, weight: active ? .heavy : .regular)
+                .foregroundStyle(active ? (recording ? DuoColors.ink : DuoColors.successInk) : DuoColors.ink)
                 .lineSpacing(6)
                 .frame(maxWidth: .infinity, alignment: .leading)
             if recording {
                 Image(systemName: "mic.fill")
                     .font(.system(size: 16, weight: .bold))
                     .foregroundStyle(DuoColors.danger)
-                    .symbolEffect(.pulse, options: .repeating)
+                    .symbolEffect(.pulse, options: .repeating, isActive: !reduceMotion)
             } else {
                 SlowTTSButton(path: s.audio, size: 16, highlightIndex: index)
                     .disabled(followup.isActive)
             }
         }
-        .padding(12)
+        .padding(.horizontal, Space.s)
+        .padding(.vertical, Space.s)
         .background(
             active ? (recording ? DuoColors.fox.opacity(0.12) : DuoColors.primary.opacity(0.10)) : Color.clear,
             in: .rect(cornerRadius: Radius.control)
         )
+        .accessibilityIdentifier("reading-sentence-\(index)")
     }
 
     // MARK: - 跟读（content-3）
 
     /// 开一轮跟读。按钮和错误卡片的「再试一次」共用同一条路径。
     private func startFollowup(_ passage: Passage) {
-        readAllRunActive = false
+        if AVAudioApplication.shared.recordPermission == .undetermined {
+            showMicrophoneApproval = true
+        } else {
+            startApprovedFollowup(passage)
+        }
+    }
+
+    private func startApprovedFollowup(_ passage: Passage) {
         AudioPlayer.shared.stop()
         HapticEngine.shared.tap()
         followup.start(sentences: passage.sentences) {
@@ -299,13 +418,15 @@ struct PassageReaderView: View {
         } label: {
             HStack(spacing: 8) {
                 Image(systemName: followup.isActive ? "stop.fill" : "mic.fill").font(.system(size: 15, weight: .heavy))
-                Text(followup.isActive ? "停止跟读" : "跟读模式")
+                Text(followup.isActive ? "停止跟读" : "跟读")
             }
         }
         .buttonStyle(ChunkySmallButtonStyle(
-            background: followup.isActive ? DuoColors.danger : DuoColors.fox,
-            shadowColor: followup.isActive ? DuoColors.dangerDark : DuoColors.fox.opacity(0.6)
+            background: followup.isActive ? DuoColors.danger : DuoColors.secondary,
+            shadowColor: followup.isActive ? DuoColors.dangerDark : DuoColors.secondaryDark
         ))
+        .accessibilityLabel(followup.isActive ? "停止跟读" : "跟读模式")
+        .accessibilityIdentifier("followup-start")
     }
 
     @ViewBuilder
@@ -326,7 +447,7 @@ struct PassageReaderView: View {
                 Image(systemName: "mic.slash.fill").font(.system(size: 16, weight: .bold)).foregroundStyle(DuoColors.danger)
                 Text("要先允许使用麦克风，才能跟读哦").duoFont(.caption).foregroundStyle(DuoColors.ink)
                 Spacer(minLength: 0)
-                Button("去设置") { openAppSettings() }
+                Button("去设置") { showSettingsApproval = true }
                     .buttonStyle(ChunkySmallButtonStyle(background: DuoColors.fox, shadowColor: DuoColors.fox.opacity(0.6)))
                     .accessibilityIdentifier("followup-open-settings")
             case .recordFailed:
@@ -382,15 +503,58 @@ struct PassageReaderView: View {
     }
 }
 
+/// Keep playback and recording controls in reach when the reader scrolls
+/// to the currently spoken sentence, even halfway through a long passage.
+struct ReaderControlBar<Content: View>: View {
+    @ViewBuilder var content: Content
+
+    var body: some View {
+        VStack(spacing: Space.s) { content }
+            .frame(maxWidth: LearningLayout.contentWidth)
+            .padding(.horizontal, Space.m)
+            .padding(.vertical, Space.s)
+            .frame(maxWidth: .infinity)
+            .background(DuoColors.bg)
+            .overlay(alignment: .bottom) { Rectangle().fill(DuoColors.border).frame(height: 1) }
+    }
+}
+
+/// A deliberate tap on a speaker must give feedback even when muted.
+/// Never change the global sound setting without an explicit choice.
+struct ReaderPlayButton<Label: View>: View {
+    let action: () -> Void
+    @ViewBuilder var label: Label
+    @ObservedObject private var settings = SettingsStore.shared
+    @State private var confirmSound = false
+
+    var body: some View {
+        Button {
+            if settings.isMuted {
+                confirmSound = true
+            } else {
+                action()
+            }
+        } label: { label }
+        .alert("语音朗读已关闭", isPresented: $confirmSound) {
+            Button("开启朗读并播放") {
+                settings.isMuted = false
+                action()
+            }
+            Button("取消", role: .cancel) {}
+        } message: {
+            Text("开启后即可听到朗读。音效设置保持不变。")
+        }
+    }
+}
+
 /// "Read the whole thing" button — queues every sentence's audio.
 /// `onCompleted` fires only when the queue drains naturally (content-5).
 ///
 /// 音频包没落地时按钮置灰(iosretention-6):以前照样可以点,但队列是空的 ——
-/// `isPlaying` 恒 false、`onStarted`/`onCompleted` 都不触发,用户只看到「毫无反应」。
+/// `isPlaying` 恒 false，`onCompleted` 不触发，用户只看到「毫无反应」。
 struct ReadAllButton: View {
     let sentences: [PassageSentence]
     let isPlaying: Bool
-    var onStarted: (() -> Void)? = nil
     var onCompleted: (() -> Void)? = nil
 
     @ObservedObject private var player = AudioPlayer.shared
@@ -404,7 +568,7 @@ struct ReadAllButton: View {
     }
 
     var body: some View {
-        Button {
+        ReaderPlayButton {
             guard hasAudio else { return }
             if isPlaying {
                 runActive = false
@@ -416,14 +580,13 @@ struct ReadAllButton: View {
                 if AudioPlayer.shared.isPlaying {
                     runId = AudioPlayer.shared.currentRunId
                     runActive = true
-                    onStarted?()
                 }
             }
         } label: {
             HStack(spacing: 8) {
                 Image(systemName: hasAudio ? (isPlaying ? "stop.fill" : "play.fill") : "arrow.down.circle")
                     .font(.system(size: 15, weight: .heavy))
-                Text(hasAudio ? (isPlaying ? "停止朗读" : "朗读全文") : "音频还没下载完")
+                Text(hasAudio ? (isPlaying ? "停止" : "朗读全文") : "待下载")
             }
         }
         .buttonStyle(ChunkySmallButtonStyle(
@@ -431,6 +594,7 @@ struct ReadAllButton: View {
             shadowColor: hasAudio ? (isPlaying ? DuoColors.dangerDark : DuoColors.primaryDark) : DuoColors.inkMuted
         ))
         .disabled(!hasAudio)
+        .accessibilityLabel(hasAudio ? (isPlaying ? "停止朗读" : "朗读全文") : "音频尚未下载")
         .accessibilityIdentifier("read-all")
         .onChange(of: player.isPlaying) { _, playing in
             // By the time this fires, a natural drain has already bumped
@@ -474,14 +638,16 @@ struct SlowTTSButton: View {
 
     var body: some View {
         if let path, resolvedExists {
-            Button {
+            let speaking = player.isPlaying && player.nowPlayingPath == player.resolve(path)?.lastPathComponent
+                && (highlightIndex == nil || player.nowPlayingIndex == highlightIndex)
+            ReaderPlayButton {
                 if let highlightIndex, highlightIndex > 0 {
                     player.play(paths: [String?](repeating: nil, count: highlightIndex) + [path], settings: settings)
                 } else {
                     player.play(path: path, settings: settings)
                 }
             } label: {
-                Image(systemName: settings.isMuted ? "speaker.slash.fill" : "speaker.wave.2.fill")
+                Image(systemName: settings.isMuted ? "speaker.slash.fill" : speaking ? "waveform" : "speaker.wave.2.fill")
                     .font(.system(size: size, weight: .semibold))
                     .foregroundStyle(.tint)
                     .padding(8)
@@ -491,12 +657,15 @@ struct SlowTTSButton: View {
                             Text("🐢").font(.system(size: size * 0.6)).offset(x: 3, y: 3)
                         }
                     }
+                    .frame(minWidth: 44, minHeight: 44)
+                    .contentShape(Rectangle())
             }
             .simultaneousGesture(LongPressGesture(minimumDuration: 0.45).onEnded { _ in
                 player.isSlowMode.toggle()
                 HapticEngine.shared.tap()
             })
-            .accessibilityLabel(player.isSlowMode ? "朗读（慢速）" : "朗读")
+            .accessibilityLabel((highlightIndex.map { "朗读第 \($0 + 1) 句" } ?? "朗读") + (player.isSlowMode ? "（慢速）" : ""))
+            .accessibilityValue(speaking ? "正在朗读" : "")
             .accessibilityIdentifier("tts-play")
         } else {
             EmptyView()
@@ -514,10 +683,11 @@ struct SlowModeBadge: View {
             HapticEngine.shared.tap()
         } label: {
             HStack(spacing: 4) {
-                Text("🐢").font(.system(size: 14))
-                Text(player.isSlowMode ? "慢速中" : "慢速").duoFont(.micro)
+                Image(systemName: player.isSlowMode ? "tortoise.fill" : "tortoise")
+                    .font(.system(size: 15, weight: .bold))
+                Text(player.isSlowMode ? "0.65×" : "慢速").duoFont(.caption)
             }
-            .foregroundStyle(player.isSlowMode ? DuoColors.primary : DuoColors.inkMuted)
+            .foregroundStyle(player.isSlowMode ? DuoColors.successInk : DuoColors.inkMuted)
             .padding(.horizontal, 10).padding(.vertical, 8)
             .background(
                 player.isSlowMode ? DuoColors.primary.opacity(0.14) : DuoColors.surfaceAlt,
@@ -526,9 +696,13 @@ struct SlowModeBadge: View {
             .overlay {
                 Capsule().strokeBorder(player.isSlowMode ? DuoColors.primary.opacity(0.5) : DuoColors.border, lineWidth: 1.5)
             }
+            .frame(minHeight: 44)
+            .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .accessibilityLabel(player.isSlowMode ? "关闭慢速朗读" : "开启慢速朗读")
+        .accessibilityAddTraits(player.isSlowMode ? .isSelected : [])
+        .accessibilityHint("下次播放时生效")
         .accessibilityIdentifier("slow-mode-toggle")
     }
 }
@@ -563,7 +737,8 @@ final class FollowupSession: ObservableObject {
     private var recorder: AVAudioRecorder?
     private var playbackPlayer: AVAudioPlayer?
     private var stopCurrentRecording = false
-    /// Bumped on every start(); stale (cancelled) runs must not touch `stage`.
+    @Published private(set) var comparisonRunID: Int?
+    /// Bumped when a run is cancelled, including during a permission request.
     private var runGeneration = 0
 
     var isActive: Bool {
@@ -598,13 +773,13 @@ final class FollowupSession: ObservableObject {
     /// when the run walks the whole passage (not on abort).
     func start(sentences: [PassageSentence], onFinished: @escaping () -> Void) {
         abort()
+        stopPlayback()
         deleteRecordings()
-        runGeneration += 1
         let gen = runGeneration
         task = Task { [weak self] in
-            guard let self else { return }
+            guard let self, gen == self.runGeneration, !Task.isCancelled else { return }
             let granted = await AVAudioApplication.requestRecordPermission()
-            guard gen == self.runGeneration else { return }
+            guard gen == self.runGeneration, !Task.isCancelled else { return }
             guard granted else {
                 self.stage = .deniedMic
                 return
@@ -649,6 +824,9 @@ final class FollowupSession: ObservableObject {
                 while Date() < deadline && !self.stopCurrentRecording && !Task.isCancelled {
                     try? await Task.sleep(nanoseconds: 100_000_000)
                 }
+                // A cancelled task may resume after the user has already
+                // started a new recording. Only its owner may stop the mic.
+                guard gen == self.runGeneration else { return }
                 self.stopRecorder()
                 if FileManager.default.fileExists(atPath: url.path) {
                     self.recordings[i] = url
@@ -656,8 +834,8 @@ final class FollowupSession: ObservableObject {
                 if Task.isCancelled { break }
                 try? await Task.sleep(nanoseconds: 150_000_000)
             }
+            guard gen == self.runGeneration else { return }
             AudioSessionCoordinator.shared.endRecording()
-            guard gen == self.runGeneration else { return }   // superseded run
             if Task.isCancelled {
                 self.stage = .idle
             } else {
@@ -678,6 +856,7 @@ final class FollowupSession: ObservableObject {
     /// 打开麦克风回来后再点一次「跟读模式」,必须能真的重来一遍(iosretention-3)。
     /// `.finished` 保留,对比回放列表不该被清掉。
     func abort() {
+        runGeneration += 1
         task?.cancel()
         task = nil
         stopRecorder()
@@ -689,10 +868,20 @@ final class FollowupSession: ObservableObject {
     /// Session over (view disappeared): stop everything and delete the files.
     func teardown() {
         abort()
-        playbackPlayer?.stop()
-        playbackPlayer = nil
+        stopPlayback()
         deleteRecordings()
         stage = .idle
+    }
+
+    func stopPlayback() {
+        playbackPlayer?.stop()
+        playbackPlayer = nil
+    }
+
+    func playOriginal(_ path: String) {
+        stopPlayback()
+        AudioPlayer.shared.play(path: path)
+        comparisonRunID = AudioPlayer.shared.currentRunId
     }
 
     /// Play back the learner's own recording for sentence `index`.
@@ -765,23 +954,31 @@ struct FollowupCompareList: View {
             ForEach(Array(sentences.enumerated()), id: \.offset) { i, s in
                 HStack(spacing: 8) {
                     Text("\(i + 1).").duoNumeral(.caption).foregroundStyle(DuoColors.inkSofter)
-                    Text(s.text).duoFont(.caption).foregroundStyle(DuoColors.ink).lineLimit(1)
+                    Text(s.text).duoFont(.caption).foregroundStyle(DuoColors.ink)
                         .frame(maxWidth: .infinity, alignment: .leading)
-                    if s.audio != nil {
-                        Button("原音") {
-                            AudioPlayer.shared.play(paths: [String?](repeating: nil, count: i) + [s.audio])
+                    if let audio = s.audio, AudioPlayer.shared.resolve(audio) != nil {
+                        ReaderPlayButton {
+                            followup.playOriginal(audio)
+                        } label: {
+                            Text("原音")
+                                .duoFont(.caption)
+                                .foregroundStyle(DuoColors.successInk)
+                                .frame(minWidth: 52, minHeight: 44)
+                                .background(DuoColors.correctFill, in: .capsule)
+                                .contentShape(Rectangle())
                         }
-                            .duoFont(.micro)
-                            .foregroundStyle(DuoColors.primary)
-                            .padding(.horizontal, 10).padding(.vertical, 6)
-                            .background(DuoColors.primary.opacity(0.12), in: .capsule)
+                        .accessibilityLabel("第 \(i + 1) 句原音")
                     }
-                    Button("我的") { followup.playMyRecording(i) }
-                        .duoFont(.micro)
-                        .foregroundStyle(followup.recordings[i] != nil ? DuoColors.secondary : DuoColors.inkSofter)
-                        .padding(.horizontal, 10).padding(.vertical, 6)
-                        .background(DuoColors.secondary.opacity(followup.recordings[i] != nil ? 0.14 : 0.05), in: .capsule)
-                        .disabled(followup.recordings[i] == nil)
+                    ReaderPlayButton { followup.playMyRecording(i) } label: {
+                        Text("我的")
+                            .duoFont(.caption)
+                            .foregroundStyle(followup.recordings[i] != nil ? DuoColors.linkInk : DuoColors.inkMuted)
+                            .frame(minWidth: 52, minHeight: 44)
+                            .background(DuoColors.selectedFill, in: .capsule)
+                            .contentShape(Rectangle())
+                    }
+                    .accessibilityLabel("第 \(i + 1) 句我的朗读")
+                    .disabled(followup.recordings[i] == nil)
                 }
             }
         }

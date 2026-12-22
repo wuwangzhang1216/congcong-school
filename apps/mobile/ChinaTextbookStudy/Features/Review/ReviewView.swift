@@ -4,60 +4,125 @@ import SwiftUI
 struct ReviewView: View {
     @ObservedObject var progressStore: ProgressStore
     @Binding var path: [AppRoute]
+    var onContinueLearning: (() -> Void)? = nil
+    @State private var selectedBucket: ReviewBucket = .today
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    private enum ReviewBucket: String, CaseIterable {
+        case today = "今天", tomorrow = "明天", later = "之后", mastered = "已掌握"
+    }
+
+    private func entries(in bucket: ReviewBucket) -> [MistakeEntry] {
+        let bank = progressStore.progress.mistakesBank
+        let today = SRS.todayString()
+        let tomorrow = SRS.dateString(daysFromNow: 1)
+        switch bucket {
+        case .today: return progressStore.dueMistakes
+        case .tomorrow: return bank.filter { !SRS.isGraduated($0) && $0.nextReviewDate == tomorrow }
+        case .later: return bank.filter { !SRS.isGraduated($0) && ($0.nextReviewDate ?? today) > tomorrow }
+        case .mastered: return bank.filter { SRS.isGraduated($0) }
+        }
+    }
 
     var body: some View {
         let due = ReviewContentResolver.currentEntries(progressStore.dueMistakes, preserveUnavailable: true)
         let all = progressStore.progress.mistakesBank
+        let visible = entries(in: selectedBucket)
 
-        ScrollView {
-            VStack(spacing: 16) {
-                hero(due: due.count, total: all.count)
-                if !all.isEmpty {
-                    bucketsBar
-                }
-                if !due.isEmpty {
-                    VStack(alignment: .leading, spacing: 10) {
-                        Text("待复习").duoFont(.caption).tracking(1).foregroundStyle(DuoColors.inkMuted)
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                        ForEach(due, id: \.question.id) { entry in
-                            mistakeRow(entry)
+        Group {
+            if all.isEmpty {
+                LearningCelebrationBody {
+                    VStack(spacing: 20) {
+                        ZStack {
+                            Circle().fill(DuoColors.primary.opacity(0.1)).frame(width: 162, height: 162)
+                            MascotView(mood: .wave, size: 150, allowsTap: true)
+                            StudyIcon(.book, size: 58).rotationEffect(.degrees(12)).offset(x: 61, y: 55)
+                            StudyIcon(.star, size: 30).rotationEffect(.degrees(-10)).offset(x: -80, y: -40)
+                            StudyIcon(.star, size: 22).rotationEffect(.degrees(12)).offset(x: 74, y: -58)
                         }
+                        .padding(.bottom, 12)
+                        Text("还没有错题").duoFont(.title, weight: .heavy)
+                            .foregroundStyle(DuoColors.ink).accessibilityAddTraits(.isHeader)
+                        Text("答错的题会自动收进这里。\n下次复习时，聪聪陪你一起想。")
+                            .duoFont(.body).foregroundStyle(DuoColors.inkMuted)
+                            .lineSpacing(5).multilineTextAlignment(.center)
+                        continueLearning.frame(maxWidth: 400).padding(.top, 12)
                     }
                 }
+            } else {
+                ScrollView {
+                    VStack(spacing: 16) {
+                        hero(due: due.count)
+                        bucketsBar
+                        LearningSectionTitle(title: "\(selectedBucket.rawValue) · \(visible.count) 道题")
+                        if visible.isEmpty {
+                            Text("这里暂时没有题目")
+                                .duoFont(.body).foregroundStyle(DuoColors.inkMuted)
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                                .padding(.vertical, 8)
+                        } else {
+                            LazyVStack(spacing: 12) {
+                                ForEach(visible, id: \.self) { entry in
+                                    ReviewQuestionRow(entry: entry)
+                                }
+                            }
+                        }
+                    }
+                    .learningContent()
+                }
             }
-            .padding(20)
         }
-        .background(DuoColors.bg.ignoresSafeArea())
+        .background(DuoColors.canvas.ignoresSafeArea())
         .navigationTitle("错题本")
         .navigationBarTitleDisplayMode(.inline)
     }
 
-    private func hero(due: Int, total: Int) -> some View {
-        VStack(spacing: 16) {
-            MascotView(mood: due > 0 ? .think : .proud, size: 96)
+    @ViewBuilder private var continueLearning: some View {
+        if let bookId = progressStore.activeBookId {
+            Button("继续学习") {
+                if let onContinueLearning { onContinueLearning() }
+                else { path.append(.bookDetail(bookId: bookId)) }
+            }
+            .buttonStyle(ChunkyButtonStyle(.primary))
+            .accessibilityIdentifier("review-continue-learning")
+        }
+    }
 
+    private func hero(due: Int) -> some View {
+        let idle = due == 0
+        let title = idle ? "今天的复习完成啦！" : "今天复习 \(due) 道题"
+        let detail = idle
+            ? "答对的题会隔几天再出现，熟练后就收进「已掌握」。"
+            : "复习不扣红心，每答对一题得 5 XP。"
+        return VStack(spacing: 18) {
+            HStack(spacing: 14) {
+                if !typeSize.isAccessibilitySize {
+                    MascotView(mood: idle ? .proud : .think, size: 88)
+                        .background((idle ? DuoColors.primary : DuoColors.fox).opacity(0.12), in: Circle())
+                        .accessibilityHidden(true)
+                }
+                VStack(alignment: .leading, spacing: 8) {
+                    Text(title).duoFont(.heading, weight: .heavy)
+                        .accessibilityAddTraits(.isHeader)
+                        .foregroundStyle(DuoColors.ink)
+                    Text(detail).duoFont(.body).foregroundStyle(DuoColors.inkMuted)
+                        .fixedSize(horizontal: false, vertical: true)
+                    if due >= Economy.reviewHeartMinCorrect && progressStore.canClaimReviewHeart() {
+                        Label { Text("本轮答对 \(Economy.reviewHeartMinCorrect) 题可补 1 颗心") } icon: { StudyIcon(.heart, size: 20) }
+                            .duoFont(.caption, weight: .bold).foregroundStyle(DuoColors.errorInk)
+                    }
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+            }
             if due > 0 {
-                Text("有 \(due) 道题等你复习").duoFont(.heading).foregroundStyle(DuoColors.ink)
-                Text("复习错题不掉血，还能赚经验值").duoFont(.caption).foregroundStyle(DuoColors.inkMuted)
-                Button { path.append(.reviewRunner) } label: { Text("开始复习  答对每题 +5 XP") }
+                Button("开始复习") { path.append(.reviewRunner) }
                     .buttonStyle(ChunkyButtonStyle(.primary))
                     .accessibilityIdentifier("review-start")
             } else {
-                Text(total == 0 ? "还没有错题" : "今天的复习完成啦！").duoFont(.heading).foregroundStyle(DuoColors.ink)
-                Text(total == 0 ? "答错的题目会自动收进这里" : "\(total) 道题在记忆排程中等待")
-                    .duoFont(.caption).foregroundStyle(DuoColors.inkMuted)
+                continueLearning
             }
-
-            HStack(spacing: 24) {
-                miniStat(value: due, label: "今日待复习", tint: DuoColors.fox)
-                miniStat(value: total, label: "错题总数", tint: DuoColors.secondary)
-            }
-            .padding(.top, 4)
         }
-        .frame(maxWidth: .infinity)
-        .padding(20)
-        .background(DuoColors.surface, in: .rect(cornerRadius: Radius.large))
-        .overlay { RoundedRectangle(cornerRadius: Radius.large).strokeBorder(DuoColors.border, lineWidth: 2) }
+        .padding(.bottom, 12)
     }
 
     /// SRS 四桶概览：今天 / 明天 / 之后 / 已掌握（对照 web ReviewClient）。
@@ -77,7 +142,9 @@ struct ReviewView: View {
         let laterCount = active.filter { ($0.nextReviewDate ?? "") > tomorrow }.count
         let graduatedCount = bank.count - active.count
 
-        return HStack(spacing: 8) {
+        let columns = Array(repeating: GridItem(.flexible(), spacing: 8),
+                            count: typeSize.isAccessibilitySize ? 2 : 4)
+        return LazyVGrid(columns: columns, spacing: 8) {
             srsBucket(label: "今天", count: todayCount, tint: DuoColors.danger)
             srsBucket(label: "明天", count: tomorrowCount, tint: DuoColors.fox)
             srsBucket(label: "之后", count: laterCount, tint: DuoColors.secondary)
@@ -86,38 +153,71 @@ struct ReviewView: View {
     }
 
     private func srsBucket(label: String, count: Int, tint: Color) -> some View {
-        VStack(spacing: 3) {
-            Text("\(count)").duoNumeral(.heading).foregroundStyle(tint)
-            Text(label).duoFont(.micro).tracking(1).foregroundStyle(DuoColors.inkMuted)
+        let active = selectedBucket.rawValue == label
+        return Button {
+            HapticEngine.shared.tap()
+            selectedBucket = ReviewBucket(rawValue: label) ?? .today
+        } label: {
+            VStack(spacing: 3) {
+                Text("\(count)").duoNumeral(.heading).foregroundStyle(DuoColors.ink)
+                Text(label).duoFont(.caption, weight: .semibold).foregroundStyle(DuoColors.inkMuted)
+            }
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, 10)
+            .background(DuoColors.surface, in: .rect(cornerRadius: Radius.card))
+            .overlay {
+                RoundedRectangle(cornerRadius: Radius.card)
+                    .fill(active ? tint.opacity(0.08) : .clear)
+                    .strokeBorder(active ? tint : DuoColors.border, lineWidth: 2)
+            }
         }
-        .frame(maxWidth: .infinity)
-        .padding(.vertical, 10)
-        .background(tint.opacity(0.10), in: .rect(cornerRadius: Radius.control))
+        .buttonStyle(ChunkyChipStyle(ledgeColor: active ? tint : DuoColors.border, isCapsule: false))
         .accessibilityElement(children: .combine)
         .accessibilityLabel("\(label) \(count) 道题")
+        .accessibilityIdentifier("review-bucket-\(label)")
+        .accessibilityAddTraits(selectedBucket.rawValue == label ? [.isSelected] : [])
     }
 
-    private func miniStat(value: Int, label: String, tint: Color) -> some View {
-        VStack(spacing: 2) {
-            Text("\(value)").duoNumeral(.title).foregroundStyle(tint)
-            Text(label).duoFont(.micro).foregroundStyle(DuoColors.inkMuted)
-        }
-    }
+}
 
-    private func mistakeRow(_ entry: MistakeEntry) -> some View {
-        HStack(spacing: 10) {
-            ZStack {
-                Circle().fill(DuoColors.fox.opacity(0.16)).frame(width: 38, height: 38)
-                Text("\(entry.box ?? 1)").duoNumeral(.caption).foregroundStyle(DuoColors.fox)
+/// An explanation can be revisited without changing the scheduled review.
+private struct ReviewQuestionRow: View {
+    let entry: MistakeEntry
+    @State private var expanded = false
+
+    var body: some View {
+        let question = entry.question
+        DisclosureGroup(isExpanded: $expanded) {
+            VStack(alignment: .leading, spacing: 12) {
+                Divider()
+                Text("正确答案　\(MathText.render(question.feedbackAnswer))")
+                    .duoFont(.body, weight: .bold)
+                    .foregroundStyle(DuoColors.successInk)
+                if !question.explanation.isEmpty {
+                    HStack(alignment: .top, spacing: 8) {
+                        Text(MathText.render(question.explanation))
+                            .duoFont(.body).foregroundStyle(DuoColors.ink)
+                            .lineSpacing(4)
+                        TTSButton(path: question.audio?.explanation, size: 16)
+                    }
+                }
             }
-            VStack(alignment: .leading, spacing: 3) {
-                Text(entry.question.question).duoFont(.body).foregroundStyle(DuoColors.ink).lineLimit(2)
-                Text("来自 \(entry.lessonTitle ?? entry.lessonId)").duoFont(.micro).foregroundStyle(DuoColors.inkMuted).lineLimit(1)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.vertical, 8)
+        } label: {
+            VStack(alignment: .leading, spacing: 6) {
+                Text(entry.lessonTitle ?? question.instruction)
+                    .duoFont(.caption).foregroundStyle(DuoColors.inkMuted)
+                Text(MathText.render(question.question))
+                    .duoFont(.body, weight: .semibold)
+                    .foregroundStyle(DuoColors.ink).lineLimit(expanded ? nil : 2)
             }
-            Spacer(minLength: 0)
+            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
         }
-        .padding(12)
-        .background(DuoColors.surface, in: .rect(cornerRadius: Radius.card))
-        .overlay { RoundedRectangle(cornerRadius: Radius.card).strokeBorder(DuoColors.border, lineWidth: 2) }
+        .tint(DuoColors.linkInk)
+        .learningCard()
+        .onDisappear {
+            if expanded { AudioPlayer.shared.stop() }
+        }
     }
 }

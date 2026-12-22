@@ -112,6 +112,23 @@ enum SRS {
         }
     }
 
+    /// Keep the weakest box first, then practise one recurring concept at a time.
+    /// Ties retain the scheduler's oldest-first order.
+    static func focusRound(_ due: [MistakeEntry], lessons: Set<String>) -> [MistakeEntry] {
+        let candidates = due.filter { lessons.contains($0.lessonId) }
+        guard let first = candidates.first else { return [] }
+        func topic(_ entry: MistakeEntry) -> String {
+            let point = entry.question.knowledgePoint.trimmingCharacters(in: .whitespacesAndNewlines)
+            return point.isEmpty ? entry.lessonId : point
+        }
+        let weak = candidates.filter { ($0.box ?? 1) == (first.box ?? 1) }
+        let groups = Dictionary(grouping: weak, by: topic)
+        let target = weak.reduce(first) { best, next in
+            groups[topic(next), default: []].count > groups[topic(best), default: []].count ? next : best
+        }
+        return Array(candidates.lazy.filter { topic($0) == topic(target) }.prefix(5))
+    }
+
     /// Build a new mistake entry with default SRS scheduling fields.
     static func newEntry(
         lessonId: String,

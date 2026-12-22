@@ -4,11 +4,11 @@ import SwiftUI
 /// ios-retention-4 / ios-economy-6).
 ///
 /// Acts, in order (absent acts are skipped):
-///   1. `stars`     — mascot + star reveal (confetti)
+///   1. `stars`     — mascot, star reveal, accuracy and rewards
 ///   2. `shield`    — ❄️ 护盾保住了连胜（+「再备一个护盾」入口）
 ///   3. `streak`    — 当日首次学习：全屏大火焰 + 本周 7 格日历
 ///   4. `milestone` — 连胜里程碑宝石（B 波的幕并入本序列，不再重复弹）
-///   5. `stats`     — 统计卡 + 成就横幅 + 宝箱
+///   5. `stats`     — 有新奖励才显示，成就横幅 + 宝箱
 ///   6. `quests`    — 今日任务进度从旧值动画推进到新值，可跳去领取
 ///
 /// 幕间由「继续」推进，每幕入场音效错峰。
@@ -34,7 +34,7 @@ struct LessonResultView: View {
     @State private var actIndex = 0
     @State private var showConfetti = false
     @State private var showChest = false
-    @State private var displayedXp: Int = 0
+    @Environment(\.dynamicTypeSize) private var typeSize
     /// The chest slot this lesson just filled (every 5th lesson of a unit).
     @State private var chestSlotId: String?
     /// Frozen after-state of today's quests, captured once on appear so the
@@ -42,19 +42,17 @@ struct LessonResultView: View {
     @State private var questsAfter: [ProgressStore.QuestSnapshot] = []
     /// Drives the quest bars: false = show pre-lesson values, true = animate
     /// to the post-lesson values.
+    @State private var nextLessonID: String?
     @State private var questsAnimated = false
     /// 分享卡（Wave E2）：三星幕的成就卡 / 里程碑幕的连胜卡，进幕时渲染。
     @State private var threeStarShareImage: UIImage?
     @State private var streakShareImage: UIImage?
 
     private var currentAct: Act { acts.indices.contains(actIndex) ? acts[actIndex] : .stars }
-    private var isDarkAct: Bool {
-        currentAct == .streak || currentAct == .milestone || currentAct == .conquest
-    }
 
     var body: some View {
         ZStack {
-            (isDarkAct ? Color.black.opacity(0.92) : DuoColors.bg)
+            DuoColors.bg
                 .ignoresSafeArea()
 
             // Confetti behind the first act and the stats act.
@@ -79,8 +77,35 @@ struct LessonResultView: View {
                 removal: .opacity
             ))
 
-            // Chest modal overlay (stats act only).
-            if showChest, let chestSlotId {
+        }
+        .animation(reduceMotion ? nil : Motion.reveal, value: actIndex)
+        .safeAreaInset(edge: .bottom, spacing: 0) { resultActions }
+        .safeAreaInset(edge: .top, spacing: 0) {
+            HStack(spacing: 12) {
+                Text("这次进步 · \(min(actIndex + 1, max(1, acts.count)))/\(max(1, acts.count))")
+                    .duoFont(.caption)
+                    .foregroundStyle(DuoColors.inkMuted)
+                Spacer()
+                Button("回到路线") { exitToPath() }
+                    .duoFont(.caption)
+                    .foregroundStyle(DuoColors.linkInk)
+                    .frame(minHeight: 44)
+                    .accessibilityIdentifier("result-back-to-path")
+            }
+            .padding(.horizontal, 24)
+            .frame(maxWidth: LearningLayout.contentWidth)
+            .frame(maxWidth: .infinity)
+            .background(DuoColors.bg)
+        }
+        // ios-lesson-22: the celebration owns the whole screen — no system
+        // 「结算」 title bar poking through any act.
+        .navigationBarBackButtonHidden(true)
+        .toolbar(.hidden, for: .navigationBar)
+        .onAppear { setUp() }
+        // Cover the action dock as well as the body: a reward dialog must not
+        // leave the result's continue action tappable behind it.
+        .fullScreenCover(isPresented: $showChest) {
+            if let chestSlotId {
                 ChestModalView(
                     onClaim: { gems in
                         progressStore.addGems(gems)
@@ -88,27 +113,37 @@ struct LessonResultView: View {
                     },
                     onDismiss: { showChest = false }
                 )
-                .transition(.opacity)
+                .presentationBackground(.clear)
             }
         }
-        .animation(.spring(response: 0.4, dampingFraction: 0.85), value: actIndex)
-        // ios-lesson-22: the celebration owns the whole screen — no system
-        // 「结算」 title bar poking through any act.
-        .navigationBarBackButtonHidden(true)
-        .toolbar(.hidden, for: .navigationBar)
-        .onAppear { setUp() }
     }
 
     // MARK: - Setup
 
     private func setUp() {
+        guard acts.isEmpty else { return }
+        if let outline = try? DataLoader.shared.loadOutline(bookId: result.bookId) {
+            let metas = outline.pathLessonMetas(bookId: result.bookId)
+            if let next = metas.first(where: { (progressStore.stars(for: $0.id) ?? 0) == 0 }),
+               next.id != result.lessonId,
+               (try? DataLoader.shared.loadLesson(bookId: result.bookId, lessonId: next.id)) != nil {
+                nextLessonID = next.id
+            }
+        }
+        if let slot = chestSlotAfterThisLesson(), !progressStore.isChestClaimed(slot.id) {
+            chestSlotId = slot.id
+        }
         var sequence: [Act] = [.stars]
         if conqueredUnit { sequence.append(.conquest) }
         if result.outcome.freezesConsumed > 0 { sequence.append(.shield) }
         // streakIncreased ⟺ 今天的第一次学习活动推进了连胜（当日首课）。
         if result.outcome.streakIncreased { sequence.append(.streak) }
         if result.outcome.milestoneGems > 0 { sequence.append(.milestone) }
-        sequence.append(.stats)
+        // The first screen already shows the result, so keep a separate
+        // rewards step only when something new was actually unlocked.
+        if result.outcome.dailyGoalReachedNow || !result.outcome.newAchievements.isEmpty || chestSlotId != nil {
+            sequence.append(.stats)
+        }
         sequence.append(.quests)
         acts = sequence
 
@@ -118,14 +153,8 @@ struct LessonResultView: View {
 
         SFXEngine.shared.play(.complete)
         HapticEngine.shared.success()
-        if !reduceMotion {
+        if !reduceMotion && result.stars >= 2 {
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { showConfetti = true }
-        }
-
-        // Chest cadence: only when this lesson fills an unclaimed
-        // every-5th-lesson slot (same rule as the path + web).
-        if let slot = chestSlotAfterThisLesson(), !progressStore.isChestClaimed(slot.id) {
-            chestSlotId = slot.id
         }
 
         // 分享卡（Wave E2）：三星幕的卡在首幕就要用，先渲染好。
@@ -168,7 +197,6 @@ struct LessonResultView: View {
         case .milestone: SFXEngine.shared.play(.complete); HapticEngine.shared.success()
         case .stats:
             SFXEngine.shared.play(.progressTick)
-            withAnimation(.easeOut(duration: 1.0).delay(0.4)) { displayedXp = awardedXp }
             // ios-lesson-22: 连胜/成就 banner 入场时补一记轻快的领奖双音，
             // 与 progressTick 错峰 0.15s。
             if result.outcome.dailyGoalReachedNow || !result.outcome.newAchievements.isEmpty {
@@ -178,13 +206,14 @@ struct LessonResultView: View {
             }
             if chestSlotId != nil {
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.9) {
-                    withAnimation { showChest = true }
+                    guard currentAct == .stats, let chestSlotId, !progressStore.isChestClaimed(chestSlotId) else { return }
+                    showChest = true
                 }
             }
         case .quests:
             SFXEngine.shared.play(.tap)
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) {
-                withAnimation(.easeOut(duration: 0.8)) { questsAnimated = true }
+                withAnimation(reduceMotion ? nil : .easeOut(duration: 0.8)) { questsAnimated = true }
                 SFXEngine.shared.play(.progressTick)
             }
         case .stars: break
@@ -217,296 +246,276 @@ struct LessonResultView: View {
     private func continueButton(_ title: String = "继续", action: @escaping () -> Void) -> some View {
         Button(action: action) { Text(title) }
             .buttonStyle(ChunkyButtonStyle(.primary))
-            .padding(.horizontal, 24)
             .accessibilityIdentifier("result-continue")
+    }
+
+    private var resultActions: some View {
+        LearningActionDock {
+            VStack(spacing: 10) {
+                if currentAct == .shield {
+                    let canBuy = progressStore.streakFreezes < Economy.maxFreezes && progressStore.gems >= Economy.freezeCost
+                    Button(progressStore.streakFreezes >= Economy.maxFreezes ? "护盾已满" : "再备一个护盾  \(Economy.freezeCost)") {
+                        if progressStore.buyStreakFreeze(cost: Economy.freezeCost) {
+                            HapticEngine.shared.success(); SFXEngine.shared.play(.purchase)
+                        }
+                    }
+                    .buttonStyle(ChunkyButtonStyle(canBuy ? .secondary : .disabled))
+                    .disabled(!canBuy).accessibilityIdentifier("shield-rebuy")
+                }
+                if currentAct == .quests {
+                    if hasClaimableQuest {
+                        Button("去领取奖励") {
+                            HapticEngine.shared.tap(); path.removeAll(); path.append(.profile)
+                        }
+                        .buttonStyle(ChunkyButtonStyle(.secondary))
+                        .accessibilityIdentifier("quests-claim-jump")
+                    }
+                    if wrongCount > 0 && !progressStore.dueMistakes.isEmpty {
+                        Button("复习今日错题 (\(progressStore.dueMistakes.count))") { jumpToMistakeReview() }
+                            .buttonStyle(ChunkyButtonStyle(.ghost))
+                            .accessibilityIdentifier("result-review-mistakes")
+                    }
+                    if let nextLessonID, progressStore.hearts > 0 {
+                        continueButton("开始下一课") {
+                            HapticEngine.shared.tap()
+                            path = [.lesson(bookId: result.bookId, lessonId: nextLessonID)]
+                        }
+                    } else {
+                        continueButton("回到路线") { exitToPath() }
+                    }
+                } else {
+                    continueButton(currentAct == .conquest || currentAct == .milestone ? "太棒了！" : "继续") { advanceAct() }
+                }
+            }
+        }
     }
 
     // MARK: - Act 1: stars
 
+    @Environment(\.horizontalSizeClass) private var hSize
+
     private var starsAct: some View {
-        VStack(spacing: 24) {
-            Spacer()
+        LearningCelebrationBody {
 
-            // Mascot — plays its level-up reaction once on appear.
-            MascotView(
-                mood: result.stars >= 3 ? .proud : (result.stars >= 2 ? .happy : .think),
-                size: 110,
-                reactTo: .levelup
-            )
-
-            VStack(spacing: 8) {
-                Text("完成！")
-                    .duoFont(.display)
-                    .foregroundStyle(DuoColors.ink)
-                Text(result.lessonTitle)
-                    .duoFont(.body)
-                    .foregroundStyle(DuoColors.inkLight)
-            }
-
-            if result.stars == 3 {
-                HStack(spacing: 6) {
-                    Image(systemName: "sparkles")
-                    Text("完美通关！")
-                }
-                .duoFont(.caption, weight: .heavy)
-                .foregroundStyle(.white)
-                .padding(.horizontal, 16)
-                .padding(.vertical, 8)
-                .background(
-                    LinearGradient(
-                        colors: [DuoColors.primary, DuoColors.secondary],
-                        startPoint: .leading,
-                        endPoint: .trailing
-                    ),
-                    in: .capsule
+            VStack(spacing: 18) {
+                Spacer(minLength: 12)
+                MascotView(
+                    mood: result.stars >= 3 ? .proud : (result.stars >= 2 ? .happy : .think),
+                    size: hSize == .regular ? 196 : 128, reactTo: result.stars >= 2 ? .levelup : nil
                 )
-
-                // 三星分享卡（Wave E2）：把闪亮时刻晒出去。
-                if let image = threeStarShareImage {
-                    ShareCardLink(
-                        image: image,
-                        filename: "三星通关-\(result.lessonId).png",
-                        previewTitle: "三星通关",
-                        label: "分享这份满分"
-                    )
+                .accessibilityHidden(true)
+                StarRevealView(earnedStars: result.stars)
+                VStack(spacing: 8) {
+                    Text(wrongCount == 0 ? "满分通关！" : "本课完成！")
+                        .duoFont(.display, weight: .heavy)
+                        .foregroundStyle(DuoColors.ink)
+                        .accessibilityAddTraits(.isHeader)
+                    Text(result.lessonTitle)
+                        .duoFont(.body).foregroundStyle(DuoColors.inkMuted)
+                    Text("首次答对 \(result.correctCount) / \(result.questionCount) 题")
+                        .duoFont(.caption).foregroundStyle(DuoColors.inkMuted)
                 }
+                .multilineTextAlignment(.center)
+
+                let columns = Array(repeating: GridItem(.flexible(), spacing: 10),
+                                    count: typeSize.isAccessibilitySize ? 1 : 3)
+                LazyVGrid(columns: columns, spacing: 10) {
+                    statCard(icon: .bolt, value: "+\(result.outcome.xpGained)", label: "经验值", tint: DuoColors.bee)
+                    statCard(icon: .star, value: "\(Int(round(result.accuracy * 100)))%", label: "正确率", tint: DuoColors.primary)
+                    statCard(icon: .gem, value: "+\(result.outcome.gemsGained)", label: "宝石", tint: DuoColors.secondary)
+                }
+
+                if result.outcome.examDoubled || result.outcome.weekendDoubled {
+                    let both = result.outcome.examDoubled && result.outcome.weekendDoubled
+                    Label(both ? "周末单元挑战 · 经验 ×4" : (result.outcome.examDoubled ? "单元挑战 · 经验 ×2" : "周末 · 经验 ×2"),
+                          systemImage: "bolt.fill")
+                        .duoFont(.caption, weight: .bold).foregroundStyle(DuoColors.ink)
+                        .padding(.horizontal, 14).padding(.vertical, 8)
+                        .background(DuoColors.bee.opacity(0.18), in: Capsule())
+                }
+                if let image = threeStarShareImage {
+                    ShareCardLink(image: image, filename: "三星通关-\(result.lessonId).png",
+                                  previewTitle: "三星通关", label: "分享三星成绩")
+                }
+                Spacer(minLength: 12)
             }
-
-            // 挑战双倍 —— exam ×2 与周末 ×2 各自亮牌，叠加时两张都在。
-            if result.outcome.examDoubled {
-                celebrationBanner(icon: "trophy.fill", tint: DuoColors.beetle, text: "⚔️ 挑战双倍 ×2")
-            }
-            // Weekend ×2 — the doubled XP must be visibly labeled.
-            if result.outcome.weekendDoubled {
-                celebrationBanner(icon: "bolt.fill", tint: DuoColors.bee, text: "周末双倍 ×2")
-            }
-
-            StarRevealView(earnedStars: result.stars)
-                .padding(.vertical, 8)
-
-            Spacer()
-
-            continueButton { advanceAct() }
-                .padding(.bottom, 28)
         }
     }
 
     // MARK: - Act 1.5: unit conquered (Wave E1, accuracy ≥ 0.8 on the exam)
 
     private var conquestAct: some View {
-        VStack(spacing: 18) {
-            Spacer()
+        LearningCelebrationBody {
 
-            Image(systemName: "trophy.fill")
-                .font(.system(size: 104, weight: .heavy))
-                .foregroundStyle(DuoColors.bee)
-                .shadow(color: DuoColors.bee.opacity(0.6), radius: 26)
+            VStack(spacing: 18) {
+                Spacer()
 
-            Text("单元征服！")
-                .duoFont(.title, weight: .black)
-                .foregroundStyle(.white)
+                StudyIcon(.trophy, size: 132)
 
-            Text("正确率 \(Int(round(result.accuracy * 100)))%，这个单元被你拿下啦")
-                .duoFont(.body, weight: .bold)
-                .foregroundStyle(.white.opacity(0.85))
-                .multilineTextAlignment(.center)
-                .padding(.horizontal, 32)
+                Text("单元征服！")
+                    .duoFont(.title)
+                    .foregroundStyle(DuoColors.ink)
 
-            Text("路径上的奖杯换上金色，快去看看吧")
-                .duoFont(.caption)
-                .foregroundStyle(.white.opacity(0.75))
+                Text("正确率 \(Int(round(result.accuracy * 100)))%，这个单元被你拿下啦")
+                    .duoFont(.body, weight: .bold)
+                    .foregroundStyle(DuoColors.inkMuted)
+                    .multilineTextAlignment(.center)
+                    .padding(.horizontal, 32)
 
-            Spacer()
+                Text("路径上的奖杯换上金色，快去看看吧")
+                    .duoFont(.caption)
+                    .foregroundStyle(DuoColors.inkMuted)
 
-            continueButton("太棒了！") { advanceAct() }
-                .padding(.bottom, 28)
+                Spacer()
+            }
         }
     }
 
     // MARK: - Act 2: shield saved the streak (ios-economy-6)
 
     private var shieldAct: some View {
-        VStack(spacing: 20) {
-            Spacer()
+        LearningCelebrationBody {
 
-            Image(systemName: "snowflake")
-                .font(.system(size: 84, weight: .heavy))
-                .foregroundStyle(DuoColors.secondary)
-                .shadow(color: DuoColors.secondary.opacity(0.5), radius: 20)
+            VStack(spacing: 20) {
+                Spacer()
 
-            Text("❄️ 护盾保住了你 \(result.outcome.streakAfter) 天连胜")
-                .duoFont(.heading, weight: .black)
-                .foregroundStyle(DuoColors.ink)
-                .multilineTextAlignment(.center)
-                .padding(.horizontal, 24)
+                StudyIcon(.shield, size: 108)
 
-            Text("错过学习的那\(result.outcome.freezesConsumed > 1 ? " \(result.outcome.freezesConsumed) " : "")天，护盾自动帮你顶上了")
+                Text("❄️ 护盾保住了你 \(result.outcome.streakAfter) 天连胜")
+                    .duoFont(.heading)
+                    .foregroundStyle(DuoColors.ink)
+                    .multilineTextAlignment(.center)
+                    .padding(.horizontal, 24)
+
+                Text(
+                    "错过学习的那\(result.outcome.freezesConsumed > 1 ? " \(result.outcome.freezesConsumed) " : "")天，护盾自动帮你顶上了"
+                )
                 .duoFont(.body)
                 .foregroundStyle(DuoColors.inkMuted)
                 .multilineTextAlignment(.center)
                 .padding(.horizontal, 32)
 
-            HStack(spacing: 8) {
-                Image(systemName: "snowflake")
-                    .font(.system(size: 14, weight: .heavy))
-                Text("剩余护盾 \(progressStore.streakFreezes)/\(Economy.maxFreezes)")
-                    .duoFont(.caption, weight: .heavy)
-            }
-            .foregroundStyle(DuoColors.secondary)
-            .padding(.horizontal, 14)
-            .padding(.vertical, 8)
-            .background(DuoColors.secondary.opacity(0.14), in: .capsule)
-
-            Spacer()
-
-            VStack(spacing: 10) {
-                // 「再备一个护盾」入口 — 补上刚消耗掉的那个。
-                let canBuy = progressStore.streakFreezes < Economy.maxFreezes
-                    && progressStore.gems >= Economy.freezeCost
-                Button {
-                    if progressStore.buyStreakFreeze(cost: Economy.freezeCost) {
-                        HapticEngine.shared.success()
-                        SFXEngine.shared.play(.purchase)
-                    } else {
-                        HapticEngine.shared.wrong()
-                    }
-                } label: {
-                    HStack(spacing: 8) {
-                        Image(systemName: "diamond.fill").font(.system(size: 14, weight: .heavy))
-                        Text(progressStore.streakFreezes >= Economy.maxFreezes
-                             ? "护盾已满 \(Economy.maxFreezes)/\(Economy.maxFreezes)"
-                             : "再备一个护盾  \(Economy.freezeCost)")
-                    }
+                HStack(spacing: 8) {
+                    StudyIcon(.shield, size: 24)
+                    Text("剩余护盾 \(progressStore.streakFreezes)/\(Economy.maxFreezes)")
+                        .duoFont(.caption)
                 }
-                .buttonStyle(ChunkyButtonStyle(canBuy ? .secondary : .disabled))
-                .disabled(!canBuy)
-                .padding(.horizontal, 24)
-                .accessibilityIdentifier("shield-rebuy")
+                .foregroundStyle(DuoColors.secondary)
+                .padding(.horizontal, 14)
+                .padding(.vertical, 8)
+                .background(DuoColors.secondary.opacity(0.14), in: .capsule)
 
-                continueButton { advanceAct() }
+                Spacer()
+
             }
-            .padding(.bottom, 28)
         }
     }
 
     // MARK: - Act 3: full-screen streak (当日首课)
 
     private var streakAct: some View {
-        VStack(spacing: 18) {
-            Spacer()
+        LearningCelebrationBody {
 
-            Image(systemName: "flame.fill")
-                .font(.system(size: 110, weight: .heavy))
-                .foregroundStyle(DuoColors.fox)
-                .shadow(color: DuoColors.fox.opacity(0.6), radius: 28)
+            VStack(spacing: 18) {
+                Spacer()
 
-            Text("\(result.outcome.streakAfter)")
-                .font(.system(size: 76, weight: .black))
-                .foregroundStyle(.white)
-                .monospacedDigit()
+                StudyIcon(.flame, size: 132)
 
-            Text("天连胜！")
-                .duoFont(.heading)
-                .foregroundStyle(.white)
+                Text("\(result.outcome.streakAfter)")
+                    .font(.system(size: 76, weight: .black))
+                    .foregroundStyle(DuoColors.ink)
+                    .monospacedDigit()
 
-            // 本周 7 格日历（周一 → 周日；今天那一格必已点亮）。
-            StreakCalendarView(
-                entries: progressStore.weekXPEntries().map { (dateKey: $0.date, studied: $0.xp > 0) },
-                todayIndex: progressStore.todayIndexInWeek(),
-                todayStudied: true
-            )
-            .padding(.horizontal, 24)
-            .padding(.vertical, 14)
-            .background(Color.white.opacity(0.08), in: .rect(cornerRadius: Radius.card))
-            .padding(.horizontal, 24)
+                Text("天连胜！")
+                    .duoFont(.heading)
+                    .foregroundStyle(DuoColors.ink)
 
-            Text("每天学一点，火焰不熄灭")
-                .duoFont(.caption)
-                .foregroundStyle(.white.opacity(0.75))
-
-            // 连胜分享卡（Wave E2）。
-            if let image = streakShareImage {
-                ShareCardLink(
-                    image: image,
-                    filename: "连胜\(result.outcome.streakAfter)天.png",
-                    previewTitle: "\(result.outcome.streakAfter) 天连胜",
-                    label: "分享连胜卡"
+                // 本周 7 格日历（周一 → 周日；今天那一格必已点亮）。
+                StreakCalendarView(
+                    entries: progressStore.weekXPEntries().map { (dateKey: $0.date, studied: $0.xp > 0) },
+                    todayIndex: progressStore.todayIndexInWeek(),
+                    todayStudied: true
                 )
+                .padding(.horizontal, 24)
+                .padding(.vertical, 14)
+                .background(DuoColors.surfaceAlt, in: .rect(cornerRadius: Radius.card))
+                .padding(.horizontal, 24)
+
+                Text("每天学一点，火焰不熄灭")
+                    .duoFont(.caption)
+                    .foregroundStyle(DuoColors.inkMuted)
+
+                // 连胜分享卡（Wave E2）。
+                if let image = streakShareImage {
+                    ShareCardLink(
+                        image: image,
+                        filename: "连胜\(result.outcome.streakAfter)天.png",
+                        previewTitle: "\(result.outcome.streakAfter) 天连胜",
+                        label: "分享连胜卡"
+                    )
+                }
+
+                Spacer()
             }
-
-            Spacer()
-
-            continueButton { advanceAct() }
-                .padding(.bottom, 28)
+            .onAppear { prepareStreakShareImage() }
         }
-        .onAppear { prepareStreakShareImage() }
     }
 
     // MARK: - Act 4: streak milestone (B 波的幕并入序列)
 
     private var milestoneAct: some View {
-        VStack(spacing: 18) {
-            Spacer()
+        LearningCelebrationBody {
 
-            Image(systemName: "flame.fill")
-                .font(.system(size: 96, weight: .heavy))
-                .foregroundStyle(DuoColors.fox)
-                .shadow(color: DuoColors.fox.opacity(0.6), radius: 24)
+            VStack(spacing: 18) {
+                Spacer()
 
-            Text("\(result.outcome.streakAfter)")
-                .font(.system(size: 72, weight: .black))
-                .foregroundStyle(.white)
-                .monospacedDigit()
+                StudyIcon(.flame, size: 132)
 
-            Text("天连胜里程碑！")
-                .duoFont(.heading)
-                .foregroundStyle(.white)
+                Text("\(result.outcome.streakAfter)")
+                    .font(.system(size: 72, weight: .black))
+                    .foregroundStyle(DuoColors.ink)
+                    .monospacedDigit()
 
-            HStack(spacing: 6) {
-                Image(systemName: "diamond.fill")
-                    .font(.system(size: 18, weight: .heavy))
-                Text("+\(result.outcome.milestoneGems)")
-                    .duoNumeral(.heading, weight: .black)
+                Text("天连胜里程碑！")
+                    .duoFont(.heading)
+                    .foregroundStyle(DuoColors.ink)
+
+                HStack(spacing: 6) {
+                    StudyIcon(.gem, size: 30)
+                    Text("+\(result.outcome.milestoneGems)")
+                        .duoNumeral(.heading, weight: .black)
+                }
+                .foregroundStyle(DuoColors.linkInk)
+                .padding(.horizontal, 18)
+                .padding(.vertical, 10)
+                .background(DuoColors.selectedFill, in: .capsule)
+
+                // 里程碑时刻的连胜分享卡（Wave E2）。
+                if let image = streakShareImage {
+                    ShareCardLink(
+                        image: image,
+                        filename: "连胜\(result.outcome.streakAfter)天.png",
+                        previewTitle: "\(result.outcome.streakAfter) 天连胜",
+                        label: "分享连胜卡"
+                    )
+                }
+
+                Spacer()
+
             }
-            .foregroundStyle(DuoColors.beetle)
-            .padding(.horizontal, 18)
-            .padding(.vertical, 10)
-            .background(.white, in: .capsule)
-
-            // 里程碑时刻的连胜分享卡（Wave E2）。
-            if let image = streakShareImage {
-                ShareCardLink(
-                    image: image,
-                    filename: "连胜\(result.outcome.streakAfter)天.png",
-                    previewTitle: "\(result.outcome.streakAfter) 天连胜",
-                    label: "分享连胜卡"
-                )
-            }
-
-            Spacer()
-
-            Button {
-                advanceAct()
-            } label: {
-                Text("太棒了！")
-                    .frame(maxWidth: .infinity)
-            }
-            .buttonStyle(ChunkyButtonStyle(.primary))
-            .padding(.horizontal, 24)
-            .padding(.bottom, 28)
-            .accessibilityIdentifier("result-continue")
+            .onAppear { prepareStreakShareImage() }
         }
-        .onAppear { prepareStreakShareImage() }
     }
 
-    // MARK: - Act 5: stats
+    // MARK: - Act 5: unlocked rewards
 
     private var statsAct: some View {
-        ScrollView {
+        LearningCelebrationBody {
             VStack(spacing: 20) {
                 Spacer(minLength: 16)
 
-                Text("本节成绩")
+                StudyIcon(chestSlotId == nil ? .trophy : .chest, size: 106)
+                Text("新奖励")
                     .duoFont(.title)
                     .foregroundStyle(DuoColors.ink)
 
@@ -521,41 +530,15 @@ struct LessonResultView: View {
                     )
                 }
 
-                LazyVGrid(columns: [
-                    GridItem(.flexible()), GridItem(.flexible())
-                ], spacing: 12) {
-                    statCard(
-                        icon: "bolt.fill",
-                        value: "+\(displayedXp)",
-                        label: "经验值",
-                        tint: DuoColors.secondary
-                    )
-                    statCard(
-                        icon: "diamond.fill",
-                        value: "+\(result.outcome.gemsGained)",
-                        label: "宝石",
-                        tint: DuoColors.beetle
-                    )
-                    statCard(
-                        icon: "target",
-                        value: "\(Int(round(result.accuracy * 100)))%",
-                        label: "正确率",
-                        tint: result.accuracy >= 0.8 ? DuoColors.primary : DuoColors.fox
-                    )
-                    statCard(
-                        icon: "checkmark.circle.fill",
-                        value: "\(result.correctCount)/\(result.questionCount)",
-                        label: "答对题数",
-                        tint: DuoColors.primary
-                    )
+                if let chestSlotId, !progressStore.isChestClaimed(chestSlotId) {
+                    Button("打开宝箱") { showChest = true }
+                        .buttonStyle(ChunkyButtonStyle(.secondary))
                 }
-                .padding(.horizontal)
 
                 Spacer(minLength: 16)
-
-                continueButton { advanceAct() }
-                    .padding(.bottom, 24)
             }
+            .frame(maxWidth: LearningLayout.contentWidth)
+            .frame(maxWidth: .infinity)
         }
     }
 
@@ -575,69 +558,27 @@ struct LessonResultView: View {
     }
 
     private var questsAct: some View {
-        VStack(spacing: 18) {
-            Spacer(minLength: 12)
+        LearningCelebrationBody {
 
-            Image(systemName: "checkmark.seal.fill")
-                .font(.system(size: 52, weight: .heavy))
-                .foregroundStyle(DuoColors.bee)
+            VStack(spacing: 18) {
+                Spacer(minLength: 12)
 
-            Text("今日任务")
-                .duoFont(.title)
-                .foregroundStyle(DuoColors.ink)
+                StudyIcon(.trophy, size: 80)
 
-            VStack(spacing: 12) {
-                ForEach(questsAfter) { snap in
-                    questRow(snap)
-                }
-            }
-            .padding(.horizontal, 20)
+                Text("今日任务")
+                    .duoFont(.title)
+                    .foregroundStyle(DuoColors.ink)
 
-            Spacer()
-
-            VStack(spacing: 10) {
-                if hasClaimableQuest {
-                    Button {
-                        HapticEngine.shared.tap()
-                        // 去「我的」页领取任务奖励。
-                        path.removeAll()
-                        path.append(.profile)
-                    } label: {
-                        HStack(spacing: 6) {
-                            Image(systemName: "gift.fill").font(.system(size: 14, weight: .heavy))
-                            Text("去领取奖励")
-                        }
+                VStack(spacing: 12) {
+                    ForEach(questsAfter) { snap in
+                        questRow(snap)
                     }
-                    .buttonStyle(ChunkyButtonStyle(.secondary))
-                    .padding(.horizontal, 24)
-                    .accessibilityIdentifier("quests-claim-jump")
                 }
+                .padding(.horizontal, 20)
 
-                // ios-lesson-22: 非满分时给一条「趁热复习」直达通道。
-                if wrongCount > 0 {
-                    Button {
-                        jumpToMistakeReview()
-                    } label: {
-                        HStack(spacing: 6) {
-                            Image(systemName: "arrow.counterclockwise").font(.system(size: 14, weight: .heavy))
-                            Text("复习本课错题 (\(wrongCount))")
-                        }
-                    }
-                    .buttonStyle(ChunkyButtonStyle(.secondary))
-                    .padding(.horizontal, 24)
-                    .accessibilityIdentifier("result-review-mistakes")
-                }
+                Spacer()
 
-                Button {
-                    exitToPath()
-                } label: {
-                    Text("继续学习")
-                }
-                .buttonStyle(ChunkyButtonStyle(.primary))
-                .padding(.horizontal, 24)
-                .accessibilityIdentifier("result-continue")
             }
-            .padding(.bottom, 28)
         }
     }
 
@@ -701,48 +642,34 @@ struct LessonResultView: View {
         )
     }
 
-    private var awardedXp: Int {
-        if result.outcome.xpGained > 0 { return result.outcome.xpGained }
-        // Fallback mirrors the real formula (first-perfect bonus unknown here).
-        return Economy.xpForLesson(
-            correctCount: result.correctCount,
-            perfect: result.correctCount >= result.questionCount,
-            firstPerfect: false,
-            isWeekend: Economy.isWeekend(),
-            isExam: isExamLesson
-        )
-    }
-
     private func celebrationBanner(icon: String, tint: Color, text: String) -> some View {
         HStack(spacing: 8) {
-            Image(systemName: icon).font(.system(size: 16, weight: .heavy))
+            Image(systemName: icon).font(.system(size: 18, weight: .heavy)).foregroundStyle(tint)
             Text(text).duoFont(.button)
         }
-        .foregroundStyle(.white)
+        .foregroundStyle(DuoColors.ink)
         .padding(.horizontal, 18).padding(.vertical, 11)
-        .background(tint, in: .capsule)
+        .background(tint.opacity(0.14), in: .rect(cornerRadius: Radius.control))
         .transition(.scale.combined(with: .opacity))
     }
 
-    private func statCard(icon: String, value: String, label: String, tint: Color) -> some View {
+    private func statCard(icon: StudyIcon.Kind, value: String, label: String, tint: Color) -> some View {
         VStack(spacing: 6) {
-            Image(systemName: icon)
-                .font(.title2)
-                .foregroundStyle(tint)
+            StudyIcon(icon, size: 38)
             Text(value)
                 .duoNumeral(.heading)
                 .foregroundStyle(DuoColors.ink)
-                .contentTransition(.numericText())
+                .minimumScaleFactor(0.8)
+                .lineLimit(1)
             Text(label)
                 .duoFont(.caption)
                 .foregroundStyle(DuoColors.inkLight)
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, 16)
-        .background(DuoColors.surface, in: .rect(cornerRadius: Radius.card))
-        .overlay {
-            RoundedRectangle(cornerRadius: Radius.card)
-                .strokeBorder(DuoColors.border, lineWidth: 2)
-        }
+        .background(tint.opacity(0.1), in: .rect(cornerRadius: Radius.card))
+        .overlay { RoundedRectangle(cornerRadius: Radius.card).strokeBorder(tint.opacity(0.48), lineWidth: 2) }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("\(label) \(value)")
     }
 }
