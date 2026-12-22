@@ -11,8 +11,8 @@
  */
 
 const VERSION = "v3";
-const SHELL_CACHE = `ctsf-shell-${VERSION}-jingtong-v1.8.3`;
-const DATA_CACHE = `ctsf-data-${VERSION}-jingtong-v1.8.3`;
+const SHELL_CACHE = `ctsf-shell-${VERSION}-content-v1.9.0`;
+const DATA_CACHE = `ctsf-data-${VERSION}-content-v1.9.0`;
 const STATIC_CACHE = `ctsf-static-${VERSION}`;
 
 const SHELL_PRECACHE = [

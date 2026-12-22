@@ -5,7 +5,9 @@
 <details>
 <summary>版本与资源说明</summary>
 
-> **当前版本 v1.8.3**：新增人教版（精通）五年级上册（2026秋版），与 PEP 并列，保留原有教材和成绩。新增6个单元、2节复习、96条词汇、32节小课、216道练习和36道挑战题；词汇、题目与讲解音频齐全，新增847条语音由Edge TTS生成，另复用197条既有音频。听读覆盖单元词汇，不包含全册课文、歌曲或原页点读。[来源与范围](docs/issue-62-jingtong-2026.md)。继承长数字输入、资源增量更新和续学计时修复。#12的教师、儿童与真机验收仍待完成。
+> **Web v1.9.0** 新增五四制语文十册及精通五上原页听读，补齐二上数学挑战、选项朗读和故事入口。共 95 册（含 14 册兼容旧版）。[安装与升级说明](docs/releases/v1.9.0.md)
+
+> **原生客户端配套版本 v1.8.3**：新增人教版（精通）五年级上册（2026秋版），与 PEP 并列，保留原有教材和成绩。新增6个单元、2节复习、96条词汇、32节小课、216道练习和36道挑战题；词汇、题目与讲解音频齐全，新增847条语音由Edge TTS生成，另复用197条既有音频。听读覆盖单元词汇，不包含全册课文、歌曲或原页点读。[来源与范围](docs/issue-62-jingtong-2026.md)。继承长数字输入、资源增量更新和续学计时修复。#12的教师、儿童与真机验收仍待完成。
 
 </details>
 
@@ -141,7 +143,9 @@
 | 英语 | 人教版 PEP | 三至六年级 | 96 篇 |
 | 科学 | 教科版 | 一至六年级 | — |
 
-**当前资源规模（v1.8.3）**：85册教材版本（71册当前版本、14册旧版兼容），其中六三制59册、五四制26册；4,480个常规课时、635个单元挑战，常规题27,885道、挑战题6,375道，另有1,317篇/组课文和284篇故事。这是资源覆盖统计，不代表所有题目已通过教师逐题审核。
+**Web 资源规模（v1.9.0）**：95 册，5,158 节常规课、32,108 道常规题、721 个挑战、7,452 道挑战题、1,679 组听读和 284 篇故事，含跨版复用。
+
+**原生资源规模（v1.8.3）**：85册教材版本（71册当前版本、14册旧版兼容），其中六三制59册、五四制26册；4,480个常规课时、635个单元挑战，常规题27,885道、挑战题6,375道，另有1,317篇/组课文和284篇故事。这是资源覆盖统计，不代表所有题目已通过教师逐题审核。
 
 人教精通五上已纳入本版教材与语音资源，独立 ID 为 `english-g5up-jingtong-2026`；来源、覆盖范围和构建方法见 [#62 教材说明](docs/issue-62-jingtong-2026.md)。
 
@@ -160,18 +164,18 @@
 ```sh
 git clone --branch main https://github.com/wuwangzhang1216/congcong-school.git
 cd congcong-school
-docker compose build --build-arg ASSETS_RELEASE=v1.8.3
+docker compose build --build-arg ASSETS_RELEASE=v1.9.0
 docker compose up -d --no-build --wait --wait-timeout 120
 ```
 
-打开 [http://localhost:8080](http://localhost:8080)。首次构建自动下载、校验 `v1.8.3` 全部资源，复用已验证的 MP3 与转换缓存，再构建网站。
+打开 [http://localhost:8080](http://localhost:8080)。首次构建自动下载、校验 `v1.9.0` 全部资源，复用已验证的 MP3 与转换缓存，再构建网站。
 
 **从旧版升级**：升级前备份自定义代码，在原项目根目录执行以下命令，并保留原来的 `.env`、Compose 项目名和访问协议、域名/IP、端口；如原先使用 `-p`、`-f` 等参数，以下每条 `docker compose` 命令都沿用这些参数。构建完成后再替换容器，浏览器学习记录继续保存在同一地址下。
 
 ```sh
 git switch main
 git pull --ff-only origin main
-docker compose build --build-arg ASSETS_RELEASE=v1.8.3
+docker compose build --build-arg ASSETS_RELEASE=v1.9.0
 docker compose up -d --no-build --force-recreate --wait --wait-timeout 120
 ```
 
@@ -201,14 +205,14 @@ cd congcong-school
 
 ### 2. 下载或升级完整资源
 
-音频、图片和配套数据通过 [v1.8.3 Release](https://github.com/wuwangzhang1216/congcong-school/releases/tag/v1.8.3) 分发。音频按体积分为多个独立 ZIP，每个不超过 1.4 GB；新版安装器先逐文件校验已有资源，仅下载需要更新的分包，解压后再次核验，已有目录也会正常更新。
+音频、图片和配套数据通过 [v1.9.0 Release](https://github.com/wuwangzhang1216/congcong-school/releases/tag/v1.9.0) 分发。音频按体积分为多个独立 ZIP，每个不超过 1.4 GB；新版安装器先逐文件校验已有资源，仅下载需要更新的分包，解压后再次核验，已有目录也会正常更新。
 
 ```bash
 # macOS / Linux：在仓库根目录执行
-python3 scripts/install-release.py --tag v1.8.3
+python3 scripts/install-release.py --tag v1.9.0
 
 # Windows PowerShell
-py -3 scripts/install-release.py --tag v1.8.3
+py -3 scripts/install-release.py --tag v1.9.0
 ```
 
 完整包包含 MP3、原路径音频、数据、配图和课本原页，以及可选的匹配源码与现成网站。`manifest.json`、`files.jsonl` 和 `SHA256SUMS` 提供附件及逐文件校验。仓库中的新版安装器默认按分包增量更新：本地文件与目标版本完全一致的包不再下载，`--dry-run` 可预览所需包及大小。首次完整安装建议预留至少 80 GB 用于下载、暂存和安装，已有备份另计；有本地修改时先备份。增量更新、单独资源下载、离线安装及验证命令见 [安装与升级说明](docs/release-install.md)。
@@ -225,7 +229,7 @@ npm run dev
 **直接使用现成网站**：无需 Git、Node.js 或 FFmpeg。从 Release 下载新版 `install-release.py`，执行：
 
 ```bash
-python3 install-release.py --tag v1.8.3 --mode static --root ChinaStudyFree-site
+python3 install-release.py --tag v1.9.0 --mode static --root ChinaStudyFree-site
 python3 -m http.server 8080 --directory ChinaStudyFree-site
 ```
 

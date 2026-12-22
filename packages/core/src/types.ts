@@ -152,6 +152,9 @@ export interface Book {
   hasPassages?: boolean;
   /** 该书是否有故事阅读数据（由 build-data 注入） */
   hasStories?: boolean;
+  /** Same-grade independent reading, shared across editions. */
+  storySourceId?: string;
+  textbookPdf?: string;
 }
 
 // ============================================================

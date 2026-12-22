@@ -15,7 +15,7 @@ import urllib.request
 import zipfile
 from pathlib import Path, PurePosixPath
 
-DEFAULT_TAG = 'v1.8.3'
+DEFAULT_TAG = 'v1.9.0'
 RELEASE_ROOT = 'https://github.com/wuwangzhang1216/congcong-school/releases/download'
 DESTINATIONS = {
     'audio.tar.gz': 'apps/web/public',
@@ -310,7 +310,7 @@ def main():
         parser.error('--download-timeout must be positive and finite; --download-attempts must be at least 1')
     safe_name(args.tag)
     if args.tag == 'latest':
-        with urllib.request.urlopen('https://api.github.com/repos/wuwangzhang1216/ChinaTextbookStudyFree/releases/latest', timeout=60) as response:
+        with urllib.request.urlopen('https://api.github.com/repos/wuwangzhang1216/congcong-school/releases/latest', timeout=60) as response:
             args.tag = safe_name(json.load(response)['tag_name'])
     if args.with_source and args.mode != 'source':
         parser.error('--with-source requires --mode source')

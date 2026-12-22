@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "build:data": "tsx scripts/build-data.ts && node ../../scripts/run-python.mjs ../../scripts/checks/content-retention.py --public public && node ../../scripts/run-python.mjs ../../scripts/tts/web_audio.py && node ../../scripts/run-python.mjs ../../scripts/tts/apply_audio_versions.py",
+    "build:data": "tsx scripts/build-data.ts && node ../../scripts/run-python.mjs ../../scripts/checks/content-retention.py --public public && node ../../scripts/run-python.mjs ../../scripts/tts/web_audio.py && node ../../scripts/run-python.mjs ../../scripts/tts/apply_audio_versions.py && node ../../scripts/run-python.mjs ../../scripts/editions/local_supplements.py",
     "dev": "npm run build:data && next dev",
     "build": "npm run build:data && next build",
     "start": "next start",

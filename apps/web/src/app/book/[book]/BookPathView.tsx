@@ -99,7 +99,7 @@ export function BookPathView({
   );
 
   const topSlot =
-    bookId === "g1up" ? <NumberSenseProgress /> : book.hasPassages || book.hasStories ? (
+    bookId === "g1up" ? <NumberSenseProgress /> : book.hasPassages || book.hasStories || book.storySourceId ? (
       <div className="flex items-center gap-2">
         {book.hasPassages && (
           <SoundLink
@@ -111,14 +111,14 @@ export function BookPathView({
             课文听读
           </SoundLink>
         )}
-        {book.hasStories && (
+        {(book.hasStories || book.storySourceId) && (
           <SoundLink
-            href={`/stories/${bookId}/`}
+            href={`/stories/${book.storySourceId ?? bookId}/`}
             className="inline-flex items-center gap-1.5 px-3 min-h-11 rounded-xl bg-white border-2 border-bg-softer text-xs font-extrabold text-ink-light hover:border-warning/40 transition-colors"
             style={{ boxShadow: "0 2px 0 0 var(--shadow-card-color)" }}
           >
             <BookOpen className="w-4 h-4" />
-            故事阅读
+            {book.storySourceId ? "同年级故事" : "故事阅读"}
           </SoundLink>
         )}
       </div>

@@ -12,7 +12,7 @@ RUN npm ci --no-audit --no-fund
 
 # Keep the large, verified resource installation cached across UI changes.
 COPY scripts/install-release.py scripts/install-release.py
-ARG ASSETS_RELEASE=v1.8.3
+ARG ASSETS_RELEASE=v1.9.0
 ARG ASSETS_DOWNLOAD_TIMEOUT=30
 ARG ASSETS_DOWNLOAD_ATTEMPTS=5
 RUN --mount=type=cache,id=china-study-release-downloads,target=/var/cache/china-study-assets,sharing=locked \
@@ -30,6 +30,8 @@ COPY scripts/tts/apply_audio_versions.py scripts/tts/apply_audio_versions.py
 COPY release/audio-version-map.json release/audio-version-map.json
 COPY release/content-baseline-v1.4.0.json release/content-baseline-v1.4.0.json
 COPY scripts/checks/content-retention.py scripts/checks/content-retention.py
+COPY scripts/editions/local_supplements.py scripts/editions/local_supplements.py
+COPY docs/issue-62-source-evidence.json docs/issue-62-source-evidence.json
 COPY scripts/run-python.mjs scripts/run-python.mjs
 RUN npm run build
 

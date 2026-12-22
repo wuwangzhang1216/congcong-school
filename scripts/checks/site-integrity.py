@@ -111,7 +111,7 @@ def main():
             if re.search(r'\\(?:bdiv|xdiv|tfrac|frac|bigcirc)', value) and '$' not in value:
                 latex_warnings.append({'location': location, 'text': value})
 
-    def questions(items, location, story=False):
+    def questions(items, location, story=False, exam=False):
         if not isinstance(items, list) or not items:
             error(location, 'empty or invalid question array')
             return
@@ -121,7 +121,7 @@ def main():
             if q.get('id') in ids:
                 error(label, 'duplicate question id inside a lesson/story')
             ids.add(q.get('id'))
-            counts['story_questions' if story else 'lesson_questions'] += 1
+            counts['story_questions' if story else 'challenge_questions' if exam else 'lesson_questions'] += 1
             question_types[('story:' if story else '') + q.get('type', '?')] += 1
             for key in ('question', 'answer', 'explanation'):
                 if not isinstance(q.get(key), str) or not q[key].strip():
@@ -132,6 +132,12 @@ def main():
             if not isinstance(opts, list) or any(not isinstance(opt, str) or not opt.strip() for opt in opts):
                 error(label, 'invalid options')
                 continue
+            if local and opts:
+                clips = q.get('audio', {}).get('options') or []
+                if len(clips) != len(opts) or not all(clips):
+                    error(label, 'missing option audio')
+            if local and not all(q.get('audio', {}).get(k) for k in ('question', 'explanation')):
+                error(label, 'missing question or explanation audio')
             if q.get('audio', {}).get('question'):
                 counts['question_audio'] += 1
             if q.get('audio', {}).get('explanation'):
@@ -167,16 +173,35 @@ def main():
     books = index.get('books', [])
     current_books = [book for book in books if not book.get('supersededBy')]
     current_six_three = [book for book in current_books if book.get('schoolSystem','6-3') == '6-3']
-    if len(current_six_three) != 44:
-        error('index', f'expected 44 current six-three books, found {len(current_six_three)}')
+    local = any(b['id'].endswith('-54-practice') for b in books)
+    if len(current_six_three) != 45:
+        error('index', f'expected 45 current six-three books, found {len(current_six_three)}')
     parallel_catalog = ROOT/'content/editions/five-four/catalog.json'
     expected_parallel = {b['id'] for b in json.loads(parallel_catalog.read_text())['books']} if parallel_catalog.is_file() else set()
+    if local:
+        expected_parallel.update(f'chinese-g{g}{term}-54-practice' for g in range(1, 6) for term in ('up', 'down'))
     if {b['id'] for b in current_books if b.get('schoolSystem') == '5-4'} != expected_parallel:
         error('index', 'parallel five-four books differ from reviewed catalog')
     if len({b['id'] for b in books}) != len(books):
         error('index', 'duplicate books')
+    story_sources = {b['id'] for b in books if b.get('hasStories')}
     for book in books:
         book_id = book['id']
+        if local and book.get('subject') in ('english', 'chinese'):
+            source = book.get('storySourceId', book_id)
+            if source not in story_sources:
+                error(book_id, 'missing story source')
+            if not book.get('hasPassages'):
+                error(book_id, 'missing reading bank')
+        if local and (book_id.endswith('-54-practice') or book_id == 'english-g5up-jingtong-2026'):
+            pdf = book.get('textbookPdf', '')
+            if pdf != f'/textbook-pages/{book_id}/book.pdf':
+                error(book_id, 'missing full textbook PDF link')
+            else:
+                with (args.public / pdf.lstrip('/')).open('rb') as stream:
+                    if stream.read(5) != b'%PDF-':
+                        error(book_id, 'invalid textbook PDF')
+                counts['full_textbook_pdfs'] += 1
         subjects[book.get('subject', 'math')] += 1
         counts['books'] += 1
         folder = args.public/'data/books'/book_id
@@ -199,6 +224,8 @@ def main():
             routes.add(route)
             if lesson.get('id') != meta['id'] or lesson.get('bookId') != book_id:
                 error(meta['id'], 'lesson id/book mismatch')
+            if meta.get('questionCount') != len(lesson.get('questions', [])):
+                error(route, 'regular exercise count mismatch')
             lesson_sizes[len(lesson.get('questions', []))] += 1
             questions(lesson.get('questions'), route)
             visit(lesson, meta['id'])
@@ -218,6 +245,20 @@ def main():
             counts['units'] += 1
             n = unit['unit_number']
             routes.add(f'/book/{book_id}/guide/{n}/')
+            eid = unit.get('examLessonId')
+            if eid:
+                route = f'/lesson/{book_id}/{eid}/'
+                routes.add(route)
+                exam = read(folder/'lessons'/f'{eid}.json')
+                if exam:
+                    counts['challenges'] += 1
+                    if (exam['bookId'], exam['id'], exam['unitNumber'], len(exam['questions'])) != (
+                            book_id, eid, n, unit['examQuestionCount']):
+                        error(route, 'challenge metadata mismatch')
+                    visit(exam, eid)
+                    questions(exam['questions'], route, exam=True)
+            elif local and n not in (101, 102):
+                error(book_id, f'no challenge in unit {n}')
             actual = [l for l in lessons.values() if l['unitNumber'] == n and l.get('knowledge')]
             old = [lessons[k]['knowledge'] for i in range(1, len(unit.get('knowledge_points', [])) + 1)
                    if (k := f'{book_id}-u{n}-kp{i}') in lessons and lessons[k].get('knowledge')]
@@ -247,6 +288,10 @@ def main():
                 sentences = item.get('sentences', [])
                 if not sentences or any(not s.get('text', '').strip() for s in sentences):
                     error(route, 'empty sentence data')
+                if local and any(not sentence.get('audio') for sentence in sentences):
+                    error(route, 'missing sentence audio')
+                if local and kind == 'passages' and not item.get('pageImages'):
+                    error(route, 'missing page images')
                 counts[f'{kind}_sentences'] += len(sentences)
                 counts[f'{kind}_sentence_audio'] += sum(bool(s.get('audio')) for s in sentences)
                 sample = {'route': route, 'sentences': len(sentences), 'length': sum(len(s.get('text', '')) for s in sentences)}

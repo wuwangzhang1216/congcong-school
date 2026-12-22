@@ -1,0 +1,62 @@
+{
+  "5down": {
+    "source": "https://keben.app/book/0342",
+    "sha256": "f9928990b34916a80f8213c76d38bfb18cb69d32c9a9fd0d7666353e145c3898",
+    "pages": 146,
+    "year": 2019
+  },
+  "5up": {
+    "source": "https://keben.app/book/0343",
+    "sha256": "75a299ecb059bf2bdc71a28cb10d66e58f4e7c20268c0df7bfeba4bebdb0d734",
+    "pages": 131,
+    "year": 2019
+  },
+  "4down": {
+    "source": "https://keben.app/book/0344",
+    "sha256": "3dead8d8ccf9a7c5737ae5c67379ede5d80b208d25904dfd10f236957d378855",
+    "pages": 151,
+    "year": 2019
+  },
+  "4up": {
+    "source": "https://keben.app/book/0345",
+    "sha256": "e18197509da3050777bb59f69a3144172641eb0f698929ff0243c811470bf26e",
+    "pages": 138,
+    "year": 2019
+  },
+  "3down": {
+    "source": "https://keben.app/book/0346",
+    "sha256": "412d51278251499a4c1ef3e1d41d665f018b8191470d56987c99d93a7bef8225",
+    "pages": 130,
+    "year": 2019
+  },
+  "2down": {
+    "source": "https://keben.app/book/0349",
+    "sha256": "5f709af47736bb5c1684b5bd12506d81129bca74838a990b93839a4e1e32b265",
+    "pages": 131,
+    "year": 2018
+  },
+  "2up": {
+    "source": "https://keben.app/book/0352",
+    "sha256": "83227deb5d49d71fd0fa6835b27ed88e8f4f44b62fa2076ce619529f65b0ef5a",
+    "pages": 126,
+    "year": 2024
+  },
+  "3up": {
+    "source": "https://keben.app/book/0357",
+    "sha256": "8310e733d09ab8d917d28da46ddb43d7e343d0a483ebab2a713b8ac756b531a3",
+    "pages": 123,
+    "year": 2024
+  },
+  "1up": {
+    "source": "https://keben.app/book/0358",
+    "sha256": "f4ecb0e056210b932312f6fd1f335b54f46a6482c23191afab998633e4313987",
+    "pages": 118,
+    "year": 2024
+  },
+  "1down": {
+    "source": "https://keben.app/book/0359",
+    "sha256": "679ea50def4d1d039d19863a2137a19d778de5ac96e02998989d1e2464016e0c",
+    "pages": 127,
+    "year": 2024
+  }
+}

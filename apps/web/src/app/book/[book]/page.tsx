@@ -64,6 +64,12 @@ export default async function BookPage({ params }: { params: Promise<{ book: str
       {book.schoolSystem === "5-4" && <p className="px-4 py-3 text-sm text-ink-light">
         五四制（小学五年） · {book.publisherLabel} · {book.sourceEdition}
       </p>}
+      {book.textbookPdf && (
+        <a href={book.textbookPdf} target="_blank" rel="noopener noreferrer"
+          className="mx-4 my-2 inline-flex min-h-11 items-center rounded-xl border-2 border-bg-softer bg-white px-4 text-sm font-bold text-primary-dark hover:border-primary">
+          打开整册教材（PDF）
+        </a>
+      )}
       {book.supersededBy && <p className="p-4 text-sm text-ink-light">
         当前为旧版教材，原学习记录保留。
         <SoundLink href={`/book/${book.supersededBy}/`} className="ml-2 font-bold text-primary">进入新版教材 →</SoundLink>

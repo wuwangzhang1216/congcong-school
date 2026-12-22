@@ -2,7 +2,8 @@ import { promises as fs } from "fs";
 import path from "path";
 import { notFound } from "next/navigation";
 import type { SiteIndex } from "@/types";
-import type { KnowledgeSummary, Outline } from "@cstf/core";
+import type { KnowledgeSummary } from "@cstf/core";
+import type { BookOutlineWithLessons } from "../../BookPathView";
 import { GuideClient } from "./GuideClient";
 
 async function getIndex(): Promise<SiteIndex> {
@@ -10,18 +11,17 @@ async function getIndex(): Promise<SiteIndex> {
   return JSON.parse(await fs.readFile(p, "utf-8"));
 }
 
-async function getOutline(bookId: string): Promise<Outline> {
+async function getOutline(bookId: string): Promise<BookOutlineWithLessons> {
   const p = path.join(process.cwd(), "public", "data", "books", bookId, "outline.json");
   return JSON.parse(await fs.readFile(p, "utf-8"));
 }
 
 async function getUnitSummaries(
   bookId: string,
-  unitNum: number,
-  kpCount: number,
+  lessonIds: string[],
 ): Promise<KnowledgeSummary[]> {
   const out: KnowledgeSummary[] = [];
-  for (let i = 1; i <= kpCount; i++) {
+  for (const id of lessonIds) {
     const lessonPath = path.join(
       process.cwd(),
       "public",
@@ -29,7 +29,7 @@ async function getUnitSummaries(
       "books",
       bookId,
       "lessons",
-      `${bookId}-u${unitNum}-kp${i}.json`,
+      `${id}.json`,
     );
     try {
       const lesson = JSON.parse(await fs.readFile(lessonPath, "utf-8"));
@@ -71,7 +71,8 @@ export default async function GuidePage({
   const unit = outline.units.find(u => u.unit_number === unitNum);
   if (!unit) notFound();
 
-  const summaries = await getUnitSummaries(bookId, unitNum, unit.knowledge_points.length);
+  const lessonIds = outline.lessons.filter(l => l.unitNumber === unitNum).map(l => l.id);
+  const summaries = await getUnitSummaries(bookId, lessonIds);
 
   return <GuideClient book={book} unit={unit} summaries={summaries} />;
 }
