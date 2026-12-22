@@ -9,6 +9,7 @@ enum AppRoute: Hashable {
     case lessonResult(LessonRunResult)
     case review
     case reviewRunner
+    case focusReview([MistakeEntry])
     case achievements
     case stories(bookId: String)
     case storyReader(bookId: String, storyId: String)

@@ -9,6 +9,7 @@ struct BookDetailView: View {
     @ObservedObject var downloader: AssetDownloader
     @Binding var path: [AppRoute]
 
+    @Environment(\.dynamicTypeSize) private var typeSize
     @State private var outline: Outline?
     @State private var loadError: String?
     @State private var lessons: [PathLessonMeta] = []
@@ -28,17 +29,19 @@ struct BookDetailView: View {
         Group {
             if let outline {
                 content(outline: outline)
-            } else if let loadError {
-                VStack(spacing: 12) {
-                    Image(systemName: "tray.and.arrow.down").font(.largeTitle).foregroundStyle(.secondary)
-                    Text("这本书还没下载").font(.headline)
-                    Text(loadError).font(.footnote).foregroundStyle(.secondary)
-                    if let entry = downloader.manifest?.books.first(where: { $0.bookId == bookId }) {
-                        BookDownloadCard(entry: entry, downloader: downloader) { load() }
-                            .padding(.horizontal, 24)
+            } else if loadError != nil {
+                LearningCelebrationBody {
+                    VStack(spacing: Space.l) {
+                        MascotView(mood: .think, size: 110)
+                            .accessibilityHidden(true)
+                        Text("下载课本，开启学习路线")
+                            .duoFont(.heading).foregroundStyle(DuoColors.ink)
+                        Text("下载后就能离线练习。")
+                            .duoFont(.body).foregroundStyle(DuoColors.inkMuted)
+                        BookDownloadSection(bookId: bookId, downloader: downloader) { load() }
                     }
+                    .multilineTextAlignment(.center)
                 }
-                .padding()
             } else {
                 ProgressView()
             }
@@ -57,7 +60,10 @@ struct BookDetailView: View {
                 // Only shown for books that actually ship the content, so a
                 // math book no longer advertises empty 课文/故事 lists.
                 if hasPassages || hasStories {
-                    HStack(spacing: 12) {
+                    let layout = typeSize.isAccessibilitySize
+                        ? AnyLayout(VStackLayout(spacing: Space.s))
+                        : AnyLayout(HStackLayout(spacing: Space.m))
+                    layout {
                         if hasPassages {
                             sideEntry(label: "课文听读", icon: "text.book.closed.fill", tint: DuoColors.secondary) {
                                 path.append(.reading(bookId: bookId))
@@ -69,6 +75,7 @@ struct BookDetailView: View {
                             }
                         }
                     }
+                    .frame(maxWidth: LearningLayout.contentWidth)
                     .padding(.horizontal, 16)
                     .padding(.top, 8)
                     .padding(.bottom, 4)

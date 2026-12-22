@@ -131,3 +131,25 @@ final class CoreTypesTests: XCTestCase {
     }
 
 }
+
+final class AnswerMascotTests: XCTestCase {
+    func testOnlyTheVisibleMascotRespondsToGrading() {
+        for visible in [false, true] {
+            let placement = AnswerMascot(turn: 3, promptVisible: visible)
+            for inPrompt in [false, true] {
+                XCTAssertNil(placement.reaction(correct: nil, inPrompt: inPrompt))
+                XCTAssertEqual(placement.reaction(correct: true, inPrompt: inPrompt),
+                               inPrompt == visible ? .correct : nil)
+                XCTAssertEqual(placement.reaction(correct: false, inPrompt: inPrompt),
+                               inPrompt == visible ? .wrong : nil)
+            }
+        }
+    }
+
+    func testConsecutiveAnswersHaveIndependentReactionKeys() {
+        let first = AnswerMascot(turn: 0, promptVisible: true)
+        let second = AnswerMascot(turn: 1, promptVisible: true)
+        XCTAssertNotEqual(first.key(checked: false), first.key(checked: true))
+        XCTAssertNotEqual(first.key(checked: true), second.key(checked: true))
+    }
+}

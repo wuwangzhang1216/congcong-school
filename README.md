@@ -94,26 +94,24 @@
 
 </details>
 
-### iOS 原生界面 · 2026-10-25 UX 升级
+### iPhone 与 iPad 原生界面 · 1.0 (6)
 
-以下为实际运行原生 App 采集的模拟器截图，所有页面延续已认可的白底、亮绿白字按钮、浅色状态卡与清晰下沿，并统一底栏、答题反馈、结算和弹层操作区。图库补充了键盘、小屏和大字体的检查截图；页面清单与测试记录见 [一致性验收记录](docs/screenshots/ios-consistency-20261025/verification.json)。已通过 212 项单元测试及 iPhone、iPhone SE、iPad 界面回归；语文听读、故事和 2026 修订版数学使用官方 v1.7.0 iOS 资源联调。尚未进行本轮真机验收或上传 TestFlight。
+跟着聪聪从地图开始一节课。在数学练习中点选楼层、拖动数轴、移动珠子或拼搭图形。当天有到期错题时，学习地图还会推荐当前课本的专项练习，每轮最多 5 题。iPad 宽窗口在地图旁显示每日任务和本周学习进度，缩窄窗口后可以从底部切换页面。下图来自原生 App 在模拟器中的实际运行画面。
 
 <table>
   <tr>
-    <td align="center"><img src="docs/screenshots/ios-20261025/home.png" width="180" /><br/><b>新版教材 · 继续学习</b></td>
-    <td align="center"><img src="docs/screenshots/ios-20261025/feedback.png" width="180" /><br/><b>答题反馈</b></td>
-    <td align="center"><img src="docs/screenshots/ios-20261025/shop.png" width="180" /><br/><b>奖励小铺</b></td>
-    <td align="center"><img src="docs/screenshots/ios-20261025/profile.png" width="180" /><br/><b>我的成长</b></td>
+    <td align="center"><img src="docs/screenshots/ios-1.0-6/home.png" width="190" alt="数学课本的学习地图" /><br/><b>学习地图</b></td>
+    <td align="center"><img src="docs/screenshots/ios-1.0-6/question.png" width="190" alt="聪聪和数学选择题" /><br/><b>课堂练习</b></td>
+    <td align="center"><img src="docs/screenshots/ios-1.0-6/result.png" width="190" alt="星级、经验值和奖励" /><br/><b>通关奖励</b></td>
+    <td align="center"><img src="docs/screenshots/ios-1.0-6/downloads.png" width="190" alt="搜索离线课本，查看课本与音频大小" /><br/><b>下载管理</b></td>
   </tr>
   <tr>
-    <td align="center"><img src="docs/screenshots/ios-20261025/reader.png" width="180" /><br/><b>课文听读</b></td>
-    <td align="center"><img src="docs/screenshots/ios-20261025/review.png" width="180" /><br/><b>间隔复习</b></td>
-    <td align="center"><img src="docs/screenshots/ios-20261025/onboarding.png" width="180" /><br/><b>首次引导</b></td>
-    <td align="center"><img src="docs/screenshots/ios-20261025/dark.png" width="180" /><br/><b>深色模式</b></td>
+    <td align="center" colspan="2"><img src="docs/screenshots/ios-1.0-6/ipad.png" width="390" alt="宽窗口下的学习路线和今日任务" /><br/><b>iPad 学习页</b></td>
+    <td align="center" colspan="2"><img src="docs/screenshots/ios-1.0-6/shop.png" width="390" alt="iPad 商店陈列原版聪聪和十一款新装扮" /><br/><b>iPad 宝石商店</b></td>
   </tr>
 </table>
 
-> 全部 19 张本轮原生截图、验证范围与历史素材见 [`docs/ios-ux-gallery.html`](docs/ios-ux-gallery.html)（本地打开即可，支持点击放大）；[结构化验收记录](docs/screenshots/ios-20261025/verification.json)。
+原版聪聪和 11 套装扮都会眨眼、挥手、跟随朗读音量开合嘴巴，答对时跳起摘星，答错时停下来想一想。点开商店里的装扮可以预览这些动作。[查看角色图集](apps/mobile/ARTWORK.md) · [上架准备与验证范围](apps/mobile/APPSTORE.md) · [历史截图](docs/ios-ux-gallery.html)
 
 ---
 
@@ -248,7 +246,7 @@ xcodegen generate          # 生成 .xcodeproj
 open ChinaTextbookStudy.xcodeproj
 ```
 
-在 Xcode 里选 iPhone / iPad 模拟器，Cmd+R 即可运行。App 内置一年级数学上册的旧版与 2026 修订版数据，以及各自第一课的 AAC 音频；新手引导优先展示当前教材，选新版一年级数学也能离线开始第一课。其他课本与完整音频按需下载。升级种子包会保留已下载教材和音频。
+在 Xcode 里选 iPhone / iPad 模拟器，Cmd+R 即可运行。App 内置一年级数学上册的旧版与 2026 修订版数据，以及各自第一课和修订版起始活动的 AAC 音频；新手引导优先展示当前教材，选新版一年级数学也能离线开始第一课。其他课本与完整音频按需下载。从「切换课本」「我的」或「设置」进入「下载管理」，可以按册排队、取消、重试和移除离线资源。升级种子包会保留已下载教材和音频。
 
 **iOS 端特点：**
 - **聪聪学堂原生 UX 升级**：四步新手引导、首页继续学习、带文字的导航、可筛选的错题与阅读列表、固定阅读操作区、可直接返回路线的结算；支持动态字体和 iPad 分栏。实际截图与验收结果见 [iOS UX 图库](docs/ios-ux-gallery.html)。

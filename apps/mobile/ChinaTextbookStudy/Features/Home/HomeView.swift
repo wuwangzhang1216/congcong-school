@@ -1,11 +1,7 @@
 import SwiftUI
 
-/// Duolingo-style home: the learning path IS the home screen.
-///
-/// Top: dark stats strip (book-flag / streak / gems / hearts).
-/// Middle: unit section banner + PathMap.
-/// Overlay: green "current lesson" callout anchored to the active node.
-/// Toolbar: flag button opens a sheet to switch book/grade.
+/// Keep the current lesson in reach while browsing the map. On wide windows
+/// the lesson moves to a separate column alongside today's goals.
 struct HomeView: View {
     @ObservedObject var progressStore: ProgressStore
     @ObservedObject var downloader: AssetDownloader
@@ -15,7 +11,8 @@ struct HomeView: View {
     @State private var showBookPicker = false
     @State private var outline: Outline?
     @State private var pathNodes: [PathMapNode] = []
-    @State private var loadError: String?
+    @State private var failedToLoad = false
+    @Environment(\.dynamicTypeSize) private var typeSize
     /// Lesson metas (incl. question counts) cached per book — peeking at every
     /// lesson file is too expensive to repeat on each appearance.
     @State private var pathMetas: [PathLessonMeta] = []
@@ -81,7 +78,7 @@ struct HomeView: View {
         // Daily login reward — light celebration card the first time the app
         // is opened each day (gems were already banked by the store).
         .fullScreenCover(isPresented: Binding(
-            get: { progressStore.pendingDailyReward != nil && progressStore.pendingLeagueResult == nil && activeChest == nil },
+            get: { progressStore.hasCompletedOnboarding && progressStore.pendingDailyReward != nil && progressStore.pendingLeagueResult == nil && activeChest == nil },
             set: { if !$0 { progressStore.pendingDailyReward = nil } }
         )) {
             if let claim = progressStore.pendingDailyReward {
@@ -108,7 +105,14 @@ struct HomeView: View {
             )
             .presentationDetents([.large])
         }
-        .onAppear { reloadOutline() }
+        .onAppear {
+            if let id = activeBook?.id, !downloader.hasBookData(id) { metasBookId = nil }
+            reloadOutline()
+        }
+        .onChange(of: downloader.libraryRevision) { _, _ in
+            metasBookId = nil
+            reloadOutline()
+        }
         .onChange(of: progressStore.activeBookId) { _, _ in reloadOutline() }
     }
 
@@ -123,146 +127,166 @@ struct HomeView: View {
                 progressStore: progressStore,
                 onFlagTap: { showBookPicker = true }
             )
-            .padding(.horizontal, 14)
-            .padding(.top, 8)
-            .padding(.bottom, 12)
-
-            // Hairline separating the fixed HUD from the scrolling path.
+            .padding(.horizontal, 16)
+            .padding(.vertical, 8)
+            .frame(maxWidth: 1000)
             Rectangle().fill(DuoColors.border).frame(height: 1)
 
-            // Reading & stories entry — only for books that actually ship the
-            // content (content-13); math books render neither.
-            let showReading = book.hasPassages == true
-            let showStories = book.hasStories == true
-            if showReading || showStories {
-                HStack(spacing: 10) {
-                    if showReading {
-                        sideEntry("课文听读", icon: "text.book.closed.fill", tint: DuoColors.secondary) {
-                            path.append(.reading(bookId: book.id))
+            if outline != nil && !pathNodes.isEmpty {
+                GeometryReader { geometry in
+                    let wide = geometry.size.width >= 740 && !typeSize.isAccessibilitySize
+                    HStack(alignment: .top, spacing: 0) {
+                        VStack(spacing: 0) {
+                            if !wide { readingLinks(book: book) }
+                            map(book: book, wide: wide)
                         }
-                    }
-                    if showStories {
-                        sideEntry("课外故事", icon: "book.closed.fill", tint: DuoColors.beetle) {
-                            path.append(.stories(bookId: book.id))
-                        }
-                    }
-                }
-                .padding(.horizontal, 14)
-                .padding(.top, 10)
-                .padding(.bottom, 2)
-            }
-
-            if outline != nil {
-                PathMapView(
-                    lessons: pathNodes,
-                    onTap: { node in
-                        if node.kind == .chest {
-                            activeChest = ActiveChest(id: node.id)
-                        } else {
-                            // 0 红心预拦截（ios-lesson-8）：先结算回复计时器再看余量，
-                            // 没红心就弹红心详情（倒计时 + 宝石补满），不进课。
-                            progressStore.tickHeartRecharge()
-                            if progressStore.hearts == 0 {
-                                HapticEngine.shared.wrong()
-                                showZeroHeartsSheet = true
-                            } else {
-                                path.append(.lesson(bookId: book.id, lessonId: node.id))
+                        if wide {
+                            ScrollView {
+                                VStack(spacing: 18) {
+                                    currentLesson(book: book, wide: true).learningCard()
+                                    readingLinks(book: book)
+                                    DailyQuestsCard(progressStore: progressStore)
+                                    WeeklyReportCard(progressStore: progressStore)
+                                }
+                                .padding(.top, 12)
+                                .padding(.trailing, 16)
+                                .padding(.bottom, 24)
                             }
+                            .frame(width: min(380, geometry.size.width * 0.46))
                         }
-                    },
-                    onGuideTap: { unitNumber in
-                        path.append(.guide(bookId: book.id, unitNumber: unitNumber))
-                    },
-                    onJumpTap: { unitNumber in
-                        // 跳级失败要扣 1 心 —— 0 心时先弹补心，别让孩子白考。
-                        progressStore.tickHeartRecharge()
-                        if progressStore.hearts == 0 {
-                            HapticEngine.shared.wrong()
-                            showZeroHeartsSheet = true
-                        } else {
-                            path.append(.jumpTest(bookId: book.id, unitNumber: unitNumber))
-                        }
-                    },
-                    introduction: AnyView(learningIntroduction(book: book))
-                )
-                .id(book.id)   // re-instantiate on book switch so scroll resets
-            } else if let err = loadError {
-                VStack(spacing: 12) {
-                    Spacer()
-                    Image(systemName: "tray.and.arrow.down")
-                        .font(.largeTitle)
-                        .foregroundStyle(DuoColors.darkInkMuted)
-                    Text("这本书还没下载")
-                        .duoFont(.subhead)
-                        .foregroundStyle(DuoColors.darkInk)
-                    Text(err)
-                        .duoFont(.caption)
-                        .foregroundStyle(DuoColors.darkInkMuted)
-                    if let entry = downloader.manifest?.books.first(where: { $0.bookId == book.id }) {
-                        BookDownloadCard(entry: entry, downloader: downloader) { reloadOutline() }
-                            .padding(.horizontal, 24)
                     }
-                    Spacer()
+                    .frame(maxWidth: 1000)
+                    .frame(maxWidth: .infinity)
                 }
-                .padding()
+            } else if failedToLoad || outline != nil {
+                downloadView(book: book)
             } else {
                 Spacer()
-                ProgressView().tint(DuoColors.primary)
+                ProgressView("正在打开课本").tint(DuoColors.primary)
                 Spacer()
             }
         }
     }
 
-    private func learningIntroduction(book: Book) -> some View {
-        VStack(alignment: .leading, spacing: 16) {
-            HStack(spacing: 12) {
-                VStack(alignment: .leading, spacing: 5) {
-                    Text("聪聪学堂").duoFont(.title).foregroundStyle(DuoColors.ink)
-                    Text(progressStore.dailyGoalReached ? "今天的目标完成啦，继续探索吧！" : "学习，从好奇心开始。")
-                        .duoFont(.caption).foregroundStyle(DuoColors.inkMuted)
-                }
-                Spacer(minLength: 0)
-                MascotView(mood: .wave, size: 66, allowsTap: true)
-                    .accessibilityLabel("熊猫聪聪")
-            }
-
-            if let current = pathNodes.first(where: { $0.kind == .lesson && $0.status == .current }) {
-                VStack(alignment: .leading, spacing: 12) {
-                    HStack(alignment: .top, spacing: 10) {
-                        Image(systemName: "play.circle.fill")
-                            .font(.system(size: 26, weight: .bold)).foregroundStyle(DuoColors.successInk)
-                        VStack(alignment: .leading, spacing: 5) {
-                            Text("接着学 · \(current.displayLabel)").duoFont(.caption).foregroundStyle(DuoColors.inkMuted)
-                            Text(current.title).duoFont(.subhead).foregroundStyle(DuoColors.ink)
-                                .fixedSize(horizontal: false, vertical: true)
-                        }
-                        Spacer(minLength: 0)
+    @ViewBuilder
+    private func readingLinks(book: Book) -> some View {
+        if book.hasPassages == true || book.hasStories == true {
+            HStack(spacing: 10) {
+                if book.hasPassages == true {
+                    sideEntry("课文听读", icon: "text.book.closed.fill", tint: DuoColors.secondary) {
+                        path.append(.reading(bookId: book.id))
                     }
-                    Button {
-                        progressStore.tickHeartRecharge()
-                        if progressStore.hearts == 0 {
-                            showZeroHeartsSheet = true
-                        } else {
-                            HapticEngine.shared.tap()
-                            path.append(.lesson(bookId: book.id, lessonId: current.id))
-                        }
-                    } label: {
-                        HStack {
-                            Text(progressStore.activeSession(for: current.id) != nil ? "继续上次学习" : "开始学习")
-                            Spacer()
-                            Image(systemName: "arrow.right")
-                        }
-                    }
-                    .buttonStyle(ChunkyButtonStyle(.primary))
-                    .accessibilityIdentifier("home-continue")
                 }
-                .learningCard()
+                if book.hasStories == true {
+                    sideEntry("课外故事", icon: "book.closed.fill", tint: DuoColors.beetle) {
+                        path.append(.stories(bookId: book.id))
+                    }
+                }
             }
-            LearningSectionTitle(title: "我的学习路线", detail: "\(book.fullName) · 一步一步，学会每个知识点")
+            .frame(maxWidth: LearningLayout.contentWidth)
+            .padding(.horizontal, 16)
+            .padding(.top, 10)
         }
-        .padding(.horizontal, 20)
-        .frame(maxWidth: LearningLayout.contentWidth)
-        .padding(.bottom, 4)
+    }
+
+    private func start(_ route: AppRoute) {
+        progressStore.tickHeartRecharge()
+        guard progressStore.hearts > 0 else {
+            HapticEngine.shared.wrong()
+            showZeroHeartsSheet = true
+            return
+        }
+        path.append(route)
+    }
+
+    private func map(book: Book, wide: Bool) -> some View {
+        let round = SRS.focusRound(progressStore.dueMistakes, lessons: Set(pathNodes.map(\.id)))
+        return PathMapView(
+            lessons: pathNodes,
+            onTap: { node in
+                if node.kind == .chest {
+                    activeChest = ActiveChest(id: node.id)
+                } else {
+                    start(.lesson(bookId: book.id, lessonId: node.id))
+                }
+            },
+            onGuideTap: { unit in path.append(.guide(bookId: book.id, unitNumber: unit)) },
+            onJumpTap: { unit in start(.jumpTest(bookId: book.id, unitNumber: unit)) },
+            focus: round,
+            onFocus: { path.append(.focusReview(round)) },
+            footer: wide ? nil : AnyView(currentLesson(book: book, wide: false))
+        )
+        .id(book.id)
+    }
+
+    @ViewBuilder
+    private func currentLesson(book: Book, wide: Bool) -> some View {
+        if let current = pathNodes.first(where: { $0.kind == .lesson && $0.status == .current }) {
+            let resumable = progressStore.activeSession(for: current.id) != nil
+            let details = VStack(alignment: .leading, spacing: 4) {
+                Text(current.questionCount > 0 ? "\(current.displayLabel) · \(current.questionCount) 道题" : current.displayLabel)
+                    .duoFont(.caption, weight: .bold).foregroundStyle(DuoColors.inkMuted)
+                Text(current.title)
+                    .duoFont(wide ? .heading : .button)
+                    .foregroundStyle(DuoColors.ink)
+                    .lineLimit(wide ? nil : 2)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .accessibilityElement(children: .combine)
+
+            let button = Button {
+                HapticEngine.shared.tap()
+                start(.lesson(bookId: book.id, lessonId: current.id))
+            } label: {
+                HStack(spacing: 6) {
+                    Text(resumable ? "继续学习" : "开始学习")
+                    Image(systemName: "arrow.right").font(.system(size: 15, weight: .heavy))
+                }
+            }
+            .buttonStyle(ChunkyButtonStyle(.primary))
+            .accessibilityHint(current.title)
+            .accessibilityIdentifier("home-continue")
+
+            if wide || typeSize >= .xxLarge {
+                VStack(alignment: .leading, spacing: 14) {
+                    if wide {
+                        Text(book.fullName).duoFont(.caption).foregroundStyle(DuoColors.inkMuted)
+                        Divider()
+                    }
+                    details
+                    button
+                }
+            } else {
+                HStack(spacing: 10) {
+                    details
+                    button.fixedSize(horizontal: true, vertical: true)
+                }
+            }
+        } else {
+            VStack(spacing: 10) {
+                Label("本册小课已全部完成！", systemImage: "trophy.fill")
+                    .duoFont(.subhead).foregroundStyle(DuoColors.ink)
+                Button("选下一本课本") { showBookPicker = true }
+                    .buttonStyle(ChunkyButtonStyle(.primary))
+            }
+        }
+    }
+
+    /// A first launch offline may have no cached download catalogue. Offer an
+    /// explicit retry and a route back to locally available books in both cases.
+    private func downloadView(book: Book) -> some View {
+        LearningCelebrationBody {
+            VStack(spacing: 16) {
+                MascotView(mood: .think, size: 112)
+                Text(book.fullName).duoFont(.heading).foregroundStyle(DuoColors.ink)
+                BookDownloadSection(bookId: book.id, downloader: downloader) { reloadOutline() }
+                Button("换一本课本") { showBookPicker = true }
+                    .buttonStyle(ChunkyButtonStyle(.ghost))
+            }
+            .multilineTextAlignment(.center)
+            .frame(maxWidth: 420)
+        }
     }
 
     private func sideEntry(_ label: String, icon: String, tint: Color, action: @escaping () -> Void) -> some View {
@@ -325,12 +349,12 @@ struct HomeView: View {
                 progressStore: progressStore,
                 examSlots: examSlots
             )
-            loadError = nil
+            failedToLoad = false
         } catch {
             outline = nil
             pathNodes = []
             metasBookId = nil
-            loadError = (error as? LocalizedError)?.errorDescription ?? String(describing: error)
+            failedToLoad = true
         }
     }
 }
@@ -350,62 +374,69 @@ private struct HomeStatsStrip: View {
     }
 
     var body: some View {
-        HStack(spacing: 8) {
-            // Flag / book badge
+        HStack(spacing: 4) {
             Button(action: onFlagTap) {
-                HStack(spacing: 5) {
-                  ZStack {
-                    RoundedRectangle(cornerRadius: 6)
-                        .fill(Subjects.resolve(book: book).accent)
-                        .frame(width: 34, height: 26)
-                        .overlay {
-                            RoundedRectangle(cornerRadius: 6)
-                                .stroke(Color.black.opacity(0.3), lineWidth: 1.5)
-                        }
-                    Text(Subjects.resolve(book: book).label)
-                        .duoFont(.micro)
+                HStack(spacing: 6) {
+                    let subject = Subjects.resolve(book: book)
+                    Text(subject.label)
+                        .font(.system(size: 14, weight: .heavy, design: .rounded))
                         .foregroundStyle(.white)
-                  }
-                  Image(systemName: "chevron.down")
-                    .font(.system(size: 10, weight: .heavy))
-                    .foregroundStyle(DuoColors.inkMuted)
+                        .padding(.horizontal, 7)
+                        .frame(height: 30)
+                        .background(DuoColors.underWhite(subject.accent), in: .rect(cornerRadius: 9))
+                        .background { RoundedRectangle(cornerRadius: 9).fill(DuoColors.underWhite(subject.accentDark, minimum: 6)).offset(y: 3) }
+                        .fixedSize()
+                    ViewThatFits(in: .horizontal) {
+                        Text("\(book.gradeName)\(book.semesterName)").fixedSize()
+                        Text("\(book.grade)\(book.semesterName.prefix(1))").fixedSize()
+                        Color.clear.frame(width: 0, height: 0)
+                    }
+                    .duoFont(.caption, weight: .bold)
+                    .foregroundStyle(DuoColors.ink)
+                    Image(systemName: "chevron.down")
+                        .font(.system(size: 11, weight: .heavy))
+                        .foregroundStyle(DuoColors.inkMuted)
                 }
-                .frame(minWidth: 48, minHeight: 44)
+                .frame(minHeight: 44)
+                .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
             .accessibilityLabel("切换课本，当前\(book.fullName)")
             .accessibilityIdentifier("home-book-picker")
 
+            Spacer(minLength: 0)
             Button { activeSheet = .streak } label: {
                 // Three honest flame states: studied today = lit orange;
                 // not yet but still savable = grey ("今天还没保住");
                 // chain broken = grey with a truthful 0.
                 statItem(
-                    icon: Image(systemName: "flame.fill"),
+                    icon: .flame,
                     value: "\(progressStore.displayStreak)",
-                    color: progressStore.studiedToday ? DuoColors.fox : DuoColors.darkInkSofter
+                    color: progressStore.studiedToday ? DuoColors.ink : DuoColors.inkMuted
                 )
             }
             .buttonStyle(.plain)
             .frame(minHeight: 44)
             .accessibilityLabel("连胜 \(progressStore.displayStreak) 天").accessibilityIdentifier("home-stat-streak")
 
+            Spacer(minLength: 0)
             Button { activeSheet = .gems } label: {
                 statItem(
-                    icon: Image(systemName: "diamond.fill"),
+                    icon: .gem,
                     value: "\(progressStore.gems)",
-                    color: DuoColors.secondary
+                    color: DuoColors.linkInk
                 )
             }
             .buttonStyle(.plain)
             .frame(minHeight: 44)
             .accessibilityLabel("宝石 \(progressStore.gems)").accessibilityIdentifier("home-stat-gems")
 
+            Spacer(minLength: 0)
             Button { activeSheet = .hearts } label: {
                 statItem(
-                    icon: Image(systemName: "heart.fill"),
+                    icon: .heart,
                     value: "\(progressStore.hearts)",
-                    color: DuoColors.danger
+                    color: DuoColors.errorInk
                 )
             }
             .buttonStyle(.plain)
@@ -415,9 +446,10 @@ private struct HomeStatsStrip: View {
             Spacer(minLength: 0)
 
             // Daily-goal ring — today's XP toward the goal (tap to adjust).
-            DailyGoalRingView(progressStore: progressStore, size: 46)
+            DailyGoalRingView(progressStore: progressStore, size: 44)
         }
         .frame(maxWidth: .infinity)
+        .dynamicTypeSize(...DynamicTypeSize.xxLarge)
         .sheet(item: $activeSheet) { sheet in
             Group {
                 switch sheet {
@@ -432,17 +464,20 @@ private struct HomeStatsStrip: View {
     }
 
     @ViewBuilder
-    private func statItem(icon: Image, value: String, color: Color) -> some View {
+    private func statItem(icon: StudyIcon.Kind, value: String, color: Color) -> some View {
         HStack(spacing: 4) {
-            icon
-                .font(.system(size: 18, weight: .heavy))
-                .foregroundStyle(color)
+            StudyIcon(icon, size: 26)
+                .saturation(icon == .flame && !progressStore.studiedToday ? 0 : 1)
+                .opacity(icon == .flame && !progressStore.studiedToday ? 0.62 : 1)
             Text(value)
-                .duoNumeral(.caption)
+                .duoNumeral(.button)
                 .foregroundStyle(color)
                 .lineLimit(1)
                 .minimumScaleFactor(0.7)
         }
+        .frame(minWidth: 44, minHeight: 44)
+        .contentShape(Rectangle())
+        .layoutPriority(1)
     }
 }
 
@@ -465,8 +500,10 @@ private struct DailyRewardCard: View {
             VStack(spacing: 14) {
                 MascotView(mood: .happy, size: 88, reactTo: .correct)
                 Text("每日见面礼").duoFont(.heading).foregroundStyle(DuoColors.ink)
-                Label("+\(claim.gems)", systemImage: "diamond.fill")
-                    .duoNumeral(.title).foregroundStyle(DuoColors.secondary)
+                HStack {
+                    StudyIcon(.gem, size: 34)
+                    Text("+\(claim.gems)").duoNumeral(.title).foregroundStyle(DuoColors.linkInk)
+                }
                 Text(subtitle).duoFont(.caption).foregroundStyle(DuoColors.inkMuted).multilineTextAlignment(.center)
             }
         } actions: {
@@ -949,7 +986,9 @@ private struct BookPickerSheet: View {
     let onPick: (String) -> Void
 
     @State private var selectedGrade: Int
-    @State private var includeLegacy = false
+    @State private var includeLegacy: Bool
+    @State private var downloadBook: Book?
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     init(siteIndex: SiteIndex, progressStore: ProgressStore, downloader: AssetDownloader, isPresented: Binding<Bool>, onPick: @escaping (String) -> Void) {
         self.siteIndex = siteIndex
@@ -957,7 +996,9 @@ private struct BookPickerSheet: View {
         self.downloader = downloader
         self._isPresented = isPresented
         self.onPick = onPick
-        self._selectedGrade = State(initialValue: progressStore.selectedGrade > 0 ? progressStore.selectedGrade : 1)
+        let active = siteIndex.books.first { $0.id == progressStore.activeBookId }
+        self._selectedGrade = State(initialValue: active?.grade ?? max(1, progressStore.selectedGrade))
+        self._includeLegacy = State(initialValue: active?.supersededBy != nil)
     }
 
     var body: some View {
@@ -969,6 +1010,7 @@ private struct BookPickerSheet: View {
                     header
                         .padding(.top, 8)
 
+                    DownloadEntryButton().learningCard()
                     sectionLabel("选择年级")
                     gradeChips
 
@@ -988,6 +1030,21 @@ private struct BookPickerSheet: View {
                             }
                             .buttonStyle(.plain)
                             .accessibilityIdentifier("picker-book-\(book.id)")
+                            if downloader.hasBookData(book.id) && !downloader.hasBookAudio(book.id) {
+                                Button {
+                                    downloadBook = book
+                                } label: {
+                                    Label(downloader.inFlight.contains(book.id) ? "查看下载进度" : "下载完整课本和音频",
+                                          systemImage: "arrow.down.circle")
+                                        .duoFont(.caption, weight: .bold)
+                                        .foregroundStyle(DuoColors.linkInk)
+                                        .frame(maxWidth: .infinity, minHeight: 44)
+                                        .contentShape(Rectangle())
+                                }
+                                .buttonStyle(.plain)
+                                .accessibilityHint(book.fullName)
+                                .accessibilityIdentifier("picker-download-\(book.id)")
+                            }
                         }
                         if booksForGrade.isEmpty {
                             Text("这个年级暂无课本")
@@ -1001,6 +1058,22 @@ private struct BookPickerSheet: View {
                 .padding(.horizontal, 16)
                 .padding(.bottom, 32)
             }
+        }
+        .sheet(item: $downloadBook) { book in
+            ScrollView {
+                VStack(spacing: 16) {
+                    Text(book.fullName).duoFont(.heading).foregroundStyle(DuoColors.ink)
+                    BookDownloadSection(bookId: book.id, downloader: downloader) { downloadBook = nil }
+                }.learningContent()
+            }
+            .safeAreaInset(edge: .bottom, spacing: 0) {
+                LearningActionDock {
+                    Button("关闭") { downloadBook = nil }.buttonStyle(ChunkyButtonStyle(.ghost))
+                }
+            }
+            .presentationDetents([.medium, .large])
+            .presentationDragIndicator(.visible)
+            .background(DuoColors.bg)
         }
     }
 
@@ -1017,7 +1090,7 @@ private struct BookPickerSheet: View {
                     .duoFont(.caption)
                     .tracking(1.5)
                     .foregroundStyle(DuoColors.darkInkMuted)
-                Text("换本课本")
+                Text("切换课本")
                     .duoFont(.title)
                     .foregroundStyle(DuoColors.darkInk)
             }
@@ -1051,55 +1124,47 @@ private struct BookPickerSheet: View {
     // MARK: Grade chips — chunky 3D pills
 
     private var gradeChips: some View {
-        ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: 10) {
-                ForEach(1...6, id: \.self) { g in
-                    gradeChip(g)
+        LazyVGrid(columns: [GridItem(.adaptive(minimum: 86))], spacing: 10) {
+            ForEach(1...6, id: \.self) { grade in
+                let selected = selectedGrade == grade
+                Button {
+                    withAnimation(reduceMotion ? nil : Motion.press) { selectedGrade = grade }
+                    HapticEngine.shared.tap()
+                } label: {
+                    Text("\(grade)年级")
+                        .duoFont(.body, weight: .bold)
+                        .lineLimit(1).minimumScaleFactor(0.65)
+                        .foregroundStyle(selected ? .white : DuoColors.inkMuted)
+                        .frame(maxWidth: .infinity, minHeight: 44)
+                        .background(selected ? DuoColors.underWhite(DuoColors.primary) : DuoColors.surface, in: .capsule)
+                        .overlay { Capsule().strokeBorder(selected ? DuoColors.underWhite(DuoColors.primary) : DuoColors.border, lineWidth: 2) }
                 }
+                .buttonStyle(.plain)
+                .accessibilityAddTraits(selected ? .isSelected : [])
             }
-            .padding(.vertical, 2)
         }
-    }
-
-    @ViewBuilder
-    private func gradeChip(_ g: Int) -> some View {
-        let selected = selectedGrade == g
-        Button {
-            withAnimation(.spring(response: 0.25, dampingFraction: 0.75)) {
-                selectedGrade = g
-            }
-            HapticEngine.shared.tap()
-        } label: {
-            ZStack {
-                // 3D shadow layer
-                Capsule()
-                    .fill(selected ? DuoColors.primaryDark : DuoColors.darkSurfaceAlt)
-                    .frame(width: 76, height: 42)
-                    .offset(y: 3)
-                // Top surface
-                Text("\(g)年级")
-                    .duoFont(.body)
-                    .minimumScaleFactor(0.6)   // XXL 档在固定宽度里自动收缩
-                    .foregroundStyle(selected ? .white : DuoColors.darkInkMuted)
-                    .frame(width: 76, height: 42)
-                    .background(selected ? DuoColors.primary : DuoColors.darkSurface, in: .capsule)
-            }
-            .frame(width: 76, height: 45)
-        }
-        .buttonStyle(.plain)
     }
 
     @ViewBuilder
     private func downloadStatusBadge(_ book: Book) -> some View {
-        if downloader.isBookDownloaded(book.id) {
+        if let phase = downloader.phases[book.id] {
+            Text("\(phase.rawValue) · \(Int((downloader.bookProgress[book.id] ?? 0) * 100))%")
+                .duoFont(.caption).foregroundStyle(DuoColors.linkInk)
+        } else if downloader.bookErrors[book.id] != nil {
+            Text("需要重试").duoFont(.caption).foregroundStyle(DuoColors.errorInk)
+        } else if downloader.isBookDownloaded(book.id) {
             Label("已下载", systemImage: "checkmark.circle.fill")
                 .duoFont(.micro)
-                .foregroundStyle(DuoColors.primary)
+                .foregroundStyle(DuoColors.successInk)
+        } else if downloader.hasBookData(book.id) {
+            Label("可离线练习 · 部分音频需下载", systemImage: "speaker.wave.2")
+                .duoFont(.micro)
+                .foregroundStyle(DuoColors.inkMuted)
         } else if let entry = downloader.manifest?.books.first(where: { $0.bookId == book.id }) {
             let size = ByteCountFormatter.string(fromByteCount: entry.data.bytes + entry.audio.bytes, countStyle: .file)
             Label("需下载 · \(size)", systemImage: "arrow.down.circle")
                 .duoFont(.micro)
-                .foregroundStyle(DuoColors.secondary)
+                .foregroundStyle(DuoColors.linkInk)
         }
     }
 
@@ -1173,19 +1238,18 @@ private struct SubjectStickerBadge: View {
             ZStack {
                 // Bottom depth layer
                 RoundedRectangle(cornerRadius: 12 * s)
-                    .fill(color.opacity(0.7))
+                    .fill(DuoColors.underWhite(color, minimum: 6))
                     .offset(y: 3 * s)
                 // Top surface
                 RoundedRectangle(cornerRadius: 12 * s)
-                    .fill(color)
+                    .fill(DuoColors.underWhite(color))
                     .overlay {
                         RoundedRectangle(cornerRadius: 12 * s)
-                            .stroke(Color.black.opacity(0.35), lineWidth: 2 * s)
+                            .stroke(Color.white.opacity(0.35), lineWidth: 2 * s)
                     }
                 Text(label)
                     .font(.system(size: 18 * s, weight: .black))
                     .foregroundStyle(.white)
-                    .shadow(color: .black.opacity(0.25), radius: 0, x: 0, y: 1)
             }
             .frame(width: geo.size.width, height: geo.size.height)
         }

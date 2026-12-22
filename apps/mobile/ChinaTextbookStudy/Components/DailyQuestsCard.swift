@@ -12,7 +12,7 @@ struct DailyQuestsCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
             HStack(spacing: 8) {
-                Image(systemName: "target").font(.system(size: 17, weight: .heavy)).foregroundStyle(DuoColors.fox)
+                StudyIcon(.chest, size: 30)
                 Text("每日任务").duoFont(.subhead).foregroundStyle(DuoColors.ink)
                 Spacer()
                 if claimableCount > 0 {
@@ -22,7 +22,7 @@ struct DailyQuestsCard: View {
                         .padding(.horizontal, 9).padding(.vertical, 4)
                         .background(DuoColors.fox, in: .capsule)
                 } else {
-                    Text("每天 0 点刷新").duoFont(.micro).foregroundStyle(DuoColors.inkSofter)
+                    Text("每天 0 点刷新").duoFont(.micro).foregroundStyle(DuoColors.inkMuted)
                 }
             }
 
@@ -35,6 +35,15 @@ struct DailyQuestsCard: View {
         .overlay { RoundedRectangle(cornerRadius: Radius.card).strokeBorder(DuoColors.border, lineWidth: 2) }
     }
 
+    private func questIcon(_ kind: QuestKind) -> StudyIcon.Kind {
+        switch kind {
+        case .earnXP: return .bolt
+        case .finishLessons: return .star
+        case .readTexts: return .book
+        case .reviewMistakes: return .shield
+        }
+    }
+
     @ViewBuilder
     private func questRow(_ quest: Quest) -> some View {
         let done = progressStore.isQuestComplete(quest)
@@ -43,23 +52,23 @@ struct DailyQuestsCard: View {
         let frac = Double(current) / Double(max(quest.target, 1))
 
         HStack(spacing: 12) {
-            ZStack {
-                Circle().fill((done ? DuoColors.primary : DuoColors.fox).opacity(0.16)).frame(width: 40, height: 40)
-                Image(systemName: claimed ? "checkmark" : quest.kind.symbol)
-                    .font(.system(size: 17, weight: .heavy))
-                    .foregroundStyle(done ? DuoColors.primary : DuoColors.fox)
+            if claimed {
+                Image(systemName: "checkmark.circle.fill").font(.title)
+                    .foregroundStyle(DuoColors.successInk).frame(width: 36)
+            } else {
+                StudyIcon(questIcon(quest.kind), size: 36)
             }
 
             VStack(alignment: .leading, spacing: 5) {
                 Text(quest.title)
-                    .duoFont(.caption)
+                    .duoFont(.caption, weight: .bold)
                     .foregroundStyle(claimed ? DuoColors.inkSofter : DuoColors.ink)
                     .strikethrough(claimed, color: DuoColors.inkSofter)
                 HStack(spacing: 8) {
                     StyledProgressBar(
                         progress: frac, height: 8,
                         fillColor: done ? DuoColors.primary : DuoColors.fox,
-                        trackColor: DuoColors.surfaceAlt
+                        trackColor: DuoColors.border
                     )
                     Text("\(current)/\(quest.target)")
                         .duoNumeral(.micro)
@@ -75,7 +84,7 @@ struct DailyQuestsCard: View {
     private func claimButton(_ quest: Quest, done: Bool, claimed: Bool) -> some View {
         if claimed {
             HStack(spacing: 3) {
-                Image(systemName: "diamond.fill").font(.system(size: 10, weight: .heavy))
+                StudyIcon(.gem, size: 17)
                 Text("\(quest.reward)").duoNumeral(.micro)
             }
             .lineLimit(1)
@@ -90,7 +99,7 @@ struct DailyQuestsCard: View {
                 }
             } label: {
                 HStack(spacing: 3) {
-                    Image(systemName: "diamond.fill").font(.system(size: 10, weight: .heavy))
+                    StudyIcon(.gem, size: 17)
                     Text("\(quest.reward)").duoNumeral(.micro)
                 }
                 .lineLimit(1)
@@ -101,12 +110,12 @@ struct DailyQuestsCard: View {
             .accessibilityIdentifier("quest-claim-\(quest.id)")
         } else {
             HStack(spacing: 3) {
-                Image(systemName: "diamond.fill").font(.system(size: 10, weight: .heavy))
+                StudyIcon(.gem, size: 17)
                 Text("\(quest.reward)").duoNumeral(.micro)
             }
             .lineLimit(1)
             .fixedSize()
-            .foregroundStyle(DuoColors.secondary)
+            .foregroundStyle(DuoColors.linkInk)
             .frame(width: 74)
         }
     }

@@ -96,6 +96,63 @@ struct LearningActivityHeader: View {
     }
 }
 
+/// Pick one place to play an answer reaction. The prompt can scroll offscreen
+/// before grading, and long questions omit its illustration altogether.
+struct VisibleQuestionMascotTurn: PreferenceKey {
+    static var defaultValue: Int? { nil }
+
+    static func reduce(value: inout Int?, nextValue: () -> Int?) {
+        value = nextValue() ?? value
+    }
+}
+
+struct AnswerMascot: Equatable {
+    let turn: Int
+    let promptVisible: Bool
+
+    // The prompt already exists before grading. Change the key when checking,
+    // including when a mistake is re-queued with the same question ID.
+    func key(checked: Bool) -> Int { checked ? turn + 1 : 0 }
+
+    func reaction(correct: Bool?, inPrompt: Bool) -> MascotReaction? {
+        guard promptVisible == inPrompt, let correct else { return nil }
+        return correct ? .correct : .wrong
+    }
+}
+
+private struct AnswerMascotKey: EnvironmentKey {
+    static let defaultValue = AnswerMascot(turn: 0, promptVisible: false)
+}
+
+extension EnvironmentValues {
+    var answerMascot: AnswerMascot {
+        get { self[AnswerMascotKey.self] }
+        set { self[AnswerMascotKey.self] = newValue }
+    }
+}
+
+private struct AnswerMascotPlacement: ViewModifier {
+    let turn: Int
+    let checked: Bool
+    @State private var visibleTurn: Int?
+
+    func body(content: Content) -> some View {
+        content
+            .environment(\.answerMascot, AnswerMascot(turn: turn, promptVisible: visibleTurn == turn))
+            .onPreferenceChange(VisibleQuestionMascotTurn.self) { visible in
+                // Opening the feedback dock changes the viewport. Don't start
+                // a second animation if the question moves during the reveal.
+                if !checked { visibleTurn = visible }
+            }
+    }
+}
+
+extension View {
+    func answerMascotPlacement(turn: Int, checked: Bool) -> some View {
+        modifier(AnswerMascotPlacement(turn: turn, checked: checked))
+    }
+}
+
 /// The same accepted pale-state feedback in lessons, stories, review and tests.
 struct LearningFeedbackPanel: View {
     let correct: Bool
@@ -111,53 +168,76 @@ struct LearningFeedbackPanel: View {
     var reactionKey = 0
     var onReport: (() -> Void)? = nil
     let onContinue: () -> Void
+    @Environment(\.answerMascot) private var answerMascot
     @AccessibilityFocusState private var focused: Bool
 
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.dynamicTypeSize) private var typeSize
     private var accent: Color { correct ? DuoColors.successInk : DuoColors.errorInk }
 
     var body: some View {
         LearningActionDock(background: correct ? DuoColors.correctFill : DuoColors.wrongFill, showsDivider: false) {
-            VStack(alignment: .leading, spacing: 14) {
-                HStack(spacing: 12) {
-                    MascotView(mood: mood ?? (correct ? .happy : .think), size: 54,
-                               reactTo: reaction, reactKey: reactionKey)
-                        .accessibilityHidden(true)
-                    VStack(alignment: .leading, spacing: 4) {
-                        Label(title, systemImage: correct ? "checkmark.circle.fill" : "arrow.clockwise.circle.fill")
-                            .duoFont(.heading).foregroundStyle(accent).accessibilityFocused($focused)
-                        if let answer, !correct {
-                            Text("正确答案：\(MathText.render(answer))").duoFont(.caption).foregroundStyle(accent)
-                        } else if let message, !message.isEmpty {
-                            Text(message).duoFont(.caption).foregroundStyle(accent)
+            VStack(alignment: .leading, spacing: 12) {
+                // A single scroll region keeps a long answer, explanation and
+                // audio together. The next action stays outside that region.
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 12) {
+                        HStack(spacing: 10) {
+                            if !typeSize.isAccessibilitySize {
+                                if answerMascot.promptVisible {
+                                    // Keep the same 60 pt column so the text never shifts.
+                                    StudyIcon(correct ? .star : .book, size: 44)
+                                        .frame(width: 60, height: 60)
+                                } else {
+                                    MascotView(mood: mood ?? (correct ? .cheer : .think), size: 60,
+                                               reactTo: reaction ?? answerMascot.reaction(correct: correct, inPrompt: false),
+                                               reactKey: reactionKey, narrates: true)
+                                        .accessibilityHidden(true)
+                                }
+                            }
+                            VStack(alignment: .leading, spacing: 4) {
+                                Label(title, systemImage: correct ? "checkmark.circle.fill" : "arrow.clockwise.circle.fill")
+                                    .duoFont(.heading, weight: .heavy)
+                                    .foregroundStyle(accent)
+                                    .accessibilityFocused($focused)
+                                if let answer, !correct {
+                                    Text("正确答案是 \(MathText.render(answer))").duoFont(.body, weight: .bold)
+                                        .foregroundStyle(accent)
+                                } else if let message, !message.isEmpty {
+                                    Text(message).duoFont(.caption, weight: .bold).foregroundStyle(accent)
+                                }
+                            }.frame(maxWidth: .infinity, alignment: .leading)
+                            if let onReport {
+                                Button(action: onReport) {
+                                    Image(systemName: "flag").font(.system(size: 16, weight: .bold))
+                                        .foregroundStyle(accent).frame(width: 44, height: 44)
+                                }
+                                .buttonStyle(.plain).accessibilityLabel("报告题目问题")
+                                .accessibilityIdentifier("question-report-flag")
+                            }
                         }
-                    }.frame(maxWidth: .infinity, alignment: .leading)
-                    if let onReport {
-                        Button(action: onReport) {
-                            Image(systemName: "flag").font(.system(size: 16, weight: .bold))
-                                .foregroundStyle(accent).frame(width: 44, height: 44)
+                        if !explanation.isEmpty {
+                            HStack(alignment: .top, spacing: 8) {
+                                Text(MathText.render(explanation)).duoFont(.body)
+                                    .foregroundStyle(DuoColors.ink)
+                                    .frame(maxWidth: .infinity, alignment: .leading)
+                                    .accessibilityIdentifier("lesson-explanation")
+                                TTSButton(path: audio, size: 16)
+                            }
                         }
-                        .buttonStyle(.plain).accessibilityLabel("报告题目问题")
-                        .accessibilityIdentifier("question-report-flag")
                     }
+                    .padding(.vertical, 3)
                 }
-                if !explanation.isEmpty {
-                    ScrollView {
-                        HStack(alignment: .top, spacing: 8) {
-                            Text(MathText.render(explanation)).duoFont(.body).foregroundStyle(DuoColors.inkMuted)
-                                .frame(maxWidth: .infinity, alignment: .leading)
-                            TTSButton(path: audio, size: 16)
-                        }
-                    }
-                    .frame(maxHeight: 120).fixedSize(horizontal: false, vertical: true)
-                    .accessibilityIdentifier("lesson-explanation")
-                }
+                .scrollBounceBehavior(.basedOnSize)
+                .frame(maxHeight: typeSize.isAccessibilitySize ? 214 : 182)
+                .fixedSize(horizontal: false, vertical: true)
                 Button(buttonTitle, action: onContinue)
                     .buttonStyle(ChunkyButtonStyle(correct ? .primary : .danger))
                     .accessibilityIdentifier(buttonIdentifier)
             }
         }
         .onAppear { focused = true }
-        .transition(.move(edge: .bottom).combined(with: .opacity))
+        .transition(reduceMotion ? .opacity : .move(edge: .bottom).combined(with: .opacity))
     }
 }
 

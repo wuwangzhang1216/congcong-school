@@ -73,8 +73,8 @@ enum Cosmetics {
     ]
 
     static let uiThemes: [(item: CosmeticItem, data: UiThemeData)] = [
-        (.init(id: "theme_default",   type: .uiTheme, name: "Duolingo 绿", description: "经典清爽的草地绿",               cost: 0,   rarity: .common,    starter: true),
-         UiThemeData(primary: hex(0x58CC02), primaryDark: hex(0x58A700), accent: hex(0x1CB0F6), bg: hex(0xF7F7F7), isDark: false)),
+        (.init(id: "theme_default",   type: .uiTheme, name: "竹叶绿", description: "像聪聪的竹林一样清新",               cost: 0,   rarity: .common,    starter: true),
+         UiThemeData(primary: DuoColors.feather, primaryDark: DuoColors.treeFrog, accent: DuoColors.macaw, bg: hex(0xF7F7F7), isDark: false)),
         (.init(id: "theme_ocean",     type: .uiTheme, name: "海洋蓝",       description: "像在大海里学习",                cost: 200, rarity: .common,    starter: false),
          UiThemeData(primary: hex(0x1CB0F6), primaryDark: hex(0x1899D6), accent: hex(0x58CC02), bg: hex(0xEFF8FE), isDark: false)),
         (.init(id: "theme_sakura",    type: .uiTheme, name: "樱花粉",       description: "粉嫩可爱的春天",                cost: 200, rarity: .common,    starter: false),

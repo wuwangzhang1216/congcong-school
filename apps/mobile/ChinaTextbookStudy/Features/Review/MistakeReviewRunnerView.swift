@@ -5,6 +5,7 @@ import SwiftUI
 struct MistakeReviewRunnerView: View {
     @ObservedObject var progressStore: ProgressStore
     @Binding var path: [AppRoute]
+    var focus: [MistakeEntry]? = nil
 
     @State private var queue: [MistakeEntry] = []
     @State private var index: Int = 0
@@ -20,13 +21,14 @@ struct MistakeReviewRunnerView: View {
     /// 的按天账本说了算，这里的 @State 只负责显示（iosretention-4）。
     @State private var heartRewarded = false
 
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     private let xpPerCorrect = 5
 
     /// A lesson result can enter review directly while the learning tab is
     /// underneath. "返回错题本" must still return to the actual review tab.
     private func exitToReview() {
         path.removeAll()
-        path.append(.review)
+        if focus == nil { path.append(.review) }
     }
 
     var body: some View {
@@ -41,7 +43,7 @@ struct MistakeReviewRunnerView: View {
         }
         .background(DuoColors.bg.ignoresSafeArea())
         .toolbar(.hidden, for: .navigationBar)
-        .onAppear { if queue.isEmpty { queue = progressStore.dueMistakes } }
+        .onAppear { if queue.isEmpty { queue = focus ?? progressStore.dueMistakes } }
         .onDisappear { AudioPlayer.shared.stop() }
     }
 
@@ -53,33 +55,34 @@ struct MistakeReviewRunnerView: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .safeAreaInset(edge: .bottom, spacing: 0) {
             LearningActionDock {
-                Button("返回错题本", action: exitToReview).buttonStyle(ChunkyButtonStyle(.primary))
+                Button(focus == nil ? "返回错题本" : "回到路线", action: exitToReview).buttonStyle(ChunkyButtonStyle(.primary))
             }
         }
     }
 
     private var summary: some View {
-        LearningCelebrationBody {
+        let strongResult = Double(correctCount) / Double(max(1, queue.count)) >= Economy.twoStarAccuracy
+        return LearningCelebrationBody {
             VStack(spacing: 18) {
-                MascotView(mood: .proud, size: 110, reactTo: .levelup)
+                MascotView(mood: strongResult ? .proud : .think, size: 110, reactTo: strongResult ? .levelup : nil)
                 Text("复习完成！").duoFont(.title).foregroundStyle(DuoColors.ink)
                 Text("答对 \(correctCount) / \(queue.count)").duoFont(.subhead).foregroundStyle(DuoColors.inkMuted)
 
                 HStack(spacing: 10) {
                     HStack(spacing: 6) {
-                        Image(systemName: "bolt.fill").font(.system(size: 15, weight: .heavy))
+                        StudyIcon(.bolt, size: 28)
                         Text("+\(correctCount * xpPerCorrect) XP").duoNumeral(.subhead)
                     }
-                    .foregroundStyle(DuoColors.secondary)
+                    .foregroundStyle(DuoColors.linkInk)
                     .padding(.horizontal, 16).padding(.vertical, 9)
                     .background(DuoColors.secondary.opacity(0.14), in: .capsule)
 
                     if heartRewarded {
                         HStack(spacing: 6) {
-                            Image(systemName: "heart.fill").font(.system(size: 15, weight: .heavy))
+                            StudyIcon(.heart, size: 28)
                             Text("+1").duoNumeral(.subhead)
                         }
-                        .foregroundStyle(DuoColors.danger)
+                        .foregroundStyle(DuoColors.errorInk)
                         .padding(.horizontal, 16).padding(.vertical, 9)
                         .background(DuoColors.danger.opacity(0.12), in: .capsule)
                         .accessibilityLabel("恢复一颗红心")
@@ -101,7 +104,7 @@ struct MistakeReviewRunnerView: View {
         }
         .safeAreaInset(edge: .bottom, spacing: 0) {
             LearningActionDock {
-                Button("返回错题本", action: exitToReview).buttonStyle(ChunkyButtonStyle(.primary))
+                Button(focus == nil ? "返回错题本" : "回到路线", action: exitToReview).buttonStyle(ChunkyButtonStyle(.primary))
                     .accessibilityIdentifier("review-result-done")
             }
         }
@@ -124,36 +127,33 @@ struct MistakeReviewRunnerView: View {
         let entry = queue[index]
         let q = entry.question
         return VStack(spacing: 0) {
-            LearningActivityHeader(progress: Double(index) / Double(max(queue.count, 1)),
+            LearningActivityHeader(progress: Double(index + (phase == .checked ? 1 : 0)) / Double(max(queue.count, 1)),
                                    position: "\(index + 1)/\(queue.count)", showsMute: true,
                                    onClose: exitToReview)
-
-            ScrollView {
-                VStack(alignment: .leading, spacing: 20) {
-                    Text("复习错题").duoFont(.caption).foregroundStyle(DuoColors.fox)
-                    HStack(alignment: .top, spacing: 8) {
-                        Text(MathText.render(q.question)).duoFont(.subhead, weight: .medium).foregroundStyle(DuoColors.ink)
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                        SlowTTSButton(path: q.audio?.question)
-                    }
-                    QuestionRendererView(question: q, answer: currentAnswer, phase: phase, isCorrect: isCorrect, onChange: { currentAnswer = $0 })
-                        .id(q.id)
-                }
-                .learningContent()
+                .frame(maxWidth: LearningLayout.contentWidth)
+            PracticeQuestionView(
+                question: q, context: focus == nil ? "复习错题 · 不扣红心" : "专项练习 · 不扣红心",
+                answer: currentAnswer, phase: phase, isCorrect: isCorrect,
+                onChange: { currentAnswer = $0 }
+            )
+            .id(index)
+            .task {
+                if SettingsStore.shared.autoNarrate { AudioPlayer.shared.play(path: q.audio?.question) }
             }
         }
         .safeAreaInset(edge: .bottom, spacing: 0) {
             footer(entry: entry, q: q)
         }
+        .answerMascotPlacement(turn: index, checked: phase == .checked)
     }
 
     @ViewBuilder
     private func footer(entry: MistakeEntry, q: Question) -> some View {
         if phase == .checked, let ok = isCorrect {
-            LearningFeedbackPanel(correct: ok, title: ok ? "答对了！" : "再学会一点", answer: q.answer,
+            LearningFeedbackPanel(correct: ok, title: ok ? "答对了！" : "再学会一点", answer: q.feedbackAnswer,
                                   explanation: q.explanation, audio: q.audio?.explanation,
                                   buttonTitle: index + 1 >= queue.count ? "完成复习" : "继续",
-                                  onContinue: { advance() })
+                                  reactionKey: index + 1, onContinue: { advance() })
         } else {
             LearningActionDock {
                 Button("检查答案") { check(entry: entry) }
@@ -165,21 +165,25 @@ struct MistakeReviewRunnerView: View {
     }
 
     private func check(entry: MistakeEntry) {
+        guard phase == .answering else { return }
+        AudioPlayer.shared.stop()
         let ok = Grade.gradeAnswer(question: entry.question, userAnswer: currentAnswer)
-        withAnimation(Motion.reveal) { phase = .checked; isCorrect = ok }
-        if ok { correctCount += 1; SFXEngine.shared.play(.correct); HapticEngine.shared.correct() }
-        else { SFXEngine.shared.play(.wrong); HapticEngine.shared.wrong() }
+        withAnimation(reduceMotion ? nil : Motion.reveal) { phase = .checked; isCorrect = ok }
+        if ok { correctCount += 1; HapticEngine.shared.verdict(true) }
+        else { HapticEngine.shared.verdict(false) }
         let newlyGraduated = progressStore.reviewMistake(lessonId: entry.lessonId, questionId: entry.question.id, isCorrect: ok)
         if newlyGraduated { graduatedCount += 1 }
         // 答错时自动朗读解析，帮孩子当场弄懂（content-7）。
-        if !ok, let explanationAudio = entry.question.audio?.explanation {
+        if !ok, SettingsStore.shared.autoNarrate, let explanationAudio = entry.question.audio?.explanation {
             AudioPlayer.shared.play(path: explanationAudio)
         }
     }
 
     private func advance() {
+        guard phase == .checked else { return }
         SFXEngine.shared.play(.progressTick); HapticEngine.shared.tap()
-        withAnimation(.easeInOut(duration: 0.2)) {
+        AudioPlayer.shared.stop()
+        withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.2)) {
             index += 1; currentAnswer = ""; isCorrect = nil; phase = .answering
         }
     }

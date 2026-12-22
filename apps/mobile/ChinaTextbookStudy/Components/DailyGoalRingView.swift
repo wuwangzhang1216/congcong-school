@@ -43,9 +43,7 @@ struct DailyGoalRingView: View {
                             .font(.system(size: size * 0.26, weight: .bold))
                             .foregroundStyle(DuoColors.primary)
                     } else {
-                        Image(systemName: "bolt.fill")
-                            .font(.system(size: size * 0.18))
-                            .foregroundStyle(DuoColors.secondary)
+                        StudyIcon(.bolt, size: size * 0.34)
                     }
                     Text("\(progressStore.todayXp)")
                         .font(.system(size: size * 0.24, weight: .heavy, design: .rounded))

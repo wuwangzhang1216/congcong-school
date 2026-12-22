@@ -5,6 +5,8 @@ import SwiftUI
 /// and an unlocked-but-unclaimed tier surfaces a bright「领取 +N💎」button.
 struct AchievementsView: View {
     @ObservedObject var progressStore: ProgressStore
+    @Environment(\.dynamicTypeSize) private var typeSize
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private var snapshot: AchievementProgressSnapshot { progressStore.achievementSnapshot }
     /// Permanent ledger ∪ live snapshot — an earned badge never re-locks.
@@ -26,11 +28,17 @@ struct AchievementsView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: Space.l) {
                 summary
-                ForEach(Achievements.families) { family in
-                    familyCard(family)
+                LazyVGrid(columns: typeSize.isAccessibilitySize
+                          ? [GridItem(.flexible())]
+                          : [GridItem(.adaptive(minimum: 318), spacing: Space.l)], spacing: Space.l) {
+                    ForEach(Achievements.families) { family in
+                        familyCard(family)
+                    }
                 }
             }
-            .learningContent()
+            .frame(maxWidth: 940)
+            .padding(LearningLayout.pagePadding)
+            .frame(maxWidth: .infinity)
         }
         .background(DuoColors.bg.ignoresSafeArea())
         .navigationTitle("成就墙")
@@ -68,13 +76,15 @@ struct AchievementsView: View {
         let unlocked = unlockedIds.count
         let total = Achievements.all.count
         return HStack(spacing: 14) {
-            ZStack {
-                Circle().fill(DuoColors.bee.opacity(0.16)).frame(width: 56, height: 56)
-                Image(systemName: "rosette").font(.system(size: 28, weight: .heavy)).foregroundStyle(DuoColors.bee)
-            }
+            StudyIcon(.trophy, size: 68)
             VStack(alignment: .leading, spacing: 4) {
                 Text("已解锁 \(unlocked) / \(total)").duoFont(.heading).foregroundStyle(DuoColors.ink)
                 StyledProgressBar(progress: Double(unlocked) / Double(max(total, 1)), height: 10, trackColor: DuoColors.surfaceAlt)
+                    .accessibilityLabel("成就解锁进度")
+                if progressStore.claimableAchievementCount > 0 {
+                    Text("\(progressStore.claimableAchievementCount) 个成就奖励待领取")
+                        .duoFont(.caption).foregroundStyle(DuoColors.successInk)
+                }
             }
             Spacer()
         }
@@ -108,22 +118,29 @@ struct AchievementsView: View {
                 ZStack {
                     Image(systemName: family.iconKey.symbolName)
                         .font(.system(size: 30, weight: .semibold))
-                        .foregroundStyle(earned ? .white : tint.opacity(0.5))
+                        .foregroundStyle(earned ? DuoColors.navy : DuoColors.inkMuted)
                         .frame(width: 60, height: 60)
                         .background(earned ? tint : DuoColors.surfaceAlt, in: .circle)
                 }
-                .scaleEffect(recentClaims[family.id] != nil ? 1.12 : 1)
-                .animation(Motion.bounce, value: recentClaims[family.id] != nil)
+                .accessibilityHidden(true)
+                .scaleEffect(!reduceMotion && recentClaims[family.id] != nil ? 1.12 : 1)
+                .animation(reduceMotion ? nil : Motion.bounce, value: recentClaims[family.id] != nil)
 
                 VStack(alignment: .leading, spacing: 4) {
-                    HStack(spacing: 8) {
-                        Text(family.name).duoFont(.subhead).foregroundStyle(DuoColors.ink)
-                        Spacer()
-                        tierPips(family)
+                    ViewThatFits(in: .horizontal) {
+                        HStack(spacing: 8) {
+                            Text(family.name).duoFont(.subhead).foregroundStyle(DuoColors.ink).fixedSize()
+                            Spacer()
+                            tierPips(family)
+                        }
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text(family.name).duoFont(.subhead).foregroundStyle(DuoColors.ink)
+                            tierPips(family)
+                        }
                     }
                     Text(earned ? display.name : display.description)
                         .duoFont(.caption)
-                        .foregroundStyle(earned ? tint : DuoColors.inkMuted)
+                        .foregroundStyle(earned ? DuoColors.ink : DuoColors.inkMuted)
 
                     if let next {
                         let progress = next.progress(snapshot)
@@ -136,7 +153,7 @@ struct AchievementsView: View {
                         Text("\(min(progress, next.goal)) / \(next.goal) · 下一级：\(next.description)")
                             .duoFont(.micro)
                             .foregroundStyle(DuoColors.inkMuted)
-                            .lineLimit(2)
+                            .fixedSize(horizontal: false, vertical: true)
                     } else {
                         Text("全部达成，太棒啦 🎉")
                             .duoFont(.micro)
@@ -147,7 +164,7 @@ struct AchievementsView: View {
 
             if let gems = recentClaims[family.id] {
                 HStack(spacing: 6) {
-                    Image(systemName: "diamond.fill").font(.system(size: 13, weight: .heavy))
+                    StudyIcon(.gem, size: 20)
                     Text("+\(gems) 已入账！").duoFont(.caption)
                 }
                 .foregroundStyle(DuoColors.beetle)
@@ -158,7 +175,7 @@ struct AchievementsView: View {
                     claim(claimable, in: family)
                 } label: {
                     HStack(spacing: 6) {
-                        Image(systemName: "diamond.fill").font(.system(size: 14, weight: .heavy))
+                        StudyIcon(.gem, size: 22)
                         Text("领取「\(claimable.name)」 +\(claimable.reward)")
                     }
                     .frame(maxWidth: .infinity)
@@ -168,7 +185,7 @@ struct AchievementsView: View {
             }
         }
         .padding(14)
-        .frame(maxWidth: .infinity, alignment: .leading)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .background(DuoColors.surface, in: .rect(cornerRadius: Radius.card))
         .overlay {
             RoundedRectangle(cornerRadius: Radius.card)
@@ -181,11 +198,13 @@ struct AchievementsView: View {
         HStack(spacing: 4) {
             ForEach(family.tiers, id: \.id) { tier in
                 let earned = unlockedIds.contains(tier.id)
-                Image(systemName: earned ? "star.fill" : "star")
-                    .font(.system(size: 11, weight: .heavy))
-                    .foregroundStyle(earned ? Color(hex: UInt32(tier.colorHex)) : DuoColors.inkSofter.opacity(0.5))
+                StudyIcon(.star, size: 16)
+                    .saturation(earned ? 1 : 0)
+                    .opacity(earned ? 1 : 0.4)
             }
         }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("已解锁 \(family.tiers.filter { unlockedIds.contains($0.id) }.count) 星，共 \(family.tiers.count) 星")
     }
 
     // MARK: - Claiming
@@ -198,9 +217,9 @@ struct AchievementsView: View {
         }
         HapticEngine.shared.success()
         SFXEngine.shared.play(.unlock)
-        withAnimation(Motion.bounce) { recentClaims[family.id] = gems }
+        withAnimation(reduceMotion ? nil : Motion.bounce) { recentClaims[family.id] = gems }
         DispatchQueue.main.asyncAfter(deadline: .now() + 1.4) {
-            withAnimation(.easeOut(duration: 0.25)) {
+            withAnimation(reduceMotion ? nil : .easeOut(duration: 0.25)) {
                 _ = recentClaims.removeValue(forKey: family.id)
             }
         }

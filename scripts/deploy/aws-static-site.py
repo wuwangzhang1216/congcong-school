@@ -40,8 +40,9 @@ def template():
           'Name':{'Fn::Sub':'${AWS::StackName}-directory-index'},'AutoPublish':True,
           'FunctionConfig':{'Comment':'Resolve static Next.js directory routes','Runtime':'cloudfront-js-2.0'},
           'FunctionCode':function}},
+        # Public static origin only. Each deploy invalidates /* after uploading.
         'CachePolicy':{'Type':'AWS::CloudFront::CachePolicy','Properties':{'CachePolicyConfig':{
-          'Name':{'Fn::Sub':'${AWS::StackName}-origin-cache'},'MinTTL':0,'DefaultTTL':3600,'MaxTTL':31536000,
+          'Name':{'Fn::Sub':'${AWS::StackName}-origin-cache'},'MinTTL':60,'DefaultTTL':3600,'MaxTTL':31536000,
           'ParametersInCacheKeyAndForwardedToOrigin':{
             'EnableAcceptEncodingBrotli':True,'EnableAcceptEncodingGzip':True,
             'CookiesConfig':{'CookieBehavior':'none'},'HeadersConfig':{'HeaderBehavior':'none'},

@@ -219,3 +219,161 @@ final class LearningExperienceUITests: XCTestCase {
         XCTAssertTrue(app.buttons["lesson-row-g1up-u1-kp2"].label.contains("当前"))
     }
 }
+
+extension LearningExperienceUITests {
+    @MainActor
+    func testOnboardingStartsBundledLessonWithoutPresentingHomeOverlays() throws {
+        let app = launch(["-uitest-onboarding", "-cstf.muted", "YES"])
+        let next = app.buttons["onboarding-continue"]
+        XCTAssertTrue(next.waitForExistence(timeout: 15))
+        XCTAssertFalse(app.buttons["sidebar-grade-2"].exists)
+        XCTAssertFalse(app.buttons["tab-learn"].exists)
+        next.tap()
+        let book = app.buttons["onboarding-book-g1up-2026"]
+        XCTAssertTrue(book.waitForExistence(timeout: 5))
+        book.tap()
+        next.tap()
+        next.tap()
+        app.buttons["onboarding-notify-later"].tap()
+        XCTAssertTrue(app.buttons["intro-next"].waitForExistence(timeout: 6) ||
+                      app.buttons["intro-start"].exists || app.buttons["检查答案"].exists)
+        XCTAssertFalse(app.buttons["daily-reward-claim"].exists)
+        skipLessonIntroIfPresent(app)
+        XCTAssertTrue(app.buttons["检查答案"].waitForExistence(timeout: 6))
+    }
+}
+
+extension LearningExperienceUITests {
+    @MainActor
+    func testContinueOpensNextLessonWithoutReturningToHome() {
+        let app = launch(["-uitest-route", "result", "-cstf.muted", "YES"])
+        for _ in 0..<8 {
+            let action = app.buttons["result-continue"]
+            XCTAssertTrue(action.waitForExistence(timeout: 8))
+            if action.label == "开始下一课" {
+                action.tap()
+                skipLessonIntroIfPresent(app)
+                XCTAssertTrue(app.buttons["检查答案"].waitForExistence(timeout: 5))
+                XCTAssertFalse(app.buttons["home-continue"].exists)
+                return
+            }
+            action.tap()
+        }
+        XCTFail("The next unlocked lesson was never offered")
+    }
+
+    @MainActor
+    func testSchoolFloorSelectionAndNarration() async throws {
+        let app = launch(["-uitest-book", "g1up-2026", "-cstf.muted", "NO", "-cstf.autoNarrate", "NO"])
+        XCTAssertTrue(app.buttons["home-continue"].waitForExistence(timeout: 12))
+        app.buttons["home-continue"].tap()
+        skipLessonIntroIfPresent(app)
+        let speaker = app.buttons["tts-play"].firstMatch
+        XCTAssertTrue(speaker.waitForExistence(timeout: 5))
+        speaker.tap()
+        try await Task.sleep(for: .milliseconds(290))
+        capture("audit-talking")
+        XCTAssertEqual(speaker.value as? String, "正在朗读")
+        let floor = app.buttons["answer-option-A"]
+        XCTAssertEqual(floor.label, "第2层")
+        floor.tap()
+        XCTAssertTrue(floor.isSelected)
+        capture("audit-floor")
+        app.buttons["检查答案"].tap()
+        XCTAssertTrue(app.buttons["继续"].firstMatch.waitForExistence(timeout: 5))
+    }
+
+    @MainActor
+    func testMapFocusReturnsToLearningAfterReview() {
+        let app = launch(["-uitest-route", "review-map", "-cstf.muted", "YES"])
+        let focus = app.buttons["path-review"]
+        XCTAssertTrue(focus.waitForExistence(timeout: 12))
+        capture("audit-focus")
+        focus.tap()
+        XCTAssertTrue(app.buttons["tf-对"].firstMatch.waitForExistence(timeout: 5))
+        app.buttons["tf-对"].firstMatch.tap()
+        app.buttons["检查答案"].tap()
+        app.buttons["activity-continue"].tap()
+        app.buttons["review-result-done"].tap()
+        XCTAssertTrue(app.buttons["home-continue"].waitForExistence(timeout: 5))
+        XCTAssertFalse(focus.exists)
+    }
+
+    @MainActor
+    func testNumberTrackDragAndStepGradeTogether() {
+        let app = launch(["-uitest-route", "math-track", "-cstf.muted", "YES"])
+        let track = app.descendants(matching: .any)["math-track"].firstMatch
+        XCTAssertTrue(track.waitForExistence(timeout: 10))
+        track.coordinate(withNormalizedOffset: .init(dx: 0.1, dy: 0.35))
+            .press(forDuration: 0.12, thenDragTo: track.coordinate(withNormalizedOffset: .init(dx: 0.5, dy: 0.35)))
+        XCTAssertEqual(app.textFields["answer-field"].value as? String, "10")
+        app.buttons["加一"].tap()
+        app.buttons["加一"].tap()
+        XCTAssertEqual(app.textFields["answer-field"].value as? String, "12")
+        capture("audit-track")
+        app.buttons["检查答案"].tap()
+        XCTAssertTrue(app.staticTexts["答对了！"].waitForExistence(timeout: 4))
+    }
+
+    @MainActor
+    func testSplitBeadsAndBuildRoof() async throws {
+        let app = launch(["-uitest-route", "math-split", "-cstf.muted", "YES"])
+        let bead = app.buttons["移到左边"].firstMatch
+        XCTAssertTrue(bead.waitForExistence(timeout: 12))
+        bead.tap()
+        XCTAssertEqual(app.textFields["answer-field"].value as? String, "4")
+        try await Task.sleep(for: .milliseconds(480))
+        capture("audit-split")
+        app.buttons["检查答案"].tap()
+        XCTAssertTrue(app.staticTexts["答对了！"].waitForExistence(timeout: 4))
+        app.terminate()
+        let house = launch(["-uitest-route", "math-house", "-cstf.muted", "YES"])
+        let roof = house.buttons["answer-option-D"]
+        XCTAssertTrue(roof.waitForExistence(timeout: 12))
+        if roof.frame.maxY > house.buttons["检查答案"].frame.minY || !roof.isHittable { house.swipeUp() }
+        roof.tap()
+        XCTAssertTrue(house.buttons["检查答案"].isEnabled)
+        try await Task.sleep(for: .milliseconds(480))
+        capture("audit-house")
+        house.buttons["检查答案"].tap()
+        XCTAssertTrue(house.staticTexts["答对了！"].waitForExistence(timeout: 4))
+    }
+
+    @MainActor
+    func testCountAndUndoDoesNotSubmitAnAnswer() {
+        let app = launch(["-uitest-route", "math-count", "-cstf.muted", "YES"])
+        let first = app.buttons["counter-0"]
+        XCTAssertTrue(first.waitForExistence(timeout: 6))
+        first.tap()
+        app.buttons["counter-1"].tap()
+        first.tap()
+        XCTAssertTrue(app.staticTexts["数到了 1 个"].exists)
+        XCTAssertFalse(app.buttons["检查答案"].isEnabled)
+        capture("audit-count")
+    }
+}
+
+extension LearningExperienceUITests {
+    @MainActor
+    func testDragBeadAndRoofOntoTargets() {
+        let app = launch(["-uitest-route", "math-split", "-cstf.muted", "YES"])
+        let bead = app.buttons["移到左边"].firstMatch
+        XCTAssertTrue(bead.waitForExistence(timeout: 10))
+        let tray = app.staticTexts["0"].firstMatch
+        XCTAssertTrue(tray.exists)
+        bead.coordinate(withNormalizedOffset: .init(dx: 0.5, dy: 0.5))
+            .press(forDuration: 0.85, thenDragTo: tray.coordinate(withNormalizedOffset: .init(dx: 0.5, dy: 1.4)))
+        XCTAssertEqual(app.textFields["answer-field"].value as? String, "4")
+        app.terminate()
+        let house = launch(["-uitest-route", "math-house", "-cstf.muted", "YES"])
+        let roof = house.buttons["answer-option-D"]
+        XCTAssertTrue(roof.waitForExistence(timeout: 10))
+        let prompt = house.staticTexts["把屋顶拼上去"]
+        let target = prompt.coordinate(withNormalizedOffset: .init(dx: 0.5, dy: 1)).withOffset(.init(dx: 0, dy: 48))
+        roof.coordinate(withNormalizedOffset: .init(dx: 0.5, dy: 0.5))
+            .press(forDuration: 0.85, thenDragTo: target)
+        XCTAssertTrue(roof.isSelected)
+        house.buttons["检查答案"].tap()
+        XCTAssertTrue(house.staticTexts["答对了！"].waitForExistence(timeout: 4))
+    }
+}

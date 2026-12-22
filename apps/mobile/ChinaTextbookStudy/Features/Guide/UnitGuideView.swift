@@ -14,6 +14,8 @@ struct UnitGuideView: View {
     }
 
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.dynamicTypeSize) private var typeSize
     @State private var cards: [GuideCard] = []
     @State private var unitTitle = ""
     @State private var unitLabel: String?
@@ -44,14 +46,16 @@ struct UnitGuideView: View {
 
     private var content: some View {
         VStack(spacing: 0) {
-            if !unitTitle.isEmpty {
-                Text(unitTitle)
-                    .duoFont(.subhead)
-                    .foregroundStyle(DuoColors.inkMuted)
-                    .lineLimit(1)
-                    .padding(.top, 10)
-                    .padding(.horizontal, 20)
+            HStack(spacing: Space.m) {
+                StyledProgressBar(progress: Double(pageIdx + 1) / Double(cards.count),
+                                  height: 12, fillColor: DuoColors.secondary)
+                    .accessibilityLabel("手册进度")
+                Text("\(pageIdx + 1) / \(cards.count)").duoNumeral(.caption)
+                    .foregroundStyle(DuoColors.inkMuted).fixedSize()
             }
+            .frame(maxWidth: LearningLayout.contentWidth - 40)
+            .padding(.horizontal, LearningLayout.pagePadding)
+            .padding(.top, Space.s)
 
             TabView(selection: $pageIdx) {
                 ForEach(Array(cards.enumerated()), id: \.element.id) { i, card in
@@ -68,14 +72,16 @@ struct UnitGuideView: View {
         }
         .safeAreaInset(edge: .bottom, spacing: 0) {
             LearningActionDock {
-                HStack(spacing: 12) {
-                    Button("上一课") { withAnimation(Motion.reveal) { pageIdx -= 1 } }
+                let layout = typeSize.isAccessibilitySize
+                    ? AnyLayout(VStackLayout(spacing: Space.s))
+                    : AnyLayout(HStackLayout(spacing: Space.m))
+                layout {
+                    Button("上一课") { withAnimation(reduceMotion ? nil : Motion.reveal) { pageIdx -= 1 } }
                         .buttonStyle(ChunkyButtonStyle(pageIdx == 0 ? .disabled : .ghost)).disabled(pageIdx == 0)
                         .accessibilityIdentifier("guide-previous")
-                    Text("\(pageIdx + 1)/\(cards.count)").duoNumeral(.caption).foregroundStyle(DuoColors.inkMuted).fixedSize()
                     Button(pageIdx + 1 == cards.count ? "完成" : "下一课") {
                         if pageIdx + 1 == cards.count { dismiss() }
-                        else { withAnimation(Motion.reveal) { pageIdx += 1 } }
+                        else { withAnimation(reduceMotion ? nil : Motion.reveal) { pageIdx += 1 } }
                     }
                     .buttonStyle(ChunkyButtonStyle(.primary)).accessibilityIdentifier("guide-next")
                 }
@@ -87,13 +93,18 @@ struct UnitGuideView: View {
     private func cardView(_ card: GuideCard, index: Int) -> some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
+                if !unitTitle.isEmpty {
+                    Text(unitTitle).duoFont(.caption).foregroundStyle(DuoColors.inkMuted)
+                }
+
                 // 知识点标题
                 HStack(spacing: 10) {
                     Text("\(index + 1)")
                         .duoNumeral(.subhead)
+                        .dynamicTypeSize(...DynamicTypeSize.xxLarge)
                         .foregroundStyle(.white)
                         .frame(width: 32, height: 32)
-                        .background(DuoColors.primary, in: .circle)
+                        .background(DuoColors.actionFace, in: .circle)
                     Text(card.knowledge.point.isEmpty ? card.lessonTitle : card.knowledge.point)
                         .duoFont(.heading)
                         .foregroundStyle(DuoColors.ink)
@@ -125,7 +136,7 @@ struct UnitGuideView: View {
                                 .duoFont(.caption)
                             TTSButton(path: card.knowledge.audio?.keyFormula, size: 13)
                         }
-                        .foregroundStyle(DuoColors.primary)
+                        .foregroundStyle(DuoColors.successInk)
                         Text(MathText.render(card.knowledge.keyFormula))
                             .duoFont(.heading)
                             .foregroundStyle(DuoColors.ink)
@@ -210,8 +221,9 @@ struct UnitGuideView: View {
                     .font(.system(size: 14, weight: .heavy))
                     .foregroundStyle(tint)
                 Text(title)
-                    .duoFont(.caption)
-                    .foregroundStyle(tint)
+                    .duoFont(.caption, weight: .bold)
+                    .foregroundStyle(DuoColors.ink)
+                    .accessibilityAddTraits(.isHeader)
                 TTSButton(path: audio, size: 13)
             }
             content()

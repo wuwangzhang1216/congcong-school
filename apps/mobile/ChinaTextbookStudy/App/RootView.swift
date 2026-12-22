@@ -14,6 +14,7 @@ struct RootView: View {
     @StateObject private var progressStore = ProgressStore.shared
     @StateObject private var downloader = AssetDownloader.shared
     @ObservedObject private var settings = SettingsStore.shared
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.scenePhase) private var scenePhase
     @State private var siteIndex: SiteIndex?
     @State private var loadError: String?
@@ -32,6 +33,8 @@ struct RootView: View {
                     downloader: downloader,
                     siteIndex: siteIndex
                 )
+                .accessibilityHidden(!progressStore.hasCompletedOnboarding || progressStore.pendingCloudRestore != nil)
+                .allowsHitTesting(progressStore.hasCompletedOnboarding && progressStore.pendingCloudRestore == nil)
             } else if let loadError {
                 VStack(spacing: 12) {
                     Text("加载失败").duoFont(.subhead)
@@ -58,6 +61,7 @@ struct RootView: View {
         .overlay {
             if let siteIndex, !progressStore.hasCompletedOnboarding {
                 OnboardingView(progressStore: progressStore, siteIndex: siteIndex, onDone: {})
+                    .accessibilityHidden(progressStore.pendingCloudRestore != nil)
                     .transition(.opacity)
                     .zIndex(1)
             }
@@ -74,7 +78,7 @@ struct RootView: View {
                 .zIndex(2)
             }
         }
-        .animation(.easeInOut(duration: 0.35), value: progressStore.hasCompletedOnboarding)
+        .animation(reduceMotion ? nil : .easeInOut(duration: 0.25), value: progressStore.hasCompletedOnboarding)
         .task {
             SeedInstaller.installIfNeeded()
             do {
@@ -83,7 +87,8 @@ struct RootView: View {
                 loadError = String(describing: error)
             }
             _ = downloader.loadCachedManifest()
-            Task { try? await downloader.loadManifest() }
+            downloader.recoverInterruptedDownloads()
+            if downloader.manifest == nil { Task { try? await downloader.loadManifest() } }
             // ⚠️ 顺序不可颠倒（iosstore-1）：先探测 iCloud 备份，再做每日结算。
             // refreshForNow 末尾会镜像存档进 iCloud —— 放在前面会让新装设备用
             // 空档盖掉真实备份，恢复弹窗读回的正是自己写的空信封，用户换机即
@@ -252,7 +257,7 @@ struct BookListView: View {
         return HStack(spacing: 14) {
             ZStack {
                 RoundedRectangle(cornerRadius: Radius.control)
-                    .fill(cfg.accent)
+                    .fill(DuoColors.underWhite(cfg.accent))
                     .frame(width: 52, height: 52)
                     .overlay {
                         RoundedRectangle(cornerRadius: Radius.control)

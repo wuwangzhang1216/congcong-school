@@ -234,8 +234,16 @@ final class SurfaceConsistencyUITests: XCTestCase {
                 capture("result-profile-navigation")
                 return
             }
-            if next.label == "继续学习" {
-                next.tap(); XCTAssertTrue(app.buttons["tab-learn"].waitForExistence(timeout: 4)); return
+            if next.label == "开始下一课" {
+                next.tap()
+                skipLessonIntroIfPresent(app)
+                XCTAssertTrue(app.buttons["检查答案"].waitForExistence(timeout: 5))
+                return
+            }
+            if next.label == "回到路线" {
+                next.tap()
+                XCTAssertTrue(app.buttons["tab-learn"].waitForExistence(timeout: 4))
+                return
             }
             next.tap()
         }
@@ -276,7 +284,7 @@ final class SurfaceConsistencyUITests: XCTestCase {
                 XCTAssertGreaterThanOrEqual(calendar.frame.minX, app.frame.minX)
                 XCTAssertLessThanOrEqual(calendar.frame.maxX, app.frame.maxX)
             }
-            if next.label == "继续学习" { return }
+            if ["开始下一课", "回到路线"].contains(next.label) { return }
             next.tap()
         }
     }

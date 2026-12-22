@@ -14,12 +14,13 @@ struct OnboardingView: View {
     @State private var showReminderApproval = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
-    private let goals: [(label: String, xp: Int, sub: String)] = [
-        ("轻松起步", 20, "留一点时间给好奇心"),
-        ("每天进步", 50, "从一个小目标开始"),
-        ("多学一点", 100, "给自己多一点挑战"),
-        ("认真探索", 200, "按自己的节奏完成"),
+    @Environment(\.dynamicTypeSize) private var typeSize
+    @ObservedObject private var downloader = AssetDownloader.shared
+    private let goals: [(label: String, xp: Int, icon: StudyIcon.Kind)] = [
+        ("轻松起步", 20, .star), ("每天进步", 50, .bolt),
+        ("多学一点", 100, .flame), ("挑战自己", 200, .trophy)
     ]
+
     private var booksForGrade: [Book] {
         siteIndex.books.filter { $0.grade == selectedGrade && $0.supersededBy == nil }
     }
@@ -27,72 +28,84 @@ struct OnboardingView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            HStack(spacing: 14) {
-                Button {
-                    withAnimation(reduceMotion ? nil : Motion.reveal) { step -= 1 }
-                } label: {
-                    Image(systemName: "arrow.left").font(.system(size: 20, weight: .bold))
-                        .frame(width: 44, height: 44)
-                }
-                .foregroundStyle(DuoColors.inkMuted)
-                .disabled(step == 0 || requestingAuth)
-                .opacity(step == 0 ? 0 : 1)
-                .accessibilityLabel("上一步")
-                StyledProgressBar(progress: Double(step + 1) / 4, height: 12)
-                Text("\(step + 1)/4").duoNumeral(.caption).foregroundStyle(DuoColors.inkMuted)
-            }
-            .padding(.horizontal, 16)
-            .padding(.vertical, 8)
-            .frame(maxWidth: LearningLayout.contentWidth)
-
-            ScrollView {
-                VStack(spacing: 24) {
-                    if step == 0 {
-                        greeting
-                    } else if step == 1 {
-                        bookSelection
-                    } else if step == 2 {
-                        goalSelection
-                    } else {
-                        notificationPrimer
+            if step > 0 {
+                HStack(spacing: 14) {
+                    Button {
+                        withAnimation(reduceMotion ? nil : Motion.press) { step = max(0, step - 1) }
+                    } label: {
+                        Image(systemName: "arrow.left").font(.system(size: 20, weight: .bold))
+                            .frame(width: 44, height: 44)
                     }
+                    .foregroundStyle(DuoColors.inkMuted)
+                    .disabled(requestingAuth)
+                    .accessibilityLabel("上一步")
+                    StyledProgressBar(progress: Double(step) / 3, height: 14)
+                        .accessibilityLabel("学习设置进度")
+                    Text("\(step)/3").duoNumeral(.caption).foregroundStyle(DuoColors.inkMuted)
                 }
-                .learningContent()
+                .padding(.horizontal, 16)
+                .padding(.vertical, 8)
+                .frame(maxWidth: LearningLayout.contentWidth)
             }
-            .safeAreaInset(edge: .bottom, spacing: 0) { footer }
+            GeometryReader { window in
+                let wide = window.size.width > 760 && !typeSize.isAccessibilitySize
+                ScrollView {
+                    Group {
+                        switch step {
+                        case 0: greeting(size: window.size)
+                        case 1: bookSelection
+                        case 2: goalSelection
+                        default: notificationPrimer
+                        }
+                    }
+                    .frame(maxWidth: wide && step == 1 ? 820 : 600)
+                    .frame(minHeight: max(0, window.size.height - 40), alignment: step == 1 ? .top : .center)
+                    .padding(20)
+                    .frame(maxWidth: .infinity)
+                }
+                .scrollBounceBehavior(.basedOnSize)
+                .id(step)
+                .transition(.opacity)
+            }
+            footer
         }
         .background(DuoColors.bg.ignoresSafeArea())
         .onChange(of: selectedGrade) { _, _ in selectedBookId = nil }
         .parentalApproval(isPresented: $showReminderApproval, reason: "开启学习提醒前，请家长确认。提醒只由这台设备发送，可以随时关闭。", onApprove: requestReminder)
     }
 
-    private var greeting: some View {
-        VStack(spacing: 24) {
-            Text("聪聪学堂").duoFont(.caption).foregroundStyle(DuoColors.successInk)
-            MascotView(mood: .wave, size: 180, allowsTap: true)
-                .padding(24)
-                .background(DuoColors.primary.opacity(0.10), in: Circle())
+    private func greeting(size: CGSize) -> some View {
+        let side = min(388, size.width * 0.82, size.height * 0.54)
+        return VStack(spacing: size.height < 610 ? 14 : 24) {
+            Text("聪聪学堂").duoFont(.heading, weight: .heavy)
+                .tracking(3).foregroundStyle(DuoColors.successInk)
+            ZStack {
+                Circle().fill(LinearGradient(colors: [DuoColors.secondary.opacity(0.16), .clear],
+                                             startPoint: .top, endPoint: .bottom))
+                BambooIsland()
+                StudyIcon(.star, size: side * 0.11).rotationEffect(.degrees(-15))
+                    .offset(x: -side * 0.34, y: -side * 0.30)
+                StudyIcon(.bolt, size: side * 0.09).rotationEffect(.degrees(14))
+                    .offset(x: side * 0.24, y: -side * 0.39)
+                MascotView(mood: .wave, size: side * 0.76, allowsTap: true).offset(y: -side * 0.08)
+            }
+            .frame(width: side, height: side)
             VStack(spacing: 12) {
-                Text("你好，我是聪聪！").duoFont(.title).foregroundStyle(DuoColors.ink)
-                Text("学习，从好奇心开始。")
+                Text("你好，我是聪聪！").duoFont(.title, weight: .heavy)
+                    .foregroundStyle(DuoColors.ink).accessibilityAddTraits(.isHeader)
+                Text("挑一本课本，和我一起闯关吧。")
                     .duoFont(.subhead).foregroundStyle(DuoColors.inkMuted)
-                Text("跟着课本闯关，听一篇故事，\n把每一次小进步变成自己的收获。")
-                    .duoFont(.body).foregroundStyle(DuoColors.inkMuted)
-                    .multilineTextAlignment(.center).lineSpacing(5)
             }
-            HStack(spacing: 20) {
-                Label("小学全科", systemImage: "books.vertical.fill")
-                Label("免费开源", systemImage: "heart.fill")
-            }
-            .duoFont(.caption).foregroundStyle(DuoColors.successInk)
+            Text("无需注册  ·  免费学习  ·  无广告")
+                .duoFont(.caption, weight: .semibold).foregroundStyle(DuoColors.inkMuted)
         }
-        .padding(.top, 24)
+        .multilineTextAlignment(.center)
     }
 
     private var bookSelection: some View {
         VStack(alignment: .leading, spacing: 20) {
-            LearningPageHeader(eyebrow: stepLabel, title: "从你的课本开始", subtitle: "先选年级，再选一本正在学的课本。以后随时可以更换。")
-            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10), count: 3), spacing: 10) {
+            LearningPageHeader(eyebrow: stepLabel, title: "从你的课本开始", subtitle: "先选年级，再选课本。随时可以换。")
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10), count: typeSize.isAccessibilitySize ? 2 : 3), spacing: 10) {
                 ForEach(1...6, id: \.self) { grade in
                     Button {
                         HapticEngine.shared.tap()
@@ -100,17 +113,19 @@ struct OnboardingView: View {
                     } label: {
                         Text("\(grade) 年级").duoFont(.button)
                             .frame(maxWidth: .infinity, minHeight: 48)
-                            .foregroundStyle(selectedGrade == grade ? DuoColors.successInk : DuoColors.inkMuted)
-                            .background(selectedGrade == grade ? DuoColors.primary.opacity(0.14) : DuoColors.surface,
+                            .foregroundStyle(selectedGrade == grade ? .white : DuoColors.inkMuted)
+                            .background(selectedGrade == grade ? DuoColors.underWhite(DuoColors.primary) : DuoColors.surface,
                                         in: RoundedRectangle(cornerRadius: Radius.control))
-                            .overlay { RoundedRectangle(cornerRadius: Radius.control).strokeBorder(selectedGrade == grade ? DuoColors.primary : DuoColors.border, lineWidth: 2) }
+                            .overlay { RoundedRectangle(cornerRadius: Radius.control).strokeBorder(selectedGrade == grade ? DuoColors.underWhite(DuoColors.primary) : DuoColors.border, lineWidth: 2) }
                     }
                     .buttonStyle(.plain)
                     .accessibilityAddTraits(selectedGrade == grade ? [.isSelected] : [])
                 }
             }
-            ForEach(booksForGrade, id: \.id) { book in
-                bookRow(book)
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 324), spacing: 14)], spacing: 14) {
+                ForEach(booksForGrade, id: \.id) { book in
+                    bookRow(book)
+                }
             }
             if booksForGrade.isEmpty {
                 Text("这个年级暂无课本，可以先选其他年级。")
@@ -127,15 +142,18 @@ struct OnboardingView: View {
             selectedBookId = book.id
         } label: {
             HStack(spacing: 12) {
-                Text(subject.label).duoFont(.caption)
-                    .foregroundStyle(DuoColors.ink)
+                Text(subject.label).duoFont(.caption, weight: .heavy)
+                    .foregroundStyle(.white)
                     .frame(width: 48, height: 48)
-                    .background(subject.accent.opacity(0.16), in: RoundedRectangle(cornerRadius: 14))
+                    .background(DuoColors.underWhite(subject.accent), in: RoundedRectangle(cornerRadius: 14))
+                    .background(RoundedRectangle(cornerRadius: 14)
+                        .fill(DuoColors.underWhite(subject.accentDark, minimum: 6)).offset(y: 3))
                 VStack(alignment: .leading, spacing: 5) {
                     Text(book.fullName).duoFont(.subhead).foregroundStyle(DuoColors.ink)
                         .multilineTextAlignment(.leading)
-                    Text("\(book.unitsCount) 单元 · \(book.lessonsCount) 节小课")
-                        .duoFont(.caption).foregroundStyle(DuoColors.inkMuted)
+                    Text(availability(book))
+                        .duoFont(.caption, weight: .semibold)
+                        .foregroundStyle(downloader.hasBookData(book.id) ? DuoColors.successInk : DuoColors.inkMuted)
                 }.frame(maxWidth: .infinity, alignment: .leading)
                 Image(systemName: selected ? "checkmark.circle.fill" : "circle")
                     .font(.system(size: 24, weight: .semibold))
@@ -148,47 +166,68 @@ struct OnboardingView: View {
         .accessibilityAddTraits(selected ? [.isSelected] : [])
     }
 
+    private func availability(_ book: Book) -> String {
+        let count = "\(book.lessonsCount) 节小课"
+        if downloader.hasBookData(book.id) { return count + " · 可以直接学" }
+        guard let entry = downloader.manifest?.books.first(where: { $0.bookId == book.id }) else {
+            return count + " · 需要联网下载"
+        }
+        let size = ByteCountFormatter.string(fromByteCount: entry.data.bytes + entry.audio.bytes, countStyle: .file)
+        return count + " · 需下载 " + size
+    }
+
     private var goalSelection: some View {
-        VStack(spacing: 20) {
-            LearningPageHeader(eyebrow: stepLabel, title: "每天，进步一点点", subtitle: "选一个轻松坚持的经验目标。目标可以在个人中心调整。", mood: .proud)
+        VStack(spacing: 16) {
+            LearningPageHeader(eyebrow: stepLabel, title: "每天，进步一点点",
+                               subtitle: "每道题首次答对可得 \(Economy.xpPerCorrect) XP。点首页的闪电就能调整目标。", mood: .proud)
             ForEach(goals, id: \.xp) { goal in
+                let selected = goal.xp == selectedGoal
                 Button {
                     HapticEngine.shared.tap()
                     selectedGoal = goal.xp
                 } label: {
                     HStack(spacing: 12) {
-                        Image(systemName: selectedGoal == goal.xp ? "checkmark.circle.fill" : "circle")
-                            .font(.system(size: 24, weight: .semibold))
-                            .foregroundStyle(selectedGoal == goal.xp ? DuoColors.successInk : DuoColors.border)
-                        VStack(alignment: .leading, spacing: 5) {
-                            Text(goal.label).duoFont(.subhead).foregroundStyle(DuoColors.ink)
-                            Text(goal.sub).duoFont(.caption).foregroundStyle(DuoColors.inkMuted)
-                        }.frame(maxWidth: .infinity, alignment: .leading)
+                        StudyIcon(goal.icon, size: 36)
+                        Text(goal.label).duoFont(.button)
+                            .foregroundStyle(DuoColors.ink)
+                            .frame(maxWidth: .infinity, alignment: .leading)
                         Text("\(goal.xp) XP").duoNumeral(.caption).foregroundStyle(DuoColors.linkInk)
+                        Image(systemName: selected ? "checkmark.circle.fill" : "circle")
+                            .font(.system(size: 22, weight: .semibold))
+                            .foregroundStyle(selected ? DuoColors.successInk : DuoColors.border)
                     }
-                    .learningCard(tint: selectedGoal == goal.xp ? DuoColors.primary : nil)
+                    .padding(16)
+                    .background(selected ? DuoColors.correctFill : DuoColors.surface, in: .rect(cornerRadius: Radius.card))
+                    .overlay {
+                        RoundedRectangle(cornerRadius: Radius.card)
+                            .strokeBorder(selected ? DuoColors.primary : DuoColors.border, lineWidth: 2)
+                    }
                 }
-                .buttonStyle(.plain)
-                .accessibilityAddTraits(selectedGoal == goal.xp ? [.isSelected] : [])
+                .buttonStyle(OptionCardButtonStyle(state: selected ? .correct : .default))
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityAddTraits(selected ? [.isSelected] : [])
             }
         }
     }
 
     private var notificationPrimer: some View {
-        VStack(spacing: 24) {
-            MascotView(mood: .wave, size: 160).padding(.top, 32)
-            Text("需要一声温柔的提醒吗？").duoFont(.title).foregroundStyle(DuoColors.ink)
-            Text("每天最多一条，学过就不打扰。\n你可以随时在设置里关闭提醒。")
-                .duoFont(.body).foregroundStyle(DuoColors.inkMuted)
-                .multilineTextAlignment(.center).lineSpacing(6)
-            Label("由你决定，现在跳过也没关系", systemImage: "bell.badge")
-                .duoFont(.caption).foregroundStyle(DuoColors.linkInk)
+        VStack(spacing: 20) {
+            MascotView(mood: .think, size: 160)
+            Text("要我提醒你学习吗？").duoFont(.title, weight: .heavy)
+                .foregroundStyle(DuoColors.ink).accessibilityAddTraits(.isHeader)
+            HStack(spacing: 8) {
+                Image(systemName: "bell.badge.fill").foregroundStyle(DuoColors.fox)
+                Text(SettingsStore.shared.reminderTimeLabel)
+                    .duoNumeral(.heading).foregroundStyle(DuoColors.ink)
+            }
+            Text("每天最多提醒一次，学过就不打扰。\n在设置里可以改时间或关闭提醒。")
+                .duoFont(.body).foregroundStyle(DuoColors.inkMuted).lineSpacing(6)
         }
         .multilineTextAlignment(.center)
     }
 
     private var footer: some View {
-        LearningActionDock {
+        LearningActionDock(showsDivider: step != 0) {
             VStack(spacing: 10) {
                 if step == 3 {
                     Button(requestingAuth ? "正在开启…" : "开启学习提醒") { showReminderApproval = true }
@@ -210,14 +249,9 @@ struct OnboardingView: View {
     }
 
     private func advance() {
-        if step == 1 {
-            guard let id = selectedBookId, booksForGrade.contains(where: { $0.id == id }) else { return }
-            progressStore.setSelectedGrade(selectedGrade)
-            progressStore.setActiveBook(id)
-        }
-        if step == 2 { progressStore.setDailyGoal(selectedGoal) }
+        if step == 1 && !booksForGrade.contains(where: { $0.id == selectedBookId }) { return }
         HapticEngine.shared.tap()
-        withAnimation(reduceMotion ? nil : Motion.reveal) { step += 1 }
+        withAnimation(reduceMotion ? nil : Motion.reveal) { step = min(3, step + 1) }
     }
 
     private func requestReminder() {
@@ -233,6 +267,10 @@ struct OnboardingView: View {
     }
 
     private func finish() {
+        guard let id = selectedBookId, booksForGrade.contains(where: { $0.id == id }) else { return }
+        progressStore.setSelectedGrade(selectedGrade)
+        progressStore.setActiveBook(id)
+        progressStore.setDailyGoal(selectedGoal)
         progressStore.completeOnboarding()
         onDone()
     }

@@ -140,3 +140,93 @@ final class StoreReadinessUITests: XCTestCase {
     }
 
 }
+
+/// Run explicitly on a dedicated simulator. The default test plan stays offline.
+final class DownloadJourneyUITests: XCTestCase {
+    @MainActor
+    func testDownloadAndReopenChineseBook() throws {
+        guard ProcessInfo.processInfo.environment["CONGCONG_DOWNLOAD_TEST"] == "1" else {
+            throw XCTSkip("Set CONGCONG_DOWNLOAD_TEST=1 to download the first Chinese book")
+        }
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launchArguments = ["-uitest", "-uitest-book", "chinese-g1up", "-cstf.autoNarrate", "NO"]
+        app.launch()
+        let start = app.buttons["home-continue"]
+        if !start.waitForExistence(timeout: 5) {
+            let download = app.buttons["book-download"]
+            XCTAssertTrue(download.waitForExistence(timeout: 10))
+            download.tap()
+            XCTAssertTrue(start.waitForExistence(timeout: 150))
+        }
+        app.terminate()
+        app.launch()
+        XCTAssertTrue(start.waitForExistence(timeout: 15))
+        app.buttons["课文听读"].tap()
+        let passage = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'passage-'")).firstMatch
+        XCTAssertTrue(passage.waitForExistence(timeout: 6))
+        passage.tap()
+        XCTAssertTrue(app.buttons["read-all"].waitForExistence(timeout: 6))
+        XCTAssertTrue(app.buttons["read-all"].isEnabled)
+    }
+}
+
+final class ResourceCenterTests: XCTestCase {
+    @MainActor
+    func testManagerEntrySearchAndQueue() throws {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launchArguments = ["-uitest", "-cstf.muted", "YES", "-uitest-book", "g1up-2026"]
+        app.launch()
+        let picker = app.buttons["home-book-picker"]
+        XCTAssertTrue(picker.waitForExistence(timeout: 15))
+        picker.tap()
+        let center = app.buttons["resource-center"]
+        XCTAssertTrue(center.waitForExistence(timeout: 5))
+        center.tap()
+        let first = app.buttons["download-g1up"]
+        XCTAssertTrue(first.waitForExistence(timeout: 6))
+        let shot = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        shot.name = "downloads"
+        shot.lifetime = .keepAlways
+        add(shot)
+        let search = app.searchFields.firstMatch
+        XCTAssertTrue(search.exists)
+        search.tap()
+        search.typeText("8")
+        XCTAssertTrue(app.buttons["查看全部课本"].waitForExistence(timeout: 4))
+        app.buttons["查看全部课本"].tap()
+        XCTAssertTrue(first.waitForExistence(timeout: 4))
+        XCTAssertTrue(app.buttons["downloads-done"].waitForExistence(timeout: 4))
+        app.buttons["downloads-done"].tap()
+        XCTAssertTrue(center.waitForExistence(timeout: 5))
+    }
+
+    @MainActor
+    func testDownloadWhileBrowsingAndReopen() throws {
+        guard ProcessInfo.processInfo.environment["CONGCONG_DOWNLOAD_TEST"] == "1" else { throw XCTSkip("Network test") }
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launchArguments = ["-uitest", "-cstf.muted", "YES", "-uitest-book", "g1up-2026"]
+        app.launch()
+        let profile = app.buttons[app.frame.width >= 850 ? "sidebar-profile" : "tab-profile"]
+        XCTAssertTrue(profile.waitForExistence(timeout: 15))
+        profile.tap()
+        let center = app.buttons["resource-center"]
+        XCTAssertTrue(center.waitForExistence(timeout: 6))
+        center.tap()
+        let book = app.buttons["download-g1up-2026"]
+        try XCTSkipUnless(book.waitForExistence(timeout: 6), "Requires the starter edition without its optional audio pack")
+        book.tap()
+        let second = app.buttons["download-g1up"]
+        second.tap()
+        let cancel = app.buttons["cancel-g1up"]
+        XCTAssertTrue(cancel.waitForExistence(timeout: 4))
+        cancel.tap()
+        XCTAssertTrue(second.waitForExistence(timeout: 4))
+        app.buttons["downloads-done"].tap()
+        center.tap()
+        XCTAssertTrue(app.staticTexts["内置"].firstMatch.waitForExistence(timeout: 100))
+        XCTAssertFalse(book.exists)
+    }
+}

@@ -5,6 +5,8 @@ import UniformTypeIdentifiers
 struct SettingsView: View {
     @ObservedObject var progressStore: ProgressStore
     @ObservedObject private var settings = SettingsStore.shared
+    @Environment(\.dynamicTypeSize) private var typeSize
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var showResetConfirm = false
     @State private var deniedHint = false
     @State private var showReminderApproval = false
@@ -31,15 +33,30 @@ struct SettingsView: View {
     }
 
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: Space.xl) {
-                appearanceSection
-                reminderSection
-                soundSection
-                dataSection
-                aboutSection
+        GeometryReader { proxy in
+            let wide = proxy.size.width >= 730 && typeSize <= .xxLarge
+            let layout = wide
+                ? AnyLayout(HStackLayout(alignment: .top, spacing: Space.xl))
+                : AnyLayout(VStackLayout(spacing: Space.xl))
+            ScrollView {
+                layout {
+                    VStack(alignment: .leading, spacing: Space.xl) {
+                        appearanceSection
+                        reminderSection
+                        soundSection
+                    }
+                    .frame(maxWidth: .infinity)
+                    VStack(alignment: .leading, spacing: Space.xl) {
+                        DownloadEntryButton().learningCard()
+                        dataSection
+                        aboutSection
+                    }
+                    .frame(maxWidth: .infinity)
+                }
+                .frame(maxWidth: wide ? 970 : LearningLayout.contentWidth)
+                .padding(LearningLayout.pagePadding)
+                .frame(maxWidth: .infinity)
             }
-            .learningContent()
         }
         .background(DuoColors.bg.ignoresSafeArea())
         .navigationTitle("设置")
@@ -64,16 +81,26 @@ struct SettingsView: View {
                     let selected = settings.appearance == mode
                     Button {
                         HapticEngine.shared.tap()
-                        withAnimation(Motion.press) { settings.appearance = mode }
+                        withAnimation(reduceMotion ? nil : Motion.press) { settings.appearance = mode }
                     } label: {
-                        Text(mode.label)
-                            .duoFont(.caption)
-                            .foregroundStyle(selected ? .white : DuoColors.inkMuted)
-                            .frame(maxWidth: .infinity)
-                            .padding(.vertical, 12)
-                            .background(selected ? DuoColors.primary : DuoColors.surfaceAlt, in: .rect(cornerRadius: Radius.control))
+                        VStack(spacing: Space.s) {
+                            Image(systemName: mode == .system ? "circle.lefthalf.filled" : mode == .light ? "sun.max.fill" : "moon.fill")
+                                .font(.system(size: 20, weight: .bold))
+                                .accessibilityHidden(true)
+                            Text(mode.label).duoFont(.caption, weight: selected ? .bold : .medium)
+                        }
+                        .foregroundStyle(selected ? DuoColors.linkInk : DuoColors.inkMuted)
+                        .frame(maxWidth: .infinity, minHeight: 66)
+                        .padding(.vertical, Space.xs)
+                        .background(selected ? DuoColors.selectedFill : DuoColors.surfaceAlt,
+                                    in: .rect(cornerRadius: Radius.control))
+                        .overlay {
+                            RoundedRectangle(cornerRadius: Radius.control)
+                                .strokeBorder(selected ? DuoColors.selectedBorder : DuoColors.border, lineWidth: 2)
+                        }
                     }
                     .buttonStyle(.plain)
+                    .accessibilityAddTraits(selected ? .isSelected : [])
                 }
             }
         }
@@ -139,8 +166,8 @@ struct SettingsView: View {
                 Text(deniedHint
                      ? "系统未授权通知，请到「设置 › 通知 › 聪聪学堂」中开启。"
                      : "每天 \(settings.reminderTimeLabel) 提醒你保住连胜；当天已学习则自动跳过。")
-                    .duoFont(.micro)
-                    .foregroundStyle(deniedHint ? DuoColors.danger : DuoColors.inkMuted)
+                    .duoFont(.caption)
+                    .foregroundStyle(deniedHint ? DuoColors.errorInk : DuoColors.inkMuted)
                     .padding(.horizontal, 2)
                     .padding(.bottom, 10)
             }
@@ -155,14 +182,13 @@ struct SettingsView: View {
         Task {
             let granted = await NotificationService.shared.requestAuthorization()
             settings.streakReminderEnabled = granted
+            deniedHint = !granted
             if granted {
                 NotificationService.shared.rescheduleStreakReminder(
                     streak: progressStore.reminderStreak,
                     studiedToday: progressStore.studiedToday
                 )
                 HapticEngine.shared.success()
-            } else {
-                deniedHint = true
             }
         }
     }
@@ -172,7 +198,9 @@ struct SettingsView: View {
     private var soundSection: some View {
         section("声音与触感") {
             VStack(spacing: 0) {
-                toggleRow("音效", icon: "speaker.wave.2.fill", tint: DuoColors.secondary, isOn: Binding(
+                toggleRow("音效", icon: "speaker.wave.2.fill", tint: DuoColors.secondary, isOn: $settings.effectsEnabled)
+                divider
+                toggleRow("语音朗读", icon: "waveform", tint: DuoColors.linkInk, isOn: Binding(
                     get: { !settings.isMuted },
                     set: { settings.isMuted = !$0 }
                 ))
@@ -192,8 +220,10 @@ struct SettingsView: View {
         HStack(spacing: 12) {
             Image(systemName: icon).font(.system(size: 18, weight: .heavy)).foregroundStyle(tint).frame(width: 26)
             Text(title).duoFont(.body).foregroundStyle(DuoColors.ink)
+                .accessibilityHidden(true)
             Spacer()
-            Toggle("", isOn: isOn).labelsHidden().tint(DuoColors.primary)
+            Toggle(title, isOn: isOn).labelsHidden().tint(DuoColors.primary)
+                .accessibilityLabel(title)
         }
         .padding(.vertical, 12)
     }
@@ -325,7 +355,7 @@ struct SettingsView: View {
                 .frame(width: 26)
             VStack(alignment: .leading, spacing: 2) {
                 Text(title).duoFont(.body).foregroundStyle(titleColor)
-                Text(subtitle).duoFont(.micro).foregroundStyle(DuoColors.inkMuted)
+                Text(subtitle).duoFont(.caption).foregroundStyle(DuoColors.inkMuted)
             }
             Spacer()
             Image(systemName: "chevron.right")
@@ -333,6 +363,7 @@ struct SettingsView: View {
                 .foregroundStyle(DuoColors.inkSofter)
         }
         .padding(.vertical, 12)
+        .multilineTextAlignment(.leading)
         .contentShape(Rectangle())
     }
 
@@ -407,8 +438,13 @@ struct SettingsView: View {
                     Spacer()
                     Text(appVersion).duoFont(.caption).foregroundStyle(DuoColors.inkMuted)
                 }
-                Button("隐私政策与数据说明") { showPrivacy = true }
-                    .duoFont(.body).foregroundStyle(DuoColors.linkInk).frame(minHeight: 44)
+                Button { showPrivacy = true } label: {
+                    Label("隐私政策与数据说明", systemImage: "hand.raised.fill")
+                        .duoFont(.body).foregroundStyle(DuoColors.linkInk)
+                        .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                        .contentShape(Rectangle())
+                }
+                    .buttonStyle(.plain)
                     .accessibilityIdentifier("privacy-policy")
                 Text("教材内容版权归原出版方所有，客户端代码 MIT 开源。")
                     .duoFont(.micro)
@@ -424,7 +460,8 @@ struct SettingsView: View {
 
     private func section<Content: View>(_ title: String, @ViewBuilder content: () -> Content) -> some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text(title).duoFont(.caption).tracking(1).foregroundStyle(DuoColors.inkMuted)
+            Text(title).duoFont(.subhead).foregroundStyle(DuoColors.ink)
+                .accessibilityAddTraits(.isHeader)
             content()
         }
     }

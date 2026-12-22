@@ -1,8 +1,31 @@
 import SwiftUI
 
-/// Reusable download affordance for a book bundle. Shows size, a live progress
-/// bar + percentage while downloading, inline errors, and completes via a
-/// scale-in success. Bound to `AssetDownloader`'s published state.
+/// Even on a first launch without connectivity, show how much space the book needs.
+struct BookDownloadSection: View {
+    let bookId: String
+    @ObservedObject var downloader: AssetDownloader
+    var onComplete: () -> Void = {}
+    @State private var refreshing = false
+
+    var body: some View {
+        if let entry = downloader.manifest?.books.first(where: { $0.bookId == bookId }) {
+            BookDownloadCard(entry: entry, downloader: downloader, onComplete: onComplete)
+        } else {
+            Text("暂时无法获取课本大小。请连接网络后重试，或换一本已下载的课本。")
+                .duoFont(.body).foregroundStyle(DuoColors.inkMuted)
+            Button(refreshing ? "正在获取课本信息…" : "重新获取课本信息") {
+                refreshing = true
+                Task {
+                    defer { refreshing = false }
+                    _ = try? await downloader.loadManifest()
+                }
+            }
+            .buttonStyle(ChunkyButtonStyle(.secondary))
+            .disabled(refreshing)
+        }
+    }
+}
+
 struct BookDownloadCard: View {
     let entry: ManifestEntry
     @ObservedObject var downloader: AssetDownloader
@@ -10,50 +33,44 @@ struct BookDownloadCard: View {
 
     private var progress: Double { downloader.bookProgress[entry.bookId] ?? 0 }
     private var inFlight: Bool { downloader.inFlight.contains(entry.bookId) }
-    private var totalBytes: Int64 { entry.data.bytes + entry.audio.bytes }
-    private var sizeText: String { ByteCountFormatter.string(fromByteCount: totalBytes, countStyle: .file) }
+    private var error: String? { downloader.bookErrors[entry.bookId] }
+    private var sizeText: String {
+        ByteCountFormatter.string(fromByteCount: entry.data.bytes + entry.audio.bytes, countStyle: .file)
+    }
 
     var body: some View {
         VStack(spacing: 14) {
             HStack(spacing: 12) {
                 Image(systemName: "arrow.down.circle.fill")
-                    .font(.system(size: 30, weight: .bold))
+                    .font(.system(size: 32, weight: .bold))
                     .foregroundStyle(DuoColors.secondary)
-                VStack(alignment: .leading, spacing: 2) {
-                    Text("下载课本内容").duoFont(.subhead).foregroundStyle(DuoColors.ink)
-                    Text("含课程与音频 · \(sizeText)").duoFont(.caption).foregroundStyle(DuoColors.inkMuted)
+                    .accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("下载课本和音频").duoFont(.subhead).foregroundStyle(DuoColors.ink)
+                    Text("\(sizeText) · 下载后可以离线学习").duoFont(.caption).foregroundStyle(DuoColors.inkMuted)
                 }
-                Spacer()
+                Spacer(minLength: 0)
             }
-
             if inFlight {
-                VStack(spacing: 6) {
-                    StyledProgressBar(progress: progress, height: 12, trackColor: DuoColors.surfaceAlt)
-                    Text("\(Int(progress * 100))%")
-                        .duoNumeral(.caption)
-                        .foregroundStyle(DuoColors.secondary)
-                        .contentTransition(.numericText())
-                        .frame(maxWidth: .infinity, alignment: .trailing)
+                DownloadProgress(entry: entry, downloader: downloader)
+            } else {
+                if let error {
+                    Text(error).duoFont(.body).foregroundStyle(DuoColors.errorInk)
+                        .frame(maxWidth: .infinity, alignment: .leading)
                 }
-            } else if let err = downloader.lastError {
-                Text(err).duoFont(.caption).foregroundStyle(DuoColors.danger)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-            }
-
-            Button(inFlight ? "下载中…" : (downloader.lastError != nil ? "重试下载" : "下载课本")) {
-                Task {
-                    try? await downloader.ensureBookDownloaded(entry)
-                    if downloader.isBookDownloaded(entry.bookId) { onComplete() }
+                Button(error == nil ? "下载课本" : "重试下载") {
+                    downloader.start(entry)
                 }
+                .buttonStyle(ChunkyButtonStyle(.secondary))
+                .accessibilityIdentifier("book-download")
             }
-            .buttonStyle(ChunkyButtonStyle(inFlight ? .disabled : .secondary))
-            .disabled(inFlight)
         }
-        .padding(16)
-        .background(DuoColors.surface, in: .rect(cornerRadius: Radius.card))
-        .overlay { RoundedRectangle(cornerRadius: Radius.card).strokeBorder(DuoColors.border, lineWidth: 2) }
-        .onChange(of: progress) { _, p in
-            if p >= 1 { HapticEngine.shared.success(); onComplete() }
+        .learningCard()
+        .onChange(of: inFlight) { _, running in
+            if !running, progress == 1, error == nil {
+                HapticEngine.shared.success()
+                onComplete()
+            }
         }
     }
 }

@@ -29,7 +29,7 @@ struct WeeklyReportCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
             HStack(spacing: 8) {
-                Image(systemName: "chart.bar.fill").font(.system(size: 16, weight: .heavy)).foregroundStyle(DuoColors.secondary)
+                StudyIcon(.trophy, size: 30)
                 Text("本周报告").duoFont(.subhead).foregroundStyle(DuoColors.ink)
                 Spacer()
                 deltaChip
@@ -70,7 +70,7 @@ struct WeeklyReportCard: View {
     @ViewBuilder
     private var deltaChip: some View {
         if lastWeek == 0 && thisWeek == 0 {
-            Text("本周还没开始").duoFont(.micro).foregroundStyle(DuoColors.inkSofter)
+            Text("本周还没开始").duoFont(.micro).foregroundStyle(DuoColors.inkMuted)
         } else {
             let up = delta >= 0
             HStack(spacing: 3) {
@@ -87,7 +87,7 @@ struct WeeklyReportCard: View {
     private func stat(_ label: String, _ value: String, _ tint: Color) -> some View {
         VStack(alignment: .leading, spacing: 1) {
             Text(value).duoNumeral(.caption).foregroundStyle(tint)
-            Text(label).duoFont(.micro).foregroundStyle(DuoColors.inkSofter)
+            Text(label).duoFont(.micro).foregroundStyle(DuoColors.inkMuted)
         }
     }
 }

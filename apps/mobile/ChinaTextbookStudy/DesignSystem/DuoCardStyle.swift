@@ -12,6 +12,7 @@ enum OptionCardState: Equatable {
 /// Flat option faces with a crisp 2pt border. State fills are opaque and
 /// adaptive; depth comes from the button's bottom ledge, never a blurred glow.
 struct OptionCardModifier: ViewModifier {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     let state: OptionCardState
 
     // ios-feel-19: 与 OptionCardButtonStyle 的底座圆角(Radius.card)统一，
@@ -23,7 +24,7 @@ struct OptionCardModifier: ViewModifier {
             .duoFont(.subhead, weight: .semibold)
             .foregroundStyle(foregroundColor)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .frame(minHeight: 60)
+            .frame(minHeight: 40)
             .padding(.horizontal, 16)
             .padding(.vertical, 14)
             .background(backgroundColor, in: .rect(cornerRadius: cornerRadius))
@@ -32,7 +33,7 @@ struct OptionCardModifier: ViewModifier {
                 RoundedRectangle(cornerRadius: cornerRadius)
                     .strokeBorder(borderColor, lineWidth: borderWidth)
             }
-            .animation(.spring(response: 0.25, dampingFraction: 0.7), value: state)
+            .animation(reduceMotion ? nil : Motion.press, value: state)
     }
 
     private var borderWidth: CGFloat {
@@ -41,7 +42,7 @@ struct OptionCardModifier: ViewModifier {
 
     private var borderColor: Color {
         switch state {
-        case .default:  return DuoColors.darkSurfaceAlt
+        case .default:  return DuoColors.border
         case .selected: return DuoColors.selectedBorder
         case .correct:  return DuoColors.correctBorder
         case .wrong:    return DuoColors.wrongBorder
@@ -95,6 +96,7 @@ extension OptionCardState {
 /// and a satisfying press-down (mirrors ChunkyButtonStyle for consistency).
 /// Pass the current `OptionCardState` so the ledge tints to match.
 struct OptionCardButtonStyle: ButtonStyle {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     let state: OptionCardState
     private let depth: CGFloat = 4
     private let radius: CGFloat = Radius.card
@@ -109,7 +111,7 @@ struct OptionCardButtonStyle: ButtonStyle {
                 .offset(y: pressed ? depth : 0)
         }
         .padding(.bottom, depth)
-        .animation(Motion.press, value: pressed)
+        .animation(reduceMotion ? nil : Motion.press, value: pressed)
     }
 }
 
@@ -119,6 +121,7 @@ struct OptionCardButtonStyle: ButtonStyle {
 /// 用法：label 自己画面（背景 + 边框），本样式在下面垫一层 `ledgeColor`
 /// 底座；按下时面片下沉到底座上，底座不动。
 struct ChunkyChipStyle: ButtonStyle {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     var ledgeColor: Color = DuoColors.border
     /// true = capsule 词块；false = Radius.card 圆角方块。
     var isCapsule: Bool = true
@@ -138,6 +141,6 @@ struct ChunkyChipStyle: ButtonStyle {
                 .offset(y: pressed ? depth : 0)
         }
         .padding(.bottom, depth)
-        .animation(Motion.press, value: pressed)
+        .animation(reduceMotion ? nil : Motion.press, value: pressed)
     }
 }

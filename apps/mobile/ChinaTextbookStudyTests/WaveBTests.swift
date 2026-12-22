@@ -290,6 +290,10 @@ final class WaveBTests: XCTestCase {
         XCTAssertEqual(store.progress.mistakesBank[0].graduated, true)
         XCTAssertTrue(store.dueMistakes.isEmpty, "graduated entries never come due")
         XCTAssertTrue(store.unlockedAchievementIds.contains("first-review"))
+        store.recordMistake(lessonId: "l1", lessonTitle: nil, question: q)
+        XCTAssertEqual(store.dueMistakes.map(\.question.id), [7])
+        XCTAssertEqual(store.dueMistakes.first?.box, 1)
+        XCTAssertTrue(store.unlockedAchievementIds.contains("first-review"))
     }
 
     // MARK: - Daily goal options

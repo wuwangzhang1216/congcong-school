@@ -31,7 +31,7 @@ struct StyledProgressBar: View {
     var body: some View {
         GeometryReader { geo in
             let clamped = CGFloat(min(1, max(0, progress)))
-            let fillWidth = max(height, geo.size.width * clamped)
+            let fillWidth = geo.size.width * clamped
 
             ZStack(alignment: .leading) {
                 // Track
@@ -80,7 +80,7 @@ struct StyledProgressBar: View {
             .scaleEffect(x: 1, y: pulseScaleY, anchor: .center)
         }
         .frame(height: height)
-        .animation(.spring(response: 0.4, dampingFraction: 0.6), value: progress)
+        .animation(reduceMotion ? nil : Motion.reveal, value: progress)
         .onChange(of: sweepTrigger) { _, _ in
             runSweep()
         }

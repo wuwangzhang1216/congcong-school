@@ -133,17 +133,19 @@ final class LayoutUITests: XCTestCase {
         let app = launchApp()
         XCTAssertTrue(app.wait(for: .runningForeground, timeout: 10))
 
-        guard UIDevice.current.userInterfaceIdiom == .pad else {
-            // Compact width is covered by the tab-bar test above.
+        guard app.frame.width >= 850 else {
+            XCTAssertTrue(app.buttons["tab-review"].waitForExistence(timeout: 8))
+            app.buttons["tab-review"].tap()
+            XCTAssertTrue(app.navigationBars["错题本"].waitForExistence(timeout: 4))
             return
         }
 
-        for label in ["排行", "错题本", "商店", "我的", "成就墙"] {
-            let cell = app.cells.containing(NSPredicate(format: "label CONTAINS %@", label)).firstMatch
+        for label in ["league", "review", "shop", "profile", "achievements"] {
+            let cell = app.buttons["sidebar-\(label)"]
             XCTAssertTrue(cell.waitForExistence(timeout: 4), "sidebar row \(label) not found on iPad")
         }
 
-        app.cells.containing(NSPredicate(format: "label CONTAINS %@", "成就墙")).firstMatch.tap()
+        app.buttons["sidebar-achievements"].tap()
         XCTAssertTrue(app.navigationBars["成就墙"].waitForExistence(timeout: 4))
         attach(name: "ipad-split-achievements")
     }
@@ -159,5 +161,43 @@ final class LayoutUITests: XCTestCase {
         XCTAssertTrue(app.buttons["lesson-row-g1up-u1-kp1"].waitForExistence(timeout: 15),
                       "path home did not render under the dark appearance preference")
         attach(name: "dark-mode-home")
+    }
+}
+
+final class AdaptiveLearningUITests: XCTestCase {
+    @MainActor
+    func testRotationKeepsAnswerAndReturnsToChosenTab() throws {
+        guard UIDevice.current.userInterfaceIdiom == .pad else { throw XCTSkip("iPad rotation") }
+        continueAfterFailure = false
+        XCUIDevice.shared.orientation = .portrait
+        defer { XCUIDevice.shared.orientation = .portrait }
+        let app = XCUIApplication()
+        app.launchArguments = ["-uitest", "-cstf.muted", "YES", "-cstf.autoNarrate", "NO"]
+        app.launch()
+        XCTAssertTrue(app.buttons["home-continue"].waitForExistence(timeout: 15))
+        app.buttons["home-continue"].tap()
+        skipLessonIntroIfPresent(app)
+        let option = app.buttons["tf-对"].firstMatch
+        XCTAssertTrue(option.waitForExistence(timeout: 8))
+        option.tap()
+        XCUIDevice.shared.orientation = .landscapeLeft
+        let check = app.buttons["检查答案"]
+        XCTAssertTrue(check.waitForExistence(timeout: 5))
+        XCTAssertTrue(check.isEnabled && check.isHittable)
+        XCTAssertFalse(app.buttons["sidebar-shop"].exists)
+        check.tap()
+        XCTAssertTrue(app.buttons["继续"].firstMatch.waitForExistence(timeout: 5))
+        let shot = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        shot.name = "landscape-feedback"
+        shot.lifetime = .keepAlways
+        add(shot)
+        app.buttons["关闭"].firstMatch.tap()
+        XCTAssertTrue(app.buttons["lesson-quit"].waitForExistence(timeout: 4))
+        app.buttons["lesson-quit"].tap()
+        XCTAssertTrue(app.buttons["sidebar-review"].waitForExistence(timeout: 6))
+        app.buttons["sidebar-review"].tap()
+        XCUIDevice.shared.orientation = .portrait
+        XCTAssertTrue(app.navigationBars["错题本"].waitForExistence(timeout: 6))
+        XCTAssertTrue(app.buttons[app.frame.width < 850 ? "tab-review" : "sidebar-review"].isSelected)
     }
 }

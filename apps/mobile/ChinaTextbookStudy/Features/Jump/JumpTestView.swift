@@ -21,6 +21,7 @@ struct JumpTestView: View {
         case failed(Int)     // 未通过（答对题数）
     }
 
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var stage: Stage = .briefing
     @State private var questions: [Jump.SampledQuestion] = []
     /// 前置未完成课程 id（通过时批量标记）。
@@ -39,8 +40,8 @@ struct JumpTestView: View {
     @State private var showConfetti = false
     @State private var showQuitConfirm = false
 
-    private var total: Int { max(1, questions.count) }
-    private var progress: Double { Double(index) / Double(total) }
+    private var total: Int { questions.isEmpty ? Jump.testSize : questions.count }
+    private var progress: Double { Double(index + (phase == .checked ? 1 : 0)) / Double(total) }
     private var accuracy: Double { Double(correctCount) / Double(total) }
 
     var body: some View {
@@ -66,6 +67,7 @@ struct JumpTestView: View {
         .background(DuoColors.bg.ignoresSafeArea())
         .navigationBarHidden(true)
         .task { prepare() }
+        .onDisappear { AudioPlayer.shared.stop() }
     }
 
     // MARK: - Briefing
@@ -76,13 +78,13 @@ struct JumpTestView: View {
             LearningCelebrationBody {
                 VStack(spacing: 18) {
                     Spacer(minLength: 12)
-                    Image(systemName: "bolt.fill").font(.system(size: 64, weight: .bold)).foregroundStyle(DuoColors.bee)
+                    StudyIcon(.bolt, size: 98)
                     Text("跳级测试").duoFont(.title).foregroundStyle(DuoColors.ink)
                     Text("证明你已经掌握了前面的内容，就能跳到\(unitDisplayLabel)！")
                         .duoFont(.body).foregroundStyle(DuoColors.inkMuted).multilineTextAlignment(.center)
                     VStack(alignment: .leading, spacing: 14) {
-                        briefRow(icon: "list.number", text: "\(Jump.testSize) 道题，来自前面所有单元")
-                        briefRow(icon: "target", text: "答对 80% 以上就通过")
+                        briefRow(icon: "list.number", text: "\(total) 道题，来自前面的单元")
+                        briefRow(icon: "target", text: "答对 \(Int(ceil(Double(total) * Jump.passAccuracy))) 题就通过")
                         briefRow(icon: "heart.fill", text: "没通过会扣 1 颗心，可以再试")
                         briefRow(icon: "bolt.slash.fill", text: "跳过的课程不发经验和宝石")
                     }.learningCard()
@@ -99,7 +101,7 @@ struct JumpTestView: View {
                     } else {
                         Button("开始测试") {
                             HapticEngine.shared.tap(); SFXEngine.shared.play(.tap)
-                            withAnimation(Motion.reveal) { stage = .running }
+                            withAnimation(reduceMotion ? nil : Motion.reveal) { stage = .running }
                         }
                         .buttonStyle(ChunkyButtonStyle(questions.isEmpty ? .disabled : .primary))
                         .disabled(questions.isEmpty).accessibilityIdentifier("jump-start")
@@ -134,12 +136,12 @@ struct JumpTestView: View {
                 StyledProgressBar(progress: progress, height: 16, trackColor: DuoColors.surfaceAlt)
 
                 HStack(spacing: 2) {
-                    Text("⚡").font(.system(size: 11))
+                    StudyIcon(.bolt, size: 22)
                     Text("\(index + 1)/\(total)")
                         .font(.system(size: 13, weight: .black))
                         .monospacedDigit()
                 }
-                .foregroundStyle(DuoColors.fox)
+                .foregroundStyle(DuoColors.ink)
                 .padding(.horizontal, 7)
                 .padding(.vertical, 4)
                 .background(DuoColors.fox.opacity(0.16), in: .capsule)
@@ -148,34 +150,14 @@ struct JumpTestView: View {
             .padding(.horizontal, 18)
             .padding(.top, 6)
             .padding(.bottom, 10)
+            .frame(maxWidth: LearningLayout.contentWidth)
 
-            ScrollView {
-                VStack(alignment: .leading, spacing: Space.xl) {
-                    Text("跳级测试 · 每题只有一次机会")
-                        .duoFont(.caption)
-                        .foregroundStyle(DuoColors.fox)
-                        .padding(.top, 2)
-
-                    HStack(alignment: .top, spacing: 10) {
-                        Text(MathText.render(q.question))
-                            .duoFont(.subhead, weight: .medium)
-                            .foregroundStyle(DuoColors.ink)
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                            .lineSpacing(4)
-                        TTSButton(path: q.audio?.question)
-                    }
-
-                    QuestionRendererView(
-                        question: q,
-                        answer: currentAnswer,
-                        phase: phase,
-                        isCorrect: isCorrect,
-                        onChange: { currentAnswer = $0 }
-                    )
-                    .id("jump-\(attempt)-\(index)")
-                }
-                .learningContent()
-            }
+            PracticeQuestionView(
+                question: q, context: "跳级测试 · 每题只有一次机会",
+                answer: currentAnswer, phase: phase, isCorrect: isCorrect,
+                onChange: { currentAnswer = $0 }
+            )
+            .id("jump-\(attempt)-\(index)")
         }
         .safeAreaInset(edge: .bottom, spacing: 0) {
             if phase == .checked, let ok = isCorrect {
@@ -184,6 +166,7 @@ struct JumpTestView: View {
                 checkFooter(question: q)
             }
         }
+        .answerMascotPlacement(turn: index, checked: phase == .checked)
         .overlay { if showQuitConfirm { quitConfirmOverlay } }
     }
 
@@ -191,19 +174,19 @@ struct JumpTestView: View {
         let empty = currentAnswer.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
         return LearningActionDock {
           Button {
+            guard phase == .answering else { return }
+            AudioPlayer.shared.stop()
             let ok = Grade.gradeAnswer(question: question, userAnswer: currentAnswer)
-            withAnimation(Motion.reveal) {
+            withAnimation(reduceMotion ? nil : Motion.reveal) {
                 phase = .checked
                 isCorrect = ok
             }
             if ok {
                 correctCount += 1
-                SFXEngine.shared.play(.correct)
-                HapticEngine.shared.correct()
+                HapticEngine.shared.verdict(true)
             } else {
                 // 测试口径：不扣心、不进错题本，只记分。
-                SFXEngine.shared.play(.wrong)
-                HapticEngine.shared.wrong()
+                HapticEngine.shared.verdict(false)
             }
         } label: { Text("检查答案") }
             .buttonStyle(ChunkyButtonStyle(empty ? .disabled : .primary))
@@ -213,19 +196,21 @@ struct JumpTestView: View {
     }
 
     private func jumpFeedback(ok: Bool, question: Question) -> some View {
-        LearningFeedbackPanel(correct: ok, title: ok ? "答对了！" : "再学会一点", answer: question.answer,
+        LearningFeedbackPanel(correct: ok, title: ok ? "答对了！" : "再学会一点", answer: question.feedbackAnswer,
                               explanation: question.explanation, audio: question.audio?.explanation,
                               buttonTitle: index + 1 >= total ? "看结果" : "继续",
-                              onContinue: { advance() })
+                              reactionKey: index + 1, onContinue: { advance() })
     }
 
     private func advance() {
+        guard phase == .checked else { return }
+        AudioPlayer.shared.stop()
         SFXEngine.shared.play(.progressTick)
         HapticEngine.shared.tap()
         if index + 1 >= total {
             finish()
         } else {
-            withAnimation(.easeInOut(duration: 0.2)) {
+            withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.2)) {
                 index += 1
                 currentAnswer = ""
                 isCorrect = nil
@@ -240,14 +225,14 @@ struct JumpTestView: View {
             let unlocked = progressStore.applyJumpUnlock(lessonIds: priorUncompletedIds)
             SFXEngine.shared.play(.complete)
             HapticEngine.shared.success()
-            withAnimation(Motion.reveal) { stage = .passed(unlocked) }
+            withAnimation(reduceMotion ? nil : Motion.reveal) { stage = .passed(unlocked) }
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { showConfetti = true }
         } else {
             // 失败：扣 1 颗红心，可重试。
             progressStore.loseHeart()
             SFXEngine.shared.play(.heartLoss)
             HapticEngine.shared.heartLoss()
-            withAnimation(Motion.reveal) { stage = .failed(correctCount) }
+            withAnimation(reduceMotion ? nil : Motion.reveal) { stage = .failed(correctCount) }
         }
     }
 
@@ -265,7 +250,7 @@ struct JumpTestView: View {
                 Spacer()
             }
         }
-        .overlay { ConfettiView(active: showConfetti).allowsHitTesting(false) }
+        .overlay { ConfettiView(active: !reduceMotion && showConfetti).allowsHitTesting(false) }
         .safeAreaInset(edge: .bottom, spacing: 0) {
             LearningActionDock {
                 Button("回到路径") { HapticEngine.shared.tap(); path.removeAll() }
@@ -318,7 +303,7 @@ struct JumpTestView: View {
         isCorrect = nil
         phase = .answering
         sampleQuestions()
-        withAnimation(Motion.reveal) { stage = .running }
+        withAnimation(reduceMotion ? nil : Motion.reveal) { stage = .running }
     }
 
     // MARK: - Quit confirm
@@ -373,6 +358,7 @@ struct JumpTestView: View {
     /// 收集目标单元之前所有普通课（kp 课，不含单元挑战）的题库与
     /// 未完成课程清单，然后抽第一套题。
     private func prepare() {
+        loadError = nil
         do {
             let outline = try DataLoader.shared.loadOutline(bookId: bookId)
             targetUnitLabel = outline.units.first(where: { $0.unitNumber == unitNumber })?.label

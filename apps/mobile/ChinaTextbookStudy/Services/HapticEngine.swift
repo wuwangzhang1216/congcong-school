@@ -6,6 +6,7 @@ import UIKit
 final class HapticEngine {
     static let shared = HapticEngine()
 
+    private let softImpact = UIImpactFeedbackGenerator(style: .soft)
     private let lightImpact = UIImpactFeedbackGenerator(style: .light)
     private let mediumImpact = UIImpactFeedbackGenerator(style: .medium)
     private let heavyImpact = UIImpactFeedbackGenerator(style: .heavy)
@@ -32,7 +33,18 @@ final class HapticEngine {
         notificationFeedback.notificationOccurred(.success)
     }
 
-    /// Error notification — wrong answer.
+    /// One quiet pulse per verdict. Heart accounting does not produce a second impact.
+    func verdict(_ correct: Bool, combo: Int = 1) {
+        SFXEngine.shared.play(correct ? .correct : .wrong, pitchStep: correct ? max(0, combo - 1) : 0)
+        guard isEnabled else { return }
+        if correct {
+            notificationFeedback.notificationOccurred(.success)
+        } else {
+            softImpact.impactOccurred(intensity: 0.55)
+        }
+    }
+
+    /// Error notification for failed operations.
     func wrong() {
         guard isEnabled else { return }
         notificationFeedback.notificationOccurred(.error)
