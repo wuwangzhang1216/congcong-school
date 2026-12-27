@@ -14,6 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 MEDIA = {'audio', 'data', 'story-images', 'textbook-pages'}
+CONTENT_LICENSE = ROOT / 'CONTENT-LICENSE.md'
 
 
 def digest(path):
@@ -29,7 +30,17 @@ def files(base):
                   and not any(part.startswith('.') for part in p.relative_to(base).parts))
 
 
+def licensed_entries(entries, kind):
+    # A source checkout or a previously installed site may already contain the notice.
+    if kind in {'build-cache', 'textbook-pages'}:
+        return entries
+    return [(CONTENT_LICENSE, CONTENT_LICENSE.name)] + [
+        entry for entry in entries if entry[1] != CONTENT_LICENSE.name]
+
+
 def split_audio(entries, limit):
+    # Each independently downloadable part carries the notice and its ZIP headers.
+    limit -= CONTENT_LICENSE.stat().st_size + 2 * len(CONTENT_LICENSE.name) + 256
     parts, current, size = [], [], 0
     for path, name in entries:
         # Conservative allowance for ZIP headers and UTF-8 filenames.
@@ -131,6 +142,7 @@ def main():
         def pack(name, entries, kind, destinations, stored=False):
             if not entries:
                 raise ValueError(f'No files for {name}')
+            entries = licensed_entries(entries, kind)
             print(f'Packing {name}: {len(entries):,} files', flush=True)
             total = write_zip(out / name, entries, inventory, stored)
             item = {'name': name, 'kind': kind, 'destinations': destinations,
@@ -178,7 +190,8 @@ def main():
     inventory = out / 'files.jsonl'
     manifest['file_inventory'] = {'name': inventory.name, 'bytes': inventory.stat().st_size,
                                  'sha256': digest(inventory)}
-    for source, name, kind in [(ROOT / 'scripts/install-release.py', 'install-release.py', 'installer'),
+    for source, name, kind in [(CONTENT_LICENSE, CONTENT_LICENSE.name, 'content-license'),
+                               (ROOT / 'scripts/install-release.py', 'install-release.py', 'installer'),
                                (ROOT / 'docs/release-install.md', 'INSTALL.md', 'instructions')]:
         shutil.copy2(source, out / name)
         manifest['assets'].append({'name': name, 'kind': kind, 'destinations': {},

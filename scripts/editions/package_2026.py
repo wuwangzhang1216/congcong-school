@@ -51,6 +51,7 @@ def main():
             files=sorted(set(files),key=lambda x:x[1])
             if not files:
                 raise ValueError(f"Empty package: {name}")
+            files=packager.licensed_entries(files,kind)
             size=packager.write_zip(args.out/name, files, inventory, stored)
             manifest["assets"].append({"name":name,"kind":kind,"destinations":destinations,
                 "bytes":(args.out/name).stat().st_size,"sha256":packager.digest(args.out/name),"files":len(files),"uncompressed_bytes":size})

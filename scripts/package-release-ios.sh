@@ -41,6 +41,7 @@ if ! command -v ffmpeg >/dev/null 2>&1; then
 fi
 
 mkdir -p "$OUT" "$TRANSCODE_CACHE"
+cp "$ROOT/CONTENT-LICENSE.md" "$OUT/"
 
 # 选择要打的 book 列表
 if [ "$#" -gt 0 ]; then
@@ -127,6 +128,7 @@ PY
     done < "$AUDIO_LIST_FILE"
     popd >/dev/null
     (cd "$STAGE" && zip -qr "$AUDIO_ZIP" audio)
+    zip -qj "$AUDIO_ZIP" "$OUT/CONTENT-LICENSE.md"
     rm -rf "$STAGE"
     rm -f "$AUDIO_LIST_FILE.zipinput"
   fi
@@ -137,6 +139,7 @@ PY
   DATA_ZIP="$OUT/data-$BOOK.zip"
   rm -f "$DATA_ZIP"
   (cd "$DATA_SRC" && zip -qr "$DATA_ZIP" "books/$BOOK")
+  zip -qj "$DATA_ZIP" "$OUT/CONTENT-LICENSE.md"
 
   # 4b) 故事插画（content-8）：把本书的 story-images/<bookId>/ 一并放进
   #     data zip。iOS 端把 data zip 解压到 Application Support/cstf/data/，
@@ -183,4 +186,4 @@ echo "输出: $OUT"
 TOTAL=$(du -sh "$OUT" | cut -f1)
 echo "总大小: $TOTAL"
 echo ""
-echo "下一步: gh release create <tag> $OUT/*.zip $OUT/ios-manifest.json"
+echo "下一步: gh release create <tag> $OUT/*.zip $OUT/ios-manifest.json $OUT/CONTENT-LICENSE.md"

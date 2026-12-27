@@ -100,6 +100,12 @@ def main():
     write(combined/'manifest.json', manifest)
     (combined/'DOWNLOADS.md').write_text(guide.render(manifest, ios, index))
     primary = {'manifest.json', 'install-release.py', 'INSTALL.md', 'DOWNLOADS.md', 'ios-manifest.json', 'VALIDATION.json'}
+    # Each upload page should offer the same verified terms, even without the main release.
+    for asset in manifest['assets']:
+        if asset['kind'] == 'content-license':
+            primary.add(asset['name'])
+            for tag in tags[1:]:
+                shutil.copy2(combined/asset['name'], destinations[tag]/asset['name'])
     owned = {a['name']: tags[2] if a['kind'].startswith('ios-') else tags[1] for a in manifest['assets']}
     owned.update({name: tags[0] for name in primary})
     owned['files.jsonl'] = tags[1]

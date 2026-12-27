@@ -64,6 +64,7 @@ done < /tmp/cstf-seed-audio.txt
 
 echo "=== 打包 ==="
 (cd "$STAGE" && zip -qr "$OUT" data audio)
+zip -qj "$OUT" "$ROOT/CONTENT-LICENSE.md"
 SIZE=$(du -h "$OUT" | cut -f1)
 echo "完成 → $OUT ($SIZE)"
 rm -f /tmp/cstf-seed-audio.txt

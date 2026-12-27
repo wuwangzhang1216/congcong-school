@@ -30,6 +30,8 @@ def main():
             raise SystemExit(f"Release checksum mismatch: {archive}")
     with ZipFile(args.seed) as original:
         files = {entry.filename: original.read(entry) for entry in original.infolist() if not entry.is_dir()}
+    license_file = Path(__file__).resolve().parents[2] / "CONTENT-LICENSE.md"
+    files[license_file.name] = license_file.read_bytes()
     with ZipFile(args.data) as data:
         # The revised book opens on activity 101, before the first numbered unit.
         starter = [f"{args.book}-u1-kp1"]

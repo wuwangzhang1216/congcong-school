@@ -10,12 +10,12 @@ import sys
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
-from media_types import MEDIA_FOLDERS, expected_extension_type, media_content_type, write_media_manifest
+from media_types import MEDIA_FOLDERS, expected_extension_type, is_media_file, media_content_type, write_media_manifest
 
 ROOT = Path(__file__).resolve().parents[2]
 DIRECTORIES = {'_next','audio','data','story-images','textbook-pages','book','grade',
                'lesson','reading','stories','profile','review','shop','404','jump','league','number-sense','icons'}
-ROOT_FILES = {'index.html','index.txt','404.html','icon.svg','robots.txt','sitemap.xml',
+ROOT_FILES = {'index.html','index.txt','404.html','icon.svg','robots.txt','sitemap.xml','CONTENT-LICENSE.md',
               'content-revision.html','content-revision-status.json','manifest.webmanifest','sw.js'}
 
 
@@ -72,7 +72,7 @@ def main():
                 stat = previous.stat()
                 os.utime(dest, ns=(stat.st_atime_ns, stat.st_mtime_ns))
                 unchanged_media += 1
-        if rel.parts[0] in MEDIA_FOLDERS and path.suffix.lower() != '.json':
+        if rel.parts[0] in MEDIA_FOLDERS and is_media_file(path):
             actual_type = media_content_type(path)
             if actual_type != expected_extension_type(path):
                 media_overrides[rel.as_posix()] = actual_type

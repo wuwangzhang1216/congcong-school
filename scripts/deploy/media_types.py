@@ -6,6 +6,10 @@ from pathlib import Path
 MEDIA_FOLDERS = {'audio', 'story-images', 'textbook-pages'}
 
 
+def is_media_file(path):
+    return path.suffix.lower() != '.json' and path.name != 'CONTENT-LICENSE.md'
+
+
 def media_content_type(path):
     with path.open('rb') as stream:
         header = stream.read(24)
@@ -58,7 +62,7 @@ def load_media_overrides(site):
     overrides = {}
     for folder in MEDIA_FOLDERS:
         for file in (site/folder).rglob('*'):
-            if file.is_file() and file.suffix.lower() != '.json':
+            if file.is_file() and is_media_file(file):
                 content_type = media_content_type(file)
                 if content_type != expected_extension_type(file):
                     overrides[file.relative_to(site).as_posix()] = content_type

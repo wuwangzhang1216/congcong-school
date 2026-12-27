@@ -25,12 +25,15 @@ def render(manifest, ios, index):
             raise ValueError(f'Unknown release asset: {name}')
         kind = assets.get(name, {}).get('kind', '')
         location = ios_base if kind.startswith('ios-') else (
-            base if kind in {'installer', 'instructions'} or name in {'manifest.json', 'SHA256SUMS', 'VALIDATION.json', 'ios-manifest.json'} else resources)
+            base if kind in {'installer', 'instructions', 'content-license'} or name in {'manifest.json', 'SHA256SUMS', 'VALIDATION.json', 'ios-manifest.json'} else resources)
         if assets.get(name, {}).get('release_tag') is not None:
             location = installer.asset_base(manifest, tag, assets[name])
         return f'[{label or name}]({location}/{name})'
 
-    lines = [f'# {tag} 下载导航', '', '**不需要下载 Assets 中的全部文件。** 按使用方式选择一个入口即可。', '',
+    terms = '**AI 学习资料仅限非商业使用，个人和家庭可免费自用。**'
+    if 'CONTENT-LICENSE.md' in assets:
+        terms += ' ' + link('CONTENT-LICENSE.md', '资料使用许可')
+    lines = [f'# {tag} 下载导航', '', terms, '', '**不需要下载 Assets 中的全部文件。** 按使用方式选择一个入口即可。', '',
              '| 用途 | 从这里开始 |', '| --- | --- |',
              '| 直接学习 | [打开在线课堂](https://d3nmsqi4n72idj.cloudfront.net/)；无需下载附件 |',
              f'| 安装或升级 Web 网站 | {link("install-release.py")}，自动选择、下载及校验所需资源 |',

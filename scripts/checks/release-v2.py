@@ -240,10 +240,25 @@ with tempfile.TemporaryDirectory() as temporary:
         p = tmp / f'{i}.mp3';p.write_bytes(b'a' * size);entries.append((p, p.name))
     chunks = pack.split_audio(entries, 6000)
     assert len(chunks) > 1 and [item for part in chunks for item in part] == entries
-    inventory = (tmp / 'test-inventory.jsonl').open('w')
-    for i, part in enumerate(chunks):
-        out = tmp / f'part{i}.zip';pack.write_zip(out, part, inventory, stored=True);assert out.stat().st_size < 6000
-    inventory.close()
+    license_name = 'CONTENT-LICENSE.md'
+    terms = (ROOT / license_name).read_bytes()
+    inventory_path = tmp / 'test-inventory.jsonl'
+    with inventory_path.open('w') as inventory:
+        for i, part in enumerate(chunks):
+            out = tmp / f'part{i}.zip'
+            pack.write_zip(out, pack.licensed_entries(part, 'audio-web'), inventory, stored=True)
+            assert out.stat().st_size < 6000
+            with zipfile.ZipFile(out) as z:
+                assert z.read(license_name) == terms
+        for kind in ['data', 'source-data', 'story-images', 'source', 'web', 'curriculum-source']:
+            items = pack.licensed_entries([(b'old', license_name), (b'{}', 'example.json')], kind)
+            assert items == [(ROOT / license_name, license_name), (b'{}', 'example.json')]
+        for kind in ['textbook-pages', 'build-cache']:
+            assert pack.licensed_entries(entries, kind) == entries
+    rows = [json.loads(row) for row in inventory_path.read_text().splitlines()]
+    notices = [row for row in rows if row['path'] == license_name]
+    assert len(notices) == len(chunks)
+    assert all(row['sha256'] == hashlib.sha256(terms).hexdigest() for row in notices)
     # A stale alias must fail before changing generated JSON.
     public = tmp / 'public';(public / 'audio/aa').mkdir(parents=True);(public / 'data').mkdir()
     a = public / 'audio/aa/a.mp3';b = public / 'audio/aa/a.edge-test.mp3';a.write_bytes(b'audio');b.write_bytes(b'audio')

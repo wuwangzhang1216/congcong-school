@@ -32,7 +32,8 @@ with tempfile.TemporaryDirectory() as temporary:
         item = archive(combined, name, member, payload)
         item.update(kind=kind, destinations=modes, files=1, uncompressed_bytes=len(payload));assets.append(item)
         inventory.append({'archive': name, 'path': member, 'bytes': len(payload), 'sha256': hashlib.sha256(payload).hexdigest()})
-    for name, kind in [('install-release.py', 'installer'), ('INSTALL.md', 'instructions')]:
+    for name, kind in [('install-release.py', 'installer'), ('INSTALL.md', 'instructions'),
+                       ('CONTENT-LICENSE.md', 'content-license')]:
         path = combined/name;path.write_text('fixture')
         assets.append({'name': name, 'kind': kind, 'destinations': {}, 'bytes': path.stat().st_size, 'sha256': sha(path)})
     (combined/'files.jsonl').write_text(''.join(json.dumps(i)+'\n' for i in inventory))
@@ -57,7 +58,11 @@ with tempfile.TemporaryDirectory() as temporary:
     result = subprocess.run(command, capture_output=True, text=True)
     assert result.returncode == 0, result.stdout+result.stderr
     primary, web, mobile = [out/name for name in ['fixture', 'fixture-web', 'fixture-ios']]
-    assert {p.name for p in primary.iterdir()} == {'manifest.json', 'INSTALL.md', 'install-release.py', 'DOWNLOADS.md', 'VALIDATION.json', 'ios-manifest.json', 'SHA256SUMS'}
+    assert {p.name for p in primary.iterdir()} == {'manifest.json', 'INSTALL.md', 'install-release.py', 'DOWNLOADS.md', 'VALIDATION.json', 'ios-manifest.json', 'SHA256SUMS', 'CONTENT-LICENSE.md'}
+    for directory in (primary, web, mobile):
+        notice = directory/'CONTENT-LICENSE.md'
+        assert notice.read_bytes() == (combined/notice.name).read_bytes()
+        assert f'{sha(notice)}  {notice.name}' in (directory/'SHA256SUMS').read_text().splitlines()
     assert (web/'files.jsonl').read_bytes() == inv.read_bytes()
     assert (web/'web-app.zip').read_bytes() == (combined/'web-app.zip').read_bytes()
     assert (mobile/audio['name']).read_bytes() == sound_bytes
@@ -71,9 +76,10 @@ with tempfile.TemporaryDirectory() as temporary:
             assert sha(mobile/bundle['name']) == bundle['sha256']
     assert not list(primary.glob('*.zip')) and not (web/data['name']).exists()
     merged = json.loads((primary/'manifest.json').read_text())
-    assert len(merged['assets']) == 7
+    assert len(merged['assets']) == 8
     assert merged['ios_manifest']['sha256'] == sha(primary/'ios-manifest.json')
     guide = (primary/'DOWNLOADS.md').read_text()
+    assert '仅限非商业使用' in guide and '/fixture/CONTENT-LICENSE.md' in guide
     assert '/fixture-web/web-source.zip' in guide and '/fixture-ios/data-g1up.zip' in guide
     for line in (primary/'SHA256SUMS').read_text().splitlines():
         digest, name = line.split('  ');assert sha(combined/name) == digest
