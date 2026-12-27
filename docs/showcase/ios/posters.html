@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>聪聪学堂 · iPhone 与 iPad 海报</title>
+<style>
+  body { margin: 0 auto; max-width: 1586px; background: #f5f6f7; }
+  section {
+    position: relative;
+    container-type: inline-size;
+    aspect-ratio: 1586 / 992;
+    background-size: cover;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  #math { background-image: url(art/math.webp); }
+  #reading { background-image: url(art/reading.webp); }
+  #ipad { background-image: url(art/ipad.webp); }
+  a {
+    position: absolute;
+    display: block;
+    width: 23.2%;
+    padding: .74cqw;
+    border: .18cqw solid #666975;
+    border-radius: 4.5cqw;
+    background: #101116;
+    box-shadow: inset 0 0 0 .09cqw #e4e4e5, 0 .18cqw .32cqw #0004,
+      0 1.1cqw 1.4cqw -.65cqw #36201940, 0 2.2cqw 3.4cqw -1cqw #49220c30;
+  }
+  img { display: block; width: 100%; border-radius: 3.58cqw; }
+  .phone::after {
+    content: "";
+    position: absolute;
+    left: 36%;
+    top: 2.8%;
+    width: 28%;
+    height: 4.1%;
+    border-radius: 2cqw;
+    background: #08080a;
+  }
+  #math a:first-child { left: 44.6%; top: 6.5%; }
+  #math a:last-child { right: 2.7%; bottom: 6.5%; }
+  #reading a:first-child { left: 2.4%; bottom: 7%; }
+  #reading a:last-child { left: 29.4%; top: 7%; }
+  #ipad a {
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 70%;
+    padding: 1.55cqw;
+    border-radius: 2.7cqw;
+  }
+  #ipad img { border-radius: 1.15cqw; }
+</style>
+<section id="math" aria-label="一年级数学">
+  <a class="phone" href="screens/second-floor.webp"><img src="screens/second-floor.webp" alt="从下往上数，点亮二楼"></a>
+  <a class="phone" href="screens/workshop.webp"><img src="screens/workshop.webp" alt="动手数学"></a>
+</section>
+<section id="reading" aria-label="语文听读">
+  <a class="phone" href="screens/goose.webp"><img src="screens/goose.webp" alt="逐句听读《咏鹅》"></a>
+  <a class="phone" href="screens/umbrella.webp"><img src="screens/umbrella.webp" alt="插画故事《门口的小伞》"></a>
+</section>
+<section id="ipad" aria-label="iPad 学习地图">
+  <a href="screens/ipad-map.webp"><img src="screens/ipad-map.webp" alt="iPad 横屏学习地图"></a>
+</section>
+</html>
