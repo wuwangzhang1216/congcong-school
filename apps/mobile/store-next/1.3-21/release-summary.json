@@ -1,0 +1,29 @@
+{
+  "app": "聪聪学堂",
+  "appId": "6826962612",
+  "version": "1.3",
+  "build": "21",
+  "state": "WAITING_FOR_REVIEW",
+  "releaseType": "AFTER_APPROVAL",
+  "submissionId": "eb9099b2-746b-4ec4-8af5-3e94885e5dab",
+  "submittedDate": "2026-12-31T21:22:59.673Z",
+  "screenshots": {
+    "APP_IPHONE_61": 10,
+    "APP_IPHONE_67": 10,
+    "APP_IPAD_PRO_3GEN_129": 10
+  },
+  "previews": {
+    "IPHONE_67": 1,
+    "IPAD_PRO_3GEN_129": 1
+  },
+  "receipt": "https://appstoreconnect.apple.com/apps/6826962612/distribution/reviewsubmissions/details/eb9099b2-746b-4ec4-8af5-3e94885e5dab",
+  "ipaSHA256": "dc9f4c350931f689be3f33e0e4edc7b829e4e14e9a3e27c41eae9fd04bab4088",
+  "ipaBytes": 59010761,
+  "commit": "cb2da91a7749ff6ab48e3ab9416340bd2f2dabf1",
+  "iPhone14ProMax": {
+    "deviceModel": "iPhone15,3",
+    "osVersion": "Universal",
+    "downloadBytes": 40265228,
+    "installBytes": 46141440
+  }
+}

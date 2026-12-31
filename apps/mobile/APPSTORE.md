@@ -1,5 +1,9 @@
 # 聪聪学堂 iOS 发行记录
 
+## 1.3（构建 21，送审记录）
+
+[审核回执](https://appstoreconnect.apple.com/apps/6826962612/distribution/reviewsubmissions/details/eb9099b2-746b-4ec4-8af5-3e94885e5dab) · 提交后状态为 `WAITING_FOR_REVIEW`，审核通过后自动发布。详见[发行核验记录](store-next/1.3-21/README.md)。
+
 ## 2026 年 12 月 31 日资源更新
 
 开发版首装只提供通用素材、离线数感练习和书目。进入 `apps/mobile` 运行 `xcodegen generate` 即可生成工程。97 册分别使用 v1.9.7 数据包和原版 v1.9.5 / v1.9.6 音频包。[v1.9.7 资源](https://github.com/wuwangzhang1216/congcong-school/releases/tag/v1.9.7-ios-resources)独立发布，旧版资源地址保持不变。见[分包说明](../../scripts/tts/ios17/README.md)。商店版 1.2 未变。
