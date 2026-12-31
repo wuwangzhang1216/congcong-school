@@ -17,6 +17,16 @@ enum StudyAutomation {
         }
     }
 
+    #if DEBUG
+    // Exercise the no-network path while keeping the wireless XCTest link alive.
+    static func checkNetwork() throws {
+        let args = ProcessInfo.processInfo.arguments
+        if args.contains("-uitest") && args.contains("-uitest-offline") {
+            throw URLError(.notConnectedToInternet)
+        }
+    }
+    #endif
+
     static let active = isTemporary(arguments: ProcessInfo.processInfo.arguments, hosted: hosted)
 
     /// The runner issues one UUID for both launches of a resume test. Never

@@ -28,8 +28,8 @@ struct ManifestBundle: Codable, Hashable {
 /// Relative paths, other publishers and unmirrored tags stay on their original route.
 enum ReleaseDownloadRoutes {
     static let mirrorHost = "d3nmsqi4n72idj.cloudfront.net"
-    static let mirroredTag = "v1.9.6-ios-resources"
-    private static let verifiedTags: Set<String> = [mirroredTag, "v1.9.5-ios-resources"]
+    static let mirroredTag = "v1.9.7-ios-resources"
+    private static let verifiedTags: Set<String> = [mirroredTag, "v1.9.6-ios-resources", "v1.9.5-ios-resources"]
 
     static func requests(for url: URL) -> [URLRequest] {
         var direct = URLRequest(url: url)

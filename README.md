@@ -8,7 +8,7 @@
 
 支持 iOS / iPadOS 17 及以上。[代码采用 MIT 许可](LICENSE)，[AI 学习资料仅限非商业使用](CONTENT-LICENSE.md)。
 
-> 下方展示的是 iOS 开发版在模拟器上的运行画面。App Store 版本和 `main` 分支的功能与[教材范围](#教材与语音)可能与截图所示版本不同。
+> **App Store 1.2 已上线**（2026 年 12 月 30 日，北京时间）。新增三年级上册北师大版数学、沪教版英语，书架共 [97 册](#教材与语音)。答题时可以听到鼓励，桌面和锁屏小组件可以查看连胜天数。下图为开发版模拟器截图。
 
 ## 在 iPhone 上学第一课
 
@@ -47,11 +47,11 @@
 
 ![iPad 横屏学习页，课本导航、单元地图、每日任务和本周报告并排显示](docs/showcase/ios/ipad.webp)
 
-[查看 iPhone 和 iPad 截图](docs/showcase/ios/README.md) · [聪聪的 11 套装扮](apps/mobile/ARTWORK.md)
+[查看 iPhone 和 iPad 截图](docs/showcase/ios/README.md) · [聪聪的 12 套造型](apps/mobile/ARTWORK.md)
 
 ## 教材与语音
 
-当前源码配套 [v1.9.6 iOS 教材与语音包](https://github.com/wuwangzhang1216/congcong-school/releases/tag/v1.9.6-ios-resources)。内置一年级上册数学的旧版和修订版，以及三年级上册北师大版数学和沪教版英语。其余 93 册可在「我的 → 下载管理」中按需下载，移除下载会保留进度。
+商店版 1.2 随包提供四册教材。开发版改为 **97 册全部按需下载**，首次安装只带书目、通用素材和 18 道离线数感练习。选书时可查看下载大小，下载后可以离线学习。可在「我的 → 下载管理」单独移除任意一册，学习记录和错题会保留。
 
 | 学科 | 六三制 | 五四制 | 册数 |
 | --- | --- | --- | ---: |
@@ -64,7 +64,7 @@
 
 全书架 **97 册**，其中六三制 61 册、五四制 36 册，包含 14 册兼容旧版。5,223 节常规课有 32,498 道练习，740 组单元挑战有 7,566 道题。另有 3,404 篇阅读故事、27,048 道阅读理解题。全部练习合计 67,112 道，跨教材复用的内容按册统计。
 
-构建 8 起优先通过 CloudFront 下载东京 S3 中的资源。遇到网络超时、预算保护返回 503、其他 HTTP 错误或文件校验失败时，自动切换到 GitHub Releases 官方地址。构建 7 的顺序相反。两条线路使用相同的资源包，安装前会校验 SHA-256。[查看 iPhone 和 iPad 验收记录](apps/mobile/store-next/验收报告.md)
+开发版使用 [v1.9.7 资源](https://github.com/wuwangzhang1216/congcong-school/releases/tag/v1.9.7-ios-resources)和[逐册下载清单](apps/mobile/ChinaTextbookStudy/Resources/ondemand-manifest.json)。新版数据包包含该册教材、插图、勘误、新增配音和提示音频，基础录音沿用 v1.9.5 和 v1.9.6。安装前会校验两份文件的 SHA-256 和录音引用。旧版资源地址保留。
 
 旧版 [v1.9.3 教材与语音包](https://github.com/wuwangzhang1216/congcong-school/releases/tag/v1.9.3-ios-resources) 覆盖 95 册教材。按生成记录，35,285 道练习标记为改写，4,275 道标记为保留。选择题占比从约 47% 降至约 27%。全部 39,560 道题的题干、选项与解析均有配音。[查看验收明细](docs/ios-resources-v1.9.3.md) · [查看逐册统计](docs/ios-resources-v1.9.3.csv)
 
@@ -74,26 +74,25 @@
 
 ## 从源码运行 iOS 版
 
-原生客户端用 SwiftUI 开发，需要 macOS、Xcode 16+ 和 [XcodeGen](https://github.com/yonaskolb/XcodeGen)。下面用 Homebrew 安装 XcodeGen。首次构建需要 Python 3、curl 和网络连接。先恢复约 1.75 GB 的内置资源，再生成工程。恢复脚本校验 SHA-256，跳过已验证的文件，保留本地修改。Xcode 会获取 ZIPFoundation。
+原生客户端用 SwiftUI 开发，需要 macOS、Xcode 16+ 和 [XcodeGen](https://github.com/yonaskolb/XcodeGen)。下面用 Homebrew 安装 XcodeGen。首次构建需要联网获取 ZIPFoundation，日常构建无需恢复旧版全库配音。
 
 ```sh
 git clone https://github.com/wuwangzhang1216/congcong-school.git
 cd congcong-school/apps/mobile
 brew install xcodegen
-python3 ../../scripts/restore-ios-resources.py
 xcodegen generate
 open ChinaTextbookStudy.xcodeproj
 ```
 
-在 Xcode 中选择 `ChinaTextbookStudy` 和一个 iPhone 或 iPad 模拟器，按 **⌘R** 运行，按 **⌘U** 测试。首次打开时选一年级上册数学修订版，设好每日目标，跳过提醒就能开始第一课。
+在 Xcode 中选择 `ChinaTextbookStudy` 和一个 iPhone 或 iPad 模拟器，按 **⌘R** 运行，按 **⌘U** 测试。首次打开选择教材，设好每日目标后，点击下载所选课本。未联网时可以先用数感练习。
 
-直接安装请用 [App Store](https://apps.apple.com/cn/app/id6826962612)。GitHub 上的 `v1.9.6` 是教材和语音资源版本号，分册压缩包供 App 按需下载。另见[商店构建与验证记录](apps/mobile/APPSTORE.md)。
+直接安装请用 [App Store](https://apps.apple.com/cn/app/id6826962612)。GitHub 上的 `v1.9.7-ios-resources` 是新版教材和语音资源版本号，分册压缩包供 App 按需下载。另见[商店构建与验证记录](apps/mobile/APPSTORE.md)。
 
 <details>
 <summary>开发入口与测试</summary>
 
 - [原生界面](apps/mobile/ChinaTextbookStudy/Features)包含学习地图、课堂、听读、故事、错题本和商店。[判分与复习逻辑](apps/mobile/ChinaTextbookStudy/Domain)对应 Web 端的[共享逻辑](packages/core)。
-- [资源服务](apps/mobile/ChinaTextbookStudy/Services)负责内置教材安装、分册下载和 AAC 播放。工程由 [project.yml](apps/mobile/project.yml) 生成。
+- [资源服务](apps/mobile/ChinaTextbookStudy/Services)负责分册下载、离线校验和 AAC 播放。工程由 [project.yml](apps/mobile/project.yml) 生成。
 - [单元测试](apps/mobile/ChinaTextbookStudyTests)覆盖判分和资源升级。[界面测试](apps/mobile/ChinaTextbookStudyUITests)覆盖选书、答题、复习和结算。
 - 从源码构建时，可查看[当前分支内置的教材目录](apps/mobile/ChinaTextbookStudy/Resources/seed-index.json)，确认该版本包含哪些课本。
 

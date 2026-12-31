@@ -646,14 +646,14 @@
       },
       {
         "id": 22,
-        "type": "calculation",
+        "type": "fill_blank",
         "score": 5,
         "difficulty": 2,
         "knowledge_point": "平移现象的辨析",
-        "question": "$81 \times 9 = ?$",
+        "question": "方格纸上的正方形向右平移，左上角向右移动了9格。右上角向右移动了多少格？",
         "options": [],
         "answer": "9",
-        "explanation": "注意题目情境设定为二年级基础除法运算（口诀）。修正：$81 \times 9$ 应为除法。计算：$81 \times 9$ 不符口诀。重新命题：$72 \times 8 = 9$（此处按口诀出题逻辑）。更正为：$3 \times 8 = ?$"
+        "explanation": "向右平移时，每个顶点移动的方向和距离都相同。因此右上角也向右移动9格。"
       },
       {
         "id": 23,

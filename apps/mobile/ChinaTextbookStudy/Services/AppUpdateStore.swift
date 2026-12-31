@@ -46,6 +46,9 @@ struct AppRelease: Codable {
         struct Response: Decodable { let results: [AppRelease] }
         let region = country(await Storefront.current?.countryCode)
         let url = URL(string: "https://itunes.apple.com/lookup?id=\(id)&country=\(region)")!
+        #if DEBUG
+        try StudyAutomation.checkNetwork()
+        #endif
         let request = URLRequest(url: url, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 8)
         let (data, response) = try await URLSession.shared.data(for: request)
         guard (response as? HTTPURLResponse)?.statusCode == 200,

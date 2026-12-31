@@ -8,4 +8,4 @@ swiftc -O -enable-bare-slash-regex "$app/Models/CoreTypes.swift" \
    "$app"/Domain/{LessonPreview,LessonSessionCompatibility,CampusScene,StudyCoach,SRS,StudyPlan}.swift \
    "$app/Services/SchoolNarration.swift" "$root/scripts/tts/ios17/CheckVoices.swift" -o "$out/check-narration"
 cd "$out"
-./check-narration "$app/Resources/SchoolVoices"
+./check-narration "$app/Resources/SchoolVoices" "$@"

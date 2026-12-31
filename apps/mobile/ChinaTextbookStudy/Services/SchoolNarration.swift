@@ -2,41 +2,40 @@ import Foundation
 import CryptoKit
 import SQLite3
 
-/// A read-only catalog. The original downloaded packs stay untouched. Corrections
-/// apply to one exact revision of one document, including the field position.
-/// This allows e.g. "19" in English and maths to share an old address safely.
+/// Prompt filenames match on_demand.py. Direct audio references already
+/// identify the revised clip in the installed book, including its language.
 enum SchoolNarration {
-    private static let catalog = Catalog(
-        root: Bundle.main.resourceURL?.appendingPathComponent("SchoolVoices", isDirectory: true),
-        cache: FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask).first?
-            .appendingPathComponent("school-narration", isDirectory: true)
-    )
-
-    static func prepare() { catalog.removeObsoleteClips() }
-    static func contains(path: String) -> Bool { catalog.contains(path: path) }
-    static func manages(_ path: String) -> Bool { catalog.manages(path) }
-    static func verifiedReplacement(_ path: String) -> Bool? { catalog.verifiedReplacement(path) }
-    static func retireSupersededAudio(in root: URL, tracks: Set<String>) {
-        catalog.retireSupersededAudio(in: root, tracks: tracks)
-    }
-    static func file(forPath path: String) -> URL? { catalog.file(forPath: path) }
+    #if os(iOS)
     static func file(forText text: String, language: String? = nil) -> URL? {
-        catalog.file(forText: text, language: language)
+        let key = text.precomposedStringWithCanonicalMapping.split(whereSeparator: \.isWhitespace).joined(separator: " ")
+        guard !key.isEmpty else { return nil }
+        let inferred = key.range(of: "[一-鿿]", options: .regularExpression) != nil ||
+            key.range(of: "[A-Za-z]", options: .regularExpression) == nil ? "zh" : "en"
+        let lang = language ?? inferred
+        guard lang == "zh" || lang == "en" else { return nil }
+        let digest = SHA256.hash(data: Data((lang + "|" + key).utf8)).map { String(format: "%02x", $0) }.joined()
+        let path = "prompts/\(digest).m4a"
+        let local = DataLoader.shared.sandboxAudioRoot.appendingPathComponent(path)
+        if FileManager.default.fileExists(atPath: local.path) { return local }
+        guard let url = Bundle.main.resourceURL?.appendingPathComponent("Starter/audio/\(path)"),
+              FileManager.default.fileExists(atPath: url.path) else { return nil }
+        return url
     }
+    #endif
 
-    static func applyingCorrections(to data: Data) -> Data {
-        catalog.applyingCorrections(to: data)
-    }
-
+    // Legacy catalog reader for the offline packaging tool and migration tests.
+    #if !os(iOS) || DEBUG
     final class Catalog: @unchecked Sendable {
         private let root: URL?
         private let cache: URL?
+        private let corrections: Catalog?
         private let lock = NSLock()
         private var db: OpaquePointer?
 
-        init(root: URL?, cache: URL?) {
+        init(root: URL?, cache: URL?, corrections: URL? = nil) {
             self.root = root
             self.cache = cache
+            self.corrections = corrections.map { Catalog(root: $0, cache: cache) }
             guard let root else { return }
             let path = root.appendingPathComponent("catalog.sqlite").path
             if sqlite3_open_v2(path, &db, SQLITE_OPEN_READONLY | SQLITE_OPEN_FULLMUTEX, nil) != SQLITE_OK {
@@ -99,8 +98,8 @@ enum SchoolNarration {
         }
 
         func contains(path: String) -> Bool {
-            guard let id = clipID(path), let root, let entry = entry(id) else { return false }
-            let url = root.appendingPathComponent("voice-\(entry.part).csta")
+            guard let id = clipID(path), let entry = entry(id) else { return false }
+            let url = entry.root.appendingPathComponent("voice-\(entry.part).csta")
             guard let length = try? url.resourceValues(forKeys: [.fileSizeKey]).fileSize,
                   length >= entry.count else { return false }
             return entry.start <= Int64(length - entry.count)
@@ -139,7 +138,9 @@ enum SchoolNarration {
                 let id = file.deletingPathExtension().lastPathComponent
                 guard Self.validID(id) else { continue }
                 let obsolete: Bool? = query("SELECT NOT EXISTS(SELECT 1 FROM clips WHERE id=?1)", id) { sqlite3_column_int($0,0) != 0 }
-                if obsolete == true { try? FileManager.default.removeItem(at: file) }
+                if obsolete == true && corrections?.entry(id) == nil {
+                    try? FileManager.default.removeItem(at: file)
+                }
             }
         }
 
@@ -148,6 +149,7 @@ enum SchoolNarration {
         }
 
         func promptID(_ text: String, language: String?) -> String? {
+            if let updated = corrections?.promptID(text, language: language) { return updated }
             let key = text.precomposedStringWithCanonicalMapping.split(whereSeparator: \.isWhitespace).joined(separator: " ")
             guard !key.isEmpty else { return nil }
             let inferred = key.range(of: "[一-鿿]", options: .regularExpression) != nil ||
@@ -161,6 +163,7 @@ enum SchoolNarration {
         }
 
         private struct Entry {
+            let root: URL
             let part: Int
             let start: Int64
             let count: Int
@@ -168,9 +171,11 @@ enum SchoolNarration {
         }
 
         private func entry(_ id: String) -> Entry? {
+            if let updated = corrections?.entry(id) { return updated }
+            guard let root else { return nil }
             let entry: Entry? = query("SELECT part,start,size,sha FROM clips WHERE id=?1", id) { st in
                 guard let hash = sqlite3_column_text(st, 3) else { return nil }
-                return Entry(part: Int(sqlite3_column_int(st, 0)), start: sqlite3_column_int64(st, 1),
+                return Entry(root: root, part: Int(sqlite3_column_int(st, 0)), start: sqlite3_column_int64(st, 1),
                              count: Int(sqlite3_column_int64(st, 2)), hash: String(cString: hash))
             }
             guard let entry, entry.part >= 0, entry.start >= 0, (1...8_388_608).contains(entry.count) else { return nil }
@@ -178,8 +183,7 @@ enum SchoolNarration {
         }
 
         private func read(_ entry: Entry) throws -> Data {
-            guard let root else { throw CocoaError(.fileNoSuchFile) }
-            let file = root.appendingPathComponent("voice-\(entry.part).csta")
+            let file = entry.root.appendingPathComponent("voice-\(entry.part).csta")
             let handle = try FileHandle(forReadingFrom: file)
             defer { try? handle.close() }
             try handle.seek(toOffset: UInt64(entry.start))
@@ -212,6 +216,8 @@ enum SchoolNarration {
             let path: [String]
             let original: String
             let clip: String
+            let oldExplanation: String?
+            let explanation: String?
         }
         /// Group common prefixes so each paragraph/array is copied at most once.
         private static func update(_ value: Any, depth: Int, changes: [Change]) -> Any? {
@@ -223,6 +229,15 @@ enum SchoolNarration {
             guard changes.allSatisfy({ depth < $0.path.count }) else { return nil }
             let groups = Dictionary(grouping: changes) { $0.path[depth] }
             if var dict = value as? [String: Any] {
+                // A vetted text edit must accompany its exact explanation recording.
+                // Never modify the question, answer or grading data.
+                for edit in groups["audio"] ?? [] where edit.path.count == depth + 2 {
+                    guard edit.oldExplanation != nil || edit.explanation != nil else { continue }
+                    guard edit.path.last == "explanation", let old = edit.oldExplanation,
+                          let new = edit.explanation, !new.isEmpty,
+                          dict["explanation"] as? String == old else { return nil }
+                    dict["explanation"] = new
+                }
                 for (field, group) in groups {
                     guard let child = dict[field], let updated = update(child, depth: depth + 1, changes: group) else { return nil }
                     dict[field] = updated
@@ -240,12 +255,18 @@ enum SchoolNarration {
             return nil
         }
 
-        func applyingCorrections(to data: Data) -> Data {
-            guard db != nil else { return data }
-            let patch: Data? = query("SELECT changes FROM revisions WHERE id=?1", Self.digest(data)) { st in
+        private func revision(_ digest: String) -> Data? {
+            query("SELECT changes FROM revisions WHERE id=?1", digest) { st in
                 guard let bytes = sqlite3_column_blob(st, 0) else { return nil }
                 return Data(bytes: bytes, count: Int(sqlite3_column_bytes(st, 0)))
             }
+        }
+
+        func applyingCorrections(to data: Data) -> Data {
+            guard db != nil else { return data }
+            let digest = Self.digest(data)
+            // Each corrected document includes all earlier voice changes for this exact digest.
+            let patch = corrections?.revision(digest) ?? revision(digest)
             guard let patch, let changes = try? JSONDecoder().decode([Change].self, from: patch),
                   changes.allSatisfy({ $0.path.contains("audio") && Self.validID($0.clip) }),
                   let json = try? JSONSerialization.jsonObject(with: data),
@@ -253,4 +274,5 @@ enum SchoolNarration {
             return (try? JSONSerialization.data(withJSONObject: edited)) ?? data
         }
     }
+    #endif
 }

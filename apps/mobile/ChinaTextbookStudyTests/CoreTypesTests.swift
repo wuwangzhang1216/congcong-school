@@ -71,7 +71,7 @@ final class CoreTypesTests: XCTestCase {
             XCTAssertTrue(book.hasStories == true)
             XCTAssertEqual(book.hasPassages == true, id.hasPrefix("english-"))
         }
-        let url = try XCTUnwrap(Bundle.main.url(forResource: "ios-manifest", withExtension: "json"))
+        let url = try XCTUnwrap(Bundle.main.url(forResource: "ondemand-manifest", withExtension: "json"))
         let manifest = try JSONDecoder().decode(IosManifest.self, from: Data(contentsOf: url))
         XCTAssertEqual(manifest.books.count, ids.count)
         XCTAssertEqual(Set(manifest.books.map(\.bookId)), ids)

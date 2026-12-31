@@ -325,10 +325,10 @@ final class ResourceUpgradeTests: XCTestCase {
 extension ResourceUpgradeTests {
     func testReleaseRouteMatchesOnlyThePinnedAsset() throws {
         let index = ReleaseDownloadRoutes.self
-        let url = try XCTUnwrap(URL(string: "https://github.com/wuwangzhang1216/congcong-school/releases/download/v1.9.6-ios-resources/data-g3up-beishida-2026.zip"))
+        let url = try XCTUnwrap(URL(string: "https://github.com/wuwangzhang1216/congcong-school/releases/download/v1.9.7-ios-resources/data-g3up-beishida-2026.zip"))
         let choices = index.requests(for: url)
         XCTAssertEqual(choices.last?.url, url)
-        XCTAssertEqual(choices.first?.url?.absoluteString, "https://d3nmsqi4n72idj.cloudfront.net/ios/v1.9.6-ios-resources/data-g3up-beishida-2026.zip")
+        XCTAssertEqual(choices.first?.url?.absoluteString, "https://d3nmsqi4n72idj.cloudfront.net/ios/v1.9.7-ios-resources/data-g3up-beishida-2026.zip")
         XCTAssertEqual(choices.map(\.timeoutInterval), [15, 60])
         XCTAssertNil(choices.last?.value(forHTTPHeaderField: "Authorization"))
         XCTAssertEqual(index.requests(for: url).map { $0.url?.host }, [index.mirrorHost, "github.com"])
@@ -343,7 +343,7 @@ extension ResourceUpgradeTests {
         XCTAssertEqual(index.requests(for: prior).first?.url?.absoluteString,
                        "https://d3nmsqi4n72idj.cloudfront.net/ios/v1.9.5-ios-resources/data-chinese-g1up.zip")
         XCTAssertEqual(index.requests(for: prior).last?.url, prior)
-        for component in ["v1.9.6-ios-resources", "github.com", "congcong-school"] {
+        for component in ["v1.9.7-ios-resources", "github.com", "congcong-school"] {
             let other = try XCTUnwrap(URL(string: url.absoluteString.replacingOccurrences(of: component, with: "other")))
             XCTAssertEqual(index.requests(for: other).count, 1)
         }

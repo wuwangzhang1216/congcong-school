@@ -239,7 +239,7 @@ struct DownloadCenter: View {
                     }
                 }.frame(maxWidth: .infinity, alignment: .leading)
                 if !busy {
-                    if installed && AssetDownloader.removable(entry.id) {
+                    if downloader.hasBookData(book.id) && AssetDownloader.removable(entry.id) && !paused {
                         Button(role: .destructive) { StudyActionFeedback.perform { removing = book } } label: {
                             Text("移除").duoFont(.caption, weight: .bold)
                                 .frame(minWidth: 56, minHeight: 44)
@@ -248,7 +248,8 @@ struct DownloadCenter: View {
                         .disabled(!downloader.inFlight.isEmpty)
                         .accessibilityHint(book.fullName)
                         .accessibilityIdentifier("remove-\(entry.id)")
-                    } else if !installed {
+                    }
+                    if !installed {
                         Button { downloader.start(entry) } label: {
                             Label(resumable ? "续传" : paused ? "重新下载" : problem != nil ? "重试" : availability.action,
                                   systemImage: resumable ? "play.fill" : "arrow.down.to.line")
@@ -260,10 +261,6 @@ struct DownloadCenter: View {
                         .buttonStyle(StudyPressStyle())
                         .accessibilityHint(book.fullName)
                         .accessibilityIdentifier("download-\(entry.id)")
-                    } else {
-                        Text("内置").duoFont(.caption, weight: .bold).foregroundStyle(DuoColors.successInk)
-                            .padding(.horizontal, 10).padding(.vertical, 6)
-                            .background(DuoColors.correctFill, in: .capsule)
                     }
                 }
             }

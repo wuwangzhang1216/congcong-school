@@ -8,8 +8,8 @@ options:
 settings:
   base:
     SWIFT_VERSION: "5.9"
-    MARKETING_VERSION: "1.2"
-    CURRENT_PROJECT_VERSION: "20"
+    MARKETING_VERSION: "1.3"
+    CURRENT_PROJECT_VERSION: "21"
     GENERATE_INFOPLIST_FILE: YES
     INFOPLIST_KEY_CFBundleDisplayName: "聪聪学堂"
     INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: "UIInterfaceOrientationPortrait"
@@ -33,17 +33,20 @@ targets:
       - path: ChinaTextbookStudy
         excludes:
           - Resources/SchoolVoices
-      - path: ChinaTextbookStudy/Resources/SchoolVoices
+          - Resources/VoiceCorrections
+          - Resources/seed-data.zip
+          - Resources/grade-three.zip
+          - Resources/edition-corrections.zip
+          - Resources/edition-voices.zip
+          - Resources/ios-manifest.json
+          - Resources/Starter
+      - path: ChinaTextbookStudy/Resources/Starter
         type: folder
         buildPhase: resources
       - path: Shared
     resources:
       - path: ChinaTextbookStudy/Resources/number-workshop.json
       - path: ChinaTextbookStudy/Resources/seed-index.json
-      - path: ChinaTextbookStudy/Resources/seed-data.zip
-      - path: ChinaTextbookStudy/Resources/grade-three.zip
-      - path: ChinaTextbookStudy/Resources/edition-corrections.zip
-      - path: ChinaTextbookStudy/Resources/edition-voices.zip
       - path: ChinaTextbookStudy/Resources/PrivacyInfo.xcprivacy
       - path: ChinaTextbookStudy/Resources/privacy-policy.json
       - path: ChinaTextbookStudy/Resources/Assets.xcassets

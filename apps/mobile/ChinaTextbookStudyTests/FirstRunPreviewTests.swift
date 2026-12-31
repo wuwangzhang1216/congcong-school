@@ -83,6 +83,7 @@ final class FirstRunPreviewTests: XCTestCase {
     @MainActor
     func testRevisedCampusKeepsSourceAndResumesExistingTasks() async throws {
         await SeedInstaller.prepare()
+        try await BookFixture.install("g1up-2026")
         let source = try DataLoader.shared.loadLesson(bookId: "g1up-2026", lessonId: "g1up-2026-u101-kp1")
         let visual = CampusScene.lesson(source, resuming: nil)
         XCTAssertEqual(visual.questions.map(\.id), source.questions.map(\.id))

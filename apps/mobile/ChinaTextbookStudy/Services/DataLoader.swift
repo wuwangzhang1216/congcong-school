@@ -160,9 +160,7 @@ final class DataLoader {
         let data = try Data(contentsOf: url)
         if type == Lesson.self || type == BookStories.self || type == BookPassages.self {
             let corrected = Self.correctedData(for: data, in: correctionsRoot)
-            let voiced = SchoolNarration.applyingCorrections(to: corrected)
-            if voiced != data, let value = try? decoder.decode(T.self, from: voiced) { return value }
-            if voiced != corrected, let value = try? decoder.decode(T.self, from: corrected) { return value }
+            if corrected != data, let value = try? decoder.decode(T.self, from: corrected) { return value }
         }
         return try decoder.decode(T.self, from: data)
     }

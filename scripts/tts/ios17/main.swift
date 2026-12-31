@@ -110,9 +110,13 @@ func priority(_ r: Line) -> Int {
 }
 var unique = Set<String>()
 var content = Data()
+var promptIndex = Data()
 var byBook = [String:Set<String>]()
 for row in rows.sorted(by: { priority($0) < priority($1) }) {
-    byBook[row.book,default:[]].insert(row.key)
+    if byBook[row.book, default: []].insert(row.key).inserted {
+        promptIndex.append(try encoder.encode(row))
+        promptIndex.append(0x0A)
+    }
     if unique.insert(row.key).inserted {
         content.append(try encoder.encode(row))
         content.append(0x0A)
@@ -122,6 +126,7 @@ stats["books"] = books.count
 stats["requests"] = rows.count
 stats["distinct"] = unique.count
 stats["uniqueByBookTotal"] = byBook.values.map(\.count).reduce(0,+)
+try promptIndex.write(to: base.appendingPathComponent("by-book.jsonl"), options: .atomic)
 try content.write(to: base.appendingPathComponent("generated.jsonl"), options: .atomic)
 encoder.outputFormatting.insert(.prettyPrinted)
 let info = try encoder.encode(stats)

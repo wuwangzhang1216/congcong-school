@@ -250,7 +250,8 @@ struct OnboardingView: View {
     }
 
     private func availability(_ book: Book) -> String {
-        if downloader.hasBookData(book.id) { return "可离线学习" }
+        if downloader.isBookDownloaded(book.id) { return "可离线学习" }
+        if downloader.hasBookData(book.id) { return "可离线练习 · 待更新" }
         guard let entry = downloader.manifest?.books.first(where: { $0.bookId == book.id }) else {
             return "需联网下载"
         }

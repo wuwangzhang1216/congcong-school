@@ -875,9 +875,9 @@
         "id": 66
       },
       {
-        "answer": "14",
+        "answer": "2",
         "difficulty": 2,
-        "explanation": "bike 的 i 发长音 /aɪ/，如 five；like 的 i 也发 /aɪ/。因此两处都发 /aɪ/，共 2 处，不是 14；本题答案应为“2”。",
+        "explanation": "bike 和 like 中的字母 i 都发 /aɪ/，每个单词里各出现一次，共2次。",
         "knowledge_point": "语音规律",
         "options": [],
         "question": "读出单词 'bike' 和 'like'，其中字母 i 发 /aɪ/ 的次数是多少？",

@@ -30,6 +30,57 @@ final class FirstRunJourneyUITests: XCTestCase {
     }
 
     @MainActor
+    func testUndownloadedBookOffersOfflineWorkshop() {
+        for theme in ["light", "dark"] {
+            let app = XCUIApplication()
+            app.launchArguments = ["-uitest", "-uitest-session", UUID().uuidString, "-uitest-book", "science-g2down",
+                                   "-cstf.muted", "YES", "-cstf.appearance", theme]
+            app.launch()
+            XCTAssertTrue(app.buttons["book-download"].waitForExistence(timeout: 15))
+            let workshop = app.buttons["offline-workshop"]
+            XCTAssertTrue(workshop.isHittable)
+            capture("download-" + theme)
+            workshop.tap()
+            XCTAssertTrue(app.buttons["关闭动手数学"].waitForExistence(timeout: 5))
+            capture("workshop-" + theme)
+            app.terminate()
+        }
+    }
+
+    /// Opt in on a disposable simulator only. This uses the real CDN and
+    /// deliberately relaunches without removing the installed book.
+    @MainActor
+    func testLiveBookDownloadAndRelaunch() throws {
+        let marker = URL(fileURLWithPath: #filePath)
+            .deletingLastPathComponent().deletingLastPathComponent()
+            .deletingLastPathComponent().deletingLastPathComponent()
+            .appendingPathComponent("dist/ondemand/live-simulator.id")
+        let device = ProcessInfo.processInfo.environment["SIMULATOR_UDID"]
+        let selected = try? String(contentsOf: marker, encoding: .utf8).trimmingCharacters(in: .whitespacesAndNewlines)
+        try XCTSkipUnless(device != nil && selected == device)
+        let app = XCUIApplication()
+        app.launchArguments = ["-uitest", "-uitest-book", "chinese-g3up-2026", "-cstf.muted", "YES", "-cstf.appearance", "light"]
+        app.launch()
+        let button = app.buttons["book-download"]
+        XCTAssertTrue(button.waitForExistence(timeout: 15))
+        capture("before-download")
+        button.tap()
+        XCTAssertTrue(app.buttons["cancel-chinese-g3up-2026"].waitForExistence(timeout: 10) || !button.exists)
+        capture("downloading")
+        XCTAssertTrue(app.buttons["home-continue"].waitForExistence(timeout: 180))
+        capture("installed")
+        XCTAssertFalse(button.exists)
+        XCTAssertFalse(app.buttons["book-update"].exists)
+        app.terminate()
+        app.launch()
+        XCTAssertTrue(app.buttons["home-book-picker"].waitForExistence(timeout: 12))
+        XCTAssertTrue(app.buttons["home-continue"].waitForExistence(timeout: 12))
+        capture("reopened")
+        XCTAssertFalse(button.exists)
+        XCTAssertFalse(app.buttons["book-update"].exists)
+    }
+
+    @MainActor
     private func runJourney(_ app: XCUIApplication, directToNext: Bool = false) {
         let next = app.buttons["onboarding-continue"]
         let start = app.buttons["intro-start"]

@@ -14,7 +14,6 @@ from pathlib import Path
 import plistlib
 import re
 import stat
-import sqlite3
 import subprocess
 import tempfile
 import zipfile
@@ -97,86 +96,38 @@ def verify_bundle(bundle, widget, args, roots):
     return team, leaf
 
 
-def verify_parallel_editions(app):
-    """Check the app-only additions independently from the online base."""
-    catalog = json.loads((app / "seed-index.json").read_bytes())["books"]
-    manifest = json.loads((app / "ios-manifest.json").read_bytes())["books"]
-    entries = {entry["bookId"]: entry for entry in manifest}
-    required = {"g3up-beishida-2026": (52, 48), "english-g3up-hujiao-2026": (32, 32)}
-    require(required.keys() <= entries.keys() and entries.keys() == {b["id"] for b in catalog},
-            "incomplete parallel catalog")
-    with zipfile.ZipFile(app / "grade-three.zip") as z:
-        receipts = json.loads(z.read("seed-upgrade.json"))["books"]
-        require(receipts.keys() == required.keys(), "wrong local editions")
-        expected = {"seed-upgrade.json", "CONTENT-LICENSE.md"}
-        for book, (lessons, stories) in required.items():
-            row, receipt = entries[book], receipts[book]
-            fingerprint = "\n".join(row[k]["sha256"] for k in ("data", "audio"))
-            require(receipt["fingerprint"] == fingerprint, "edition fingerprint mismatch " + book)
-            files = receipt["files"]
-            expected.update(files)
-            for filename, digest in files.items():
-                require(hashlib.sha256(z.read(filename)).hexdigest() == digest, filename)
-            prefix = "data/books/" + book + "/"
-            require(sum(key.startswith(prefix + "lessons/") for key in files) == lessons, book)
-            require(sum(key.startswith("audio/") for key in files) == row["audioRefCount"], book)
-            readings = json.loads(z.read(prefix + "stories.json"))["stories"]
-            require(len(readings) == stories, "incomplete stories " + book)
-            for story in readings:
-                require(len(story["questions"]) == 8 and "data" + story["image"] in files, story["id"])
-        require(sorted(expected) == sorted(z.namelist()), "untracked seed members")
-    with zipfile.ZipFile(app / "edition-voices.zip") as voices:
-        require(voices.testzip() is None and voices.namelist(), "corrupt voice corrections")
-        for name in voices.namelist():
-            require(name.startswith("audio/") and voices.read(name)[4:8] == b"ftyp", name)
-        shared = set(voices.namelist())
-    with zipfile.ZipFile(app / "edition-corrections.zip") as z:
-        require(shared.isdisjoint(z.namelist()), "duplicate correction members")
-        names = set(z.namelist())
-        require(len(names) == len(z.namelist()) and z.testzip() is None, "corrupt errata")
-        require(any(f.startswith("data/") for f in names) and any(f.startswith("audio/") for f in names),
-                "missing text or audio repairs")
-        for name in names:
-            if name.startswith("data/"):
-                require(re.fullmatch(r"data/[a-f0-9]{64}\.json", name) and json.loads(z.read(name)), name)
-            elif name.startswith("audio/"):
-                require(z.read(name)[4:8] == b"ftyp", name)
-            else:
-                require(name == "CONTENT-LICENSE.md", name)
-
-
-def verify_school_voices(app):
-    folder = app / "SchoolVoices"
-    manifest = json.loads((folder / "manifest.json").read_bytes())
-    require(manifest["voices"] == {"zh": "zh-CN-XiaoxiaoNeural", "en": "en-US-AnaNeural"},
-            "unexpected iOS speaker")
-    require(not manifest["partial"] and manifest["incomplete"] == 0,
-            "only a complete narration catalog can ship")
-    require(len(json.loads((app / "seed-index.json").read_bytes())["books"]) == manifest["books"],
-            "narration edition count differs from book count")
-    actual = {f.name for f in folder.iterdir() if not f.name.startswith(".")}
-    require(actual == set(manifest["artifacts"]) | {"manifest.json"}, "stale or absent narration files")
-    for name, expected in manifest["artifacts"].items():
-        require(re.fullmatch(r"voice-\d+\.csta|catalog\.sqlite", name), name)
-        require(hashlib.sha256((folder / name).read_bytes()).hexdigest() == expected, name)
-    db = sqlite3.connect((folder / "catalog.sqlite").resolve().as_uri() + "?mode=ro&immutable=1", uri=True)
-    try:
-        require(db.execute("PRAGMA integrity_check").fetchone() == ("ok",), "bad narration catalog")
-        for table, stat_key in (("clips", "clips"), ("prompts", "prompts"),
-                                ("retired", "retired"), ("revisions", "documents")):
-            count = db.execute(f"SELECT count(*) FROM {table}").fetchone()[0]
-            require(count == manifest[stat_key] and count > 0, "incorrect count for " + table)
-        for table in ("prompts", "retired"):
-            missing = db.execute(f"SELECT 1 FROM {table} WHERE clip NOT IN (SELECT id FROM clips) LIMIT 1").fetchone()
-            require(not missing, "unresolved voice in " + table)
-    finally:
-        db.close()
+def verify_on_demand(app):
+    """Reject accidental embedding of build inputs, even under a new folder."""
+    forbidden = {"SchoolVoices", "VoiceCorrections", "catalog.sqlite", "ios-manifest.json",
+                 "lessons", "books", "story-images", "textbook-pages"}
+    for path in app.rglob("*"):
+        require(path.name not in forbidden and path.suffix not in {".zip", ".csta"},
+                f"unexpected textbook resource {path.relative_to(app)}")
+    manifest = json.loads((app / "ondemand-manifest.json").read_bytes())
+    require(manifest.get("layout") == "on-demand-v1", "unsupported per-book package")
+    books = manifest["books"]
+    require(len(books) == 97, "incomplete download manifest")
+    for book in books:
+        require(book["data"]["name"] == f"data-{book['bookId']}.zip"
+                and book["audio"]["name"] == f"audio-ios-{book['bookId']}.zip",
+                "file belongs to a different book")
+        require(book["audioRefCount"] > 0 and book["data"].get("release_tag") == "v1.9.7-ios-resources"
+                and book["audio"].get("release_tag") in {"v1.9.5-ios-resources", "v1.9.6-ios-resources"},
+                "unexpected resource route")
+    workshop = (app / "number-workshop.json").read_text()
+    require(len(json.loads(workshop)) == 18, "missing offline exercises")
+    starter = app / "Starter/audio"
+    clips = list(starter.rglob("*.m4a"))
+    require(any(p.parent.name == "prompts" for p in clips), "missing offline prompts")
+    for name in re.findall(r"/audio/([A-Za-z0-9_-]+/[A-Za-z0-9_.-]+)\.(?:mp3|opus|m4a)", workshop):
+        require((starter / f"{name}.m4a").is_file(), "missing workshop recording " + name)
+    require(all(p.read_bytes()[4:8] == b"ftyp" for p in clips), "invalid workshop audio")
+    require(sum(p.stat().st_size for p in clips) < 5_000_000, "starter audio too large")
+    return len(clips)
 
 
 def verify_resources(app):
-    verify_parallel_editions(app)
-    if int(plistlib.loads((app / "Info.plist").read_bytes())["CFBundleVersion"]) >= 17:
-        verify_school_voices(app)
+    starter_count = verify_on_demand(app)
     for folder, reasons in [
         (app, {"UserDefaults": ["CA92.1"], "FileTimestamp": ["C617.1"]}),
         (app / "ZIPFoundation_ZIPFoundation.bundle", {"FileTimestamp": ["0A2A.1"]}),
@@ -201,7 +152,7 @@ def verify_resources(app):
     require(expected <= available, "incomplete mascot wardrobe")
     require(json.loads((app / "privacy-policy.json").read_bytes())["sections"], "empty privacy policy")
     index = json.loads((app / "seed-index.json").read_bytes())["books"]
-    books = json.loads((app / "ios-manifest.json").read_bytes())["books"]
+    books = json.loads((app / "ondemand-manifest.json").read_bytes())["books"]
     ids = {book["id"] for book in index}
     require(ids and len(ids) == len(index) == len(books) and ids == {book["bookId"] for book in books},
             "book index and download manifest disagree")
@@ -209,21 +160,7 @@ def verify_resources(app):
         for asset in (book["data"], book["audio"]):
             require(asset["name"] and asset["bytes"] > 0 and re.fullmatch("[a-f0-9]{64}", asset["sha256"]),
                     "invalid download metadata")
-    with zipfile.ZipFile(app / "seed-data.zip") as seed:
-        require(seed.testzip() is None, "corrupt seed data")
-        files = seed.namelist()
-        require(any(f.endswith("/outline.json") for f in files)
-                and any("/lessons/" in f and f.endswith(".json") for f in files)
-                and any(f.startswith("audio/") and f.endswith(".m4a") for f in files), "incomplete seed")
-        starter_audio = set()
-        for lesson_id in ["u1-kp1"] + [f"u101-kp{i}" for i in range(1, 5)]:
-            body = seed.read(f"data/books/g1up-2026/lessons/g1up-2026-{lesson_id}.json").decode()
-            references = re.findall(r'/audio/([^"\s]+)\.(?:mp3|opus|m4a)', body)
-            require(references, f"missing offline narration references in {lesson_id}")
-            starter_audio.update(f"audio/{stem}.m4a" for stem in references)
-        require(all(name in files and seed.read(name)[4:8] == b"ftyp" for name in starter_audio),
-                "missing or invalid revised starter AAC")
-    return {"revisedStarterAudio": len(starter_audio), "books": len(books), "seedFiles": len(files), "privacyManifests": 2,
+    return {"starterAudio": starter_count, "books": len(books), "privacyManifests": 2,
             "mascotOutfits": len(skins), "mascotImages": len(expected)}
 
 

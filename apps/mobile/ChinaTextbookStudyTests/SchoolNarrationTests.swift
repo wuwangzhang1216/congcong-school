@@ -5,22 +5,63 @@ import XCTest
 @testable import ChinaTextbookStudy
 
 final class SchoolNarrationTests: XCTestCase {
-    func testRealClassroomAndHintVoicesAreOfflineAndLanguageSpecific() throws {
-        let examples = [
-            ("点一张，数一张。\n数完选出课桌的总数。", "zh"),
-            ("教室里有几张课桌？", "zh"),
-            ("先数靠黑板的课桌，再数靠近你的课桌。", "zh"),
-            ("前排 2 张，后排 1 张，合起来是 3 张课桌。", "zh"),
-            ("First look for the clues that name dad and mum. Then check which clues add one more generation.", "en")
-        ]
-        for (text, language) in examples {
+    func testNoTextbookOrFullVoiceArchiveInApp() throws {
+        let root = try XCTUnwrap(Bundle.main.resourceURL)
+        for path in ["SchoolVoices", "VoiceCorrections", "seed-data.zip", "grade-three.zip",
+                     "edition-voices.zip", "edition-corrections.zip", "ios-manifest.json", "books"] {
+            XCTAssertFalse(FileManager.default.fileExists(atPath: root.appendingPathComponent(path).path), path)
+        }
+        XCTAssertNotNil(Bundle.main.url(forResource: "ondemand-manifest", withExtension: "json"))
+    }
+
+    func testExplanationAndAudioChangeTogetherOrNotAtAll() throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let raw = Data(#"{"questions":[{"answer":"A","explanation":"旧解析","audio":{"explanation":"old.mp3"}}]}"#.utf8)
+        var database: OpaquePointer?
+        XCTAssertEqual(sqlite3_open(root.appendingPathComponent("catalog.sqlite").path, &database), SQLITE_OK)
+        defer { sqlite3_close(database) }
+        let id = String(repeating: "3", count: 64)
+        let sha = SchoolNarration.Catalog.digest(raw)
+        let sql = """
+        CREATE TABLE revisions(id TEXT PRIMARY KEY,changes BLOB);
+        INSERT INTO revisions VALUES('\(sha)','[{"path":["questions","0","audio","explanation"],"original":"old.mp3","clip":"\(id)","oldExplanation":"旧解析","explanation":"新解析"}]');
+        """
+        XCTAssertEqual(sqlite3_exec(database, sql, nil, nil, nil), SQLITE_OK)
+        let catalog = SchoolNarration.Catalog(root: root, cache: nil)
+        let changed = catalog.applyingCorrections(to: raw)
+        let decoded = try XCTUnwrap(try JSONSerialization.jsonObject(with: changed) as? [String: [[String: Any]]])
+        let question = try XCTUnwrap(decoded["questions"]?.first)
+        XCTAssertEqual(question["answer"] as? String, "A")
+        XCTAssertEqual(question["explanation"] as? String, "新解析")
+        XCTAssertEqual((question["audio"] as? [String: String])?["explanation"], "/audio/edge17/\(id).m4a")
+        XCTAssertEqual(sqlite3_exec(database, "UPDATE revisions SET changes=replace(changes,'旧解析','不同版本')", nil, nil, nil), SQLITE_OK)
+        XCTAssertEqual(catalog.applyingCorrections(to: raw), raw)
+    }
+
+    @MainActor
+    func testOfflineWorkshopAndLanguageSpecificPrompts() throws {
+        XCTAssertEqual(NumberWorkshop.library.count, 18)
+        for question in NumberWorkshop.library {
+            let path = try XCTUnwrap(question.audio?.question)
+            let file = try XCTUnwrap(AudioPlayer.shared.resolve(path))
+            XCTAssertGreaterThan(try AVAudioPlayer(contentsOf: file).duration, 0.1)
+        }
+        let text = "选一个苹果作起点，点一个数一个。"
+        let voice = try XCTUnwrap(SchoolNarration.file(forText: text))
+        XCTAssertEqual(voice, SchoolNarration.file(forText: " \n" + text + " ", language: "zh"))
+        XCTAssertNil(SchoolNarration.file(forText: text, language: "en"))
+        XCTAssertNil(AudioPlayer.shared.resolve("/audio/edge17/../../private.m4a"))
+    }
+
+    @MainActor
+    func testDownloadedClassroomHasOfflinePrompts() async throws {
+        try await BookFixture.install("g1up-2026")
+        for text in ["教室里有几张课桌？", "先数靠黑板的课桌，再数靠近你的课桌。"] {
             let voice = try XCTUnwrap(SchoolNarration.file(forText: text))
             XCTAssertGreaterThan(try AVAudioPlayer(contentsOf: voice).duration, 0.25)
-            XCTAssertEqual(voice, SchoolNarration.file(forText: " \n" + text + " ", language: language))
-            XCTAssertNil(SchoolNarration.file(forText: text, language: language == "zh" ? "en" : "zh"))
         }
-        XCTAssertNil(SchoolNarration.file(forText: "无录音的动态内容不会交给系统合成器"))
-        XCTAssertNil(SchoolNarration.file(forPath: "/audio/edge17/../../private.m4a"))
     }
 
     func testPatchRequiresExactDocumentAndPositionAndNeverMutatesLessonText() throws {

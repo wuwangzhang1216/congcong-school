@@ -594,8 +594,7 @@ final class LearningToolsTests: XCTestCase {
         let muted = settings.isMuted
         defer { audio.stop(); settings.isMuted = muted }
         settings.isMuted = false
-        let lesson = try DataLoader.shared.loadLesson(bookId: "g1up-2026", lessonId: "g1up-2026-u101-kp1")
-        let path = try XCTUnwrap(lesson.questions.first?.audio?.question)
+        let path = try XCTUnwrap(NumberWorkshop.library.first?.audio?.question)
         let completions = audio.queueCompletionCount
         audio.narrate(text: "第一题", path: path)
         await Task.yield()
@@ -611,7 +610,7 @@ final class LearningToolsTests: XCTestCase {
     }
 
     @MainActor
-    func testOfflineOpeningLessonDrivesSpeechAndStopsCleanly() async throws {
+    func testOfflineWorkshopDrivesSpeechAndStopsCleanly() async throws {
         // XCTest can start before RootView.task on a clean device.
         await SeedInstaller.prepare()
         let audio = AudioPlayer.shared
@@ -619,9 +618,7 @@ final class LearningToolsTests: XCTestCase {
         let muted = settings.isMuted
         defer { audio.stop(); settings.isMuted = muted }
         settings.isMuted = false
-        let book = "g1up-2026"
-        let lesson = try DataLoader.shared.loadLesson(bookId: book, lessonId: "\(book)-u101-kp1")
-        let path = try XCTUnwrap(lesson.questions.first?.audio?.question)
+        let path = try XCTUnwrap(NumberWorkshop.library.first?.audio?.question)
         XCTAssertNotNil(audio.resolve(path))
         audio.play(path: path)
         var peak = 0.0

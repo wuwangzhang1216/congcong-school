@@ -2,11 +2,11 @@
 
 ## 2026 年 12 月 31 日资源更新
 
-当前源码从 v1.9.6 读取 97 册清单，保留原 95 册在 v1.9.5 的分包与校验值。两个版本均支持 CloudFront 和 GitHub。构建前请在仓库根目录执行 `python3 scripts/restore-ios-resources.py`，再进入 `apps/mobile` 运行 `xcodegen generate`。此更新不改变已提交的 App Store 构建。
+开发版首装只提供通用素材、离线数感练习和书目。进入 `apps/mobile` 运行 `xcodegen generate` 即可生成工程。97 册分别使用 v1.9.7 数据包和原版 v1.9.5 / v1.9.6 音频包。[v1.9.7 资源](https://github.com/wuwangzhang1216/congcong-school/releases/tag/v1.9.7-ios-resources)独立发布，旧版资源地址保持不变。见[分包说明](../../scripts/tts/ios17/README.md)。商店版 1.2 未变。
 
-## 1.2（构建 20）
+## 1.2（构建 20，已上线）
 
-[Apple 审核回执](https://appstoreconnect.apple.com/apps/6826962612/distribution/reviewsubmissions/details/1e83d089-ecfb-4512-b86e-2866a0603135) · 2026-12-29 16:05:46 UTC 提交。提交后版本和审核队列均显示等待审核，审核通过后自动发布。提交时的线上版本为 1.1（8）。
+[Apple 审核回执](https://appstoreconnect.apple.com/apps/6826962612/distribution/reviewsubmissions/details/1e83d089-ecfb-4512-b86e-2866a0603135) · 2026-12-29 16:05:46 UTC 提交。审核项已通过（`APPROVED`），版本已可分发（`READY_FOR_DISTRIBUTION`）。[App Store](https://apps.apple.com/cn/app/id6826962612) 于 2026-12-29 23:37:19 UTC 发布 1.2。2026 年 12 月 31 日复查中国大陆、美国和加拿大商店均为 1.2。下方送审记录保留提交当时的状态。
 
 - [简体中文商店文案](store-next/1.2-20/zh-Hans.json) 增加了三年级上册两种教材、课堂鼓励、改选朗读、错题订正和小组件的介绍。沿用同一商店名称、支持地址和隐私政策地址。
 - [发行检查记录](store-next/1.2-20/README.md) 包含三套截图、两支预览和签名包的核验结果。宣传片《从“试一试”到“我会了！”》单独供分享使用。

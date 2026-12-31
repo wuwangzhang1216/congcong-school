@@ -619,14 +619,19 @@
       },
       {
         "id": 20,
-        "type": "fill_blank",
+        "type": "choice",
         "score": 5,
         "difficulty": 2,
         "knowledge_point": "数理逻辑与模型复习",
-        "question": "如果 $x \\times \\frac{3}{4} = y \\times \\frac{4}{5} = 1$（$x, y$ 均不为 0），那么 $x$ 等于多少的 3 倍？答案是 ___。",
-        "options": [],
-        "answer": "0",
-        "explanation": "修正题意：$x = 4/3$。换一题：一个比的前项是 20，比值是 4，后项是 ___。后项 $= 20 \\div 4 = 5$。验算：$20/5 = 4$ ✓。"
+        "question": "已知 x 乘以四分之三等于 1，x 是 3 的多少倍？",
+        "options": [
+          "4/9",
+          "9/4",
+          "4/3",
+          "3/4"
+        ],
+        "answer": "4/9",
+        "explanation": "x 是四分之三的倒数，所以 x＝4/3。求 x 是3的多少倍，用4/3除以3，得到4/9。"
       },
       {
         "id": 21,

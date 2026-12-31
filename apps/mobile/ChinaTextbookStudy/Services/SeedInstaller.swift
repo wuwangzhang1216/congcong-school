@@ -16,17 +16,7 @@ extension FileManager.DirectoryEnumerator {
     }
 }
 
-/// On first launch, unzip the bundled `seed-data.zip` into the sandbox so the
-/// app can demo the full lesson loop *with audio* without hitting GitHub Releases.
-///
-/// The zip is built by `scripts/build-seed-zip.sh` and contains:
-///
-///     data/books/<id>/...      → unzipped under `cstf/data/books/<id>/`
-///     audio/<xx>/<sha>.m4a     → unzipped under `cstf/audio/<xx>/<sha>.m4a`
-///
-/// Both subtrees are siblings of `cstf/`, matching what AssetDownloader writes
-/// for downloaded books. Already-downloaded books overlay the seed without
-/// collision. Only files matching known previous seed hashes are upgraded.
+/// Upgrade cleanup only. Textbooks are installed exclusively by AssetDownloader.
 enum SeedInstaller {
     // Serialize app launches, extra windows and offline tests on the same
     // worker. Decompression and filesystem checks never run on the UI thread.
@@ -37,55 +27,7 @@ enum SeedInstaller {
     static func prepare() async { await worker.prepare() }
 
     private static func installIfNeeded() {
-        SchoolNarration.prepare()
-        let root = DataLoader.shared.sandboxDataRoot.deletingLastPathComponent()
-        discardInterruptedStages(in: root)
-        for (resource, stamp) in [("seed-data", "seed-version.txt"), ("grade-three", "grade-three-version.txt")] {
-            guard let archive = Bundle.main.url(forResource: resource, withExtension: "zip") else { continue }
-            do { try install(zipURL: archive, cstfRoot: root, stampName: stamp) }
-            catch { print("[SeedInstaller] \(resource): \(error)") }
-        }
-        if let updates = Bundle.main.url(forResource: "edition-corrections", withExtension: "zip"),
-           let voices = Bundle.main.url(forResource: "edition-voices", withExtension: "zip") {
-            do { try installCorrections([updates, voices], in: root) }
-            catch { print("[SeedInstaller] corrections: \(error)") }
-        }
-    }
-
-    // Corrections are scoped to the exact bytes of the released JSON. They
-    // never replace downloaded files, their receipts or a newer revision.
-    static func installCorrections(_ archives: [URL], in root: URL) throws {
-        let fm = FileManager.default
-        let destination = root.appendingPathComponent("edition-corrections", isDirectory: true)
-        let version = try archives.map(hash).joined(separator: "\n")
-        if (try? String(contentsOf: destination.appendingPathComponent("version"), encoding: .utf8)) == version { return }
-        let stage = root.appendingPathComponent(stagePrefix + UUID().uuidString, isDirectory: true)
-        defer { try? fm.removeItem(at: stage) }
-        try fm.createDirectory(at: stage, withIntermediateDirectories: true)
-        for archive in archives { try fm.unzipItem(at: archive, to: stage) }
-        try version.write(to: stage.appendingPathComponent("version"), atomically: true, encoding: .utf8)
-        var url = stage
-        var flags = URLResourceValues()
-        flags.isExcludedFromBackup = true
-        try url.setResourceValues(flags)
-        if fm.fileExists(atPath: destination.path) {
-            _ = try fm.replaceItemAt(destination, withItemAt: stage)
-        } else {
-            try fm.moveItem(at: stage, to: destination)
-        }
-    }
-
-    static let gradeThreeBooks: Set<String> = ["g3up-beishida-2026", "english-g3up-hujiao-2026"]
-
-    // Reinstall locally if an OS restore left the audio cache incomplete.
-    static func restoreAudio(for book: String, into root: URL) throws {
-        let thirdGrade = gradeThreeBooks.contains(book)
-        let resource = thirdGrade ? "grade-three" : "seed-data"
-        guard let archive = Bundle.main.url(forResource: resource, withExtension: "zip") else {
-            throw AssetDownloadError.manifestUnavailable
-        }
-        try install(zipURL: archive, cstfRoot: root,
-                    stampName: thirdGrade ? "grade-three-version.txt" : "seed-version.txt", force: true)
+        discardInterruptedStages(in: DataLoader.shared.sandboxDataRoot.deletingLastPathComponent())
     }
 
     private static let stagePrefix = ".seed-install-"
@@ -113,6 +55,7 @@ enum SeedInstaller {
     /// receipts may share this tree and must survive an app/seed upgrade.
     /// Revised textbook contents use independent book IDs; explicit downloads
     /// handle replacements verified by their resource-manifest fingerprints.
+    #if DEBUG
     @discardableResult
     static func install(zipURL: URL, cstfRoot: URL, stampName: String = "seed-version.txt", force: Bool = false) throws -> Bool {
         let fm = FileManager.default
@@ -251,4 +194,5 @@ enum SeedInstaller {
             try book.fingerprint.write(to: receipts.appendingPathComponent(id), atomically: true, encoding: .utf8)
         }
     }
+    #endif
 }

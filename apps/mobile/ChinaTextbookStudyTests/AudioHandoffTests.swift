@@ -194,9 +194,7 @@ final class AudioHandoffTests: XCTestCase {
                           !UIAccessibility.isVoiceOverRunning && UIApplication.shared.applicationState == .active,
                           "This exercise requires automatic narration in an active simulator.")
         await SeedInstaller.prepare()
-        let book = "g1up-2026"
-        let lesson = try DataLoader.shared.loadLesson(bookId: book, lessonId: book + "-u101-kp1")
-        let next = try XCTUnwrap(lesson.questions.first)
+        let next = try XCTUnwrap(NumberWorkshop.library.first)
         let path = try XCTUnwrap(next.audio?.question)
         XCTAssertNotNil(player.resolve(path))
         let ready = await AudioSessionCoordinator.shared.ensureAmbient()

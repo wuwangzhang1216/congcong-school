@@ -31,7 +31,7 @@ final class SeedUpgradeTests: XCTestCase {
 
     @MainActor
     func testBundledDownloadIndexCoversEveryBook() throws {
-        let url = try XCTUnwrap(Bundle.main.url(forResource: "ios-manifest", withExtension: "json"))
+        let url = try XCTUnwrap(Bundle.main.url(forResource: "ondemand-manifest", withExtension: "json"))
         let manifest = try JSONDecoder().decode(IosManifest.self, from: Data(contentsOf: url))
         let books = try DataLoader.shared.loadSeedIndex().books
         XCTAssertEqual(Set(books.map(\.id)), Set(manifest.books.map(\.bookId)))
@@ -61,10 +61,10 @@ final class SeedUpgradeTests: XCTestCase {
         XCTAssertThrowsError(try AssetDownloader.installBook("g1up", from: staged, into: target))
         XCTAssertEqual(try String(contentsOf: target.appendingPathComponent(outline)), "seed")
         for _ in 0..<2 {
-            try write("complete", base: staged, path: outline)
+            try write(#"["/audio/ab/one.m4a","/audio/ab/two.m4a"]"#, base: staged, path: outline)
             try AssetDownloader.installBook("g1up", from: staged, into: target)
         }
-        XCTAssertEqual(try String(contentsOf: target.appendingPathComponent(outline)), "complete")
+        XCTAssertEqual(try String(contentsOf: target.appendingPathComponent(outline)), #"["/audio/ab/one.m4a","/audio/ab/two.m4a"]"#)
         XCTAssertEqual(try String(contentsOf: target.appendingPathComponent("audio/ab/one.m4a")), "existing")
         XCTAssertEqual(try String(contentsOf: target.appendingPathComponent("audio/ab/two.m4a")), "new")
     }
@@ -87,7 +87,7 @@ extension SeedUpgradeTests {
         try write("audio/ab/own.edge-xyz.m4a")
         try write("data/story-images/chinese-g1up/test.jpg")
         try write("progress.json")
-        XCTAssertThrowsError(try AssetDownloader.removeBook("g1up", from: root))
+        XCTAssertTrue(AssetDownloader.removable("g1up"))
         XCTAssertFalse(AssetDownloader.removable("../data"))
         try AssetDownloader.removeBook("chinese-g1up", from: root)
         for path in ["data/books/chinese-g1up", "audio/.downloaded/chinese-g1up", "audio/ab/own.edge-xyz.m4a", "data/story-images/chinese-g1up"] {
@@ -108,8 +108,9 @@ final class ParallelEditionTests: XCTestCase {
         _ = try XCTUnwrap(downloader.loadCachedManifest())
         let math = "g3up-beishida-2026", english = "english-g3up-hujiao-2026"
         for id in [math, english] {
+            try await BookFixture.install(id)
             XCTAssertTrue(downloader.isBookDownloaded(id), id)
-            XCTAssertFalse(AssetDownloader.removable(id))
+            XCTAssertTrue(AssetDownloader.removable(id))
             let outline = try loader.loadOutline(bookId: id)
             let lessons = outline.pathLessonMetas(bookId: id)
             let exams = outline.examSlots(bookId: id)

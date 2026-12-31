@@ -384,6 +384,9 @@ struct HomeView: View {
                 MascotView(mood: .think, size: 112)
                 Text(book.fullName).duoFont(.heading).foregroundStyle(DuoColors.ink)
                 BookDownloadSection(bookId: book.id, downloader: downloader) { reloadOutline() }
+                Button("离线体验动手数学") { workshop = true }
+                    .buttonStyle(ChunkyButtonStyle(.ghost))
+                    .accessibilityIdentifier("offline-workshop")
                 Button("换一本课本") { showBookPicker = true }
                     .buttonStyle(ChunkyButtonStyle(.ghost))
             }

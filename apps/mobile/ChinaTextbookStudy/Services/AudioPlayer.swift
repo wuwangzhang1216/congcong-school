@@ -203,9 +203,6 @@ final class AudioPlayer: NSObject, ObservableObject {
     @Published private(set) var failedPrompt: String?
     @Published private(set) var spokenQuestion: String?
     private var rejected: [URL: Date] = [:]
-    private let catalogPresence = NSCache<NSString, NSNumber>()
-    private var unavailableCatalogPaths = Set<String>()
-    private var currentSource: String?
 
     /// Preserve the original indices of unavailable sentences. An explicit
     /// one-line tap supplies its own index and does not fabricate missing clips.
@@ -483,7 +480,6 @@ final class AudioPlayer: NSObject, ObservableObject {
         spokenQuestion = nil
         player?.stop()
         player = nil
-        currentSource = nil
         queue.removeAll()
         expectedClips = 0
         finishedClips = 0
@@ -495,34 +491,8 @@ final class AudioPlayer: NSObject, ObservableObject {
 
     // MARK: - Path resolution
 
-    /// Map a `Question.audio` style path (e.g. "/audio/8e/8ec5...opus") to
-    /// the local m4a file installed by SeedInstaller / AssetDownloader.
-    func resolve(_ path: String) -> URL? {
-        if let override = SchoolNarration.file(forPath: path).flatMap(validClip) {
-            unavailableCatalogPaths.remove(path)
-            return override
-        }
-        if SchoolNarration.manages(path) {
-            unavailableCatalogPaths.insert(path)
-            return nil
-        }
-        return localFile(path)
-    }
-
-    // A scroll, playback indicator or availability check must not extract
-    // the entire chapter. The signed catalog is immutable for this launch.
-    private func inCatalog(_ path: String) -> Bool {
-        if let known = catalogPresence.object(forKey: path as NSString) { return known.boolValue }
-        let present = SchoolNarration.contains(path: path)
-        catalogPresence.setObject(NSNumber(value: present), forKey: path as NSString)
-        return present
-    }
-
-    func canPlay(_ path: String) -> Bool {
-        if inCatalog(path) { return !unavailableCatalogPaths.contains(path) }
-        guard localFile(path) != nil else { return false }
-        return !SchoolNarration.manages(path)
-    }
+    func resolve(_ path: String) -> URL? { localFile(path) }
+    func canPlay(_ path: String) -> Bool { localFile(path) != nil }
 
     private func localFile(_ path: String) -> URL? {
         // Drop optional leading slash, swap .opus → .m4a, drop "audio/" prefix
@@ -537,6 +507,7 @@ final class AudioPlayer: NSObject, ObservableObject {
         guard !rel.contains(".."), !rel.hasPrefix("/") else { return nil }
         let loader = DataLoader.shared
         return validClip(loader.sandboxAudioRoot.appendingPathComponent(rel))
+            ?? (Bundle.main.resourceURL?.appendingPathComponent("Starter/audio/\(rel)")).flatMap(validClip)
             ?? validClip(loader.correctionsRoot.appendingPathComponent("audio/\(rel)"))
     }
 
@@ -551,7 +522,6 @@ final class AudioPlayer: NSObject, ObservableObject {
     }
 
     private func reject(_ url: URL) {
-        if let path = currentSource, inCatalog(path) { unavailableCatalogPaths.insert(path) }
         guard let date = (try? url.resourceValues(forKeys: [.contentModificationDateKey]))?.contentModificationDate else { return }
         rejected[url] = date
         AssetDownloader.shared.reportDamagedClip(url, modified: date)
@@ -671,16 +641,12 @@ final class AudioPlayer: NSObject, ObservableObject {
         let run = currentRunId
         while !queue.isEmpty {
             let next = queue.removeFirst()
-            // Materialise only the sentence about to play. Stopping a story
-            // early should never extract the rest of the chapter.
             let url: URL
             switch next.source {
             case .path(let path):
-                currentSource = path
                 guard let file = resolve(path) else { continue }
                 url = file
             case .file(let file):
-                currentSource = nil
                 url = file
             }
             let rate = currentRunRate
@@ -718,7 +684,6 @@ final class AudioPlayer: NSObject, ObservableObject {
         }
         player = nil
         nextOption = nil
-        currentSource = nil
         // A reward is never counted as finishing a story or a reading.
         if !playingPraise {
             if Self.completed(expected: expectedClips, successful: finishedClips) {

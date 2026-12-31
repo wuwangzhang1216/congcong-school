@@ -54,7 +54,7 @@ final class AssetDownloader: ObservableObject {
 
     /// GitHub Release base URL. Update this when cutting a new iOS asset tag.
     /// The script outputs files like `audio-ios-<bookId>.zip` + `data-<bookId>.zip` + `ios-manifest.json`.
-    var releaseBaseURL = URL(string: "https://github.com/wuwangzhang1216/congcong-school/releases/download/v1.9.6-ios-resources")!
+    var releaseBaseURL = URL(string: "https://github.com/wuwangzhang1216/congcong-school/releases/download/v1.9.7-ios-resources")!
 
     @Published private(set) var manifest: IosManifest?
     @Published private(set) var bookProgress: [String: Double] = [:]   // bookId → 0...1
@@ -64,7 +64,8 @@ final class AssetDownloader: ObservableObject {
 
     private let session: URLSession = {
         let cfg = URLSessionConfiguration.default
-        cfg.waitsForConnectivity = true
+        // Show retry immediately when offline. An unstarted transfer has no progress to display.
+        cfg.waitsForConnectivity = false
         cfg.timeoutIntervalForRequest = 60
         cfg.timeoutIntervalForResource = 60 * 30
         return URLSession(configuration: cfg)
@@ -100,6 +101,9 @@ final class AssetDownloader: ObservableObject {
 
     @discardableResult
     func loadManifest() async throws -> IosManifest {
+        #if DEBUG
+        try StudyAutomation.checkNetwork()
+        #endif
         let url = releaseBaseURL.appendingPathComponent("ios-manifest.json")
         let choices = ReleaseDownloadRoutes.requests(for: url)
         for (i, request) in choices.enumerated() {
@@ -109,9 +113,11 @@ final class AssetDownloader: ObservableObject {
                     throw AssetDownloadError.httpStatus((resp as? HTTPURLResponse)?.statusCode ?? -1)
                 }
                 let manifest = try JSONDecoder().decode(IosManifest.self, from: data)
-                // Do not downgrade the bundled catalog if a stale endpoint serves only 95 books.
-                if !SeedInstaller.gradeThreeBooks.isSubset(of: Set(manifest.books.map(\.bookId))),
-                   let bundled = loadCachedManifest() { return bundled }
+                // The release URL is immutable. Reject stale layouts and manifests
+                // with different digests before using any remote filenames.
+                guard let bundled = Self.bundledManifest(), manifest == bundled else {
+                    throw AssetDownloadError.manifestUnavailable
+                }
                 try Task.checkCancellation()
                 cacheManifest(data, manifest)
                 return manifest
@@ -129,6 +135,12 @@ final class AssetDownloader: ObservableObject {
         resetAudioChecks()
     }
 
+    private static func bundledManifest() -> IosManifest? {
+        guard let url = Bundle.main.url(forResource: "ondemand-manifest", withExtension: "json"),
+              let data = try? Data(contentsOf: url) else { return nil }
+        return try? JSONDecoder().decode(IosManifest.self, from: data)
+    }
+
     /// Preserve the origin of old receipts before switching to the bundled release.
     func loadCachedManifest() -> IosManifest? {
         func read(_ url: URL) -> IosManifest? {
@@ -136,8 +148,7 @@ final class AssetDownloader: ObservableObject {
             return try? JSONDecoder().decode(IosManifest.self, from: data)
         }
         let cached = read(cacheRoot.appendingPathComponent("ios-manifest.json"))
-        let bundled = Bundle.main.url(forResource: "ios-manifest", withExtension: "json").flatMap(read)
-        guard let current = bundled ?? cached else { return nil }
+        guard let current = Self.bundledManifest() else { return nil }
         if let m = cached {
             // Bind legacy audio-only receipts to the manifest under which they were
             // installed, before a newer network manifest replaces that evidence.
@@ -162,8 +173,7 @@ final class AssetDownloader: ObservableObject {
     /// 显示「已下载」:课文页点「朗读全文」毫无反应,听读完成门槛永远解不开,
     /// 用户也找不到重新下载的入口(iosretention-6)。
     ///
-    /// 内置体验包升级只补缺失文件，保留下载标记。资源包更新由数据/音频指纹
-    /// 判断；标记缺失或不匹配时回到「需下载」，避免出现已下载却无声音的状态。
+    /// Only the current per-book receipt proves that both downloads were installed.
     func isBookDownloaded(_ bookId: String) -> Bool {
         hasBookData(bookId) && hasBookAudio(bookId)
     }
@@ -184,7 +194,7 @@ final class AssetDownloader: ObservableObject {
         let entry = manifest?.books.first { $0.bookId == bookId }
         let marker = try? String(contentsOf: audioMarkerURL(bookId), encoding: .utf8)
         let current = entry.map { marker?.trimmingCharacters(in: .whitespacesAndNewlines) == Self.bundleFingerprint($0) }
-            ?? (marker != nil || Self.removable(bookId))
+            ?? false
         let provisional = current && hasBookData(bookId)
         audioReadyCache[bookId] = provisional
         if provisional {
@@ -223,6 +233,9 @@ final class AssetDownloader: ObservableObject {
 
     func offlineState(_ entry: ManifestEntry) -> OfflineState {
         let data = hasBookData(entry.bookId)
+        if data && !FileManager.default.fileExists(atPath: dataRoot.appendingPathComponent("books/\(entry.bookId)/prompts.json").path) {
+            return .needsUpdate
+        }
         let installed = data && isBookDownloaded(entry.bookId)
         let receipt = data && !installed ? try? String(contentsOf: audioMarkerURL(entry.bookId), encoding: .utf8) : nil
         return Self.offlineState(data: data, installed: installed, receipt: receipt, expected: Self.bundleFingerprint(entry))
@@ -247,27 +260,23 @@ final class AssetDownloader: ObservableObject {
 
     private actor AudioVerifier {
         func check(_ id: String, root: URL, expected: Int?, damaged: [String: Date]) -> Bool {
-            AssetDownloader.allTracksInstalled(id, root: root, expected: expected, damaged: damaged, reclaim: true)
+            AssetDownloader.allTracksInstalled(id, root: root, expected: expected, damaged: damaged)
         }
     }
 
     /// Check the release's original reference count. Retire a local copy only
     /// when all uses have a verified, byte-addressed replacement in the app.
-    nonisolated static func allTracksInstalled(_ id: String, root: URL, expected: Int?, damaged: [String: Date] = [:], reclaim: Bool = false) -> Bool {
+    nonisolated static func allTracksInstalled(_ id: String, root: URL, expected: Int?, damaged: [String: Date] = [:]) -> Bool {
         guard !Task.isCancelled, let names = try? tracks(in: root.appendingPathComponent("data/books/\(id)")),
               expected == nil || expected == names.count else { return false }
         let files = FileManager.default
         let valid = names.allSatisfy { relative in
-            if let verified = SchoolNarration.verifiedReplacement(relative) { return verified }
             let path = root.appendingPathComponent("audio/\(relative)")
             guard !Task.isCancelled, let attributes = try? files.attributesOfItem(atPath: path.path),
                   attributes[.type] as? FileAttributeType == .typeRegular,
                   (attributes[.size] as? NSNumber)?.intValue ?? 0 > 0 else { return false }
             if let date = damaged[relative], date == attributes[.modificationDate] as? Date { return false }
             return true
-        }
-        if valid && reclaim && !StudyAutomation.active {
-            SchoolNarration.retireSupersededAudio(in: root, tracks: names)
         }
         return valid
     }
@@ -453,22 +462,9 @@ final class AssetDownloader: ObservableObject {
         let split = 0.98 * Double(entry.data.bytes) / total
         do {
             try await awaitActive(id)
-            if SeedInstaller.gradeThreeBooks.contains(id) || (["g1up", "g1up-2026"].contains(id) && offlineState(entry) == .needsAudio) {
-                phases[id] = .installing
-                let root = cacheRoot
-                try await Task.detached(priority: .utility) {
-                    try SeedInstaller.restoreAudio(for: id, into: root)
-                    guard Self.allTracksInstalled(id, root: root, expected: entry.audioRefCount, reclaim: true) else {
-                        throw AssetDownloadError.unzipFailed("内置音频不完整")
-                    }
-                }.value
-                resetAudioChecks()
-                guard isBookDownloaded(id) else { throw AssetDownloadError.unzipFailed("内置课本校验未通过") }
-                bookProgress[id] = 1
-                libraryRevision += 1
-                return
-            }
-            try await downloadBundle(entry.data, to: staging.appendingPathComponent("data"),
+            // v1.9.7 stages data/ alongside corrected audio/. The immutable
+            // base AAC archive is merged only after each digest is checked.
+            try await downloadBundle(entry.data, to: staging,
                                      range: 0...split, bookId: id)
             try await awaitActive(id)
             if entry.audio.bytes > 0 {
@@ -485,7 +481,7 @@ final class AssetDownloader: ObservableObject {
                     throw AssetDownloadError.unzipFailed("下载包录音不完整，已保留原课本")
                 }
                 try Self.installBook(id, from: staging, into: root, repairAudio: true)
-                guard Self.allTracksInstalled(id, root: root, expected: entry.audioRefCount, reclaim: true) else {
+                guard Self.allTracksInstalled(id, root: root, expected: entry.audioRefCount) else {
                     throw AssetDownloadError.unzipFailed("课本录音不完整，请重新下载")
                 }
             }.value
@@ -512,7 +508,7 @@ final class AssetDownloader: ObservableObject {
     }
 
     func remove(_ id: String) {
-        guard activeID == nil, isBookDownloaded(id), Self.removable(id) else { return }
+        guard activeID == nil, hasBookData(id), Self.removable(id) else { return }
         activeID = id
         inFlight.insert(id)
         phases[id] = .removing
@@ -534,14 +530,14 @@ final class AssetDownloader: ObservableObject {
     }
 
     nonisolated static func removable(_ id: String) -> Bool {
-        !id.isEmpty && !["g1up", "g1up-2026"].contains(id) && !SeedInstaller.gradeThreeBooks.contains(id)
+        !id.isEmpty
             && id.allSatisfy { $0.isLetter || $0.isNumber || $0 == "-" || $0 == "_" }
     }
 
     // Content-addressed recordings are shared. Compute the exact difference
-    // before removing anything. Preserve the bundled books and all progress.
+    // before removing anything. Preserve sibling books and all progress.
     nonisolated static func removeBook(_ id: String, from root: URL) throws {
-        guard removable(id) else { throw AssetDownloadError.unzipFailed("内置课本") }
+        guard removable(id) else { throw AssetDownloadError.unzipFailed("课本编号无效") }
         let fm = FileManager.default
         let books = root.appendingPathComponent("data/books")
         let target = books.appendingPathComponent(id)
@@ -595,6 +591,9 @@ final class AssetDownloader: ObservableObject {
         let outline = staging.appendingPathComponent("\(book)/outline.json")
         guard fm.fileExists(atPath: outline.path) else { throw AssetDownloadError.unzipFailed("缺少目录") }
         let previous = try? tracks(in: root.appendingPathComponent(book))
+        // The base AAC archive can contain superseded clips. Install only
+        // the tracks referenced by the final documents and prompt index.
+        let required = try tracks(in: staging.appendingPathComponent(book))
         let audio = staging.appendingPathComponent("audio")
         if fm.fileExists(atPath: audio.path) {
             guard let files = fm.enumerator(at: audio, includingPropertiesForKeys: [.isRegularFileKey],
@@ -602,6 +601,7 @@ final class AssetDownloader: ObservableObject {
             for case let file as URL in files {
                 guard try file.resourceValues(forKeys: [.isRegularFileKey]).isRegularFile == true else { continue }
                 let relative = try files.relativeResourcePath(for: file)
+                guard required.contains(relative) else { continue }
                 let target = root.appendingPathComponent("audio/\(relative)")
                 try fm.createDirectory(at: target.deletingLastPathComponent(), withIntermediateDirectories: true)
                 do { try fm.moveItem(at: file, to: target) }
@@ -667,6 +667,9 @@ final class AssetDownloader: ObservableObject {
 
     private func downloadAttempt(_ request: URLRequest, bundle: ManifestBundle, to destination: URL,
                                  range: ClosedRange<Double>, bookId: String) async throws {
+        #if DEBUG
+        try StudyAutomation.checkNetwork()
+        #endif
         let generation = UUID()
         transferID = generation
         let saved = checkpoint(bundle, route: request.url)
