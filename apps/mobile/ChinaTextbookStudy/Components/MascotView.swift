@@ -30,7 +30,9 @@ struct MascotView: View {
     /// Explicit skin is for shop previews and never alters the learner's outfit.
     var skin: String? = nil
     var allowsTap: Bool = false
+    var onGreeting: (() -> Void)? = nil
     var narrates = false
+    var focus: Double? = nil
     /// Deterministic frame for the fitting room and motion review.
     var previewMotion: MascotMotionSample? = nil
 
@@ -87,10 +89,11 @@ struct MascotView: View {
                     HapticEngine.shared.tap()
                     SFXEngine.shared.play(.tap)
                     greeting &+= 1
+                    onGreeting?()
                 } label: {
                     Color.clear.contentShape(Rectangle())
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(StudyPressStyle())
                 .accessibilityLabel("和聪聪打招呼")
             }
         }
@@ -117,13 +120,14 @@ struct MascotView: View {
         let frame = still ? MascotMotionSample(action: .idle, progress: 0) : sample
         let pose = still ? staticPose : frame.pose(for: resting)
         return ZStack {
-            MascotArtwork(skin: activeSkin, pose: pose, sample: frame, side: size)
+            MascotArtwork(skin: activeSkin, pose: pose, sample: frame, side: size, focus: still ? nil : focus)
                 .frame(width: size, height: size)
                 .overlay {
                     if narrates && !still { MascotSpeech(skin: activeSkin, pose: pose) }
                 }
                 .shadow(color: Color(hex: 0x052652, opacity: 0.10), radius: size * 0.02, y: size * 0.035)
-                .rotationEffect(.degrees(frame.tilt), anchor: .bottom)
+                .rotationEffect(.degrees(frame.tilt + (still ? 0 : (focus ?? 0) * 3)), anchor: .bottom)
+                .animation(still ? nil : .snappy(duration: 0.22), value: focus)
                 .offset(y: -size * frame.lift)
             if frame.action == .wrong || frame.action == .correct || frame.action == .levelup {
                 MascotEffects(sample: frame)

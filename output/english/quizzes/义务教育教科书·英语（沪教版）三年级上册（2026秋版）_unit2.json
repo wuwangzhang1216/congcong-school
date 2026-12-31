@@ -1,0 +1,681 @@
+{
+  "textbook": "（根据2022年版课程标准修订）义务教育教科书·英语 三年级上册（沪教版·2026秋版）",
+  "unit": "Unit 2 What's interesting about families?",
+  "unit_number": 2,
+  "unit_test": {
+    "title": "Unit 2 What's interesting about families?·配套练习",
+    "total_score": 180,
+    "time_minutes": 18,
+    "questions": [
+      {
+        "type": "matching",
+        "question": "把左边标为 A 至 D 的英文家庭称呼，与右边标为 1 至 4 的中文意思配对。",
+        "options": [
+          "A. grandfather",
+          "B. grandmother",
+          "C. father",
+          "D. mother",
+          "1. 妈妈",
+          "2. 奶奶/外婆",
+          "3. 爷爷/外公",
+          "4. 爸爸"
+        ],
+        "answer": "A-3,B-2,C-4,D-1",
+        "explanation": "grandfather 是爷爷或外公，grandmother 是奶奶或外婆，father 是爸爸，mother 是妈妈。逐一核对亲属称呼即可。",
+        "knowledge_point": "Unit 2 核心词汇",
+        "difficulty": 1,
+        "score": 10,
+        "id": 20001,
+        "hint": "先从中文意思入手，再找对应的英文家庭称呼。",
+        "audio": {
+          "question": "/audio/39/3904f05697455f29eef911c37d05b7438ae335c6e8ef43dba5943d3f3f7f87f9.mp3",
+          "explanation": "/audio/33/337e1d285eade2fcd9fbc3d97c37984457ffcc83f4ad11872c5e8081ee0c96f1.mp3",
+          "options": [
+            "/audio/94/94bc95d0e8ce19e60d2200e8939fd399ffb9f326374314c2f5e7546e1eff5cc3.mp3",
+            "/audio/66/66bc42f111ba799e350e3e0d4167bb2d4101e238f2f6a3c2babd2ff94652c074.mp3",
+            "/audio/86/86002ec6ce1570eca4be2946fb3124050fab7a2b1bcdb4862917dbcbcdd66623.mp3",
+            "/audio/55/5505e817a49ad9aa397171b7d8e52598c983e860d7af8ee2d31d93e6697e70cb.mp3",
+            "/audio/3d/3d84bcb591dfe3390551c155ab2bf903481cac3f8ad6904b7e41485d234cb550.mp3",
+            "/audio/29/29c0dee6b1cf3b2b93be133a74df6ce0ea6939cde10d8557bc9ae951e902f48c.mp3",
+            "/audio/68/686aca4803fabf9389fec7ce329aa0d611dc5b26059620c0fda25da1f7252772.mp3",
+            "/audio/59/5969dc820f385611fa0f5991f136f2199c4bc4f1629be2852384272f6e87edb8.mp3"
+          ]
+        }
+      },
+      {
+        "type": "fill_blank_text",
+        "question": "艾米指着自己的姐姐说：“She is my ____.” 从词库 sister / brother 中填入一个词。",
+        "options": [],
+        "answer": "sister",
+        "explanation": "姐姐是女性手足，英语用 sister；brother 指兄弟。词库中只有 sister 符合。",
+        "knowledge_point": "Unit 2 核心词汇",
+        "difficulty": 1,
+        "score": 10,
+        "id": 20002,
+        "hint": "先看 She 指的是谁，再对照词库中的词。",
+        "audio": {
+          "question": "/audio/46/46647326fecefc72e959eff2e94758f4f8b05010a53046622a89d77eb37483b9.mp3",
+          "explanation": "/audio/37/37876e2b0e16e6992ebe0ab12e8f72e81bdabb8170042b0bcd448e04141f6da9.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "word_order",
+        "question": "把词块排成询问照片里男孩身份的问句。",
+        "options": [
+          "he",
+          "is",
+          "Who"
+        ],
+        "answer": "Who,is,he",
+        "explanation": "询问男孩是谁时，英语语序是 Who is he? 按这个顺序排列词块，再检查句子是否完整。",
+        "knowledge_point": "Unit 2 核心词汇",
+        "difficulty": 1,
+        "score": 10,
+        "id": 20003,
+        "hint": "先找出用于询问身份的疑问词，再按英语问句语序排列。",
+        "audio": {
+          "question": "/audio/2b/2b01af1474cd80cf2add4f1efc1b861199f7ad3d3b874b00ab38ee1527e9f696.mp3",
+          "explanation": "/audio/d6/d6105bf3c80d775730bea5e624b998cdd5188f4042f4fe0d7bd95583fe4dfb2c.mp3",
+          "options": [
+            "/audio/c4/c483bd5eeee57a4d63561948b3097bb7aae49b9292e9556e4c978578a661a8bc.mp3",
+            "/audio/cb/cbc3aaa953754426f08303f7604e648c7fc5a65d2b1b715f4143e58c9786ba31.mp3",
+            "/audio/27/27b400e833de813b874a7191b2575f50b55a64572795b481b21157be7b8d4225.mp3"
+          ]
+        }
+      },
+      {
+        "type": "choice",
+        "question": "Mia给妈妈的照片选英文说明。哪一句合适？",
+        "options": [
+          "She is my father.",
+          "He is my mother.",
+          "She is my mother.",
+          "He is my grandmother."
+        ],
+        "answer": "C",
+        "explanation": "妈妈是女性，用 She；mother 表示妈妈，所以合适的说明是“She is my mother.”",
+        "knowledge_point": "Unit 2 核心词汇",
+        "difficulty": 1,
+        "score": 10,
+        "id": 20004,
+        "hint": "先辨认照片里家人的性别，再核对关系词。",
+        "audio": {
+          "question": "/audio/77/77d160277616ce9e1ae84f33da578cd599e9e0e931af777e3520144c2d6eca05.mp3",
+          "explanation": "/audio/bf/bfa4172f8812495f17cb92dfc1e75f4d79e514fa3ff871d37ffc90ddc0af3cbf.mp3",
+          "options": [
+            "/audio/3f/3fc554e3344b3e66796fa524ca52057618b3f1c6fb710a07072f6768298663dc.mp3",
+            "/audio/cc/ccc7c408d88664ef11f88c73145bd9e1fb7260a80b5db7e22e64342b1571cbce.mp3",
+            "/audio/9a/9a1c0957ba97a2cc5e2de1a588d0c7900684a76da1c6f3599e248cdf3693c195.mp3",
+            "/audio/20/20407fb039714fae4449c177e729eec925570eb9572a87400b4b1605e13fd45e.mp3"
+          ]
+        }
+      },
+      {
+        "type": "true_false",
+        "question": "Ella's mother's mother is Ella's grandfather.",
+        "options": [],
+        "answer": "错",
+        "explanation": "妈妈的妈妈是外婆，英语称 grandmother，不是 grandfather。",
+        "knowledge_point": "Unit 2 核心词汇",
+        "difficulty": 1,
+        "score": 10,
+        "id": 20005,
+        "hint": "从 Ella 的妈妈往上一代确认这位女性的关系。",
+        "audio": {
+          "question": "/audio/e7/e71b51628b962faa739bfb43e0e8c0cedd6567304922b785a3b873ddcc8d2420.mp3",
+          "explanation": "/audio/97/9776fdf83eb8c29cf0e911a972a2d4318acdcb9eab97b173352f622e9fa68641.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "choice",
+        "question": "Ben指着家庭合照里的弟弟。哪句英文能正确介绍他？",
+        "options": [
+          "She is my father.",
+          "She is my brother.",
+          "He is my sister.",
+          "He is my brother."
+        ],
+        "answer": "D",
+        "explanation": "弟弟是男孩，用 He；brother 表示兄弟，所以“He is my brother.”符合题意。",
+        "knowledge_point": "Unit 2 核心词汇",
+        "difficulty": 1,
+        "score": 10,
+        "id": 20006,
+        "hint": "先留意 Ben 指的是男孩还是女孩，再检查句中的代词。",
+        "audio": {
+          "question": "/audio/0e/0e2690fa9d01e3e96a3e324001aef6593fb65e89f61bca178892ab7105acf725.mp3",
+          "explanation": "/audio/2a/2aa4614149f2e4520929a9656828c07cf7aa86e0f899be8b279197644dd5fb6b.mp3",
+          "options": [
+            "/audio/3f/3fc554e3344b3e66796fa524ca52057618b3f1c6fb710a07072f6768298663dc.mp3",
+            "/audio/2c/2ceea0e035a94f75b635ea64efd44063e8b2979584e99b67ee7589fc12007283.mp3",
+            "/audio/e6/e6948e97d1ee69a1aa936eb6945fecc05729c97cc3a7d7b2083e61e5c49993ce.mp3",
+            "/audio/e1/e14ec19bd2e4c9dae00d2ca757d6ed7528236f7fc7fbd38c3573ab4011f338f0.mp3"
+          ]
+        }
+      },
+      {
+        "type": "matching",
+        "question": "将前四个英文词与后四个中文词逐一配对，按出现顺序记作 A—D 和 1—4。",
+        "options": [
+          "grandfather",
+          "mother",
+          "father",
+          "grandmother",
+          "奶奶",
+          "爸爸",
+          "外公",
+          "妈妈"
+        ],
+        "answer": "A-3,B-4,C-2,D-1",
+        "explanation": "grandfather 对应外公，mother 对应妈妈，father 对应爸爸，grandmother 对应奶奶。逐个核对亲属词的意思即可。",
+        "knowledge_point": "Unit 2 重点句型",
+        "difficulty": 1,
+        "score": 10,
+        "id": 20007,
+        "hint": "先认出 grandfather 和 grandmother 分别表示哪位长辈。",
+        "audio": {
+          "question": "/audio/88/8829d5c07fbe53ad44ad3acdac324f7c51f94de3e72e390c84fb34906f208d05.mp3",
+          "explanation": "/audio/e3/e30714e8381a525f966293e26bced7590475b99607785e1694476e2f85db242b.mp3",
+          "options": [
+            "/audio/53/535d20eb6474f71e6f34a85662ac97637b0fba80342dbc4dab3afa852074f142.mp3",
+            "/audio/4e/4e15069c0a4e54bca9efb2a9618078d2811b5d60864c1db1908941fc3e7971d3.mp3",
+            "/audio/b0/b09733c081ea9c740b43a15aa162666c394ef8bc28c0ebca459f7a4d7fa5906c.mp3",
+            "/audio/23/23aade650f0f7854e8da6baae6d4f917ef211ff805ac8ddc7326975ea3d93123.mp3",
+            "/audio/25/2527ebd27a18bd259db5ca9045047b3c5d037636843d6742b01384de794c719f.mp3",
+            "/audio/e3/e3719a60eb965f49707b8dab11e76ec4df1967d1ca9dbc16430d804f661182e7.mp3",
+            "/audio/c2/c2a0ad31c293d5ffb36e802db1e6589bdffed17574bc4c41d8b68ddda8b14f62.mp3",
+            "/audio/34/34081123aba55c7700efddd488c7c3924883c5e4ea5dfbbe71b7aa104dc27a5c.mp3"
+          ]
+        }
+      },
+      {
+        "type": "word_order",
+        "question": "Nina 在相册里给外婆配说明。把词块排成 Nina 会说的完整句子。",
+        "options": [
+          "is",
+          "my",
+          "grandmother",
+          "She"
+        ],
+        "answer": "She,is,my,grandmother",
+        "explanation": "说明照片中的女性是自己的外婆，先用 She 作主语，再接 is，最后说 my grandmother。",
+        "knowledge_point": "Unit 2 重点句型",
+        "difficulty": 1,
+        "score": 10,
+        "id": 20008,
+        "hint": "先判断介绍外婆时该用 he 还是 she。",
+        "audio": {
+          "question": "/audio/6f/6f98d92c977a5bfcc8010be2bf92d90edd91915b845ea61d8968a75e215aa628.mp3",
+          "explanation": "/audio/c5/c5483231fcacf22ce9ca78ace118490e4f8fafdb99235a21b959548320ee3187.mp3",
+          "options": [
+            "/audio/cb/cbc3aaa953754426f08303f7604e648c7fc5a65d2b1b715f4143e58c9786ba31.mp3",
+            "/audio/b4/b46a995bbcb3d1c22934ee022fedd1b4463ab83b4e5cb4457406bc903553422e.mp3",
+            "/audio/23/23aade650f0f7854e8da6baae6d4f917ef211ff805ac8ddc7326975ea3d93123.mp3",
+            "/audio/59/59d3943c372299d6a32b5c2eaa5cfd01d4a40dcf7c1d18ae0fbaca65955573d7.mp3"
+          ]
+        }
+      },
+      {
+        "type": "fill_blank_text",
+        "question": "从词库 father, mother, sister, brother 中选一个词补全句子：Ben 和 May 的父母相同，Ben 是男孩。Ben is May's ____.",
+        "options": [],
+        "answer": "brother",
+        "explanation": "父母相同的孩子是兄弟姐妹；Ben 是男孩，所以他是 May 的 brother。",
+        "knowledge_point": "Unit 2 重点句型",
+        "difficulty": 1,
+        "score": 10,
+        "id": 20009,
+        "hint": "先看 Ben 和 May 的父母是否相同，再留意 Ben 是男孩还是女孩。",
+        "audio": {
+          "question": "/audio/be/beb6acbf2331ef94049559a580486684967dd6b3236d099c6b0720ff280d2414.mp3",
+          "explanation": "/audio/91/9146d3ef984af4b74060687a8d8b1918d53cc9095cbe2ef3191717ee6ec89afb.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "true_false",
+        "question": "在家庭合照里，人物是一位女士。用 “Who is he?” 来问她，代词用得正确。",
+        "options": [],
+        "answer": "错",
+        "explanation": "he 指男士，女士要用 she，所以这里的代词用错了。",
+        "knowledge_point": "Unit 2 重点句型",
+        "difficulty": 1,
+        "score": 10,
+        "id": 20010,
+        "hint": "先根据 woman 判断该用哪个代词。",
+        "audio": {
+          "question": "/audio/53/531fc7e40d5d0ecd9b362f29f27dfd3d9dd018e00effe6ebc4b26769a34976a3.mp3",
+          "explanation": "/audio/8a/8a25d07415ef177aeaf70c9159cd1ba2b74fb9c360afbbf6047bc26462e3e83a.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "choice",
+        "question": "Rui 和 Bo 是同一对父母的孩子，Rui 是女孩。哪个英文词说明 Rui 和 Bo 的关系？",
+        "options": [
+          "brother",
+          "sister",
+          "mother",
+          "father"
+        ],
+        "answer": "B",
+        "explanation": "同一对父母的孩子是兄弟姐妹；Rui 是女孩，所以她是 Bo 的 sister。",
+        "knowledge_point": "Unit 2 重点句型",
+        "difficulty": 1,
+        "score": 10,
+        "id": 20011,
+        "hint": "先确定 Rui 和 Bo 是兄弟姐妹，再看 Rui 是男孩还是女孩。",
+        "audio": {
+          "question": "/audio/15/155524cc69bcf85b907297b0aea7651aef6e29add610cf2c8cc1a3e35e801e3b.mp3",
+          "explanation": "/audio/27/273736f075d121afc4443385463fecefe0a321471abe6b60c6fe58ce2104425a.mp3",
+          "options": [
+            "/audio/5b/5b9bad63e6dedd12001acf33846228546644dc5e9c01058d5d69699059ba92f1.mp3",
+            "/audio/69/69088e93c969802ae6e4ddc81f50ea0bff933b3b865d986ab078efea43573c1c.mp3",
+            "/audio/4e/4e15069c0a4e54bca9efb2a9618078d2811b5d60864c1db1908941fc3e7971d3.mp3",
+            "/audio/b0/b09733c081ea9c740b43a15aa162666c394ef8bc28c0ebca459f7a4d7fa5906c.mp3"
+          ]
+        }
+      },
+      {
+        "type": "fill_blank_text",
+        "question": "把 Dad 换成合适的代词，只填 he 或 she：Dad → ____",
+        "options": [],
+        "answer": "he",
+        "explanation": "Dad 是男士，指代男士用 he；she 用来指女士。",
+        "knowledge_point": "Unit 2 重点句型",
+        "difficulty": 1,
+        "score": 10,
+        "id": 20012,
+        "hint": "先判断 Dad 指男士还是女士。",
+        "audio": {
+          "question": "/audio/fd/fd77d7d4517ea564b143419b030facbded017877c7ff25a1acb883f2ef24d9e4.mp3",
+          "explanation": "/audio/29/298bf7080e7cdc99b5ffcd4abc56343f19c089709098899e5434585610881067.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "choice",
+        "question": "Read Eva's family tree: Alan is her father. Bob is her grandfather. Lily is her grandmother. Which sentence matches the family tree?",
+        "options": [
+          "Lily is her grandmother.",
+          "Bob is her father.",
+          "Alan is her brother."
+        ],
+        "answer": "A",
+        "explanation": "The family tree says Lily is Eva's grandmother, so the second sentence matches. The other two sentences give Alan and Bob the wrong family roles.",
+        "knowledge_point": "Unit 2 主题阅读",
+        "difficulty": 1,
+        "score": 10,
+        "id": 20013,
+        "hint": "先找每个人名后面的亲属词，再核对选项。",
+        "audio": {
+          "question": "/audio/26/262d18bf7e03f070bc236479ee97c18e0393d6d364657fde31e7f9f1efc4f08c.mp3",
+          "explanation": "/audio/fc/fcd4094bae5bfb8ca2138699997f474dedd6b928db0a6b1939dd0dcf4a8afc8a.mp3",
+          "options": [
+            "/audio/d1/d19b039ba28ad004cfff45764328dac442c0feb320244b532ea729c9de612b6c.mp3",
+            "/audio/1b/1bd0f3bad7f9ef704aaa87bc10b5dc1b68eed1c31eeabd286f978c0e278f84e6.mp3",
+            "/audio/1f/1f575282f8f8ea229a270c8be562de23ee5955867609ef43ef7a4f35e284a844.mp3"
+          ]
+        }
+      },
+      {
+        "type": "matching",
+        "question": "把前四个英文词块分别与后四个中文词块配对。",
+        "options": [
+          "father",
+          "mother",
+          "brother",
+          "sister",
+          "妈妈",
+          "兄弟",
+          "姐妹",
+          "爸爸"
+        ],
+        "answer": "A-4,B-1,C-2,D-3",
+        "explanation": "father 是爸爸，mother 是妈妈，brother 是兄弟，sister 是姐妹。配好后可以逐个核对四组是否都不同。",
+        "knowledge_point": "Unit 2 主题阅读",
+        "difficulty": 1,
+        "score": 10,
+        "id": 20014,
+        "hint": "先配一个你最熟悉的英文词，再检查其余词块。",
+        "audio": {
+          "question": "/audio/56/56bdebac050aa5074bfc8dad3133a0d331bfea584848a2e1e6e5dfc97ffa53ee.mp3",
+          "explanation": "/audio/24/24aff73d9ae704c5e70308d1dd0a4f14b9f9adaea30fe2d320185acba528753b.mp3",
+          "options": [
+            "/audio/b0/b09733c081ea9c740b43a15aa162666c394ef8bc28c0ebca459f7a4d7fa5906c.mp3",
+            "/audio/4e/4e15069c0a4e54bca9efb2a9618078d2811b5d60864c1db1908941fc3e7971d3.mp3",
+            "/audio/5b/5b9bad63e6dedd12001acf33846228546644dc5e9c01058d5d69699059ba92f1.mp3",
+            "/audio/69/69088e93c969802ae6e4ddc81f50ea0bff933b3b865d986ab078efea43573c1c.mp3",
+            "/audio/34/34081123aba55c7700efddd488c7c3924883c5e4ea5dfbbe71b7aa104dc27a5c.mp3",
+            "/audio/3a/3a223098b76b7c87a6f5d823a1c8b669548239ebadb26b2309b5b7b01350f26b.mp3",
+            "/audio/5b/5bbbd870f50e5b1a7d648efb188d8ca51260211b5b49c6fe4ec65b46fcd7a39b.mp3",
+            "/audio/e3/e3719a60eb965f49707b8dab11e76ec4df1967d1ca9dbc16430d804f661182e7.mp3"
+          ]
+        }
+      },
+      {
+        "type": "word_order",
+        "question": "把词块排成一个询问女孩身份的英语问句。",
+        "options": [
+          "she",
+          "is",
+          "Who",
+          "?"
+        ],
+        "answer": "Who,is,she,?",
+        "explanation": "英语问句可以用 Who 开头，接 is，再接表示“她”的 she。最后放问号，组成完整问句。",
+        "knowledge_point": "Unit 2 主题阅读",
+        "difficulty": 1,
+        "score": 10,
+        "id": 20015,
+        "hint": "先把 Who 放在问句开头。",
+        "audio": {
+          "question": "/audio/a1/a1d72566181b533a868696493b69c43ec4d88d1eae937a47a1a1bd3d64f9b757.mp3",
+          "explanation": "/audio/b6/b65c27a6fb265eb2dbd98a9c8fe171b7cc69b72b2243cd90c71dd319fa6220d3.mp3",
+          "options": [
+            "/audio/4c/4c52af04846886b5aa3e9491a0b8896db3222e8df9257b752000a50d80f99327.mp3",
+            "/audio/cb/cbc3aaa953754426f08303f7604e648c7fc5a65d2b1b715f4143e58c9786ba31.mp3",
+            "/audio/27/27b400e833de813b874a7191b2575f50b55a64572795b481b21157be7b8d4225.mp3",
+            "/audio/ef/ef51e3eb110a04f3a206cbdc886018db6f8787b7e90fa042b575840836d6fbfd.mp3"
+          ]
+        }
+      },
+      {
+        "type": "true_false",
+        "question": "Read the note: “Rose is my grandmother. Ben is my grandfather.” True or false: “He is my grandmother.”",
+        "options": [],
+        "answer": "错",
+        "explanation": "Rose 是女性，用 she；he 指男性。句子把 he 和 grandmother 搭配在一起，因此不正确。",
+        "knowledge_point": "Unit 2 主题阅读",
+        "difficulty": 1,
+        "score": 10,
+        "id": 20016,
+        "hint": "先看 Rose 和 Ben 分别对应哪个家庭称呼，再检查代词。",
+        "audio": {
+          "question": "/audio/9e/9e5fd6ddc069d3131d40871fbfb5e1124d86d288410d0d51e8afc2d7442cdf3f.mp3",
+          "explanation": "/audio/7f/7f5ee62b6592179764423fe33d224f933b29433aea55da24edba89b76e8ed09f.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "fill_blank_text",
+        "question": "从词库中选一个词填空：grandfather, grandmother, brother, sister。My father's father is my ____.",
+        "options": [],
+        "answer": "grandfather",
+        "explanation": "爸爸的爸爸是祖父一辈的男性长辈，英语说 grandfather。检查词库中其他词，只有 grandfather 符合。",
+        "knowledge_point": "Unit 2 主题阅读",
+        "difficulty": 1,
+        "score": 10,
+        "id": 20017,
+        "hint": "先想清楚这位长辈是爸爸的哪位家人。",
+        "audio": {
+          "question": "/audio/15/15e3550a1e4a83c45e66da89a91ed41500d077e15cfcdb249f4f2876a85c680b.mp3",
+          "explanation": "/audio/66/664b8109bd4e650ed0240175c5d99aabb2955488437036f534ad8876c54c90d2.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "word_order",
+        "question": "把词块排成一句介绍全家人的话。",
+        "options": [
+          "family",
+          "my",
+          "This",
+          "is",
+          "."
+        ],
+        "answer": "This,is,my,family,.",
+        "explanation": "This is my family. 可以用来介绍自己的家庭。排好后检查 This 开头、my 修饰 family，并以句号结尾。",
+        "knowledge_point": "Unit 2 主题阅读",
+        "difficulty": 1,
+        "score": 10,
+        "id": 20018,
+        "hint": "先找句子的开头，再把表示“我的”和“家庭”的词块接上。",
+        "audio": {
+          "question": "/audio/39/392745e9b72b7f95c0b8941e1061e8bd2dca5f434a69af34cced42fb515d6585.mp3",
+          "explanation": "/audio/89/895a8a64c79f4ae334d8ef4f490d3dd6ff7e07e3f28e27412c176ecdd9b37a15.mp3",
+          "options": [
+            "/audio/b5/b5c853180de917ddfe565cb73030721e9328dd0558029b395c808bc2b7ebf885.mp3",
+            "/audio/b4/b46a995bbcb3d1c22934ee022fedd1b4463ab83b4e5cb4457406bc903553422e.mp3",
+            "/audio/49/4961b2211326fbc0e0d8c494691ddb4a37c415d04fe497b9a72a043dea8cd11d.mp3",
+            "/audio/cb/cbc3aaa953754426f08303f7604e648c7fc5a65d2b1b715f4143e58c9786ba31.mp3",
+            "/audio/a0/a05a8f2730e0ca1dc92b6ceeb9bd78f2308eecadf60d99757788fce935c90420.mp3"
+          ]
+        }
+      }
+    ]
+  },
+  "exam": {
+    "title": "Unit 2 What's interesting about families?·单元挑战",
+    "total_score": 60,
+    "time_minutes": 10,
+    "questions": [
+      {
+        "type": "matching",
+        "question": "Match each English family word to the correct clue.",
+        "options": [
+          "father",
+          "grandmother",
+          "mother",
+          "grandfather",
+          "my mum",
+          "my dad's dad",
+          "my dad",
+          "my mum's mum"
+        ],
+        "answer": "A-3,B-4,C-1,D-2",
+        "explanation": "“My dad” is father, and “my mum” is mother. Your dad’s dad is your grandfather, and your mum’s mum is your grandmother. Check each clue by following the family relationship.",
+        "knowledge_point": "Unit 2 核心词汇",
+        "difficulty": 2,
+        "score": 10,
+        "id": 20900,
+        "hint": "First look for the clues that name dad and mum. Then check which clues add one more generation.",
+        "audio": {
+          "question": "/audio/48/48c8ab5f34e419762c22666a0d2f9302e1b5b5fd027cfd5223436e85891be7dd.mp3",
+          "explanation": "/audio/4c/4cd0b2f85822ccad3cb8fe36cfd9e4e0ee06c26a6413cdfbb5dfb10927a88404.mp3",
+          "options": [
+            "/audio/b0/b09733c081ea9c740b43a15aa162666c394ef8bc28c0ebca459f7a4d7fa5906c.mp3",
+            "/audio/23/23aade650f0f7854e8da6baae6d4f917ef211ff805ac8ddc7326975ea3d93123.mp3",
+            "/audio/4e/4e15069c0a4e54bca9efb2a9618078d2811b5d60864c1db1908941fc3e7971d3.mp3",
+            "/audio/53/535d20eb6474f71e6f34a85662ac97637b0fba80342dbc4dab3afa852074f142.mp3",
+            "/audio/1d/1d667f9cedd8ebe3f9141bdfa3386a057c5517a270f34fbb0f3e2a64bbedd7f5.mp3",
+            "/audio/e4/e49784f8a0564cd723b7e81c380fccfa26aa6af206654ba2f96a82b6c79d25b3.mp3",
+            "/audio/4b/4b9a7b47e54b5243d0ddbd3d166fb5d412dbe70c58220539958cd6658b6e070e.mp3",
+            "/audio/44/44707bea122b8ab443afbfeca4142a751f723870d70ce5c1738afa165b119570.mp3"
+          ]
+        }
+      },
+      {
+        "type": "word_order",
+        "question": "Arrange the blocks to make a question. Start with Who.",
+        "options": [
+          "he",
+          "?",
+          "Who",
+          "is"
+        ],
+        "answer": "Who,is,he,?",
+        "explanation": "A question asking about a person starts with “Who,” followed by “is” and “he.” Check that the question mark comes last.",
+        "knowledge_point": "Unit 2 核心词汇",
+        "difficulty": 2,
+        "score": 10,
+        "id": 20901,
+        "hint": "Put the question word first, then find the verb that goes before “he.”",
+        "audio": {
+          "question": "/audio/18/18d6a0833be8c9a5360735dcf68e4f84179764837d5616aab69a76b2e88dc378.mp3",
+          "explanation": "/audio/d2/d2d143972896be4f6ce8b3617a16fe3594b571c1ea73b33fc92f64bdb60d17b1.mp3",
+          "options": [
+            "/audio/c4/c483bd5eeee57a4d63561948b3097bb7aae49b9292e9556e4c978578a661a8bc.mp3",
+            "/audio/ef/ef51e3eb110a04f3a206cbdc886018db6f8787b7e90fa042b575840836d6fbfd.mp3",
+            "/audio/27/27b400e833de813b874a7191b2575f50b55a64572795b481b21157be7b8d4225.mp3",
+            "/audio/cb/cbc3aaa953754426f08303f7604e648c7fc5a65d2b1b715f4143e58c9786ba31.mp3"
+          ]
+        }
+      },
+      {
+        "type": "choice",
+        "question": "In a family photo, Nia points to the man who is her father's father. Which word names him?",
+        "options": [
+          "grandmother",
+          "grandfather",
+          "father",
+          "brother"
+        ],
+        "answer": "B",
+        "explanation": "Her father's father is her grandfather. Check the two generations: the man is one generation above her father.",
+        "knowledge_point": "Unit 2 重点句型",
+        "difficulty": 2,
+        "score": 10,
+        "id": 20902,
+        "hint": "Follow the family relationship from Nia to her father, then one generation further.",
+        "audio": {
+          "question": "/audio/a1/a1c2aba53ddb11d352bdeb8257c256bfbcfc7ccd11cd5aa34b2ce2207ef6d2ff.mp3",
+          "explanation": "/audio/6b/6ba35f57321edf2ec51405d64c30b6cf54321ce68a865a30ad9e3a291edf45a8.mp3",
+          "options": [
+            "/audio/23/23aade650f0f7854e8da6baae6d4f917ef211ff805ac8ddc7326975ea3d93123.mp3",
+            "/audio/53/535d20eb6474f71e6f34a85662ac97637b0fba80342dbc4dab3afa852074f142.mp3",
+            "/audio/b0/b09733c081ea9c740b43a15aa162666c394ef8bc28c0ebca459f7a4d7fa5906c.mp3",
+            "/audio/5b/5b9bad63e6dedd12001acf33846228546644dc5e9c01058d5d69699059ba92f1.mp3"
+          ]
+        }
+      },
+      {
+        "type": "fill_blank_text",
+        "question": "Complete the sentence with one word from this set: father, mother, sister, brother. I am a girl. Ben is a boy. We have the same mother and father. Ben is my ____.",
+        "options": [],
+        "answer": "brother",
+        "explanation": "Ben and the speaker have the same parents, so they are siblings. Ben is a boy, so he is her brother. Check both the family relationship and whether Ben is a boy or a girl.",
+        "knowledge_point": "Unit 2 重点句型",
+        "difficulty": 2,
+        "score": 10,
+        "id": 20903,
+        "hint": "First notice that they have the same parents. Then use the clue about Ben being a boy.",
+        "audio": {
+          "question": "/audio/e3/e39f5f7e7385035b775e3234230dfda5bcf31828157e3c57d2dc253d91af8c50.mp3",
+          "explanation": "/audio/3f/3fa6d2c8e2b14392e60ac473ede1cca935330a549eedc3b7326839928b679d47.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "true_false",
+        "question": "A child points to her father and says, “She is my father.” The word “She” is correct here.",
+        "options": [],
+        "answer": "错",
+        "explanation": "“Father” refers to a man, so the pronoun should be “He,” not “She.” Check whether the pronoun matches the family member.",
+        "knowledge_point": "Unit 2 主题阅读",
+        "difficulty": 2,
+        "score": 10,
+        "id": 20904,
+        "hint": "Check whether “father” refers to a man or a woman.",
+        "audio": {
+          "question": "/audio/b5/b5e55b63a6ab85b8c81a8d1df19580f6c65658d994d2641ec3d523b99058acf2.mp3",
+          "explanation": "/audio/a5/a524402546b9569b45f9fb49ffbf04e70000082ce95f9fb27c89ee52d9761bc2.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "choice",
+        "question": "Read Amy's family note: “I am Amy. Jack is my brother. May is my mother.” Who is Amy's brother?",
+        "options": [
+          "Amy",
+          "May",
+          "Jack",
+          "her father"
+        ],
+        "answer": "C",
+        "explanation": "The note says, “Jack is my brother,” so Jack is Amy's brother. Check the sentence that tells how each person is related to Amy.",
+        "knowledge_point": "Unit 2 主题阅读",
+        "difficulty": 2,
+        "score": 10,
+        "id": 20905,
+        "hint": "Find the name that appears in the sentence about Amy's brother.",
+        "audio": {
+          "question": "/audio/cd/cdcd71e7d5eb8bea474f2abfcfbee7c609f77b9c2fdce2fd290ec451ece1a610.mp3",
+          "explanation": "/audio/63/63e1757ba4745acdba5dba90054f851baca322296e2e852631b625fc4e131021.mp3",
+          "options": [
+            "/audio/2d/2d92155e3db2f6ec34ea951f68782f3016ba62978c1ed8bb262f4259b78e3d39.mp3",
+            "/audio/5a/5a2601cf5d378cbe1123f9e18812d25dc29b19d4335a1cbf7db84bdbe38245e8.mp3",
+            "/audio/5d/5d3439cb47c359c334320b0079c2eece5b954241905ae7cdd7a35a002dcafbb9.mp3",
+            "/audio/d8/d80ac89d2cad2117f2896c6879ac7e7d83eb4ace0bd8d8aa66388e3f9aaca9ae.mp3"
+          ]
+        }
+      }
+    ]
+  },
+  "knowledge_summary": [
+    {
+      "point": "Unit 2 核心词汇",
+      "core_concept": "核心词汇：grandfather, grandmother, father, mother, sister, brother",
+      "key_formula": "Who is he? — He is my father.",
+      "tips": "男士用 he，女士用 she；grandfather 是爷爷/外公，grandmother 是奶奶/外婆。",
+      "common_mistakes": [
+        "he 和 she 用反。"
+      ],
+      "audio": {
+        "point": "/audio/ec/ece88d90f4f056e12bc64fc4497b1b176f4acd40ffa4eaba85301f841fe1e031.mp3",
+        "core_concept": "/audio/f4/f495468bb2b96bf063995a041ab920ff3a26bd02ebae46471f1853d6ef665ce5.mp3",
+        "key_formula": "/audio/50/509f3aa581a17a111ae2b104837faf2179a7b402c9fd228acf40e5297606af6d.mp3",
+        "tips": "/audio/2e/2e0bdb1075973a896b3c5c9559113aca54ae5b34dcb01950f8e50e707c1c7531.mp3",
+        "common_mistakes": [
+          "/audio/a6/a66dc4ff6b0b6719e4340b36a2d62b378bf8bf2a154e31ac4f40bf0073d020cb.mp3"
+        ]
+      }
+    },
+    {
+      "point": "Unit 2 重点句型",
+      "core_concept": "重点句型：Who is he? He is my father.",
+      "key_formula": "Who is he? — He is my father.",
+      "tips": "男士用 he，女士用 she；grandfather 是爷爷/外公，grandmother 是奶奶/外婆。",
+      "common_mistakes": [
+        "he 和 she 用反。"
+      ],
+      "audio": {
+        "point": "/audio/6e/6ec40058cc48e00381860e229212f254eaa902c38c304e8469cb00297238002f.mp3",
+        "core_concept": "/audio/2c/2c0a99b3f7aad3c8728088aedbf589325ea8202bccb4d36552e26b5972c2a209.mp3",
+        "key_formula": "/audio/50/509f3aa581a17a111ae2b104837faf2179a7b402c9fd228acf40e5297606af6d.mp3",
+        "tips": "/audio/2e/2e0bdb1075973a896b3c5c9559113aca54ae5b34dcb01950f8e50e707c1c7531.mp3",
+        "common_mistakes": [
+          "/audio/a6/a66dc4ff6b0b6719e4340b36a2d62b378bf8bf2a154e31ac4f40bf0073d020cb.mp3"
+        ]
+      }
+    },
+    {
+      "point": "Unit 2 主题阅读",
+      "core_concept": "阅读：《Families》",
+      "key_formula": "Who is he? — He is my father.",
+      "tips": "男士用 he，女士用 she；grandfather 是爷爷/外公，grandmother 是奶奶/外婆。",
+      "common_mistakes": [
+        "he 和 she 用反。"
+      ],
+      "audio": {
+        "point": "/audio/9f/9f8c9d1d78098e9e24994fb7021cfae58f24ac969cdc68e7b84f93948ba4c6da.mp3",
+        "core_concept": "/audio/6d/6de42bc2c88f79a952dc555b3a365c471ec0adbc91385f64c0ce2ab0d34859e0.mp3",
+        "key_formula": "/audio/50/509f3aa581a17a111ae2b104837faf2179a7b402c9fd228acf40e5297606af6d.mp3",
+        "tips": "/audio/2e/2e0bdb1075973a896b3c5c9559113aca54ae5b34dcb01950f8e50e707c1c7531.mp3",
+        "common_mistakes": [
+          "/audio/a6/a66dc4ff6b0b6719e4340b36a2d62b378bf8bf2a154e31ac4f40bf0073d020cb.mp3"
+        ]
+      }
+    }
+  ],
+  "exam_knowledge": {
+    "point": "第 2 单元挑战",
+    "core_concept": "核心词汇：grandfather, grandmother, father, mother, sister, brother",
+    "key_formula": "Who is he? — He is my father.",
+    "tips": "男士用 he，女士用 she；grandfather 是爷爷/外公，grandmother 是奶奶/外婆。",
+    "common_mistakes": [
+      "he 和 she 用反。"
+    ],
+    "audio": {
+      "point": "/audio/5b/5b956a819a0c4b2ae3c24ba4b892c924a3315f0b5f5ec0cc67a4d9924e11ffed.mp3",
+      "core_concept": "/audio/f4/f495468bb2b96bf063995a041ab920ff3a26bd02ebae46471f1853d6ef665ce5.mp3",
+      "key_formula": "/audio/50/509f3aa581a17a111ae2b104837faf2179a7b402c9fd228acf40e5297606af6d.mp3",
+      "tips": "/audio/2e/2e0bdb1075973a896b3c5c9559113aca54ae5b34dcb01950f8e50e707c1c7531.mp3",
+      "common_mistakes": [
+        "/audio/a6/a66dc4ff6b0b6719e4340b36a2d62b378bf8bf2a154e31ac4f40bf0073d020cb.mp3"
+      ]
+    }
+  }
+}

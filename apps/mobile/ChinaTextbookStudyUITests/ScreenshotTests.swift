@@ -25,7 +25,7 @@ final class ScreenshotTests: XCTestCase {
 
         // 课前知识讲解（Wave E2）——顺手截一张，再翻到题目。
         app.buttons["lesson-start"].tap()
-        if app.buttons["intro-next"].waitForExistence(timeout: 3) || app.buttons["intro-start"].exists {
+        if app.buttons["intro-start"].waitForExistence(timeout: 4) {
             attach(name: "02b-knowledge-intro")
         }
         skipLessonIntroIfPresent(app)
@@ -34,12 +34,24 @@ final class ScreenshotTests: XCTestCase {
         XCTAssertTrue(app.buttons["检查答案"].waitForExistence(timeout: 8))
         attach(name: "03-lesson-question")
 
-        app.buttons["tf-对"].firstMatch.tap()
+        firstCountingAnswer(app).tap()
+        attach(name: "03b-selected")
         app.buttons["检查答案"].firstMatch.tap()
         XCTAssertTrue(app.buttons["继续"].firstMatch.waitForExistence(timeout: 5))
         attach(name: "04-lesson-feedback")
+        let explain = app.buttons["feedback-explanation"].firstMatch
+        if explain.exists {
+            let next = app.buttons["activity-continue"].firstMatch
+            let restingY = next.frame.midY
+            explain.tap()
+            XCTAssertTrue(app.staticTexts["lesson-explanation"].firstMatch.waitForExistence(timeout: 3))
+            XCTAssertEqual(next.frame.midY, restingY, accuracy: 1)
+            attach(name: "04b-explanation")
+            explain.tap()
+            XCTAssertTrue(next.isHittable)
+        }
 
-        // Leave the lesson via the custom quit overlay (ghost 「退出」).
+        // Save and leave the lesson via the custom quit overlay.
         app.buttons["关闭"].firstMatch.tap()
         XCTAssertTrue(app.buttons["lesson-quit"].firstMatch.waitForExistence(timeout: 3))
         app.buttons["lesson-quit"].firstMatch.tap()
@@ -55,8 +67,23 @@ final class ScreenshotTests: XCTestCase {
         attach(name: "06-shop")
 
         app.buttons["tab-profile"].tap()
-        XCTAssertTrue(app.navigationBars["我的"].waitForExistence(timeout: 4))
+        XCTAssertTrue(app.navigationBars["个人主页"].waitForExistence(timeout: 4))
         attach(name: "07-profile")
+    }
+
+    @MainActor
+    func testLockedLessonExplainsHowToUnlockWithoutStarting() throws {
+        try skipIfIPad()
+        let app = XCUIApplication()
+        app.launchArguments = ["-uitest"]
+        app.launch()
+        let locked = app.buttons["lesson-row-g1up-u1-kp2"].firstMatch
+        XCTAssertTrue(locked.waitForExistence(timeout: 15))
+        locked.tap()
+        XCTAssertTrue(app.staticTexts["先完成前面的课程再解锁哦"].waitForExistence(timeout: 2))
+        attach(name: "locked-lesson")
+        XCTAssertFalse(app.buttons["lesson-start"].exists)
+        XCTAssertTrue(app.buttons["tab-learn"].isSelected)
     }
 
     @MainActor

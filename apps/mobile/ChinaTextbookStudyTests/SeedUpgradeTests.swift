@@ -98,3 +98,62 @@ extension SeedUpgradeTests {
         }
     }
 }
+
+final class ParallelEditionTests: XCTestCase {
+    @MainActor
+    func testOfflineBooksIncludeEveryActivityCoverAndRecording() async throws {
+        await SeedInstaller.prepare()
+        let loader = DataLoader.shared
+        let downloader = AssetDownloader.shared
+        _ = try XCTUnwrap(downloader.loadCachedManifest())
+        let math = "g3up-beishida-2026", english = "english-g3up-hujiao-2026"
+        for id in [math, english] {
+            XCTAssertTrue(downloader.isBookDownloaded(id), id)
+            XCTAssertFalse(AssetDownloader.removable(id))
+            let outline = try loader.loadOutline(bookId: id)
+            let lessons = outline.pathLessonMetas(bookId: id)
+            let exams = outline.examSlots(bookId: id)
+            XCTAssertEqual(lessons.count, id == math ? 41 : 24)
+            XCTAssertEqual(exams.count, id == math ? 11 : 8)
+            let stories = try XCTUnwrap(loader.loadStories(bookId: id)?.stories)
+            XCTAssertEqual(stories.count, id == math ? 48 : 32)
+            XCTAssertEqual(Set(stories.compactMap(\.lessonId)), Set(lessons.map(\.id)))
+            var items = [Question]()
+            var tracks = Set<String>()
+            for lessonId in lessons.map(\.id) + exams.map(\.lessonId) {
+                let lesson = try loader.loadLesson(bookId: id, lessonId: lessonId)
+                XCTAssertEqual(lesson.questions.count, 6)
+                items.append(contentsOf: lesson.questions)
+            }
+            for story in stories {
+                XCTAssertNotNil(AssetDownloader.storyImageURL(bookId: id, storyId: story.id, imagePath: story.image))
+                XCTAssertEqual(story.questions.count, 8)
+                items += story.questions.map(\.practiceQuestion)
+                for s in story.sentences { tracks.insert(try XCTUnwrap(s.audio)) }
+            }
+            let lines = try loader.loadPassages(bookId: id)?.passages.flatMap(\.sentences) ?? []
+            XCTAssertEqual(lines.count, id == english ? 84 : 0)
+            for line in lines { tracks.insert(try XCTUnwrap(line.audio)) }
+            for q in items {
+                XCTAssertTrue(Grade.gradeAnswer(question: q, userAnswer: q.answer), "\(id) #\(q.id)")
+                XCTAssertFalse(Grade.gradeAnswer(question: q, userAnswer: ""))
+                tracks.insert(try XCTUnwrap(q.audio?.question))
+                tracks.insert(try XCTUnwrap(q.audio?.explanation))
+                for track in q.audio?.options ?? [] { tracks.insert(try XCTUnwrap(track)) }
+            }
+            for track in tracks { XCTAssertNotNil(AudioPlayer.shared.resolve(track), track) }
+        }
+    }
+
+    func testCorrectionIsBoundToOneOriginalRevision() throws {
+        let fm = FileManager.default
+        let temp = fm.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? fm.removeItem(at: temp) }
+        let data = temp.appendingPathComponent("data")
+        try fm.createDirectory(at: data, withIntermediateDirectories: true)
+        let original = Data("abc".utf8), replacement = Data("corrected".utf8), later = Data("abc2".utf8)
+        try replacement.write(to: data.appendingPathComponent("ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad.json"))
+        XCTAssertEqual(DataLoader.correctedData(for: original, in: temp), replacement)
+        XCTAssertEqual(DataLoader.correctedData(for: later, in: temp), later)
+    }
+}

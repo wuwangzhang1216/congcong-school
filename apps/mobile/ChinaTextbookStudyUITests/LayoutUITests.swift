@@ -33,13 +33,32 @@ final class LayoutUITests: XCTestCase {
 
         XCTAssertTrue(app.buttons["tab-learn"].waitForExistence(timeout: 15),
                       "bottom tab bar did not render")
+        let tabs = [("learn", "学习"), ("quests", "任务"), ("league", "排行榜"),
+                    ("review", "错题本"), ("shop", "商店"), ("profile", "个人主页")]
+        var lastEdge = CGFloat.zero
+        for (id, name) in tabs {
+            let button = app.buttons["tab-\(id)"]
+            XCTAssertTrue(button.isHittable)
+            XCTAssertEqual(button.label, name)
+            XCTAssertGreaterThanOrEqual(button.frame.width, 44)
+            XCTAssertGreaterThanOrEqual(button.frame.height, 44)
+            XCTAssertGreaterThanOrEqual(button.frame.minX, lastEdge - 1)
+            lastEdge = button.frame.maxX
+        }
         attach(name: "shell-launch")
+        app.buttons["tab-quests"].tap()
+        XCTAssertTrue(app.staticTexts["每日任务"].waitForExistence(timeout: 4))
+        XCTAssertTrue(app.buttons["tab-quests"].isSelected)
+        attach(name: "tasks")
+
 
         // Wave E1: 排行 tab（-uitest 零进度 → 未解锁引导页）。
         app.buttons["tab-league"].tap()
         XCTAssertTrue(app.staticTexts["排行榜还没解锁"].waitForExistence(timeout: 4),
                       "league tab did not open the locked guide")
 
+        XCTAssertTrue(app.navigationBars["排行榜"].exists)
+        attach(name: "leaderboard")
         app.buttons["tab-review"].tap()
         XCTAssertTrue(app.navigationBars["错题本"].waitForExistence(timeout: 4),
                       "review tab did not open 错题本")
@@ -49,13 +68,32 @@ final class LayoutUITests: XCTestCase {
                       "shop tab did not open 商店")
 
         app.buttons["tab-profile"].tap()
-        XCTAssertTrue(app.navigationBars["我的"].waitForExistence(timeout: 4),
-                      "profile tab did not open 我的")
+        XCTAssertTrue(app.navigationBars["个人主页"].waitForExistence(timeout: 4),
+                      "profile tab did not open 个人主页")
 
         // Back to the path.
         app.buttons["tab-learn"].tap()
         XCTAssertTrue(app.buttons["lesson-row-g1up-u1-kp1"].waitForExistence(timeout: 6),
                       "learn tab did not return to the path")
+    }
+
+    /// The visual guide button has no text. Check both its spoken name and destination.
+    @MainActor
+    func testMapGuideOpensFromIconAndReturnsToCurrentLesson() throws {
+        try skipIfIPad()
+        let app = launchApp(extraArgs: ["-uitest-book", "g1up", "-cstf.muted", "YES"])
+        let guide = app.buttons["unit-guide-u1"]
+        XCTAssertTrue(guide.waitForExistence(timeout: 15))
+        XCTAssertEqual(guide.label, "第 1 单元指南")
+        XCTAssertGreaterThanOrEqual(guide.frame.width, 44)
+        XCTAssertGreaterThanOrEqual(guide.frame.height, 44)
+        guide.tap()
+        XCTAssertTrue(app.navigationBars["第 1 单元指南"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["guide-next"].waitForExistence(timeout: 5))
+        attach(name: "unit-guide")
+        app.navigationBars.buttons.firstMatch.tap()
+        XCTAssertTrue(app.buttons["home-continue"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["tab-learn"].isSelected)
     }
 
     /// Scroll until the element can actually be tapped — the profile is long
@@ -79,17 +117,17 @@ final class LayoutUITests: XCTestCase {
 
         XCTAssertTrue(app.buttons["tab-profile"].waitForExistence(timeout: 15))
         app.buttons["tab-profile"].tap()
-        XCTAssertTrue(app.navigationBars["我的"].waitForExistence(timeout: 4))
+        XCTAssertTrue(app.navigationBars["个人主页"].waitForExistence(timeout: 4))
 
-        let achievements = app.buttons.containing(NSPredicate(format: "label CONTAINS %@", "成就墙")).firstMatch
+        let achievements = app.buttons["profile-achievements"]
         XCTAssertTrue(achievements.waitForExistence(timeout: 4))
         revealAndTap(app, achievements)
         XCTAssertTrue(app.navigationBars["成就墙"].waitForExistence(timeout: 4),
                       "profile did not navigate to 成就墙")
         app.navigationBars.buttons.firstMatch.tap()
 
-        XCTAssertTrue(app.navigationBars["我的"].waitForExistence(timeout: 4))
-        let settings = app.buttons.containing(NSPredicate(format: "label CONTAINS %@", "设置")).firstMatch
+        XCTAssertTrue(app.navigationBars["个人主页"].waitForExistence(timeout: 4))
+        let settings = app.buttons["profile-settings"]
         XCTAssertTrue(settings.waitForExistence(timeout: 4))
         revealAndTap(app, settings)
         // Wave F transitions can shift frames mid-tap; retry once if the push
@@ -109,10 +147,10 @@ final class LayoutUITests: XCTestCase {
 
         XCTAssertTrue(app.buttons["tab-profile"].waitForExistence(timeout: 15))
         app.buttons["tab-profile"].tap()
-        XCTAssertTrue(app.navigationBars["我的"].waitForExistence(timeout: 4))
+        XCTAssertTrue(app.navigationBars["个人主页"].waitForExistence(timeout: 4))
 
-        XCTAssertTrue(app.staticTexts["每日任务"].waitForExistence(timeout: 4),
-                      "daily quests card missing from profile")
+        let tasks = app.buttons["profile-quests"]
+        XCTAssertTrue(tasks.waitForExistence(timeout: 4))
         XCTAssertTrue(app.staticTexts["本周报告"].waitForExistence(timeout: 4),
                       "weekly report card missing from profile")
 
@@ -120,11 +158,14 @@ final class LayoutUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["profile-joined-date"].waitForExistence(timeout: 4),
                       "joined-date line missing from profile header")
 
+        attach(name: "profile-quests-report")
+        revealAndTap(app, tasks)
+        XCTAssertTrue(app.staticTexts["每日任务"].waitForExistence(timeout: 4))
+        XCTAssertTrue(app.buttons["tab-quests"].isSelected)
         // Fresh state has no progress, so nothing is claimable yet.
         XCTAssertEqual(app.buttons.matching(
             NSPredicate(format: "identifier BEGINSWITH %@", "quest-claim-")
         ).count, 0, "no quest should be claimable at zero progress")
-        attach(name: "profile-quests-report")
     }
 
     /// iPad sidebar exposes the same surfaces as the iPhone tab bar.
@@ -177,7 +218,7 @@ final class AdaptiveLearningUITests: XCTestCase {
         XCTAssertTrue(app.buttons["home-continue"].waitForExistence(timeout: 15))
         app.buttons["home-continue"].tap()
         skipLessonIntroIfPresent(app)
-        let option = app.buttons["tf-对"].firstMatch
+        let option = firstCountingAnswer(app)
         XCTAssertTrue(option.waitForExistence(timeout: 8))
         option.tap()
         XCUIDevice.shared.orientation = .landscapeLeft

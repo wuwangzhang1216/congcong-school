@@ -2,71 +2,58 @@ import SwiftUI
 
 /// State of an option card in a quiz question.
 enum OptionCardState: Equatable {
-    case `default`    // neutral dark surface with thin border
+    case `default`    // neutral surface with thin border
     case selected     // blue fill + blue border
     case correct      // pale green face + green border and label
     case wrong        // pale red face + red border and label
     case disabled     // grayed out, non-interactive
+
+    fileprivate static let tint = Animation.easeOut(duration: 0.12)
 }
 
 /// Flat option faces with a crisp 2pt border. State fills are opaque and
 /// adaptive; depth comes from the button's bottom ledge, never a blurred glow.
 struct OptionCardModifier: ViewModifier {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.colorSchemeContrast) private var contrast
     let state: OptionCardState
 
-    // ios-feel-19: 与 OptionCardButtonStyle 的底座圆角(Radius.card)统一，
-    // 卡片面和 3D 底座才能严丝合缝。
-    private let cornerRadius: CGFloat = Radius.card
-
     func body(content: Content) -> some View {
+        let shape = RoundedRectangle(cornerRadius: Radius.card)
         content
             .duoFont(.subhead, weight: .semibold)
-            .foregroundStyle(foregroundColor)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .frame(minHeight: 40)
+            .frame(maxWidth: .infinity, minHeight: 36, alignment: .leading)
             .padding(.horizontal, 16)
-            .padding(.vertical, 14)
-            .background(backgroundColor, in: .rect(cornerRadius: cornerRadius))
-            .background(DuoColors.surface, in: .rect(cornerRadius: cornerRadius))
-            .overlay {
-                RoundedRectangle(cornerRadius: cornerRadius)
-                    .strokeBorder(borderColor, lineWidth: borderWidth)
+            .padding(.vertical, 11)
+            // The verdict can also change the label and its layout. Only
+            // the face, outline and ink share the ledge's colour transition.
+            .animation(reduceMotion ? nil : OptionCardState.tint) { face in
+                face.foregroundStyle(foregroundColor)
+                    .background(backgroundColor, in: shape)
+                    .overlay {
+                        shape.strokeBorder(state.edge(contrast), lineWidth: 2)
+                            .allowsHitTesting(false)
+                    }
             }
-            .animation(reduceMotion ? nil : Motion.press, value: state)
-    }
-
-    private var borderWidth: CGFloat {
-        2
-    }
-
-    private var borderColor: Color {
-        switch state {
-        case .default:  return DuoColors.border
-        case .selected: return DuoColors.selectedBorder
-        case .correct:  return DuoColors.correctBorder
-        case .wrong:    return DuoColors.wrongBorder
-        case .disabled: return DuoColors.border
-        }
     }
 
     private var backgroundColor: Color {
         switch state {
-        case .default:  return DuoColors.darkSurface
+        case .default:  return DuoColors.canvas
         case .selected: return DuoColors.selectedFill
-        case .correct:  return DuoColors.correctFill
+        case .correct:  return DuoColors.correctChoice
         case .wrong:    return DuoColors.wrongFill
-        case .disabled: return DuoColors.surface
+        case .disabled: return DuoColors.bgSoft
         }
     }
 
     private var foregroundColor: Color {
         switch state {
-        case .default:  return DuoColors.darkInk
+        case .default:  return DuoColors.ink
         case .selected: return DuoColors.linkInk
         case .correct:  return DuoColors.successInk
         case .wrong:    return DuoColors.errorInk
-        case .disabled: return DuoColors.darkInkSofter
+        case .disabled: return contrast == .increased ? DuoColors.ink : DuoColors.disabledInk
         }
     }
 
@@ -78,52 +65,49 @@ extension View {
     }
 }
 
-/// The darker "ledge" color that peeks below an option card, giving it the
-/// same pressable 3D depth as ChunkyButton.
+/// Paint the border and lower edge together during a selection or verdict.
 extension OptionCardState {
     var ledgeColor: Color {
         switch self {
-        case .default:  return DuoColors.border
+        case .default, .disabled: return DuoColors.border
         case .selected: return DuoColors.selectedBorder
         case .correct:  return DuoColors.correctBorder
         case .wrong:    return DuoColors.wrongBorder
-        case .disabled: return DuoColors.border
+        }
+    }
+
+    fileprivate func edge(_ contrast: ColorSchemeContrast) -> Color {
+        guard contrast == .increased else { return ledgeColor }
+        switch self {
+        case .default, .disabled: return DuoColors.inkMuted
+        case .selected: return DuoColors.linkInk
+        case .correct: return DuoColors.successInk
+        case .wrong: return DuoColors.errorInk
         }
     }
 }
 
-/// Button style that gives an `.optionCard`-decorated label a 3D bottom ledge
-/// and a satisfying press-down (mirrors ChunkyButtonStyle for consistency).
-/// Pass the current `OptionCardState` so the ledge tints to match.
-struct OptionCardButtonStyle: ButtonStyle {
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+/// Removing an inactive card's shadow must leave its text and drag target
+/// stationary. A crossed-out answer can still be tapped to restore it.
+struct OptionCardButtonStyle: StudyControlStyle {
+    @Environment(\.colorSchemeContrast) private var contrast
+    @Environment(\.isEnabled) private var enabled
     let state: OptionCardState
-    private let depth: CGFloat = 4
-    private let radius: CGFloat = Radius.card
 
-    func makeBody(configuration: Configuration) -> some View {
-        let pressed = configuration.isPressed
-        ZStack {
-            RoundedRectangle(cornerRadius: radius)
-                .fill(state.ledgeColor)
-                .offset(y: depth)
-            configuration.label
-                .offset(y: pressed ? depth : 0)
-        }
-        .padding(.bottom, depth)
-        .animation(reduceMotion ? nil : Motion.press, value: pressed)
+    func face(configuration: ButtonStyleConfiguration) -> some View {
+        let flat = !enabled && (state == .disabled || state == .default)
+        return configuration.label
+            .modifier(ControlPress(outline: RoundedRectangle(cornerRadius: Radius.card),
+                                   rim: flat ? .clear : state.edge(contrast),
+                                   depth: 2, pressed: configuration.isPressed,
+                                   rimAnimation: OptionCardState.tint))
     }
 }
 
-/// 3pt 小底座按压样式 — 给词块（capsule）和配对方块（rounded rect）一个
-/// 和大按钮同款的「按下去」手感（Wave F ios-feel-9/10）。
-///
-/// 用法：label 自己画面（背景 + 边框），本样式在下面垫一层 `ledgeColor`
-/// 底座；按下时面片下沉到底座上，底座不动。
-struct ChunkyChipStyle: ButtonStyle {
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+/// The three points of travel match the placeholders in word order exercises.
+struct ChunkyChipStyle: StudyControlStyle {
+    @Environment(\.isEnabled) private var enabled
     var ledgeColor: Color = DuoColors.border
-    /// true = capsule 词块；false = Radius.card 圆角方块。
     var isCapsule: Bool = true
     var depth: CGFloat = 3
 
@@ -131,16 +115,9 @@ struct ChunkyChipStyle: ButtonStyle {
         isCapsule ? AnyShape(Capsule()) : AnyShape(RoundedRectangle(cornerRadius: Radius.card))
     }
 
-    func makeBody(configuration: Configuration) -> some View {
-        let pressed = configuration.isPressed
-        ZStack {
-            ledgeShape
-                .fill(ledgeColor)
-                .offset(y: depth)
-            configuration.label
-                .offset(y: pressed ? depth : 0)
-        }
-        .padding(.bottom, depth)
-        .animation(reduceMotion ? nil : Motion.press, value: pressed)
+    func face(configuration: ButtonStyleConfiguration) -> some View {
+        configuration.label
+            .modifier(ControlPress(outline: ledgeShape, rim: enabled ? ledgeColor : .clear,
+                                   depth: depth, pressed: configuration.isPressed))
     }
 }

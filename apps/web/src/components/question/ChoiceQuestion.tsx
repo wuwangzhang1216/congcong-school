@@ -11,7 +11,7 @@ import { haptic } from "@/lib/haptic";
 import { playTTS } from "@/lib/tts";
 import { useAutoNarrate } from "@/lib/useAutoNarrate";
 import { shouldIgnoreKey } from "./keyboard";
-import { correctChoiceLetter } from "@/lib/grade";
+import { correctChoiceLetter, multiChoice } from "@/lib/grade";
 import type { QuestionRendererProps } from "./QuestionRenderer";
 
 interface Ripple {
@@ -29,6 +29,7 @@ export function ChoiceQuestion({
   locked = false,
   hidePrompt = false,
 }: QuestionRendererProps & { hidePrompt?: boolean }) {
+  const required = multiChoice(question);
   const correctLetter = correctChoiceLetter(question);
   const [ripples, setRipples] = useState<Record<string, Ripple[]>>({});
   const idRef = useRef(0);
@@ -46,7 +47,11 @@ export function ChoiceQuestion({
     if (optAudio) void playTTS(optAudio);
     playSfx("tap");
     haptic("light");
-    onChange(letter);
+    if (!required) return onChange(letter);
+    const selected = new Set(answer.split("、").filter(Boolean));
+    if (selected.has(letter)) selected.delete(letter);
+    else selected.add(letter);
+    onChange([...selected].sort().join("、"));
   }
 
   function handleTap(letter: string, e: React.MouseEvent<HTMLButtonElement>) {
@@ -78,7 +83,7 @@ export function ChoiceQuestion({
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [phase, question.id, locked]);
+  }, [phase, question.id, locked, answer]);
 
   const hasOptionAudio = question.audio?.options?.some(Boolean);
   return (
@@ -89,8 +94,8 @@ export function ChoiceQuestion({
         {question.options.map((opt, idx) => {
           const letter = String.fromCharCode(65 + idx); // A B C D
           const display = /^[A-D][.、]/.test(opt) ? opt.replace(/^[A-D][.、]\s*/, "") : opt;
-          const selected = answer === letter;
-          const isThisCorrect = letter === correctLetter;
+          const selected = answer.split("、").includes(letter);
+          const isThisCorrect = required?.includes(letter) ?? (letter === correctLetter);
 
           let cls = "option-card";
           if (phase === "checked") {

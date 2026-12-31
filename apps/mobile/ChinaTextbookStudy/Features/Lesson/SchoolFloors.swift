@@ -33,15 +33,14 @@ struct SchoolFloors: View {
         let selected = answer == letter
         let right = checked && Grade.correctChoiceLetter(question: question) == letter
         let active = selected || right
-        let color = right ? DuoColors.successInk : checked ? DuoColors.errorInk : DuoColors.linkInk
+        // White labels need a dark face even in night mode.
+        let color = right ? Color(hex: 0x10703B) : checked ? Color(hex: 0xAB252E) : Color(hex: 0x096992)
         return Button {
             guard !checked else { return }
             withAnimation(reduced ? nil : Motion.press) { onChange(letter) }
             HapticEngine.shared.tap()
             SFXEngine.shared.play(.tap)
-            if let options = question.audio?.options, options.indices.contains(index) {
-                AudioPlayer.shared.play(path: options[index])
-            }
+            AudioPlayer.shared.playOption(question, index: index)
         } label: {
             HStack(spacing: 6) {
                 ForEach(0..<3, id: \.self) { pane in
@@ -62,25 +61,28 @@ struct SchoolFloors: View {
                         .offset(y: door ? 5 : 0)
                 }
                 HStack(spacing: 2) {
-                    if checked && active {
-                        Image(systemName: right ? "checkmark" : "xmark").font(.caption.bold())
-                    }
+                    Image(systemName: right ? "checkmark" : "xmark")
+                        .font(.caption.bold()).frame(width: 14)
+                        .opacity(checked && active ? 1 : 0)
+                        .accessibilityHidden(true)
                     Text("第\(floor)层").duoFont(.subhead, weight: .heavy)
                 }
                 .foregroundStyle(active ? .white : Color(hex: 0x934C19))
-                .frame(minWidth: 63, minHeight: 35)
+                .fixedSize(horizontal: true, vertical: false)
+                .padding(.horizontal, 4)
+                .frame(minWidth: 68, minHeight: 35)
                 .background(active ? color : .white, in: .rect(cornerRadius: 11))
                 .shadow(color: .black.opacity(0.13), radius: 0, y: 3)
             }
             .padding(.horizontal, 10)
-            .frame(minHeight: compact ? 49 : 55)
+            .frame(minHeight: compact ? 46 : 55)
             .background(active ? color.opacity(0.89) : Color(hex: 0xFFDA88))
             .overlay(alignment: .bottom) {
                 Capsule().fill(active ? color : Color(hex: 0xF3A853)).frame(height: 6).padding(.horizontal, -4)
             }
             .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(StudyPressStyle())
         .padding(.horizontal, 56)
         .disabled(checked)
         .accessibilityIdentifier("answer-option-\(letter)")

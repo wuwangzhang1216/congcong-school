@@ -9,13 +9,15 @@ struct HomeView: View {
     let siteIndex: SiteIndex
     @Binding var path: [AppRoute]
 
+    @State private var workshop = false
     @State private var showBookPicker = false
     @State private var outline: Outline?
     @State private var pathNodes: [PathMapNode] = []
     @State private var failedToLoad = false
     @Environment(\.dynamicTypeSize) private var typeSize
-    /// Lesson metas (incl. question counts) cached per book — peeking at every
-    /// lesson file is too expensive to repeat on each appearance.
+    @Environment(\.displayScale) private var displayScale
+    @Environment(\.scenePhase) private var scenePhase
+    /// Cache the outline and the question counts encountered on the path.
     @State private var pathMetas: [PathLessonMeta] = []
     @State private var metasBookId: String?
     /// 单元挑战槽位（outline 声明 + 本地 exam 课文件都齐才有），随 metas 缓存。
@@ -26,6 +28,14 @@ struct HomeView: View {
     @State private var showZeroHeartsSheet = false
 
     private struct ActiveChest: Identifiable { let id: String }
+
+    // NavigationStack retains this view underneath lessons. Keep the award
+    // pending there, including when midnight passes during an answer.
+    private var canPresentReward: Bool {
+        path.isEmpty && scenePhase == .active && progressStore.hasCompletedOnboarding
+            && progressStore.pendingCloudRestore == nil && !workshop && activeChest == nil
+            && !showZeroHeartsSheet && !showBookPicker
+    }
 
     private var activeBook: Book? {
         if let id = progressStore.activeBookId {
@@ -50,6 +60,7 @@ struct HomeView: View {
                 emptyState
             }
         }
+        .fullScreenCover(isPresented: $workshop) { NumberWorkshop() }
         // Chest open modal — full-screen cover so the tab bar can't be tapped
         // mid-claim; rolls the reward, then banks + marks it.
         .fullScreenCover(item: $activeChest) { chest in
@@ -69,8 +80,8 @@ struct HomeView: View {
         // 联赛周一结算幕（Wave E1）：打开 app 落在首页时若上周结果没看，
         // 全屏弹出（宝石已入账，看完即清）。
         .fullScreenCover(item: Binding(
-            get: { progressStore.pendingLeagueResult },
-            set: { if $0 == nil { progressStore.clearPendingLeagueResult() } }
+            get: { canPresentReward ? progressStore.pendingLeagueResult : nil },
+            set: { if $0 == nil && canPresentReward { progressStore.clearPendingLeagueResult() } }
         )) { result in
             LeagueResultView(result: result) {
                 progressStore.clearPendingLeagueResult()
@@ -79,11 +90,13 @@ struct HomeView: View {
         // Daily login reward — light celebration card the first time the app
         // is opened each day (gems were already banked by the store).
         .fullScreenCover(isPresented: Binding(
-            get: { progressStore.hasCompletedOnboarding && progressStore.pendingDailyReward != nil && progressStore.pendingLeagueResult == nil && activeChest == nil },
-            set: { if !$0 { progressStore.pendingDailyReward = nil } }
+            get: { canPresentReward && progressStore.pendingDailyReward != nil && progressStore.pendingLeagueResult == nil },
+            set: { if !$0 && canPresentReward && progressStore.pendingLeagueResult == nil {
+                progressStore.pendingDailyReward = nil
+            } }
         )) {
             if let claim = progressStore.pendingDailyReward {
-                DailyRewardCard(claim: claim) { progressStore.pendingDailyReward = nil }
+                DailyRewardCard(claim: claim, greeting: progressStore.pandaGreeting) { progressStore.pendingDailyReward = nil }
                     .presentationBackground(.clear)
             }
         }
@@ -122,23 +135,29 @@ struct HomeView: View {
     @ViewBuilder
     private func pathContent(book: Book) -> some View {
         VStack(spacing: 0) {
+            AppUpdateBanner()
             // Top stats strip
             HomeStatsStrip(
                 book: book,
                 progressStore: progressStore,
                 onFlagTap: { showBookPicker = true }
             )
-            .padding(.horizontal, 16)
-            .padding(.vertical, 8)
+            .padding(.horizontal, 20)
+            // Reserve more breathing room below the status bar. The strip
+            // and the map header still share the same 16 pt of padding.
+            .padding(.top, 15 - 1 / displayScale)
+            .padding(.bottom, 1 + 1 / displayScale)
             .frame(maxWidth: 1000)
-            Rectangle().fill(DuoColors.border).frame(height: 1)
 
             if outline != nil && !pathNodes.isEmpty {
+                if let entry = downloader.manifest?.books.first(where: { $0.bookId == book.id }),
+                   downloader.hasBookData(book.id), !downloader.hasBookAudio(book.id) {
+                    bookUpdate(entry)
+                }
                 GeometryReader { geometry in
                     let wide = geometry.size.width >= 740 && !typeSize.isAccessibilitySize
                     HStack(alignment: .top, spacing: 0) {
                         VStack(spacing: 0) {
-                            if !wide { readingLinks(book: book) }
                             map(book: book, wide: wide)
                         }
                         if wide {
@@ -169,25 +188,95 @@ struct HomeView: View {
         }
     }
 
+    /// Keep the old path usable offline while a replacement is available.
+    private func bookUpdate(_ entry: ManifestEntry) -> some View {
+        let bytes = ByteCountFormatter.string(fromByteCount: entry.data.bytes + entry.audio.bytes, countStyle: .file)
+        let failure = downloader.bookErrors[entry.id]
+        return VStack(spacing: 4) {
+            if downloader.inFlight.contains(entry.id) {
+                DownloadProgress(entry: entry, downloader: downloader)
+            } else {
+                if let failure {
+                    Text(failure).duoFont(.caption).foregroundStyle(DuoColors.errorInk)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                }
+                Button {
+                    HapticEngine.shared.tap()
+                    SFXEngine.shared.play(.tap)
+                    downloader.start(entry)
+                } label: {
+                    HStack(spacing: 8) {
+                        Image(systemName: "arrow.down.circle.fill")
+                            .font(.system(size: 22, weight: .bold))
+                            .accessibilityHidden(true)
+                        Text(failure == nil ? "更新课本和音频" : "重新下载").duoFont(.subhead)
+                        Spacer(minLength: 0)
+                        Text(bytes).duoFont(.body, weight: .bold)
+                    }
+                    .foregroundStyle(DuoColors.linkInk)
+                    .frame(minHeight: 44)
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityHint("更新完成前仍可使用已下载的课本")
+                .accessibilityIdentifier("book-update")
+            }
+        }
+        .padding(.horizontal, 14)
+        .padding(.vertical, 4)
+        .background(DuoColors.selectedFill, in: .rect(cornerRadius: Radius.card))
+        .frame(maxWidth: 1000)
+        .padding(.horizontal, 16)
+        .padding(.top, 8)
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("book-update-banner")
+    }
+
+    /// Keep the same destinations on the wide shelf and the phone's trail.
+    /// Each phone shortcut occupies its own row next to a stone.
+    private func readingShortcuts(book: Book, compact: Bool) -> [AnyView] {
+        var items = [AnyView]()
+        if book.grade == 1 && (book.subject ?? .math) == .math {
+            items.append(AnyView(
+                sideEntry("动手数学", icon: .numbers, compact: compact) {
+                    workshop = true
+                }
+                .accessibilityIdentifier("number-workshop")
+            ))
+        }
+        if book.hasPassages == true {
+            items.append(AnyView(
+                sideEntry("课文听读", icon: .audio, compact: compact) {
+                    path.append(.reading(bookId: book.id))
+                }
+            ))
+        }
+        let stories = book.storySourceId ?? book.id
+        if book.hasStories == true || (book.storySourceId != nil && downloader.hasBookData(stories)) {
+            items.append(AnyView(
+                sideEntry("课外故事", icon: .story, compact: compact) {
+                    path.append(.stories(bookId: stories))
+                }
+            ))
+        }
+        return items
+    }
+
     @ViewBuilder
     private func readingLinks(book: Book) -> some View {
-        if book.hasPassages == true || book.hasStories == true {
-            HStack(spacing: 10) {
-                if book.hasPassages == true {
-                    sideEntry("课文听读", icon: "text.book.closed.fill", tint: DuoColors.secondary) {
-                        path.append(.reading(bookId: book.id))
-                    }
-                }
-                if book.hasStories == true {
-                    sideEntry("课外故事", icon: "book.closed.fill", tint: DuoColors.beetle) {
-                        path.append(.stories(bookId: book.id))
-                    }
-                }
+        let links = readingShortcuts(book: book, compact: false)
+        if !links.isEmpty {
+            HStack(spacing: Space.s) {
+                ForEach(links.indices, id: \.self) { index in links[index] }
             }
-            .frame(maxWidth: LearningLayout.contentWidth)
-            .padding(.horizontal, 16)
-            .padding(.top, 10)
         }
+    }
+
+    private func openCurrent(_ current: PathMapNode, book: Book) {
+        HapticEngine.shared.tap()
+        let saved = progressStore.activeSession(for: current.id) != nil
+        start(saved ? .resumeLesson(bookId: book.id, lessonId: current.id)
+                    : .lesson(bookId: book.id, lessonId: current.id))
     }
 
     private func start(_ route: AppRoute) {
@@ -203,6 +292,8 @@ struct HomeView: View {
     private func map(book: Book, wide: Bool) -> some View {
         let round = SRS.focusRound(progressStore.dueMistakes, lessons: Set(pathNodes.map(\.id)))
         return PathMapView(
+            greeting: progressStore.pandaGreeting,
+            bookId: book.id,
             lessons: pathNodes,
             onTap: { node in
                 if node.kind == .chest {
@@ -211,24 +302,30 @@ struct HomeView: View {
                     start(.lesson(bookId: book.id, lessonId: node.id))
                 }
             },
+            stageLabel: book.pathStageLabel,
             onGuideTap: { unit in path.append(.guide(bookId: book.id, unitNumber: unit)) },
             onJumpTap: { unit in start(.jumpTest(bookId: book.id, unitNumber: unit)) },
             focus: round,
             onFocus: { path.append(.focusReview(round)) },
-            footer: wide ? nil : AnyView(currentLesson(book: book, wide: false))
+            footer: wide ? nil : { hidden in
+                AnyView(currentLesson(book: book, wide: false, hidden: hidden))
+            },
+            shortcuts: wide ? [] : readingShortcuts(book: book, compact: !typeSize.isAccessibilitySize),
+            directStart: wide ? nil : { current in openCurrent(current, book: book) }
         )
         .id(book.id)
     }
 
     @ViewBuilder
-    private func currentLesson(book: Book, wide: Bool) -> some View {
+    private func currentLesson(book: Book, wide: Bool, hidden: Bool = false) -> some View {
         if let current = pathNodes.first(where: { $0.kind == .lesson && $0.status == .current }) {
-            let resumable = progressStore.activeSession(for: current.id) != nil
+            let session = progressStore.activeSession(for: current.id)
+            let count = session.map { "已完成 \($0.solvedIds.count) 题，剩 \($0.queueIds.count) 题" } ?? "\(current.questionCount) 道题"
             let details = VStack(alignment: .leading, spacing: 4) {
-                Text(current.questionCount > 0 ? "\(current.displayLabel) · \(current.questionCount) 道题" : current.displayLabel)
+                Text(current.questionCount > 0 || session != nil ? count : current.displayLabel)
                     .duoFont(.caption, weight: .bold).foregroundStyle(DuoColors.inkMuted)
                 Text(current.title)
-                    .duoFont(wide ? .heading : .button)
+                    .duoFont(wide ? .heading : .button, weight: .heavy)
                     .foregroundStyle(DuoColors.ink)
                     .lineLimit(wide ? nil : 2)
                     .fixedSize(horizontal: false, vertical: true)
@@ -237,16 +334,24 @@ struct HomeView: View {
             .accessibilityElement(children: .combine)
 
             let button = Button {
-                HapticEngine.shared.tap()
-                start(.lesson(bookId: book.id, lessonId: current.id))
+                openCurrent(current, book: book)
             } label: {
                 HStack(spacing: 6) {
-                    Text(resumable ? "继续学习" : "开始学习")
-                    Image(systemName: "arrow.right").font(.system(size: 15, weight: .heavy))
+                    Text(session != nil ? "继续学习" : "开始学习")
+                    if !wide && typeSize < .xxLarge {
+                        Text("·").accessibilityHidden(true)
+                        Text(hidden ? current.title : count)
+                            .lineLimit(1)
+                            .accessibilityHidden(true)
+                    }
+                    Image(systemName: "arrow.right")
+                        .font(.system(size: 15, weight: .heavy))
+                        .accessibilityHidden(true)
                 }
             }
             .buttonStyle(ChunkyButtonStyle(.primary))
-            .accessibilityHint(current.title)
+            .accessibilityValue("\(current.title)，\(count)")
+            .accessibilityHint(session == nil ? "进入本课" : "直接回到未完成的题目")
             .accessibilityIdentifier("home-continue")
 
             if wide || typeSize >= .xxLarge {
@@ -259,10 +364,7 @@ struct HomeView: View {
                     button
                 }
             } else {
-                HStack(spacing: 10) {
-                    details
-                    button.fixedSize(horizontal: true, vertical: true)
-                }
+                button
             }
         } else {
             VStack(spacing: 10) {
@@ -290,17 +392,24 @@ struct HomeView: View {
         }
     }
 
-    private func sideEntry(_ label: String, icon: String, tint: Color, action: @escaping () -> Void) -> some View {
-        Button(action: action) {
-            HStack(spacing: 8) {
-                Image(systemName: icon).font(.system(size: 16, weight: .bold)).foregroundStyle(tint)
-                Text(label).duoFont(.caption).foregroundStyle(DuoColors.ink)
-            }
-            .frame(maxWidth: .infinity, minHeight: 44)
-            .background(DuoColors.surface, in: .rect(cornerRadius: Radius.control))
-            .overlay { RoundedRectangle(cornerRadius: Radius.control).strokeBorder(DuoColors.border, lineWidth: 2) }
+    @ViewBuilder
+    private func sideEntry(_ label: String, icon: TrailActivityIcon.Kind, compact: Bool,
+                           action: @escaping () -> Void) -> some View {
+        let open = {
+            HapticEngine.shared.tap()
+            SFXEngine.shared.play(.tap)
+            action()
         }
-        .buttonStyle(.plain)
+        if compact {
+            Button(action: open) {
+                TrailActivityIcon(kind: icon)
+            }
+            .buttonStyle(StudyPressStyle())
+            .accessibilityLabel(label)
+            .accessibilityShowsLargeContentViewer { Text(label) }
+        } else {
+            BookShortcut(label: label, icon: icon, action: open)
+        }
     }
 
     @ViewBuilder
@@ -331,19 +440,21 @@ struct HomeView: View {
             progressStore.setActiveBook(book.id)
         }
         do {
-            // Loading metas peeks at every lesson file for its question count
-            // (start-popup XP line) — do that once per book, not per appear.
+            // The outline is enough to draw the trail. Only the current
+            // lesson needs a question count before a preview is opened.
             if metasBookId != book.id || outline == nil {
                 let o = try DataLoader.shared.loadOutline(bookId: book.id)
                 outline = o
-                pathMetas = o.pathLessonMetas(bookId: book.id) { lessonId in
-                    (try? DataLoader.shared.loadLesson(bookId: book.id, lessonId: lessonId).questions.count) ?? 0
-                }
+                pathMetas = o.pathLessonMetas(bookId: book.id)
                 // 单元挑战槽位也要读文件确认存在，随 metas 一起缓存。
                 examSlots = o.examSlots(bookId: book.id)
                 metasBookId = book.id
             }
-            // Status/stars/chest state refresh is cheap and runs every time.
+            if let current = pathMetas.firstIndex(where: { !progressStore.isLessonCompleted($0.id) }),
+               pathMetas[current].questionCount == 0 {
+                let id = pathMetas[current].id
+                pathMetas[current].questionCount = (try? DataLoader.shared.loadLesson(bookId: book.id, lessonId: id).questions.count) ?? 0
+            }
             pathNodes = PathNodeBuilder.nodes(
                 bookId: book.id,
                 lessons: pathMetas,
@@ -368,6 +479,7 @@ private struct HomeStatsStrip: View {
     let onFlagTap: () -> Void
 
     @State private var activeSheet: StatSheet?
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private enum StatSheet: Identifiable {
         case streak, gems, hearts
@@ -377,7 +489,7 @@ private struct HomeStatsStrip: View {
     var body: some View {
         HStack(spacing: 4) {
             Button(action: onFlagTap) {
-                HStack(spacing: 6) {
+                HStack(spacing: 0) {
                     let subject = Subjects.resolve(book: book)
                     Text(subject.label)
                         .font(.system(size: 14, weight: .heavy, design: .rounded))
@@ -387,21 +499,11 @@ private struct HomeStatsStrip: View {
                         .background(DuoColors.underWhite(subject.accent), in: .rect(cornerRadius: 9))
                         .background { RoundedRectangle(cornerRadius: 9).fill(DuoColors.underWhite(subject.accentDark, minimum: 6)).offset(y: 3) }
                         .fixedSize()
-                    ViewThatFits(in: .horizontal) {
-                        Text("\(book.gradeName)\(book.semesterName)").fixedSize()
-                        Text("\(book.grade)\(book.semesterName.prefix(1))").fixedSize()
-                        Color.clear.frame(width: 0, height: 0)
-                    }
-                    .duoFont(.caption, weight: .bold)
-                    .foregroundStyle(DuoColors.ink)
-                    Image(systemName: "chevron.down")
-                        .font(.system(size: 11, weight: .heavy))
-                        .foregroundStyle(DuoColors.inkMuted)
                 }
-                .frame(minHeight: 44)
+                .frame(minWidth: 44, minHeight: 44)
                 .contentShape(Rectangle())
             }
-            .buttonStyle(.plain)
+            .buttonStyle(StudyPressStyle())
             .accessibilityLabel("切换课本，当前\(book.fullName)")
             .accessibilityIdentifier("home-book-picker")
 
@@ -416,7 +518,7 @@ private struct HomeStatsStrip: View {
                     color: progressStore.studiedToday ? DuoColors.ink : DuoColors.inkMuted
                 )
             }
-            .buttonStyle(.plain)
+            .buttonStyle(StudyPressStyle())
             .frame(minHeight: 44)
             .accessibilityLabel("连胜 \(progressStore.displayStreak) 天").accessibilityIdentifier("home-stat-streak")
 
@@ -428,7 +530,7 @@ private struct HomeStatsStrip: View {
                     color: DuoColors.linkInk
                 )
             }
-            .buttonStyle(.plain)
+            .buttonStyle(StudyPressStyle())
             .frame(minHeight: 44)
             .accessibilityLabel("宝石 \(progressStore.gems)").accessibilityIdentifier("home-stat-gems")
 
@@ -440,7 +542,7 @@ private struct HomeStatsStrip: View {
                     color: DuoColors.errorInk
                 )
             }
-            .buttonStyle(.plain)
+            .buttonStyle(StudyPressStyle())
             .frame(minHeight: 44)
             .accessibilityLabel("红心 \(progressStore.hearts)").accessibilityIdentifier("home-stat-hearts")
 
@@ -467,11 +569,13 @@ private struct HomeStatsStrip: View {
     @ViewBuilder
     private func statItem(icon: StudyIcon.Kind, value: String, color: Color) -> some View {
         HStack(spacing: 4) {
-            StudyIcon(icon, size: 26)
+            StudyIcon(icon, size: 24)
                 .saturation(icon == .flame && !progressStore.studiedToday ? 0 : 1)
                 .opacity(icon == .flame && !progressStore.studiedToday ? 0.62 : 1)
             Text(value)
                 .duoNumeral(.button)
+                .contentTransition(reduceMotion ? .identity : .numericText(value: Double(value) ?? 0))
+                .animation(reduceMotion ? nil : Motion.reveal, value: value)
                 .foregroundStyle(color)
                 .lineLimit(1)
                 .minimumScaleFactor(0.7)
@@ -488,18 +592,19 @@ private struct HomeStatsStrip: View {
 /// 文案诚实：断签时按 0 档发放，不吹嘘一条已经断掉的连胜。
 private struct DailyRewardCard: View {
     let claim: ProgressStore.DailyRewardClaim
+    let greeting: PandaGreeting
     let onDismiss: () -> Void
 
     private var subtitle: String {
         claim.effectiveStreak > 0
             ? "已连续学习 \(claim.effectiveStreak) 天，继续加油！"
-            : "今天也来学一点吧！"
+            : greeting.message
     }
 
     var body: some View {
         LearningDialog(preferredHeight: 380, onDismiss: onDismiss) {
             VStack(spacing: 14) {
-                MascotView(mood: .happy, size: 88, reactTo: .correct)
+                PandaPortrait(mood: greeting.mood, size: 88)
                 Text("每日见面礼").duoFont(.heading).foregroundStyle(DuoColors.ink)
                 HStack {
                     StudyIcon(.gem, size: 34)
@@ -524,11 +629,6 @@ private struct StreakDetailSheet: View {
     private let freezeCost = Economy.freezeCost
     private let makeupCost = Economy.streakMakeupCost
 
-    /// Same tri-state as the HUD flame: studied today = lit, otherwise grey.
-    private var flameColor: Color {
-        progressStore.studiedToday ? DuoColors.fox : DuoColors.darkInkSofter
-    }
-
     private var freezesFull: Bool { progressStore.streakFreezes >= Economy.maxFreezes }
 
     /// The broken-chain state where the 50-gem make-up can still revive it:
@@ -543,16 +643,16 @@ private struct StreakDetailSheet: View {
 
     /// Status line at the top: studied / still savable / already broken.
     private var statusText: String? {
-        if progressStore.studiedToday { return "今日已打卡 ✓" }
+        if progressStore.studiedToday { return "今天已打卡" }
         let display = progressStore.displayStreak
-        if display > 0 { return "今天再学一节，保住 \(display) 天连胜" }
-        if progressStore.progress.streak > 0 { return "连胜中断了，今天重新出发" }
+        if display > 0 { return "今天学一课，保持连胜" }
+        if progressStore.progress.streak > 0 { return "连胜中断，今天重新开始" }
         return nil   // brand-new learner: "开始你的连胜" below says it all
     }
 
     private var statusColor: Color {
-        if progressStore.studiedToday { return DuoColors.primary }
-        return progressStore.displayStreak > 0 ? DuoColors.fox : DuoColors.darkInkMuted
+        if progressStore.studiedToday { return DuoColors.successInk }
+        return progressStore.displayStreak > 0 ? DuoColors.ink : DuoColors.darkInkMuted
     }
 
     var body: some View {
@@ -565,28 +665,27 @@ private struct StreakDetailSheet: View {
                             .foregroundStyle(statusColor)
                             .padding(.horizontal, 14)
                             .padding(.vertical, 7)
-                            .background(statusColor.opacity(0.14), in: .capsule)
+                            .background((progressStore.studiedToday ? DuoColors.primary : DuoColors.fox).opacity(0.14), in: .capsule)
                     }
 
-                    ZStack {
-                        Circle()
-                            .fill(flameColor.opacity(0.18))
-                            .frame(width: 112, height: 112)
-                        Image(systemName: "flame.fill")
-                            .font(.system(size: 66, weight: .heavy))
-                            .foregroundStyle(flameColor)
+                    HStack(spacing: 12) {
+                        StudyIcon(.flame, size: 66)
+                            .saturation(progressStore.studiedToday ? 1 : 0)
+                            .opacity(progressStore.studiedToday ? 1 : 0.62)
+                        if progressStore.displayStreak > 0 {
+                            Text("\(progressStore.displayStreak) 天连胜")
+                                .duoFont(.title, weight: .heavy)
+                                .foregroundStyle(DuoColors.ink)
+                        } else {
+                            Text("开始连胜")
+                                .duoFont(.heading, weight: .heavy)
+                                .foregroundStyle(DuoColors.ink)
+                        }
                     }
-
-                    Text("\(progressStore.displayStreak)")
-                        .font(.system(size: 54, weight: .black))
-                        .foregroundStyle(DuoColors.darkInk)
-                        .monospacedDigit()
-
-                    Text(progressStore.displayStreak > 0 ? "天连胜" : "开始你的连胜")
-                        .duoFont(.body)
-                        .foregroundStyle(DuoColors.darkInkMuted)
                 }
-                .padding(.top, 8)
+                .padding(.top, 18)
+
+                PandaGreetingView(greeting: progressStore.pandaGreeting)
 
                 // 本周 7 格日历（ios-path-8）：哪天学了一眼看清。
                 VStack(alignment: .leading, spacing: 10) {
@@ -620,7 +719,7 @@ private struct StreakDetailSheet: View {
                                     Text("补回 \(progressStore.progress.streak) 天连胜")
                                         .duoFont(.body)
                                         .foregroundStyle(DuoColors.darkInk)
-                                    Text("用宝石补上昨天的卡，今天再学一节就接上啦")
+                                    Text("补签后，今天还要再学一课。")
                                         .duoFont(.caption)
                                         .foregroundStyle(DuoColors.darkInkMuted)
                                 }
@@ -635,8 +734,9 @@ private struct StreakDetailSheet: View {
                                 }
                             } label: {
                                 HStack(spacing: 8) {
-                                    Image(systemName: "diamond.fill").font(.system(size: 14, weight: .heavy))
-                                    Text("连胜补卡  \(makeupCost)")
+                                    StudyIcon(.gem, size: 22)
+                                    Text("补签  \(makeupCost)")
+                                        .accessibilityLabel("补签，花费 \(makeupCost) 宝石")
                                 }
                             }
                             .buttonStyle(ChunkyButtonStyle(
@@ -654,14 +754,12 @@ private struct StreakDetailSheet: View {
                     }
 
                     HStack(spacing: 10) {
-                        Image(systemName: "snowflake")
-                            .font(.system(size: 28, weight: .heavy))
-                            .foregroundStyle(DuoColors.secondary)
+                        StudyIcon(.shield, size: 40)
                         VStack(alignment: .leading, spacing: 2) {
                             Text("连胜护盾 \(progressStore.streakFreezes)/\(Economy.maxFreezes)")
                                 .duoFont(.subhead)
                                 .foregroundStyle(DuoColors.darkInk)
-                            Text("一天没学习时，自动顶替你的连胜 · 每周一自动补 1 个")
+                            Text("漏学一天自动使用，每周一补充 1 个。")
                                 .duoFont(.caption)
                                 .foregroundStyle(DuoColors.darkInkMuted)
                         }
@@ -674,25 +772,24 @@ private struct StreakDetailSheet: View {
                             .strokeBorder(DuoColors.darkSurfaceAlt, lineWidth: 2)
                     }
 
-                    Button {
-                        if progressStore.buyStreakFreeze(cost: freezeCost) {
-                            HapticEngine.shared.success()
-                            SFXEngine.shared.play(.purchase)
-                        } else {
-                            HapticEngine.shared.wrong()
+                    if !freezesFull {
+                        Button {
+                            if progressStore.buyStreakFreeze(cost: freezeCost) {
+                                HapticEngine.shared.success()
+                                SFXEngine.shared.play(.purchase)
+                            } else {
+                                HapticEngine.shared.wrong()
+                            }
+                        } label: {
+                            HStack(spacing: 8) {
+                                StudyIcon(.gem, size: 22)
+                                Text("购买护盾  \(freezeCost)")
+                            }
                         }
-                    } label: {
-                        HStack(spacing: 8) {
-                            Image(systemName: "diamond.fill").font(.system(size: 14, weight: .heavy))
-                            Text(freezesFull
-                                 ? "护盾已满 \(Economy.maxFreezes)/\(Economy.maxFreezes)"
-                                 : "购买护盾  \(freezeCost)")
-                        }
+                        .buttonStyle(ChunkyButtonStyle(progressStore.gems >= freezeCost ? .secondary : .disabled))
+                        .disabled(progressStore.gems < freezeCost)
+                        .accessibilityLabel("购买护盾，花费 \(freezeCost) 宝石")
                     }
-                    .buttonStyle(ChunkyButtonStyle(
-                        (!freezesFull && progressStore.gems >= freezeCost) ? .secondary : .disabled
-                    ))
-                    .disabled(freezesFull || progressStore.gems < freezeCost)
                 }
 
                 Spacer(minLength: 4)
@@ -725,49 +822,34 @@ private struct GemShopSheet: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
-                // Balance banner
-                HStack(spacing: 10) {
-                    Image(systemName: "diamond.fill")
-                        .font(.system(size: 28, weight: .heavy))
-                        .foregroundStyle(DuoColors.secondary)
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text("\(progressStore.gems)")
-                            .duoNumeral(.title, weight: .black)
-                            .foregroundStyle(DuoColors.darkInk)
-                        Text("我的宝石")
-                            .duoFont(.micro)
-                            .foregroundStyle(DuoColors.darkInkMuted)
-                    }
+                HStack(spacing: 8) {
+                    Text("宝石商店")
+                        .duoFont(.heading, weight: .heavy)
+                        .foregroundStyle(DuoColors.ink)
                     Spacer()
+                    StudyIcon(.gem, size: 32)
+                    Text("\(progressStore.gems)")
+                        .duoNumeral(.heading, weight: .heavy)
+                        .foregroundStyle(DuoColors.linkInk)
+                        .accessibilityLabel("余额 \(progressStore.gems) 宝石")
                 }
-                .padding(16)
-                .frame(maxWidth: .infinity)
-                .background(DuoColors.secondary.opacity(0.14), in: .rect(cornerRadius: 18))
-                .overlay {
-                    RoundedRectangle(cornerRadius: 18)
-                        .strokeBorder(DuoColors.secondary.opacity(0.4), lineWidth: 2)
-                }
+                .padding(.top, 10)
 
                 if let flash {
                     Text(flash)
                         .duoFont(.caption)
-                        .foregroundStyle(DuoColors.primary)
+                        .foregroundStyle(DuoColors.successInk)
                         .padding(.horizontal, 12)
                         .padding(.vertical, 8)
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .background(DuoColors.primary.opacity(0.15), in: .rect(cornerRadius: 10))
                 }
 
-                Text("宝石商店")
-                    .duoFont(.caption)
-                    .tracking(1.2)
-                    .foregroundStyle(DuoColors.darkInkMuted)
-
                 shopRow(
-                    icon: "heart.fill",
-                    iconColor: DuoColors.danger,
+                    icon: .heart,
                     title: "补满红心",
-                    subtitle: progressStore.hearts >= ProgressStore.maxHearts ? "红心已满" : "立即补满 5 颗红心",
+                    value: "\(progressStore.hearts)/\(ProgressStore.maxHearts)",
+                    full: progressStore.hearts >= ProgressStore.maxHearts,
                     cost: refillCost,
                     enabled: progressStore.hearts < ProgressStore.maxHearts && progressStore.gems >= refillCost
                 ) {
@@ -781,12 +863,10 @@ private struct GemShopSheet: View {
                 }
 
                 shopRow(
-                    icon: "snowflake",
-                    iconColor: DuoColors.secondary,
+                    icon: .shield,
                     title: "连胜护盾",
-                    subtitle: progressStore.streakFreezes >= Economy.maxFreezes
-                        ? "护盾已满 \(Economy.maxFreezes)/\(Economy.maxFreezes)"
-                        : "当前拥有 \(progressStore.streakFreezes)/\(Economy.maxFreezes) 个",
+                    value: "\(progressStore.streakFreezes)/\(Economy.maxFreezes)",
+                    full: progressStore.streakFreezes >= Economy.maxFreezes,
                     cost: freezeCost,
                     enabled: progressStore.streakFreezes < Economy.maxFreezes && progressStore.gems >= freezeCost
                 ) {
@@ -798,12 +878,6 @@ private struct GemShopSheet: View {
                         HapticEngine.shared.wrong()
                     }
                 }
-
-                Text("完成课程可获得更多宝石")
-                    .duoFont(.caption)
-                    .foregroundStyle(DuoColors.darkInkMuted)
-                    .frame(maxWidth: .infinity, alignment: .center)
-                    .padding(.top, 8)
 
             }
             .padding(.horizontal, 20)
@@ -820,36 +894,38 @@ private struct GemShopSheet: View {
 
     @ViewBuilder
     private func shopRow(
-        icon: String,
-        iconColor: Color,
+        icon: StudyIcon.Kind,
         title: String,
-        subtitle: String,
+        value: String,
+        full: Bool,
         cost: Int,
         enabled: Bool,
         action: @escaping () -> Void
     ) -> some View {
         Button(action: action) {
             HStack(spacing: 12) {
-                ZStack {
-                    Circle().fill(iconColor.opacity(0.22)).frame(width: 44, height: 44)
-                    Image(systemName: icon).font(.system(size: 22, weight: .heavy)).foregroundStyle(iconColor)
+                StudyIcon(icon, size: 42)
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(title).duoFont(.body, weight: .bold).foregroundStyle(DuoColors.ink)
+                    Text(value).duoNumeral(.body).foregroundStyle(DuoColors.inkMuted)
                 }
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(title).duoFont(.body).foregroundStyle(DuoColors.darkInk)
-                    Text(subtitle).duoFont(.caption).foregroundStyle(DuoColors.darkInkMuted)
+                Spacer(minLength: 0)
+                if full {
+                    Text("已满").duoFont(.body, weight: .bold).foregroundStyle(DuoColors.inkMuted)
+                } else {
+                    let missing = cost - progressStore.gems
+                    HStack(spacing: 4) {
+                        StudyIcon(.gem, size: 20)
+                        Text(missing > 0 ? "还差 \(missing)" : "\(cost)")
+                            .duoNumeral(.body, weight: .bold)
+                    }
+                    .foregroundStyle(enabled ? DuoColors.linkInk : DuoColors.inkMuted)
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel(missing > 0 ? "需要 \(cost) 宝石，还差 \(missing) 宝石" : "花费 \(cost) 宝石")
+                    .padding(.horizontal, 10)
+                    .padding(.vertical, 8)
+                    .background(enabled ? DuoColors.selectedFill : DuoColors.surfaceAlt, in: .capsule)
                 }
-                Spacer()
-                HStack(spacing: 4) {
-                    Image(systemName: "diamond.fill").font(.system(size: 13, weight: .heavy))
-                    Text("\(cost)").duoNumeral(.caption, weight: .black)
-                }
-                .foregroundStyle(enabled ? DuoColors.secondary : DuoColors.darkInkSofter)
-                .padding(.horizontal, 10)
-                .padding(.vertical, 6)
-                .background(
-                    (enabled ? DuoColors.secondary.opacity(0.18) : DuoColors.darkSurfaceAlt.opacity(0.4)),
-                    in: .capsule
-                )
             }
             .padding(14)
             .background(DuoColors.darkSurface, in: .rect(cornerRadius: 16))
@@ -859,7 +935,7 @@ private struct GemShopSheet: View {
             }
 
         }
-        .buttonStyle(.plain)
+        .buttonStyle(StudyPressStyle())
         .disabled(!enabled)
     }
 }
@@ -876,24 +952,25 @@ struct HeartDetailSheet: View {
     var body: some View {
         ScrollView {
             VStack(spacing: 22) {
-                Text("红心")
-                    .duoFont(.title)
-                    .foregroundStyle(DuoColors.darkInk)
-                    .padding(.top, 6)
+                Text(progressStore.hearts >= ProgressStore.maxHearts ? "红心已满" : "红心")
+                    .duoFont(.title, weight: .heavy)
+                    .foregroundStyle(DuoColors.ink)
+                    .padding(.top, 24)
 
                 HStack(spacing: 10) {
                     ForEach(0..<ProgressStore.maxHearts, id: \.self) { i in
-                        Image(systemName: "heart.fill")
-                            .font(.system(size: 32, weight: .heavy))
-                            .foregroundStyle(i < progressStore.hearts ? DuoColors.danger : DuoColors.darkSurfaceAlt)
+                        let filled = i < progressStore.hearts
+                        StudyIcon(.heart, size: 40)
+                            .saturation(filled ? 1 : 0)
+                            .opacity(filled ? 1 : 0.32)
                     }
                 }
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel("红心")
+                .accessibilityValue("剩余 \(progressStore.hearts) 颗，共 \(ProgressStore.maxHearts) 颗")
+                .accessibilityIdentifier("heart-balance")
 
-                if progressStore.hearts >= ProgressStore.maxHearts {
-                    Text("你的红心已满！")
-                        .duoFont(.body)
-                        .foregroundStyle(DuoColors.darkInkMuted)
-                } else if let next = progressStore.nextHeartAt {
+                if progressStore.hearts < ProgressStore.maxHearts, let next = progressStore.nextHeartAt {
                     VStack(spacing: 4) {
                         Text("下一颗红心还需")
                             .duoFont(.caption)
@@ -902,28 +979,11 @@ struct HeartDetailSheet: View {
                             .font(.system(size: 40, weight: .black, design: .rounded))
                             .foregroundStyle(DuoColors.danger)
                             .monospacedDigit()
-                        Text("每 5 分钟恢复 1 颗红心")
-                            .duoFont(.micro)
-                            .foregroundStyle(DuoColors.darkInkMuted)
+                        Text("每 \(Int(ProgressStore.heartRechargeSeconds / 60)) 分钟恢复 1 颗红心")
+                            .duoFont(.body)
+                            .foregroundStyle(DuoColors.inkMuted)
                     }
                 }
-
-                if progressStore.streakFreezes > 0 {
-                    HStack(spacing: 8) {
-                        Image(systemName: "snowflake").foregroundStyle(DuoColors.secondary)
-                        Text("连胜护盾 × \(progressStore.streakFreezes)")
-                            .duoFont(.caption)
-                            .foregroundStyle(DuoColors.secondary)
-                    }
-                    .padding(.horizontal, 12)
-                    .padding(.vertical, 8)
-                    .background(DuoColors.secondary.opacity(0.14), in: .rect(cornerRadius: 12))
-                    .overlay {
-                        RoundedRectangle(cornerRadius: 12)
-                            .strokeBorder(DuoColors.secondary.opacity(0.35), lineWidth: 2)
-                    }
-                }
-
             }
             .padding(.horizontal, 20)
             .padding(.bottom, 24)
@@ -941,7 +1001,7 @@ struct HeartDetailSheet: View {
                             }
                         } label: {
                             HStack(spacing: 6) {
-                                Image(systemName: "diamond.fill").font(.system(size: 13, weight: .heavy))
+                                StudyIcon(.gem, size: 22)
                                 Text("补满红心  \(Economy.heartRefillCost)")
                             }
                         }
@@ -955,6 +1015,7 @@ struct HeartDetailSheet: View {
                             progressStore.hearts >= ProgressStore.maxHearts
                                 || progressStore.gems < Economy.heartRefillCost
                         )
+                        .accessibilityLabel("补满红心，花费 \(Economy.heartRefillCost) 宝石")
                         .accessibilityIdentifier("heart-refill")
                     }
                     Button("知道了") { dismiss() }.buttonStyle(ChunkyButtonStyle(.primary))
@@ -989,8 +1050,9 @@ private struct BookPickerSheet: View {
     @State private var selectedGrade: Int
     @State private var schoolSystem: String
     @State private var includeLegacy: Bool
+    @State private var subject: SubjectId?
     @State private var downloadBook: Book?
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     init(siteIndex: SiteIndex, progressStore: ProgressStore, downloader: AssetDownloader, isPresented: Binding<Bool>, onPick: @escaping (String) -> Void) {
         self.siteIndex = siteIndex
@@ -999,6 +1061,7 @@ private struct BookPickerSheet: View {
         self._isPresented = isPresented
         self.onPick = onPick
         let active = siteIndex.books.first { $0.id == progressStore.activeBookId }
+        self._subject = State(initialValue: active?.subject)
         self._selectedGrade = State(initialValue: active?.grade ?? max(1, progressStore.selectedGrade))
         self._schoolSystem = State(initialValue: active?.schoolSystem ?? "6-3")
         self._includeLegacy = State(initialValue: active?.supersededBy != nil)
@@ -1009,16 +1072,11 @@ private struct BookPickerSheet: View {
             DuoColors.darkBg.ignoresSafeArea()
 
             ScrollView {
-                VStack(alignment: .leading, spacing: 20) {
+                VStack(alignment: .leading, spacing: 16) {
                     header
                         .padding(.top, 8)
 
-                    DownloadEntryButton().learningCard()
-                    sectionLabel("选择年级")
-                    gradeChips
-
-                    sectionLabel("选择课本")
-                    Picker("学制", selection: $schoolSystem) {
+                    Picker("学制", selection: $schoolSystem.withStudyFeedback) {
                         Text("六三制").tag("6-3")
                         Text("五四制").tag("5-4")
                     }
@@ -1026,11 +1084,10 @@ private struct BookPickerSheet: View {
                     .onChange(of: schoolSystem) { _, value in
                         if value == "5-4" && selectedGrade > 5 { selectedGrade = 5 }
                     }
-                    Toggle("显示旧版教材", isOn: $includeLegacy)
-                        .tint(DuoColors.primary)
-                        .foregroundStyle(DuoColors.darkInk)
+                    GradeShelfGrid(schoolSystem: schoolSystem, grade: $selectedGrade)
+                    SubjectShelfTabs(books: booksForGrade, selection: $subject)
                     VStack(spacing: 12) {
-                        ForEach(booksForGrade, id: \.id) { book in
+                        ForEach(SubjectShelfTabs.visibleBooks(booksForGrade, selection: subject)) { book in
                             Button {
                                 HapticEngine.shared.tap()
                                 progressStore.setSelectedGrade(selectedGrade)
@@ -1039,20 +1096,20 @@ private struct BookPickerSheet: View {
                             } label: {
                                 bookCard(book)
                             }
-                            .buttonStyle(.plain)
+                            .buttonStyle(OptionCardButtonStyle(state: progressStore.activeBookId == book.id ? .selected : .default))
+                            .accessibilityAddTraits(progressStore.activeBookId == book.id ? .isSelected : [])
                             .accessibilityIdentifier("picker-book-\(book.id)")
                             if downloader.hasBookData(book.id) && !downloader.hasBookAudio(book.id) {
                                 Button {
                                     downloadBook = book
                                 } label: {
-                                    Label(downloader.inFlight.contains(book.id) ? "查看下载进度" : "下载完整课本和音频",
-                                          systemImage: "arrow.down.circle")
-                                        .duoFont(.caption, weight: .bold)
+                                    Text(downloader.inFlight.contains(book.id) ? "查看进度" : "更新课本和音频")
+                                        .duoFont(.body, weight: .bold)
                                         .foregroundStyle(DuoColors.linkInk)
                                         .frame(maxWidth: .infinity, minHeight: 44)
                                         .contentShape(Rectangle())
                                 }
-                                .buttonStyle(.plain)
+                                .buttonStyle(StudyPressStyle())
                                 .accessibilityHint(book.fullName)
                                 .accessibilityIdentifier("picker-download-\(book.id)")
                             }
@@ -1065,9 +1122,17 @@ private struct BookPickerSheet: View {
                                 .padding(.vertical, 20)
                         }
                     }
+                    if gradeEditions.contains(where: { $0.supersededBy != nil }) {
+                        Toggle("显示旧版教材", isOn: $includeLegacy.withStudyFeedback)
+                            .tint(DuoColors.primary).duoFont(.body)
+                            .foregroundStyle(DuoColors.ink)
+                            .accessibilityHint("隐藏旧版教材仍会保留学习进度")
+                    }
                 }
+                .frame(maxWidth: LearningLayout.contentWidth)
                 .padding(.horizontal, 16)
                 .padding(.bottom, 32)
+                .frame(maxWidth: .infinity)
             }
         }
         .sheet(item: $downloadBook) { book in
@@ -1088,24 +1153,23 @@ private struct BookPickerSheet: View {
         }
     }
 
+    private var gradeEditions: [Book] {
+        siteIndex.books.filter { $0.grade == selectedGrade && ($0.schoolSystem ?? "6-3") == schoolSystem }
+    }
+
     private var booksForGrade: [Book] {
-        siteIndex.books.filter { $0.grade == selectedGrade && ($0.schoolSystem ?? "6-3") == schoolSystem && (includeLegacy || $0.supersededBy == nil) }
+        gradeEditions.filter { includeLegacy || $0.supersededBy == nil }
     }
 
     // MARK: Header
 
     private var header: some View {
         HStack(alignment: .center) {
-            VStack(alignment: .leading, spacing: 2) {
-                Text("课本库")
-                    .duoFont(.caption)
-                    .tracking(1.5)
-                    .foregroundStyle(DuoColors.darkInkMuted)
-                Text("切换课本")
-                    .duoFont(.title)
-                    .foregroundStyle(DuoColors.darkInk)
-            }
+            Text("切换课本")
+                .duoFont(.heading, weight: .heavy)
+                .foregroundStyle(DuoColors.ink)
             Spacer()
+            DownloadEntryButton(compact: true)
             Button {
                 isPresented = false
             } label: {
@@ -1119,40 +1183,9 @@ private struct BookPickerSheet: View {
                     .frame(width: 44, height: 44)
                     .contentShape(Rectangle())
             }
-            .buttonStyle(.plain)
+            .buttonStyle(StudyPressStyle())
             .accessibilityLabel("关闭")
             .accessibilityIdentifier("book-picker-close")
-        }
-    }
-
-    private func sectionLabel(_ text: String) -> some View {
-        Text(text)
-            .duoFont(.caption)
-            .tracking(1.2)
-            .foregroundStyle(DuoColors.darkInkMuted)
-    }
-
-    // MARK: Grade chips — chunky 3D pills
-
-    private var gradeChips: some View {
-        LazyVGrid(columns: [GridItem(.adaptive(minimum: 86))], spacing: 10) {
-            ForEach(1...(schoolSystem == "5-4" ? 5 : 6), id: \.self) { grade in
-                let selected = selectedGrade == grade
-                Button {
-                    withAnimation(reduceMotion ? nil : Motion.press) { selectedGrade = grade }
-                    HapticEngine.shared.tap()
-                } label: {
-                    Text("\(grade)年级")
-                        .duoFont(.body, weight: .bold)
-                        .lineLimit(1).minimumScaleFactor(0.65)
-                        .foregroundStyle(selected ? .white : DuoColors.inkMuted)
-                        .frame(maxWidth: .infinity, minHeight: 44)
-                        .background(selected ? DuoColors.underWhite(DuoColors.primary) : DuoColors.surface, in: .capsule)
-                        .overlay { Capsule().strokeBorder(selected ? DuoColors.underWhite(DuoColors.primary) : DuoColors.border, lineWidth: 2) }
-                }
-                .buttonStyle(.plain)
-                .accessibilityAddTraits(selected ? .isSelected : [])
-            }
         }
     }
 
@@ -1163,109 +1196,109 @@ private struct BookPickerSheet: View {
                 .duoFont(.caption).foregroundStyle(DuoColors.linkInk)
         } else if downloader.bookErrors[book.id] != nil {
             Text("需要重试").duoFont(.caption).foregroundStyle(DuoColors.errorInk)
-        } else if downloader.isBookDownloaded(book.id) {
-            Label("已下载", systemImage: "checkmark.circle.fill")
-                .duoFont(.micro)
-                .foregroundStyle(DuoColors.successInk)
         } else if downloader.hasBookData(book.id) {
-            Label("可离线练习 · 部分音频需下载", systemImage: "speaker.wave.2")
-                .duoFont(.micro)
-                .foregroundStyle(DuoColors.inkMuted)
+            Text(downloader.isBookDownloaded(book.id) ? "已下载" : "可离线练习")
+                .duoFont(.caption, weight: .bold)
+                .foregroundStyle(DuoColors.successInk)
         } else if let entry = downloader.manifest?.books.first(where: { $0.bookId == book.id }) {
             let size = ByteCountFormatter.string(fromByteCount: entry.data.bytes + entry.audio.bytes, countStyle: .file)
-            Label("需下载 · \(size)", systemImage: "arrow.down.circle")
-                .duoFont(.micro)
+            Label(size, systemImage: "arrow.down.circle")
+                .duoFont(.caption, weight: .bold)
                 .foregroundStyle(DuoColors.linkInk)
+                .accessibilityLabel("需下载 \(size)")
         }
     }
 
-    // MARK: Book card — 3D chunky card with sticker badge
-
-    @ViewBuilder
     private func bookCard(_ book: Book) -> some View {
-        let cfg = Subjects.resolve(book: book)
-        let isActive = progressStore.activeBookId == book.id
-
-        let borderColor: Color = isActive ? DuoColors.primary : DuoColors.darkSurfaceAlt
-        let shadowColor: Color = isActive ? DuoColors.primaryDark : DuoColors.darkSurface.opacity(0.8)
-
-        ZStack {
-            // Bottom depth layer (3D shadow peek)
-            RoundedRectangle(cornerRadius: 18)
-                .fill(shadowColor)
-                .offset(y: 4)
-
-            // Top card surface
-            HStack(spacing: 14) {
-                SubjectStickerBadge(label: cfg.label, color: cfg.accent)
-                    .frame(width: 56, height: 56)
-
-                VStack(alignment: .leading, spacing: 4) {
-                    Text(book.fullName)
-                        .duoFont(.subhead)
-                        .foregroundStyle(DuoColors.ink)
-                        .lineLimit(2)
-                        .multilineTextAlignment(.leading)
-                    if let edition = book.sourceEdition {
-                        Text(edition).duoFont(.caption).foregroundStyle(DuoColors.inkMuted)
-                    }
-                    HStack(spacing: 4) {
-                        Text("\(book.unitsCount) 单元")
-                        Text("·").foregroundStyle(DuoColors.inkSofter)
-                        Text("\(book.lessonsCount) 节小课")
-                    }
-                    .duoFont(.caption)
-                    .foregroundStyle(DuoColors.inkMuted)
+        let active = progressStore.activeBookId == book.id
+        return HStack(spacing: 14) {
+            if !typeSize.isAccessibilitySize { TextbookSpine(book: book) }
+            VStack(alignment: .leading, spacing: 5) {
+                Text(book.fullName)
+                    .duoFont(.subhead, weight: .bold)
+                    .foregroundStyle(active ? DuoColors.linkInk : DuoColors.ink)
+                    .fixedSize(horizontal: false, vertical: true)
+                if let edition = book.sourceEdition, !edition.isEmpty, !book.fullName.contains(edition) {
+                    Text(edition).duoFont(.caption).foregroundStyle(DuoColors.inkMuted)
+                }
+                let layout = typeSize >= .xxLarge
+                    ? AnyLayout(VStackLayout(alignment: .leading, spacing: 4))
+                    : AnyLayout(HStackLayout(spacing: 12))
+                layout {
+                    Text("\(book.unitsCount) 单元 · \(book.lessonsCount) 课")
+                        .duoFont(.caption)
+                        .foregroundStyle(DuoColors.inkMuted)
                     downloadStatusBadge(book)
                 }
-                .frame(maxWidth: .infinity, alignment: .leading)
-
-                if isActive {
-                    ZStack {
-                        Circle().fill(DuoColors.primary).frame(width: 28, height: 28)
-                        Image(systemName: "checkmark")
-                            .font(.system(size: 14, weight: .black))
-                            .foregroundStyle(.white)
-                    }
-                }
             }
-            .padding(14)
-            .background(DuoColors.darkSurface, in: .rect(cornerRadius: 18))
-            .overlay {
-                RoundedRectangle(cornerRadius: 18)
-                    .strokeBorder(borderColor, lineWidth: 2)
-            }
+            .multilineTextAlignment(.leading)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            Image(systemName: active ? "checkmark.circle.fill" : "chevron.right")
+                .font(.system(size: active ? 24 : 16, weight: .bold))
+                .foregroundStyle(active ? DuoColors.linkInk : DuoColors.inkMuted)
         }
-        .frame(minHeight: 80)
+        .optionCard(state: active ? .selected : .default)
     }
 }
 
-// MARK: - Subject sticker badge (matches tab-bar icon language)
-
-private struct SubjectStickerBadge: View {
-    let label: String
-    let color: Color
+/// Side activities use the same large, flat silhouettes as the tab bar.
+struct TrailActivityIcon: View {
+    enum Kind {
+        case numbers, audio, story
+    }
+    let kind: Kind
+    var size: CGFloat = 38
 
     var body: some View {
-        GeometryReader { geo in
-            let s = min(geo.size.width, geo.size.height) / 56
-            ZStack {
-                // Bottom depth layer
-                RoundedRectangle(cornerRadius: 12 * s)
-                    .fill(DuoColors.underWhite(color, minimum: 6))
-                    .offset(y: 3 * s)
-                // Top surface
-                RoundedRectangle(cornerRadius: 12 * s)
-                    .fill(DuoColors.underWhite(color))
-                    .overlay {
-                        RoundedRectangle(cornerRadius: 12 * s)
-                            .stroke(Color.white.opacity(0.35), lineWidth: 2 * s)
-                    }
-                Text(label)
-                    .font(.system(size: 18 * s, weight: .black))
-                    .foregroundStyle(.white)
+        Canvas { context, _ in
+            context.scaleBy(x: size / 38, y: size / 38)
+            func fill(_ shape: Path, _ rgb: UInt32) {
+                context.fill(shape, with: .color(Color(hex: rgb)))
             }
-            .frame(width: geo.size.width, height: geo.size.height)
+            func block(_ x: Int, _ y: Int, _ w: Int, _ h: Int, _ r: CGFloat, _ rgb: UInt32) {
+                fill(Path(roundedRect: CGRect(x: x, y: y, width: w, height: h), cornerRadius: r), rgb)
+            }
+            switch kind {
+            case .numbers:
+                // Two rows of counting beads in a wooden frame.
+                block(1, 4, 36, 30, 6, 0xD67A20)
+                block(1, 2, 36, 30, 6, 0xFFB51D)
+                block(5, 6, 28, 22, 3, 0xFFF6D9)
+                for (row, xPositions) in [[6, 13, 26], [6, 19, 26]].enumerated() {
+                    let y = 8 + row * 10
+                    block(5, y + 3, 28, 2, 1, 0xD9A04A)
+                    for x in xPositions { block(x, y, 6, 8, 3, row == 0 ? 0xFF5968 : 0x1CB0F6) }
+                }
+            case .audio:
+                var headband = Path()
+                headband.addArc(center: CGPoint(x: 19, y: 18), radius: 14, startAngle: .degrees(180),
+                                endAngle: .degrees(360), clockwise: false)
+                context.stroke(headband, with: .color(Color(hex: 0x1971CD)), lineWidth: 5)
+                for x in [1, 27] {
+                    block(x, 16, 10, 17, 5, 0x167DD2)
+                    block(x, 15, 10, 15, 5, 0x28C6FF)
+                }
+                for (x, h) in [(14, 8), (18, 16), (22, 10)] { block(x, 23 - h/2, 3, h, 1.5, 0x1CB0F6) }
+            case .story:
+                // Bookmark and star on a storybook.
+                block(4, 2, 30, 34, 5, 0x8150CD)
+                block(7, 26, 27, 7, 3, 0xF7EFFF)
+                block(4, 1, 30, 27, 5, 0xB875F6)
+                block(9, 2, 2, 25, 1, 0x935DE6)
+                block(23, 29, 5, 9, 1, 0xFF6F89)
+                var star = Path()
+                let points = (0..<10).map { index -> CGPoint in
+                    let angle = CGFloat(index) * .pi / 5
+                    let r: CGFloat = index.isMultiple(of: 2) ? 9 : 4.8
+                    return CGPoint(x: 22 + sin(angle)*r, y: 14 - cos(angle)*r)
+                }
+                star.addLines(points)
+                star.closeSubpath()
+                fill(star, 0xFFF490)
+            }
         }
+        .frame(width: size, height: size)
+        .frame(width: size + 16, height: size + 16)
+        .contentShape(Rectangle())
     }
 }

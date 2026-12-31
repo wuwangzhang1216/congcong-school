@@ -1,0 +1,663 @@
+{
+  "textbook": "（根据2022年版课程标准修订）义务教育教科书·数学三年级上册（北师大版·2026秋版）",
+  "unit": "测量（二）",
+  "unit_number": 2,
+  "unit_test": {
+    "title": "测量（二）·配套练习",
+    "total_score": 180,
+    "time_minutes": 18,
+    "questions": [
+      {
+        "type": "matching",
+        "question": "给长度卡片配对，把每张左卡和相等的右卡连起来。",
+        "options": [
+          "4分米",
+          "7厘米",
+          "30毫米",
+          "9厘米",
+          "70毫米",
+          "90毫米",
+          "40厘米",
+          "3厘米"
+        ],
+        "answer": "A-3,B-1,C-4,D-2",
+        "explanation": "1分米等于10厘米，1厘米等于10毫米，所以4分米等于40厘米，7厘米等于70毫米，30毫米等于3厘米，9厘米等于90毫米。配好后可用相同的进率逐一核对。",
+        "knowledge_point": "铅笔有多长",
+        "difficulty": 1,
+        "score": 10,
+        "id": 20001,
+        "hint": "先看每组长度的单位，再用单位之间的进率换算。",
+        "audio": {
+          "question": "/audio/6f/6f8492fc1e22092a0fc0dc3a0ad9d64db08e43adb6f43fa45e1d1b67679f216f.mp3",
+          "explanation": "/audio/1b/1bb8264e75bd9bca20934efc491eb2048aa605abe11794c8cde791c833cfccc3.mp3",
+          "options": [
+            "/audio/38/3871ccd51a6bc2b4df6b6a202f1e581cb048e1186ae94bb6377bc70fa7e8205d.mp3",
+            "/audio/1e/1ee549fdb582722da6cb6065122262e7746d1474a59bd16920788f40a93f2ad9.mp3",
+            "/audio/83/83731f847ad919cad63a4a952453eaabafc417f050270754795b81aeca5f00d9.mp3",
+            "/audio/46/4651243c465bdaa40fef96cfeb37c21e666bb257d0ca7bf9462fcb161a095afc.mp3",
+            "/audio/bd/bd5f7a5a5749d99d67110ea0d61cad714324754598dd8f97811945be04a96ac8.mp3",
+            "/audio/c2/c2461d7635624a80fc6d749e67282d7087bbff43974d46dcb84189138004acf3.mp3",
+            "/audio/18/181fb921aa7c3123282238a940f54ebf532ae85c31e67712c65186e8550626f2.mp3",
+            "/audio/17/17432e958a84d32b74fb7a6bf6d80bf5421a984ca054cf8455d8f13f4ceeac71.mp3"
+          ]
+        }
+      },
+      {
+        "type": "choice",
+        "question": "美术课要把一条长6厘米的装饰线改记成毫米，哪张标签写得合适？",
+        "options": [
+          "6毫米",
+          "60毫米",
+          "600毫米",
+          "16毫米"
+        ],
+        "answer": "B",
+        "explanation": "1厘米等于10毫米，6厘米就是6个10毫米，也就是60毫米。检查时可把60毫米换回厘米，得到6厘米。",
+        "knowledge_point": "铅笔有多长",
+        "difficulty": 1,
+        "score": 10,
+        "id": 20002,
+        "hint": "想一想，1厘米里有多少个毫米。",
+        "audio": {
+          "question": "/audio/2f/2f949781cdf9a27c29a468f32d0cedbba38514bc415a0b9e10d191cf9a926198.mp3",
+          "explanation": "/audio/27/27ff33ab2b4ca9fd4acc807b7db3181534f8f8ccae664b7ff0d6ab59d8aefd8c.mp3",
+          "options": [
+            "/audio/b3/b3ef70e2c7b082ed5833f9523a9603c19c98d8518c64201f10f7c442b1a76f92.mp3",
+            "/audio/03/0323534e08029b02377f40fa22b689a488ceff3c44298578594a4f47aa22507a.mp3",
+            "/audio/34/345f9f3a856de388567b4a763b288e5cb2e46ad33784b640c2496b45672ffaa6.mp3",
+            "/audio/58/58ae679c02cecf870f4ee46a6534d742fb8481c8a14d960ce37e74206938444c.mp3"
+          ]
+        }
+      },
+      {
+        "type": "fill_blank",
+        "question": "一根模型由两段直塑料管首尾相接、不重叠地组成，一段长4厘米，另一段长3厘米。接成后长____毫米。",
+        "options": [],
+        "answer": "70",
+        "explanation": "先把两段长度相加，4厘米加3厘米等于7厘米；再用1厘米等于10毫米换算，7厘米等于70毫米。换回厘米检查，70毫米正好是7厘米。",
+        "knowledge_point": "铅笔有多长",
+        "difficulty": 1,
+        "score": 10,
+        "id": 20003,
+        "hint": "先算两段合起来有多少厘米，再换成毫米。",
+        "audio": {
+          "question": "/audio/14/14d1bdd2ceb4bf3a30eccb4031a91eb26e036b4b82ed204cb26a9050ff019668.mp3",
+          "explanation": "/audio/ec/ecba7d82bc5f26e04adc9700b3ca7312552701e9bf76d43fdeea56a930832ca6.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "calculation",
+        "question": "美术课把一条长1分米的纸带和一条长35毫米的纸带首尾粘接，不重叠。合起来长多少毫米？",
+        "options": [],
+        "answer": "135",
+        "explanation": "1分米等于10厘米，也就是100毫米。100毫米加35毫米等于135毫米。检查时，135毫米比100毫米多35毫米，符合两条纸带的长度。",
+        "knowledge_point": "铅笔有多长",
+        "difficulty": 1,
+        "score": 10,
+        "id": 20004,
+        "hint": "先把分米换成毫米，再把两条纸带的长度相加。",
+        "audio": {
+          "question": "/audio/90/90ea8cfc1c338278a5e2783ba941b747f412e9b076e7ea26f8595b4396675151.mp3",
+          "explanation": "/audio/c2/c2d311193f40220c0f04a885e7ef01a6c103ed8eca918165868c02a7acb57bfa.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "true_false",
+        "question": "一条小纸带长80毫米，小宁记成8厘米；按照1厘米等于10毫米，这条换算记录是正确的。对还是错？",
+        "options": [],
+        "answer": "对",
+        "explanation": "1厘米等于10毫米，8厘米等于80毫米，所以记录正确。也可以把8厘米换成毫米再与原长度比较。",
+        "knowledge_point": "铅笔有多长",
+        "difficulty": 1,
+        "score": 10,
+        "id": 20005,
+        "hint": "用厘米和毫米之间的进率把8厘米换算后，再和80毫米比较。",
+        "audio": {
+          "question": "/audio/32/32f1060b830a88e0e223b096f6757409d79581b294cb0a4f0b6eafb2c670ecd5.mp3",
+          "explanation": "/audio/76/7672401bda7ecbe06c78d541d7782e3f69b32f5ed2d81d5a7eb62ba5e91a10dd.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "word_order",
+        "question": "按“物体名称、测得长度、换算后的长度”的顺序，把词块排成一条完整记录。",
+        "options": [
+          "长",
+          "5厘米",
+          "也就是",
+          "50毫米",
+          "一段纸带"
+        ],
+        "answer": "一段纸带,长,5厘米,也就是,50毫米",
+        "explanation": "先写物体名称，再写测得的长度，最后写换算后的长度。5厘米等于50毫米，因为每厘米有10毫米；读回这条记录，长度关系也成立。",
+        "knowledge_point": "铅笔有多长",
+        "difficulty": 1,
+        "score": 10,
+        "id": 20006,
+        "hint": "先找出表示物体的词块，再按题目给出的记录顺序排列长度。",
+        "audio": {
+          "question": "/audio/6f/6f311fc0abce30d20b4ec6cc029be2680369a9282bcf632be28a91a547782265.mp3",
+          "explanation": "/audio/cd/cdd8383968606c74a2c59b6c8086a3cc1404edceaa82e84e7de80cf1814e5fce.mp3",
+          "options": [
+            "/audio/ff/ff172f9822b7105f6ae1d2247ab98f1e67c54db0bff6cb8753748a2267bd723c.mp3",
+            "/audio/a6/a6155cf146747bae1364799904d70b8da91c4661d6067f005170883ef693c3db.mp3",
+            "/audio/fd/fd0f528aff85e8730d5d6f34e6a20722caafa9da2cb7831dd9b6e1bd65fe69ca.mp3",
+            "/audio/58/587831bb5b795c170e5a6d10db338b3366f9011dd0d20971e8dab670f8d38c8e.mp3",
+            "/audio/7d/7d38104a38165be2b9682f4f200810eb0ad72c400dc385c17946592ca4e16491.mp3"
+          ]
+        }
+      },
+      {
+        "type": "choice",
+        "question": "一条自然观察路线长1千米，平均分成4段，每段长多少米？",
+        "options": [
+          "250米",
+          "400米",
+          "100米",
+          "40米"
+        ],
+        "answer": "A",
+        "explanation": "1千米等于1000米，1000除以4等于250米。检查：250乘4等于1000米，正好是1千米。",
+        "knowledge_point": "1千米有多长",
+        "difficulty": 1,
+        "score": 10,
+        "id": 20101,
+        "hint": "先把总路程换成米，再平均分给四段。",
+        "audio": {
+          "question": "/audio/ae/ae23886071844ab52feb8fabc01188b28b66f165f016a67eeef54011ab48879b.mp3",
+          "explanation": "/audio/31/3105e3e732827241a3bc1dc200cda5dd908d0a9c8eb050c21e065831054ad356.mp3",
+          "options": [
+            "/audio/c4/c45b9f36d68f90c4fc74c0de2a4dd6245c6514f20a5132554e829edf9c13c3fe.mp3",
+            "/audio/7b/7b4c2b1af684e8cc840fb9fb5e34adcda2f41996a263e6bd785279ae70dbc6e8.mp3",
+            "/audio/ba/baec9637a5d4677a751622142004d787f1076bf684430dbfd56b18e5be527819.mp3",
+            "/audio/a1/a160cacde8ffa5aa654f21dfbba50563935092b1c41808b0055e122eb49eb931.mp3"
+          ]
+        }
+      },
+      {
+        "type": "calculation",
+        "question": "校外定向活动把一条路线分成3段，每段长400米。全程长多少米？",
+        "options": [],
+        "answer": "1200",
+        "explanation": "3段各长400米，用400乘3得1200米。检查：1200除以3等于400米，符合每段的长度。",
+        "knowledge_point": "1千米有多长",
+        "difficulty": 1,
+        "score": 10,
+        "id": 20102,
+        "hint": "用每段的长度乘段数。",
+        "audio": {
+          "question": "/audio/76/76a391cb65b4b6c599bc6bad2859e5fa92291dd963477320bd8a7ddc33bbb047.mp3",
+          "explanation": "/audio/72/726828c8c83f9ba7bbdf6c7e8f68f370dea88e1d492966d9eae986f1257d96ab.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "matching",
+        "question": "把前四个路段算式分别与后四个相同长度的记录配对。",
+        "options": [
+          "600米＋400米",
+          "1200米＋800米",
+          "1500米＋1500米",
+          "2500米＋1500米",
+          "4千米",
+          "2千米",
+          "1千米",
+          "3千米"
+        ],
+        "answer": "A-3,B-2,C-4,D-1",
+        "explanation": "四个算式的和依次是1000米、2000米、3000米和4000米，分别等于1千米、2千米、3千米和4千米。将各千米数换回米数，也能检查配对是否正确。",
+        "knowledge_point": "1千米有多长",
+        "difficulty": 1,
+        "score": 10,
+        "id": 20103,
+        "hint": "先算出每个算式的总米数，再按每1000米是1千米来配。",
+        "audio": {
+          "question": "/audio/96/96aa625fa0d25a3b7750cfa8b2cc9d0e3ade6470a1cacd66b654a29b76d70637.mp3",
+          "explanation": "/audio/cc/ccc45f0dfed15f8fbebc855ab1b27fc772c7b43d0feba9317364e3fec6ce2db0.mp3",
+          "options": [
+            "/audio/3c/3cc22c79b54592c1ec3011de090adb5fe55864da70214b26437905ba5496a7e4.mp3",
+            "/audio/86/86e8a5a4919222ded929f1e1172692968b7fbe1db8ed6758ee33dbe45d6e90b1.mp3",
+            "/audio/d0/d0666626d1b5a09fa15e6d7cda887453f1f9c0486d2acdc83210d437b9d4af87.mp3",
+            "/audio/72/7208440ccf30210fe00f445ceca9f7fc1852b480435c287806ab3eca6c90ad83.mp3",
+            "/audio/d7/d7465930f9891c3b94abec161c360643693c7ae348cd6f2b2944c9544917a2e5.mp3",
+            "/audio/65/651d8ebfba646a986f6b2586b17c9a02d8bca932896a876a3e4f2c068463edf0.mp3",
+            "/audio/52/52b0f3bade7b35c9519c058e1a8d58134b8f8218c8dde9269a1f9edd50568d7c.mp3",
+            "/audio/85/857ae470e6aaef8fc96e0a15db46d5e3243a97e00d5911554f620c5be6496235.mp3"
+          ]
+        }
+      },
+      {
+        "type": "fill_blank",
+        "question": "小乐走一条全长1千米的社区步道，已经走了650米。还要走（ ）米才能到终点？",
+        "options": [],
+        "answer": "350",
+        "explanation": "1千米等于1000米，1000减650等于350米。检查：650加350等于1000米，也就是1千米。",
+        "knowledge_point": "1千米有多长",
+        "difficulty": 1,
+        "score": 10,
+        "id": 20104,
+        "hint": "先把整条步道的长度换成米，再减去已经走的路程。",
+        "audio": {
+          "question": "/audio/16/16850264c258c31033c96f7cf0923daf75ca1c3f6d1da69923d5543fe5026eaf.mp3",
+          "explanation": "/audio/bf/bfb58e42b01dfa44fe7f9e7b24141c8a561f97c20f9f25bfd84a546408f19057.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "word_order",
+        "question": "将四张路程卡按从短到长的顺序排列。",
+        "options": [
+          "1千米",
+          "850米",
+          "2千米",
+          "1200米"
+        ],
+        "answer": "850米,1千米,1200米,2千米",
+        "explanation": "把千米换成米后，四个长度依次是850米、1000米、1200米和2000米。按从小到大排列即可；再换回千米检查，顺序仍由短到长。",
+        "knowledge_point": "1千米有多长",
+        "difficulty": 1,
+        "score": 10,
+        "id": 20105,
+        "hint": "先把用千米表示的路程换成米，再比较四个长度。",
+        "audio": {
+          "question": "/audio/7f/7f24129a42afde2862577737035502cbd3d06078c83d329aaa839b2a88b7298b.mp3",
+          "explanation": "/audio/be/bee4c3c5b8d04389b5e9e71e4762cd7d7fdcc28379d04c1c9fa0e46258c6ed9c.mp3",
+          "options": [
+            "/audio/52/52b0f3bade7b35c9519c058e1a8d58134b8f8218c8dde9269a1f9edd50568d7c.mp3",
+            "/audio/52/52cbde7988ecebcae2cab933c6566ae086bffb85861707da1b2bc7123a4987ef.mp3",
+            "/audio/65/651d8ebfba646a986f6b2586b17c9a02d8bca932896a876a3e4f2c068463edf0.mp3",
+            "/audio/92/920730337d5ff37ae7a3a3f27211b200f4350ed2ca2bce478f5e23a7ebadfa58.mp3"
+          ]
+        }
+      },
+      {
+        "type": "true_false",
+        "question": "旅游路线记录员把2500米登记为25千米，这种换算是正确的。",
+        "options": [],
+        "answer": "错",
+        "explanation": "1千米等于1000米，2500米是2千米500米，不是25千米。反过来检查，25千米等于25000米。",
+        "knowledge_point": "1千米有多长",
+        "difficulty": 1,
+        "score": 10,
+        "id": 20106,
+        "hint": "用每1000米等于1千米来核对记录。",
+        "audio": {
+          "question": "/audio/fa/fa28033032ec40a46115866efc55e178ca2cc373d90dba5c34f7366d3c0834a8.mp3",
+          "explanation": "/audio/b5/b50a3365b60fc088f5a1068478d8e7acd2e47ea99487866d532a3cfe1a170569.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "calculation",
+        "question": "测量小组估出香樟树高约12米，旁边的路灯约6米。香樟树约比路灯高多少米？",
+        "options": [],
+        "answer": "6",
+        "explanation": "用香樟树的估计高度减去路灯的估计高度：12－6＝6米。检查：路灯高约6米，再高6米就是12米。",
+        "knowledge_point": "旗杆有多高",
+        "difficulty": 1,
+        "score": 10,
+        "id": 20201,
+        "hint": "比较两个高度时，用较大的估计高度减去较小的。",
+        "audio": {
+          "question": "/audio/31/317be1e6033c60eab633f916a4ccd9902d410caac28a2981a17beb8a33300a47.mp3",
+          "explanation": "/audio/73/73580bf5d1dd653db74393f53002b0dc3935345d80ac29b6754e2b6dcb9b090a.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "matching",
+        "question": "把每条估高记录和对应的高度配成一对。",
+        "options": [
+          "A. 香樟树约有3个1米高的同学那么高",
+          "B. 校园路灯约有4个2米高的标志牌那么高",
+          "C. 围墙约有2个3米高的车库门那么高",
+          "D. 观景台约有3个4米高的楼层那么高",
+          "1. 约8米",
+          "2. 约3米",
+          "3. 约12米",
+          "4. 约6米"
+        ],
+        "answer": "A-2,B-1,C-4,D-3",
+        "explanation": "用参照物的高度乘以它的个数：A是1×3＝3米，B是2×4＝8米，C是3×2＝6米，D是4×3＝12米。再检查四个结果各不相同，正好对应四个高度。",
+        "knowledge_point": "旗杆有多高",
+        "difficulty": 1,
+        "score": 10,
+        "id": 20202,
+        "hint": "每条记录都要用参照物的高度乘以个数。",
+        "audio": {
+          "question": "/audio/5a/5ac4ebaead792dfffb1454014ab54122b83f9a2538e568cb1495895f8b08a46b.mp3",
+          "explanation": "/audio/f3/f3d8638af2458ca95fa947a61bb8a5fd7f7e8cb4407af936e1e318e7aded8c63.mp3",
+          "options": [
+            "/audio/b6/b64ee519a74af469e36955318516e3d2aae66feffc6848850e5c201efb399cf5.mp3",
+            "/audio/94/94503d77144f82c1e18e6955c48f3e4d3a3d5cc3c3ab1eb1f5324f8e27fb6871.mp3",
+            "/audio/e9/e9647281db1dc184cb91c03ff73f4547bdd1c09190fa467aac215f061f430095.mp3",
+            "/audio/77/77d1183c6c8642822c4c006b3ae82e5b31cd43981b8f074d4ec1233ca18762b6.mp3",
+            "/audio/c3/c30631ca3040ba956c8847c80e487e7748ed199ab6895defd6646e4e7f812ec7.mp3",
+            "/audio/f7/f7dab3f1b52299c1fe06ab5bdfc04f075bdeda39a576d8a6e574ea10df37392b.mp3",
+            "/audio/0b/0bc4bbc8b3956bbeddcf18b6523a4d28178be6aee37c58ce095dc06d4e2457c0.mp3",
+            "/audio/c1/c132a1468401eeb4221046d2c6b2aa2f277ebf6d9bec73ea66422a4df39292a2.mp3"
+          ]
+        }
+      },
+      {
+        "type": "fill_blank",
+        "question": "校园钟楼约高15米，一层楼约高3米。钟楼大约相当于几层楼高？填空：____层。",
+        "options": [],
+        "answer": "5",
+        "explanation": "用钟楼的估计高度除以一层楼的高度：15÷3＝5。检查：5层每层约3米，合起来约15米。",
+        "knowledge_point": "旗杆有多高",
+        "difficulty": 1,
+        "score": 10,
+        "id": 20203,
+        "hint": "想一想，15米里有几个3米。",
+        "audio": {
+          "question": "/audio/e7/e73e86c7e50d92b60f86137db854d1654777368fecafd54b667f25814f334741.mp3",
+          "explanation": "/audio/14/14e35f713349df5b41f1b3d14b16121ba61e55e2c8d6e07c1fb794134fa819a5.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "word_order",
+        "question": "把短语块按估测步骤排列：先准备参照，再作比较，最后推算目标物高度。",
+        "options": [
+          "推算目标物高度",
+          "选定已知高度的参照物",
+          "比较目标物约有几个参照物高"
+        ],
+        "answer": "选定已知高度的参照物,比较目标物约有几个参照物高,推算目标物高度",
+        "explanation": "先选定高度已知的参照物，才能判断目标物约有几个参照物高，再据此推算目标物高度。检查时看步骤是否从准备参照到得出估计。",
+        "knowledge_point": "旗杆有多高",
+        "difficulty": 1,
+        "score": 10,
+        "id": 20204,
+        "hint": "先想估测开始时要确定什么。",
+        "audio": {
+          "question": "/audio/26/2667fb37b81f52071c4fa4e34e939361eddc195a97c2fccd35ec69b46dbe786c.mp3",
+          "explanation": "/audio/04/04af2bd1d33f627fb1a7c6f344d06a0d5fcb3d3fa3d6dddc4b010d53c058bf67.mp3",
+          "options": [
+            "/audio/8a/8abf7ff601e0587759454f64d9f455641d06d8378955c8513e99720d0a3f4a6d.mp3",
+            "/audio/4b/4bc7ca1232008091593d57aad5020dfce151203142c3c7018a89a10cefaf253a.mp3",
+            "/audio/2c/2cd6ef9fd7d149c46ac6d7cbfa5100d4dc2bb6e513832cb1c12064b89d436b4d.mp3"
+          ]
+        }
+      },
+      {
+        "type": "choice",
+        "question": "校园银杏树的估高记录是8米。把这个估计改用厘米记录，应写多少厘米？",
+        "options": [
+          "8000厘米",
+          "80厘米",
+          "8厘米",
+          "800厘米"
+        ],
+        "answer": "D",
+        "explanation": "1米等于100厘米，所以8米等于8×100＝800厘米。换算后，厘米数是米数的100倍。",
+        "knowledge_point": "旗杆有多高",
+        "difficulty": 1,
+        "score": 10,
+        "id": 20205,
+        "hint": "先用1米等于100厘米来换算。",
+        "audio": {
+          "question": "/audio/e8/e8e5d2a7942325e2566e9aca10b6ea225c50c907fc981390976d291167c7ab67.mp3",
+          "explanation": "/audio/8f/8f62839988dab2bd92f4486eb5608d84fa4d3d13a4b7434f0ece5272c3319523.mp3",
+          "options": [
+            "/audio/6e/6ef8233e7e12f9c668b7b641be0cf567932f5e2bfe9b28082b517d7c7897e2fe.mp3",
+            "/audio/b1/b1af31dec0eed427fdbeb1e457a04795432f669aaf6bb7e93e5bb10c540c91d2.mp3",
+            "/audio/12/1255ebf84cec5e1743989f194c3dc8578c8665aa25f0d6fa992fc34470d8fd4e.mp3",
+            "/audio/b0/b0fde577183460bbdf3df13a96bde872f1fa8d3e26416b1387f986084be64417.mp3"
+          ]
+        }
+      },
+      {
+        "type": "true_false",
+        "question": "估测一棵树的高度时，知道参照物有多高，并判断树约有几个参照物那么高，才能推算树高。",
+        "options": [],
+        "answer": "对",
+        "explanation": "对。估测时要知道参照物的高度，还要判断目标物约有几个参照物高。推算后，还可以和周围熟悉物体的高度作比较，检查是否合理。",
+        "knowledge_point": "旗杆有多高",
+        "difficulty": 1,
+        "score": 10,
+        "id": 20206,
+        "hint": "想想推算时是否需要参照物的高度和比较结果。",
+        "audio": {
+          "question": "/audio/36/36895d507afaca39f1bd0823e85d5ad88e851cd864ff53b00975db80c8650699.mp3",
+          "explanation": "/audio/fc/fca2b6f3bad045961d8d78e24558a7bdb53f7248f825b0e2edacf6400600d3a2.mp3",
+          "options": []
+        }
+      }
+    ]
+  },
+  "exam": {
+    "title": "测量（二）·单元挑战",
+    "total_score": 60,
+    "time_minutes": 15,
+    "questions": [
+      {
+        "type": "choice",
+        "question": "一支蜡笔的一端对准直尺的3厘米刻度，另一端对准11厘米刻度。蜡笔长多少厘米？",
+        "options": [
+          "14厘米",
+          "8厘米",
+          "11厘米",
+          "3厘米"
+        ],
+        "answer": "B",
+        "explanation": "直尺两端的刻度相差11－3＝8，所以蜡笔长8厘米。用两端刻度相减，就能检查长度。",
+        "knowledge_point": "铅笔有多长",
+        "difficulty": 2,
+        "score": 10,
+        "id": 29001,
+        "hint": "用较大的刻度减去较小的刻度。",
+        "audio": {
+          "question": "/audio/14/1487f0995540be09abab7f3dbfd4c68ae4aec02a5be579eba1350eff34e4029b.mp3",
+          "explanation": "/audio/c6/c679f343e50c1b79d2ee29851b6ee54cf8f689a6e57a6b0a3e6a9fb451816701.mp3",
+          "options": [
+            "/audio/f7/f7740cbae79c3b84c8fb10666fbaa50cc420b841ed795882567761ee091be45a.mp3",
+            "/audio/12/1255ebf84cec5e1743989f194c3dc8578c8665aa25f0d6fa992fc34470d8fd4e.mp3",
+            "/audio/78/78a7560e7b093580b463ea8ba50dc691e3136e1692129c001f9a6e074393e6de.mp3",
+            "/audio/17/17432e958a84d32b74fb7a6bf6d80bf5421a984ca054cf8455d8f13f4ceeac71.mp3"
+          ]
+        }
+      },
+      {
+        "type": "calculation",
+        "question": "社区步行道分成两段，第一段长650米，第二段长480米。两段合起来多少米？",
+        "options": [],
+        "answer": "1130",
+        "explanation": "把两段长度相加：650＋480＝1130米。合计超过1000米是合理的，因为两段长度相加后超过了1千米。",
+        "knowledge_point": "1千米有多长",
+        "difficulty": 2,
+        "score": 10,
+        "id": 29002,
+        "hint": "把两段的长度相加。",
+        "audio": {
+          "question": "/audio/88/88a1b54761d8f7a788401d2d27d9b816016b0839cd59bde56769ea084f51605d.mp3",
+          "explanation": "/audio/b4/b4dde4381aa658b1445cfe6c7f0a2e8724304cefb067c2e5cca4e2f3091ec54b.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "fill_blank",
+        "question": "操场边的灯柱高3米，旗杆比灯柱高4米。旗杆高____米。",
+        "options": [],
+        "answer": "7",
+        "explanation": "旗杆比灯柱高4米，所以用3＋4＝7，旗杆高7米。可以检查：7米比3米正好多4米。",
+        "knowledge_point": "旗杆有多高",
+        "difficulty": 2,
+        "score": 10,
+        "id": 29003,
+        "hint": "从灯柱的高度开始，再加上高出的部分。",
+        "audio": {
+          "question": "/audio/cb/cb8c8307538932cdf5a98b3948d355c0a175d9851aa4c5f8ebaaec6f45ea6a20.mp3",
+          "explanation": "/audio/a3/a3e311a08694979c45280a884936ae75f68a564ea3ee59f236a44aaeae55849e.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "matching",
+        "question": "把每个左边的长度和相等的右边长度配起来。",
+        "options": [
+          "6分米",
+          "9厘米",
+          "3千米",
+          "40毫米",
+          "3000米",
+          "4厘米",
+          "60厘米",
+          "90毫米"
+        ],
+        "answer": "A-3,B-4,C-1,D-2",
+        "explanation": "1分米等于10厘米，1厘米等于10毫米，1千米等于1000米。因此，6分米等于60厘米，9厘米等于90毫米，3千米等于3000米，40毫米等于4厘米。",
+        "knowledge_point": "铅笔有多长",
+        "difficulty": 2,
+        "score": 10,
+        "id": 29004,
+        "hint": "先想一想每组相邻单位之间的进率。",
+        "audio": {
+          "question": "/audio/9a/9a87dec1b31a360e2775b8639858599390852b796a4742fd6d0ceffc2f54ecfd.mp3",
+          "explanation": "/audio/93/93425c274a8707b1d0f7d343e9237c4e9f043ffcb5fdfddd9787dda33867909c.mp3",
+          "options": [
+            "/audio/45/455dd198f3f39eaca74d0f1e3d724d22d5db09d6c890bb08d181513b9a072ac3.mp3",
+            "/audio/46/4651243c465bdaa40fef96cfeb37c21e666bb257d0ca7bf9462fcb161a095afc.mp3",
+            "/audio/85/857ae470e6aaef8fc96e0a15db46d5e3243a97e00d5911554f620c5be6496235.mp3",
+            "/audio/fc/fcec820b35ba5ce46b2ec36711b42b50ca2ed169e6e737b0a05c261f618b877a.mp3",
+            "/audio/7e/7ef27308811f55f5eb0d91039116eacc862b0633779d69a91083e204fb5a0757.mp3",
+            "/audio/34/34eabea17d5a22fe936d794a336b5e662368e2a0eff8624cd27614b859a58f24.mp3",
+            "/audio/fa/fa563c73fefa9019a71b24695a96451e8629e57439cb381bb84884b2bb3aa22b.mp3",
+            "/audio/c2/c2461d7635624a80fc6d749e67282d7087bbff43974d46dcb84189138004acf3.mp3"
+          ]
+        }
+      },
+      {
+        "type": "word_order",
+        "question": "把长度单位按从大到小的顺序排列。",
+        "options": [
+          "千米",
+          "分米",
+          "毫米",
+          "米",
+          "厘米"
+        ],
+        "answer": "千米,米,分米,厘米,毫米",
+        "explanation": "从大到小依次是千米、米、分米、厘米、毫米。检查时可以比较相邻单位：每往右一个单位，长度单位变小。",
+        "knowledge_point": "1千米有多长",
+        "difficulty": 2,
+        "score": 10,
+        "id": 29005,
+        "hint": "先找出适合表示很长距离的单位。",
+        "audio": {
+          "question": "/audio/55/553ed953f8a560173af0db01ad3577d17caf58d9c7991509c789695f6ea80850.mp3",
+          "explanation": "/audio/72/721e12ecb04efd5ea9cd359b62a3152572e3b2a8b463758f4681e4f09689b84c.mp3",
+          "options": [
+            "/audio/c7/c792e7e9463502907af9b2c71af4fca2769e6331f88f28122290de920ec31ea4.mp3",
+            "/audio/3e/3ef6d100a0c7bf9973fc234eeb77600ea0616cbf09036e463e9c68eb7becce8f.mp3",
+            "/audio/de/de003da7f05aa3e041cd028c16e6227e825b18bc0f1b296b84ce25bc83bf025b.mp3",
+            "/audio/f6/f6ccfd5683fcd699bf75bbbce8f036ea16b811213ffd717de713e1b1abf19be7.mp3",
+            "/audio/e1/e168701e46c2d3dca3f5d4b502ce170b352f89f6118a505085412f8cd408a7c2.mp3"
+          ]
+        }
+      },
+      {
+        "type": "true_false",
+        "question": "值日生把路线长度记为：3千米等于300米。这条记录是正确的。",
+        "options": [],
+        "answer": "错",
+        "explanation": "1千米等于1000米，所以3千米等于3000米，不是300米。这条记录把米数少写了一个数量级。",
+        "knowledge_point": "旗杆有多高",
+        "difficulty": 2,
+        "score": 10,
+        "id": 29006,
+        "hint": "先想一想1千米等于多少米，再比较记录。",
+        "audio": {
+          "question": "/audio/46/46b286afe4f53676658156ff8f2a54b1d2dfc94dde212da5fe538d3cd96a6e1f.mp3",
+          "explanation": "/audio/41/411524154dd6230fdd509d624b19d16409627ea3c7c0c2cc94a35c465ab0e015.mp3",
+          "options": []
+        }
+      }
+    ]
+  },
+  "knowledge_summary": [
+    {
+      "point": "铅笔有多长",
+      "core_concept": "量比较短的东西可以用分米、厘米、毫米，1分米＝10厘米，1厘米＝10毫米。",
+      "key_formula": "1分米＝10厘米，1厘米＝10毫米",
+      "tips": "先读清题目条件，再列式计算，最后检查结果是否合理。",
+      "common_mistakes": [
+        "没有读清题目条件就列式。",
+        "计算后忘记检查或写单位。"
+      ],
+      "audio": {
+        "point": "/audio/e9/e913e7deed3a91b8a723848e2f8ab4cfe82d29700c810940225b1271d70c7393.mp3",
+        "core_concept": "/audio/72/726be9f4c92ab636e7a0b098545bba3c1c464cb501768618cd6aa33b3082ab0b.mp3",
+        "key_formula": "/audio/b1/b1a69162d7c1d6bf1338695353efc78411e7c2d78c719d29f440280722d8c223.mp3",
+        "tips": "/audio/09/094cd5ce3b680de52e3e7ba1b327e42c57b59bdfca15438377eeb07fbaf28c03.mp3",
+        "common_mistakes": [
+          "/audio/bb/bb18f26de0af9cf4cadfeb96184b167db6e3c7de6a872141fd52fdb578db2a13.mp3",
+          "/audio/8c/8c3635bd689d9ff4a7ba8b57c07c344d1c4c1376c64d78bc5d0379e05c02eed0.mp3"
+        ]
+      }
+    },
+    {
+      "point": "1千米有多长",
+      "core_concept": "量比较远的路程用千米，1千米＝1000米。",
+      "key_formula": "1千米＝1000米",
+      "tips": "先读清题目条件，再列式计算，最后检查结果是否合理。",
+      "common_mistakes": [
+        "没有读清题目条件就列式。",
+        "计算后忘记检查或写单位。"
+      ],
+      "audio": {
+        "point": "/audio/a5/a5db488958e26cce189a895a5d0f5273774610b0c5f65094fda753bbbef9190e.mp3",
+        "core_concept": "/audio/1e/1ea87d5f616243224985865962248e37cdc6510a5861e0f18feb239bf922722e.mp3",
+        "key_formula": "/audio/60/60d1bb03474358f724671b6d602f9333e1a26970cc050f4fca907fba7e19eefb.mp3",
+        "tips": "/audio/09/094cd5ce3b680de52e3e7ba1b327e42c57b59bdfca15438377eeb07fbaf28c03.mp3",
+        "common_mistakes": [
+          "/audio/bb/bb18f26de0af9cf4cadfeb96184b167db6e3c7de6a872141fd52fdb578db2a13.mp3",
+          "/audio/8c/8c3635bd689d9ff4a7ba8b57c07c344d1c4c1376c64d78bc5d0379e05c02eed0.mp3"
+        ]
+      }
+    },
+    {
+      "point": "旗杆有多高",
+      "core_concept": "估测很高的东西，可以先量自己的身高作参照，再看它约有几个身高。",
+      "key_formula": "估测高度：先找参照物，再推算",
+      "tips": "先读清题目条件，再列式计算，最后检查结果是否合理。",
+      "common_mistakes": [
+        "没有读清题目条件就列式。",
+        "计算后忘记检查或写单位。"
+      ],
+      "audio": {
+        "point": "/audio/eb/eb4eea30aafaecf6e009d60e45711510fbc2b858fb6428e941ddf9561ae07a1f.mp3",
+        "core_concept": "/audio/c5/c51dcdb9dadd44ba021bf81350db3f6a5298bbc31225ddd72a34c4ace92c83d6.mp3",
+        "key_formula": "/audio/fa/fae5bb3917457028917e53d94f6231fd8504a93146958203c6d262289ef4e682.mp3",
+        "tips": "/audio/09/094cd5ce3b680de52e3e7ba1b327e42c57b59bdfca15438377eeb07fbaf28c03.mp3",
+        "common_mistakes": [
+          "/audio/bb/bb18f26de0af9cf4cadfeb96184b167db6e3c7de6a872141fd52fdb578db2a13.mp3",
+          "/audio/8c/8c3635bd689d9ff4a7ba8b57c07c344d1c4c1376c64d78bc5d0379e05c02eed0.mp3"
+        ]
+      }
+    }
+  ],
+  "exam_knowledge": {
+    "point": "测量（二）·单元挑战",
+    "core_concept": "测量挑战：分米、厘米、毫米、千米之间换算要记清进率。",
+    "key_formula": "1千米＝1000米，1分米＝10厘米，1厘米＝10毫米",
+    "tips": "先读清题目条件，再列式计算，最后检查结果是否合理。",
+    "common_mistakes": [
+      "没有读清题目条件就列式。",
+      "计算后忘记检查或写单位。"
+    ],
+    "audio": {
+      "point": "/audio/45/45de79b07a9732ba993fc199955a404554a72cd4dfb9706a06ccb781ab37e282.mp3",
+      "core_concept": "/audio/bd/bdc0545292cbf8000828e7187be66af5b78c3eb0174b4513fe69df1c0699001b.mp3",
+      "key_formula": "/audio/f5/f5e03c590c34308977608017232210f655808851a0244cfb4deb93cdebc1f5b5.mp3",
+      "tips": "/audio/09/094cd5ce3b680de52e3e7ba1b327e42c57b59bdfca15438377eeb07fbaf28c03.mp3",
+      "common_mistakes": [
+        "/audio/bb/bb18f26de0af9cf4cadfeb96184b167db6e3c7de6a872141fd52fdb578db2a13.mp3",
+        "/audio/8c/8c3635bd689d9ff4a7ba8b57c07c344d1c4c1376c64d78bc5d0379e05c02eed0.mp3"
+      ]
+    }
+  }
+}

@@ -17,7 +17,7 @@ enum ReviewContentResolver {
             lessons[entry.lessonId] = lesson
             var updated = entry
             updated.question = question
-            updated.lessonTitle = lesson.title
+            updated.lessonTitle = LessonPreview.title(lessonId: lesson.id, fallback: lesson.title)
             return updated
         }
     }

@@ -1,0 +1,683 @@
+{
+  "textbook": "（根据2022年版课程标准修订）义务教育教科书·英语 三年级上册（沪教版·2026秋版）",
+  "unit": "Unit 6 What do we like about small animals?",
+  "unit_number": 6,
+  "unit_test": {
+    "title": "Unit 6 What do we like about small animals?·配套练习",
+    "total_score": 180,
+    "time_minutes": 18,
+    "questions": [
+      {
+        "type": "choice",
+        "question": "乐乐看到一张动物卡片，想问“它是什么？”。他应该说哪句英语？",
+        "options": [
+          "What is a cat?",
+          "It is a cat.",
+          "What is it?"
+        ],
+        "answer": "C",
+        "explanation": "What is it? 是询问“它是什么？”的句子；另外两句不是在询问卡片上的动物是什么。",
+        "knowledge_point": "Unit 6 核心词汇",
+        "difficulty": 1,
+        "score": 10,
+        "id": 60001,
+        "hint": "先判断乐乐是在提问，还是在回答。",
+        "audio": {
+          "question": "/audio/2d/2dd96067ffaaa5cc2ffd94b385a76ad46a4cfd42a6f302da37b48f3aa956f358.mp3",
+          "explanation": "/audio/68/683a396aeb607f427825561ef0fc58aba8a615c08ed73ebbee27edf592b78fe6.mp3",
+          "options": [
+            "/audio/38/38924a204b72ef295d7bb7dd872d1423f1730ae27d63f35bde3fc2d5db946a20.mp3",
+            "/audio/58/58231cd38cc5a9c3405bf8f7678dfdd90f53158c1cd3fceeac3a44a86fb77307.mp3",
+            "/audio/20/20253023ef782b2cb381aea146b5a292448028009ccbd7b8989ecc57a7adb0b6.mp3"
+          ]
+        }
+      },
+      {
+        "type": "matching",
+        "question": "把左栏的英文动物词和右栏意思相同的中文词配对。",
+        "options": [
+          "A squirrel",
+          "B mouse",
+          "C cat",
+          "D dog",
+          "1 猫",
+          "2 狗",
+          "3 松鼠",
+          "4 老鼠"
+        ],
+        "answer": "A-3,B-4,C-1,D-2",
+        "explanation": "squirrel 是松鼠，mouse 是老鼠，cat 是猫，dog 是狗。逐个核对中英文意思即可检查配对。",
+        "knowledge_point": "Unit 6 核心词汇",
+        "difficulty": 1,
+        "score": 10,
+        "id": 60002,
+        "hint": "先读懂每个英文动物词，再找意思相同的中文词。",
+        "audio": {
+          "question": "/audio/76/766f5b4128920a359fe2310d3ab8b29c03444dbc003f3211ca1e47a30b5417d6.mp3",
+          "explanation": "/audio/2b/2bb6e45e574b55bf864fb61764c37519e9007e4e3c2f7c60b515ed0d2ffa652e.mp3",
+          "options": [
+            "/audio/30/3088f5843b3741685f44f988b18d0bb1b902f3e6cbc7c0792eb99d268061bccd.mp3",
+            "/audio/1d/1d60482b79918376645ee0630a2f4d15d1a2de717e30c79b95cd5fd03c555150.mp3",
+            "/audio/7e/7e960c2054968c920134ce0504524af6b7938b150cf61c7fe634c9fa490b6b92.mp3",
+            "/audio/6d/6d3958b66313198485aa589da99d120fcf877ed334a801436968223d83c4e1e6.mp3",
+            "/audio/01/01573e05726f97113bc177bbd19f74790d6e348d1aecf10c6849fa2656fb0236.mp3",
+            "/audio/ff/ffc888a32e199fd397856d8344df8bb1d9008185b68b416fa7c7d07af117cadf.mp3",
+            "/audio/84/847de777b25077b4d797a83e8c09aa52b819ef9d0c48222786c42c5464b90dc1.mp3",
+            "/audio/7a/7abfc0174e7d0c58862249373ff0d54bfdee512514713b911f3263fc75749880.mp3"
+          ]
+        }
+      },
+      {
+        "type": "word_order",
+        "question": "把词块排成一个询问“它是什么？”的英文问句。What 放在最前，it 放在最后。",
+        "options": [
+          "it",
+          "What",
+          "is"
+        ],
+        "answer": "What,is,it",
+        "explanation": "英语用 What is it? 询问“它是什么？”。按要求让 What 开头、it 结尾，中间放 is，组成正确问句。",
+        "knowledge_point": "Unit 6 核心词汇",
+        "difficulty": 1,
+        "score": 10,
+        "id": 60003,
+        "hint": "先找问句开头的词，再检查剩下两个词的位置。",
+        "audio": {
+          "question": "/audio/a1/a1271266c26d8f13a3ec6f3c3be98ea908629e6e97e2b0db9cc47c822c7894e3.mp3",
+          "explanation": "/audio/0b/0b1006ed062f724a2b8acc0026359d77ecb2abb3aff4a005191eb7ffc4f6b812.mp3",
+          "options": [
+            "/audio/37/37315e46379c7610e9f62806c9746b2440ee42f0365b9063a283c218d2b2d7a6.mp3",
+            "/audio/d3/d3d628df19e9beaa506bb7f68d99716765918263dcbfd01971f462b948990550.mp3",
+            "/audio/cb/cbc3aaa953754426f08303f7604e648c7fc5a65d2b1b715f4143e58c9786ba31.mp3"
+          ]
+        }
+      },
+      {
+        "type": "fill_blank_text",
+        "question": "用本单元一个动物词填空：它耳朵很长，还会蹦跳。It is a ____.",
+        "options": [],
+        "answer": "rabbit",
+        "explanation": "长耳朵、会蹦跳的动物对应 rabbit。填入后句子是 It is a rabbit.，语法和意思都合适。",
+        "knowledge_point": "Unit 6 核心词汇",
+        "difficulty": 1,
+        "score": 10,
+        "id": 60004,
+        "hint": "先注意耳朵的样子和移动方式。",
+        "audio": {
+          "question": "/audio/85/85624c871adf52860081ae3a24bc779a30b3451b21f7874d3e5df61c74a50977.mp3",
+          "explanation": "/audio/c5/c592572c52cd75a3bdc96a46a45eafb39bb5a3eca3337e334a0d07378f04ac20.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "true_false",
+        "question": "In this unit, mouse means cat.",
+        "options": [],
+        "answer": "错",
+        "explanation": "mouse 表示老鼠，不是 cat（猫），所以这句话不正确。",
+        "knowledge_point": "Unit 6 核心词汇",
+        "difficulty": 1,
+        "score": 10,
+        "id": 60005,
+        "hint": "回想 mouse 对应哪种小动物，再核对陈述。",
+        "audio": {
+          "question": "/audio/73/73147e934485c16ae28dec4533880ce4e51a46f44da7161ef13347bc677affb0.mp3",
+          "explanation": "/audio/b8/b8f7d51947da2280129428606fae1966512f05341261113c97933e7398b76abe.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "choice",
+        "question": "池塘旁，一只绿色小动物跳上荷叶。要选哪张英文动物卡？",
+        "options": [
+          "mouse",
+          "rabbit",
+          "cat",
+          "frog"
+        ],
+        "answer": "D",
+        "explanation": "frog 是青蛙，青蛙常在池塘边活动并跳跃。其余选项不是这只绿色跳跃小动物的名称。",
+        "knowledge_point": "Unit 6 核心词汇",
+        "difficulty": 1,
+        "score": 10,
+        "id": 60006,
+        "hint": "先留意地点和动物的动作。",
+        "audio": {
+          "question": "/audio/51/512dbddaa6a305f03095d884bca25e1889e9eccaab25974eeef27a8791ef4559.mp3",
+          "explanation": "/audio/59/59201e73d485bb700c0ef6ce761659f9ae2803c1337c23452f10967376430793.mp3",
+          "options": [
+            "/audio/64/648d6fca4598ad7f18bb48a4e802ffab0376b7e5cbdea22f5f6367ecc5b0fcbb.mp3",
+            "/audio/fe/fe867d3404146bb837c123944a1287aada706dc74cb6175b36838ce3e9b6e8e0.mp3",
+            "/audio/4b/4b2a969484faea72cee3dbd48d8642c28b7cade2e85894763618a500b5b85e8f.mp3",
+            "/audio/39/3958ad860fa81b6bf6483e61544a9992dfccdb5acd77a46ef95e0abcc494d23f.mp3"
+          ]
+        }
+      },
+      {
+        "type": "choice",
+        "question": "小动物卡片要用英文介绍照片里的松鼠，句子缺了一个词：It ___ a squirrel. 选出合适的词。",
+        "options": [
+          "are",
+          "is",
+          "am",
+          "be"
+        ],
+        "answer": "B",
+        "explanation": "主语 It 后面用 is，完整句子是 It is a squirrel. 检查时可看句子是否符合本单元的介绍句型。",
+        "knowledge_point": "Unit 6 重点句型",
+        "difficulty": 1,
+        "score": 10,
+        "id": 60007,
+        "hint": "先看句子的主语 It，再想它需要哪种 be 动词。",
+        "audio": {
+          "question": "/audio/d5/d503ff032d64bcc3e083fbfb7a53c489ea80ea956fe0f046709de8a7dfe1c5c1.mp3",
+          "explanation": "/audio/e2/e2d59d0848183f69aa68f8530f5c4b4e26459a6fba45686a0ed615bf775b67d5.mp3",
+          "options": [
+            "/audio/b5/b531e37d44dc334e775d12492f89e8e5b264cce5df22d1491689f3bba53c4a89.mp3",
+            "/audio/cb/cbc3aaa953754426f08303f7604e648c7fc5a65d2b1b715f4143e58c9786ba31.mp3",
+            "/audio/2f/2f7770013452611f8dc4489588fde5a6e9bca8b9ea86b498372ce5d2b5543141.mp3",
+            "/audio/93/932351c427485e833be5a4a2ea57f37300348af2a9ddad948abbca4a2176163d.mp3"
+          ]
+        }
+      },
+      {
+        "type": "matching",
+        "question": "把四个英文动物词块和四个中文词块配成对应的词对。",
+        "options": [
+          "squirrel",
+          "rabbit",
+          "cat",
+          "dog",
+          "狗",
+          "松鼠",
+          "兔子",
+          "猫"
+        ],
+        "answer": "A-2,B-3,C-4,D-1",
+        "explanation": "逐个核对动物名称：squirrel 是松鼠，rabbit 是兔子，cat 是猫，dog 是狗。",
+        "knowledge_point": "Unit 6 重点句型",
+        "difficulty": 1,
+        "score": 10,
+        "id": 60008,
+        "hint": "先辨认每个英文动物词，再找对应的中文词块。",
+        "audio": {
+          "question": "/audio/f6/f6ea4dadb3a8f2dd1cff78ce861d1d0852376b253f70aaff91734901fffa9685.mp3",
+          "explanation": "/audio/01/01c73ebc63c74d116a851daa2fc69d64841e0bb10a9451e0037d58e13a7db782.mp3",
+          "options": [
+            "/audio/df/dff23425ccf76979fd3474b50ec2cc7546eaf6dd00af101f45d7e435b9633941.mp3",
+            "/audio/fe/fe867d3404146bb837c123944a1287aada706dc74cb6175b36838ce3e9b6e8e0.mp3",
+            "/audio/4b/4b2a969484faea72cee3dbd48d8642c28b7cade2e85894763618a500b5b85e8f.mp3",
+            "/audio/c7/c7ce09ef569de4c3601e2851d7b2b0c571ba0c0660551b4d679b11cf24ce67ea.mp3",
+            "/audio/68/68032d4c16816969b739780365d91e296360a9434b5ccfc574d0945a3a01823a.mp3",
+            "/audio/d1/d110b5a81f0ccbde549104bff8efa370355d61c181d6ed8cb8319f29268e9566.mp3",
+            "/audio/08/08753df6505e06900693060da7688698bfc2e52b1e2c1f34d9d7e77516a4ccbc.mp3",
+            "/audio/36/3602b67a254495ffef053d2d007a69d7afc4efd66c4156a53dc079473299cb3d.mp3"
+          ]
+        }
+      },
+      {
+        "type": "fill_blank_text",
+        "question": "这种动物有长耳朵和短尾巴，蹦蹦跳跳地吃胡萝卜。请从 rabbit、frog、dog 中选一个词填空：It is a ___.",
+        "options": [],
+        "answer": "rabbit",
+        "explanation": "长耳朵、短尾巴和蹦跳的动作都是兔子的典型特征。兔子用英语说是 rabbit。",
+        "knowledge_point": "Unit 6 重点句型",
+        "difficulty": 1,
+        "score": 10,
+        "id": 60009,
+        "hint": "结合耳朵、尾巴和动作来判断。",
+        "audio": {
+          "question": "/audio/74/7483a15ed2578802346292d8a3b1394ac0cee8555a1bccb05b6a386b346aac7e.mp3",
+          "explanation": "/audio/1b/1bdfde9dcce92ccbbb22b6c293c093165ac8b1e5c31b25365743993e9379d268.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "word_order",
+        "question": "把“这是松鼠”的英文说明排好；句子以 It 开头，句点放在最后一个词后。",
+        "options": [
+          "squirrel.",
+          "a",
+          "is",
+          "It"
+        ],
+        "answer": "It,is,a,squirrel.",
+        "explanation": "介绍一种动物时，句子按 It、is、a、动物名称的顺序排列，句点放在句末。",
+        "knowledge_point": "Unit 6 重点句型",
+        "difficulty": 1,
+        "score": 10,
+        "id": 60010,
+        "hint": "先把 It 放在句首，再按完整陈述句的顺序排列剩余词块。",
+        "audio": {
+          "question": "/audio/ef/ef87e8404fea303ea18c4e186cd5ca2a88f33651e968317200a975f29503723f.mp3",
+          "explanation": "/audio/ef/ef559f60ddd39a9e9d874111bc88fe8927f2cf972233ffd0fc41c28b0832924e.mp3",
+          "options": [
+            "/audio/58/587629d21484f3c8987bba242df9d4c480f752bc9a329c064dcfaf61df6a6558.mp3",
+            "/audio/45/45347bcb800c5d0a303b3b646a9cca41ac7b3d195566f5244bdf58c084f55d51.mp3",
+            "/audio/cb/cbc3aaa953754426f08303f7604e648c7fc5a65d2b1b715f4143e58c9786ba31.mp3",
+            "/audio/9f/9f72247c749699698c43ea0f56b9b1ffb6f44a179a010edcbcf2b972454d6785.mp3"
+          ]
+        }
+      },
+      {
+        "type": "true_false",
+        "question": "一张松鼠照片配着英文说明“It is a dog.”，这条说明与照片中的动物相符。",
+        "options": [],
+        "answer": "错",
+        "explanation": "dog 是狗，不是松鼠，所以这条英文说明和照片中的动物不相符，应判错。",
+        "knowledge_point": "Unit 6 重点句型",
+        "difficulty": 1,
+        "score": 10,
+        "id": 60011,
+        "hint": "先读出英文说明中的动物词，再和题干里的动物名称核对。",
+        "audio": {
+          "question": "/audio/6d/6d405b29cc8b37f8ec275edf725c46d2b26a2afd3703b12ebc9fbf02a8e70f9a.mp3",
+          "explanation": "/audio/52/52237c266f02c1ad405d311548df89b831eabe40bbf3211e3d0a182e00c33bb8.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "choice",
+        "question": "给动物词汇卡补上“老鼠”的英文词条，选出拼写正确的一项。",
+        "options": [
+          "frog",
+          "mouth",
+          "mouse",
+          "squirrel"
+        ],
+        "answer": "C",
+        "explanation": "老鼠的英文是 mouse。mouth 表示“嘴”，容易和 mouse 混淆，但不是动物名称。",
+        "knowledge_point": "Unit 6 重点句型",
+        "difficulty": 1,
+        "score": 10,
+        "id": 60012,
+        "hint": "比较 mouse 和 mouth 的拼写，留意中间的元音字母。",
+        "audio": {
+          "question": "/audio/eb/eb2c3464f4e31108b4695f5fea6d97bdb7e047dc36480331ff8b741da0f07070.mp3",
+          "explanation": "/audio/61/61755f394ae87882386f08c4ba694ee7269d573c2342feeb7f140d4ae84f0e5b.mp3",
+          "options": [
+            "/audio/39/3958ad860fa81b6bf6483e61544a9992dfccdb5acd77a46ef95e0abcc494d23f.mp3",
+            "/audio/b5/b55bda97e80c3120dd9346199bff5c28fa6c27342b35a32f3c6120bf855a2efb.mp3",
+            "/audio/64/648d6fca4598ad7f18bb48a4e802ffab0376b7e5cbdea22f5f6367ecc5b0fcbb.mp3",
+            "/audio/df/dff23425ccf76979fd3474b50ec2cc7546eaf6dd00af101f45d7e435b9633941.mp3"
+          ]
+        }
+      },
+      {
+        "type": "choice",
+        "question": "Read: Coco sees a rabbit by a tree. A frog is near the pond. Which animal is near the pond?",
+        "options": [
+          "a cat",
+          "a frog",
+          "a mouse"
+        ],
+        "answer": "B",
+        "explanation": "短文说青蛙在池塘附近，pond 是池塘。核对答案时，找出与 near the pond 对应的动物。",
+        "knowledge_point": "Unit 6 主题阅读",
+        "difficulty": 1,
+        "score": 10,
+        "id": 60013,
+        "hint": "先找短文里提到 pond 的那一句。",
+        "audio": {
+          "question": "/audio/40/407e713a6fa445845d9f81eb6abcc4e50768b69ed6a92167a01ac079010ba878.mp3",
+          "explanation": "/audio/6b/6b8bf652b97ab26fa64eca792852a549341b849a3f7a5c56bcc96c1a1a534faa.mp3",
+          "options": [
+            "/audio/2f/2f864e1d9aeb4886e395285cb94dc526fef82325086ef21b22e4c66b158a4b59.mp3",
+            "/audio/a7/a7b553135536c6081c4236e1c315aca080948555ad63ffbe77ac7b35955238d6.mp3",
+            "/audio/eb/ebbafc5b1d632be5fdef47b4d57b7401480e7e289e152afadd7ef3e2f70c7097.mp3"
+          ]
+        }
+      },
+      {
+        "type": "matching",
+        "question": "Match each English animal word with its Chinese meaning.",
+        "options": [
+          "squirrel",
+          "rabbit",
+          "mouse",
+          "frog",
+          "1 青蛙",
+          "2 松鼠",
+          "3 老鼠",
+          "4 兔子"
+        ],
+        "answer": "A-2,B-4,C-3,D-1",
+        "explanation": "squirrel 是松鼠，rabbit 是兔子，mouse 是老鼠，frog 是青蛙。逐个核对词义后，按右侧编号连线。",
+        "knowledge_point": "Unit 6 主题阅读",
+        "difficulty": 1,
+        "score": 10,
+        "id": 60014,
+        "hint": "先从你熟悉的动物词开始，回想它的中文意思。",
+        "audio": {
+          "question": "/audio/f7/f7cd0f4e7320df00cce0043ea5aab37d89896a4c687a7e4ddc593c47f2ee25c7.mp3",
+          "explanation": "/audio/b6/b6ea33c289c14ad71ec36057ccff94107f20cbfe196fa7d5a0cfc045ca30d03a.mp3",
+          "options": [
+            "/audio/df/dff23425ccf76979fd3474b50ec2cc7546eaf6dd00af101f45d7e435b9633941.mp3",
+            "/audio/fe/fe867d3404146bb837c123944a1287aada706dc74cb6175b36838ce3e9b6e8e0.mp3",
+            "/audio/64/648d6fca4598ad7f18bb48a4e802ffab0376b7e5cbdea22f5f6367ecc5b0fcbb.mp3",
+            "/audio/39/3958ad860fa81b6bf6483e61544a9992dfccdb5acd77a46ef95e0abcc494d23f.mp3",
+            "/audio/5b/5bddd9506ab5bbd854536c390b3c9bb0b331756d8ff3831f7db5678dfb5fbe6c.mp3",
+            "/audio/d4/d40089efa7106f3c4ecb0323180f2f408b4982c34c3f904e54fa322543af49b0.mp3",
+            "/audio/58/587aca180f419bfb357266c9f90f46d292a9dacffbb39f30e9f417aae1fdfa36.mp3",
+            "/audio/c4/c407b23ace7f5ae49f0dedfab089cf301a27893985c08740aec6894c80fab9e0.mp3"
+          ]
+        }
+      },
+      {
+        "type": "fill_blank_text",
+        "question": "Read Coco's note: “I see an animal with a long tail. It climbs a tree.” Complete: “It is a ____.” Use one word from this word bank: squirrel, frog.",
+        "options": [],
+        "answer": "squirrel",
+        "explanation": "长尾巴、会爬树的动物对应 squirrel。检查句子时，把这个词放进空格，读一遍确认句意通顺。",
+        "knowledge_point": "Unit 6 主题阅读",
+        "difficulty": 1,
+        "score": 10,
+        "id": 60015,
+        "hint": "先根据长尾巴和爬树这两个线索判断是哪种动物。",
+        "audio": {
+          "question": "/audio/c3/c30e7d0680bfc22cc843d4daac6a92b520c0fcce135a4b9f49471877d5dc97d3.mp3",
+          "explanation": "/audio/90/906d5565725510d558cd65764e2a076576f2abc6f0591a23740a946d217b6219.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "word_order",
+        "question": "Put the words in order to make Coco's sentence about the animal he likes. Start with Coco.",
+        "options": [
+          "frog.",
+          "the",
+          "likes",
+          "Coco"
+        ],
+        "answer": "Coco,likes,the,frog.",
+        "explanation": "陈述句先说 Coco，再说动作 likes，之后是 the frog。按这个顺序读一遍，句子表达完整。",
+        "knowledge_point": "Unit 6 主题阅读",
+        "difficulty": 1,
+        "score": 10,
+        "id": 60016,
+        "hint": "先把 Coco 放在句首，再找表示动作的词。",
+        "audio": {
+          "question": "/audio/e1/e127341913d52c236387eaa60bddcf4847d697758a75b184367d540507b47bb0.mp3",
+          "explanation": "/audio/1d/1dae2ea6610bb3654fadf43205978251fc853e98f4aae5c48a395253fa596b49.mp3",
+          "options": [
+            "/audio/a7/a73e48f2a75d472a158d15ee42c8646e38f57e32bf0feeb0379b738bdd21f197.mp3",
+            "/audio/9f/9f668c4634c576cad8902654f0480e78a9a9fc07e4ad182de1fbe596ff89a5b7.mp3",
+            "/audio/6b/6b06f987555d31f94ffd8dc03341339f91290ed8dd000a6abb82a9b6be63059a.mp3",
+            "/audio/22/2284616334a09cd86e9ae10d550b57d17977b55b731de638ec3a00555dc2d51a.mp3"
+          ]
+        }
+      },
+      {
+        "type": "true_false",
+        "question": "Read: A dog is by the gate. A cat is under the tree. Coco takes a photo of the cat. Statement: Coco takes a photo of the dog.",
+        "options": [],
+        "answer": "错",
+        "explanation": "短文最后说 Coco 给猫拍照，不是给狗拍照，所以这个陈述与短文不符。可以对照最后一句检查。",
+        "knowledge_point": "Unit 6 主题阅读",
+        "difficulty": 1,
+        "score": 10,
+        "id": 60017,
+        "hint": "把陈述中的动物和短文最后一句里的动物作比较。",
+        "audio": {
+          "question": "/audio/05/051f5837efb676b7d49cd3e63ef14dd055937eb93622bfeabfaa494f3dab0a55.mp3",
+          "explanation": "/audio/ce/cedde5a31a7a9d059d80b1b9c6289262b97043e882c067da27e9de40ba20fc39.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "choice",
+        "question": "Coco's park note says: “First I see a mouse. Next I see a frog. Last I see a dog.” Which animal comes after the mouse?",
+        "options": [
+          "a frog",
+          "a cat",
+          "a rabbit"
+        ],
+        "answer": "A",
+        "explanation": "便条里 mouse 后面写的是 frog。按 First、Next、Last 的顺序核对，答案是第二种动物。",
+        "knowledge_point": "Unit 6 主题阅读",
+        "difficulty": 1,
+        "score": 10,
+        "id": 60018,
+        "hint": "找出 mouse 后面的那个词。",
+        "audio": {
+          "question": "/audio/74/74fb3c5e8077392ccae48a05475b23b19895bff3e47ef107718394ad3f107db9.mp3",
+          "explanation": "/audio/b2/b27dadc28cfaf02db2563d7f5f0b7b75cc82b76d71ad91f78c5b78ebb0b679ce.mp3",
+          "options": [
+            "/audio/a7/a7b553135536c6081c4236e1c315aca080948555ad63ffbe77ac7b35955238d6.mp3",
+            "/audio/2f/2f864e1d9aeb4886e395285cb94dc526fef82325086ef21b22e4c66b158a4b59.mp3",
+            "/audio/b8/b8ea6e511ab4d9e6228a141871623823481afd336f99062c8cdae998287ed88d.mp3"
+          ]
+        }
+      }
+    ]
+  },
+  "exam": {
+    "title": "Unit 6 What do we like about small animals?·单元挑战",
+    "total_score": 60,
+    "time_minutes": 10,
+    "questions": [
+      {
+        "type": "matching",
+        "question": "连一连：为每个英文动物词找到对应的中文名称。",
+        "options": [
+          "squirrel",
+          "rabbit",
+          "cat",
+          "mouse",
+          "猫",
+          "松鼠",
+          "老鼠",
+          "兔子"
+        ],
+        "answer": "A-2,B-4,C-1,D-3",
+        "explanation": "squirrel 是松鼠，rabbit 是兔子，cat 是猫，mouse 是老鼠。",
+        "knowledge_point": "Unit 6 核心词汇",
+        "difficulty": 2,
+        "score": 10,
+        "id": 60900,
+        "hint": "先认读每个英文动物词，再找它对应的中文名称。",
+        "audio": {
+          "question": "/audio/2d/2dbcd41de4fdaf9cf5fe9c17e19d9ab28711317d7f59f66c7bfdf35e0fb2d22a.mp3",
+          "explanation": "/audio/e3/e3234731baf1f428148c3f1341aac48a01103bba711c3e51b4e54cfdf751cef8.mp3",
+          "options": [
+            "/audio/df/dff23425ccf76979fd3474b50ec2cc7546eaf6dd00af101f45d7e435b9633941.mp3",
+            "/audio/fe/fe867d3404146bb837c123944a1287aada706dc74cb6175b36838ce3e9b6e8e0.mp3",
+            "/audio/4b/4b2a969484faea72cee3dbd48d8642c28b7cade2e85894763618a500b5b85e8f.mp3",
+            "/audio/64/648d6fca4598ad7f18bb48a4e802ffab0376b7e5cbdea22f5f6367ecc5b0fcbb.mp3",
+            "/audio/36/3602b67a254495ffef053d2d007a69d7afc4efd66c4156a53dc079473299cb3d.mp3",
+            "/audio/d1/d110b5a81f0ccbde549104bff8efa370355d61c181d6ed8cb8319f29268e9566.mp3",
+            "/audio/bb/bbccaf61f787b1abe69f5dce8fc8fc2c05dd2b99a31c21b0c13850d4b604dece.mp3",
+            "/audio/08/08753df6505e06900693060da7688698bfc2e52b1e2c1f34d9d7e77516a4ccbc.mp3"
+          ]
+        }
+      },
+      {
+        "type": "choice",
+        "question": "公园观察卡记着：这只动物长耳朵，会蹦跳。它最可能是哪种动物？",
+        "options": [
+          "mouse",
+          "frog",
+          "dog",
+          "rabbit"
+        ],
+        "answer": "D",
+        "explanation": "长耳朵、会蹦跳是兔子的特点，rabbit 是兔子。",
+        "knowledge_point": "Unit 6 核心词汇",
+        "difficulty": 2,
+        "score": 10,
+        "id": 60901,
+        "hint": "先根据长耳朵和蹦跳这两个线索判断动物。",
+        "audio": {
+          "question": "/audio/62/628571d18b3b87cc6e09a44701435e271c339374db8be893a135fd55376a4693.mp3",
+          "explanation": "/audio/25/2540af9a8958b819fccfc392f72c3831caaa47c2b791170fd167616dc01c97d5.mp3",
+          "options": [
+            "/audio/64/648d6fca4598ad7f18bb48a4e802ffab0376b7e5cbdea22f5f6367ecc5b0fcbb.mp3",
+            "/audio/39/3958ad860fa81b6bf6483e61544a9992dfccdb5acd77a46ef95e0abcc494d23f.mp3",
+            "/audio/c7/c7ce09ef569de4c3601e2851d7b2b0c571ba0c0660551b4d679b11cf24ce67ea.mp3",
+            "/audio/fe/fe867d3404146bb837c123944a1287aada706dc74cb6175b36838ce3e9b6e8e0.mp3"
+          ]
+        }
+      },
+      {
+        "type": "word_order",
+        "question": "池塘边的照片里有一只青蛙。请按“它、是、冠词、动物名”的顺序，把词块排成完整句子；句首大写，句末用句点。",
+        "options": [
+          "is",
+          "a",
+          "frog.",
+          "It"
+        ],
+        "answer": "It,is,a,frog.",
+        "explanation": "介绍动物时用“It is a ...”。按提示排列后是“It is a frog.”",
+        "knowledge_point": "Unit 6 重点句型",
+        "difficulty": 2,
+        "score": 10,
+        "id": 60902,
+        "hint": "先找表示“它”的词块，再看哪个词块表示“是”。",
+        "audio": {
+          "question": "/audio/e6/e6f924d99b935198553471342730e1702d931df8a13d2a81acda4340965d355a.mp3",
+          "explanation": "/audio/48/480b0116a86db979fe525af3d4b8c4565dc39cd3f5ee8d97a1cf272f71b6836f.mp3",
+          "options": [
+            "/audio/cb/cbc3aaa953754426f08303f7604e648c7fc5a65d2b1b715f4143e58c9786ba31.mp3",
+            "/audio/45/45347bcb800c5d0a303b3b646a9cca41ac7b3d195566f5244bdf58c084f55d51.mp3",
+            "/audio/a7/a73e48f2a75d472a158d15ee42c8646e38f57e32bf0feeb0379b738bdd21f197.mp3",
+            "/audio/9f/9f72247c749699698c43ea0f56b9b1ffb6f44a179a010edcbcf2b972454d6785.mp3"
+          ]
+        }
+      },
+      {
+        "type": "fill_blank_text",
+        "question": "池边的小动物会跳，还会“呱呱”叫。请只用一个本单元动物词补全句子：It is a _____.",
+        "options": [],
+        "answer": "frog",
+        "explanation": "会跳并发出“呱呱”声的是青蛙，英文是 frog，所以句子是“It is a frog.”",
+        "knowledge_point": "Unit 6 重点句型",
+        "difficulty": 2,
+        "score": 10,
+        "id": 60903,
+        "hint": "先根据叫声判断动物，再写出它的英文名称。",
+        "audio": {
+          "question": "/audio/5e/5e19e81d4edc91edbf9d0160175c39b273243915aa22269913efa15d70207cbb.mp3",
+          "explanation": "/audio/20/206408d429ebf9c279f88dcb10dc09b7e6d9a772cf6e7c06db1999718493fbd6.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "true_false",
+        "question": "动物观察卡画着一只松鼠，旁边写着“It is a squirrel.”这句英文和图卡相符。",
+        "options": [],
+        "answer": "对",
+        "explanation": "squirrel 是松鼠，卡片上的动物和英文描述一致。",
+        "knowledge_point": "Unit 6 主题阅读",
+        "difficulty": 2,
+        "score": 10,
+        "id": 60904,
+        "hint": "先认出卡片上的动物，再核对句中的动物词。",
+        "audio": {
+          "question": "/audio/da/dab2367e457c62d3728cc083aef2222972c1dca5d9c084e56d13e9cf6253425b.mp3",
+          "explanation": "/audio/ef/eff7fd1e92d1fdbd9ee8fc10a19b95db06b008cc497e6d37211bbc7a30f25953.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "choice",
+        "question": "Coco is in the park. Coco sees a squirrel. It is in a tree. Coco is happy. Which animal does Coco see?",
+        "options": [
+          "a cat",
+          "a squirrel",
+          "a frog"
+        ],
+        "answer": "B",
+        "explanation": "短文中写着“Coco sees a squirrel”，所以 Coco 看到的是松鼠。",
+        "knowledge_point": "Unit 6 主题阅读",
+        "difficulty": 2,
+        "score": 10,
+        "id": 60905,
+        "hint": "回到短文中找 Coco sees 后面的动物词。",
+        "audio": {
+          "question": "/audio/0b/0ba36292f358b75e9087499255478f22b4870c1f7d1119e53c2c44df7d4b5a13.mp3",
+          "explanation": "/audio/49/4924e24ebbab824eb8fc35698655681eb4d3cb571acce0b6058f472220c4c33b.mp3",
+          "options": [
+            "/audio/2f/2f864e1d9aeb4886e395285cb94dc526fef82325086ef21b22e4c66b158a4b59.mp3",
+            "/audio/b6/b6fa84787cc67bed67b5ebc164eecf1c75fc2dee96a3003a636dec10fda4b3f5.mp3",
+            "/audio/a7/a7b553135536c6081c4236e1c315aca080948555ad63ffbe77ac7b35955238d6.mp3"
+          ]
+        }
+      }
+    ]
+  },
+  "knowledge_summary": [
+    {
+      "point": "Unit 6 核心词汇",
+      "core_concept": "核心词汇：squirrel, rabbit, cat, mouse, dog, frog",
+      "key_formula": "What is it? — It is a cat.",
+      "tips": "问动物用 What is it?，回答 It is a ...。",
+      "common_mistakes": [
+        "mouse 和 mouth 记混。"
+      ],
+      "audio": {
+        "point": "/audio/fe/feb71b48c58b714b03b18a5b65f6061c0b60ceccaba7cdb648ab2b2b40f285e2.mp3",
+        "core_concept": "/audio/4a/4a824b715b93b57ff32de19943193c725e3c34786a5533da897c9193df03d73a.mp3",
+        "key_formula": "/audio/b0/b0696b22fc46a74ce478040268d6ef071b1a66108db38a3a0f5364564e88d47b.mp3",
+        "tips": "/audio/f5/f5a1b32648ec9418631853fa6099034af37a613a8384ced14cf8d49c956ebdbc.mp3",
+        "common_mistakes": [
+          "/audio/61/6136374e2cb869ea2f224195ea30f9f0ccad246e9ea0374552a740eff7efc2ba.mp3"
+        ]
+      }
+    },
+    {
+      "point": "Unit 6 重点句型",
+      "core_concept": "重点句型：What is it? It is a cat.",
+      "key_formula": "What is it? — It is a cat.",
+      "tips": "问动物用 What is it?，回答 It is a ...。",
+      "common_mistakes": [
+        "mouse 和 mouth 记混。"
+      ],
+      "audio": {
+        "point": "/audio/0c/0c7b54125f3472d08c9d4d56079b2a48a247f3a37a1a8251c879d5a394dc1671.mp3",
+        "core_concept": "/audio/a7/a747e1665b0634d019386fece76ed74df71cb2e618e3653b54fc773f684bd91c.mp3",
+        "key_formula": "/audio/b0/b0696b22fc46a74ce478040268d6ef071b1a66108db38a3a0f5364564e88d47b.mp3",
+        "tips": "/audio/f5/f5a1b32648ec9418631853fa6099034af37a613a8384ced14cf8d49c956ebdbc.mp3",
+        "common_mistakes": [
+          "/audio/61/6136374e2cb869ea2f224195ea30f9f0ccad246e9ea0374552a740eff7efc2ba.mp3"
+        ]
+      }
+    },
+    {
+      "point": "Unit 6 主题阅读",
+      "core_concept": "阅读：《Coco's day in the park》",
+      "key_formula": "What is it? — It is a cat.",
+      "tips": "问动物用 What is it?，回答 It is a ...。",
+      "common_mistakes": [
+        "mouse 和 mouth 记混。"
+      ],
+      "audio": {
+        "point": "/audio/41/413bef4ef6fc7a60a21b86144a1a65f0ea77b0228fc9f98fab30117e8375e916.mp3",
+        "core_concept": "/audio/b6/b61ca2eff79dab0b8463aa954912faa75695449bd762daea7d58ee4a31c8bd13.mp3",
+        "key_formula": "/audio/b0/b0696b22fc46a74ce478040268d6ef071b1a66108db38a3a0f5364564e88d47b.mp3",
+        "tips": "/audio/f5/f5a1b32648ec9418631853fa6099034af37a613a8384ced14cf8d49c956ebdbc.mp3",
+        "common_mistakes": [
+          "/audio/61/6136374e2cb869ea2f224195ea30f9f0ccad246e9ea0374552a740eff7efc2ba.mp3"
+        ]
+      }
+    }
+  ],
+  "exam_knowledge": {
+    "point": "第 6 单元挑战",
+    "core_concept": "核心词汇：squirrel, rabbit, cat, mouse, dog, frog",
+    "key_formula": "What is it? — It is a cat.",
+    "tips": "问动物用 What is it?，回答 It is a ...。",
+    "common_mistakes": [
+      "mouse 和 mouth 记混。"
+    ],
+    "audio": {
+      "point": "/audio/64/6480989163745f0cb32f30226db3b1f98b78c47efad77ff88240b2aa100d01d5.mp3",
+      "core_concept": "/audio/4a/4a824b715b93b57ff32de19943193c725e3c34786a5533da897c9193df03d73a.mp3",
+      "key_formula": "/audio/b0/b0696b22fc46a74ce478040268d6ef071b1a66108db38a3a0f5364564e88d47b.mp3",
+      "tips": "/audio/f5/f5a1b32648ec9418631853fa6099034af37a613a8384ced14cf8d49c956ebdbc.mp3",
+      "common_mistakes": [
+        "/audio/61/6136374e2cb869ea2f224195ea30f9f0ccad246e9ea0374552a740eff7efc2ba.mp3"
+      ]
+    }
+  }
+}

@@ -92,12 +92,20 @@ enum SRS {
         isGraduated(graduated: entry.graduated, box: entry.box, correctCount: entry.correctCount)
     }
 
+    /// Old imports can contain several snapshots of one question. Use the
+    /// first, as ProgressStore.reviewMistake does. Do this before scheduling,
+    /// so an outdated copy cannot make a solved question due again.
+    static func distinctEntries(_ entries: [MistakeEntry]) -> [MistakeEntry] {
+        var seen: [String: Set<Int>] = [:]
+        return entries.filter { seen[$0.lessonId, default: []].insert($0.question.id).inserted }
+    }
+
     /// Filter & sort entries that are due today.
     /// Lower box first; within a box, oldest `lastReviewedAt` (or `addedAt`) first.
     /// 毕业条目（派生判定）永不进入 due 队列 —— 与 core `getDueSrsEntries` 一致。
     static func dueEntries(_ entries: [MistakeEntry], now: Date = Date()) -> [MistakeEntry] {
         let today = todayString(now: now)
-        let due = entries.filter { e in
+        let due = distinctEntries(entries).filter { e in
             if isGraduated(e) { return false }
             guard let next = e.nextReviewDate else { return true }
             return next <= today

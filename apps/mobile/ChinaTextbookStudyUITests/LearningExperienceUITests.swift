@@ -33,7 +33,7 @@ final class LearningExperienceUITests: XCTestCase {
         skipLessonIntroIfPresent(app)
         XCTAssertTrue(app.buttons["检查答案"].waitForExistence(timeout: 8))
         capture("upgrade-question")
-        app.buttons["tf-对"].firstMatch.tap()
+        firstCountingAnswer(app).tap()
         app.buttons["检查答案"].tap()
         XCTAssertTrue(app.buttons["继续"].firstMatch.waitForExistence(timeout: 4))
         XCTAssertTrue(app.buttons["继续"].firstMatch.isHittable)
@@ -58,7 +58,7 @@ final class LearningExperienceUITests: XCTestCase {
         XCTAssertTrue(next.isEnabled)
         capture("upgrade-onboarding-books")
         next.tap()
-        XCTAssertTrue(app.staticTexts["每天，进步一点点"].waitForExistence(timeout: 4))
+        XCTAssertTrue(app.buttons["onboarding-goal-50"].waitForExistence(timeout: 4))
         capture("upgrade-onboarding-goal")
         next.tap()
         XCTAssertTrue(app.buttons["onboarding-notify-later"].waitForExistence(timeout: 4))
@@ -106,7 +106,7 @@ final class LearningExperienceUITests: XCTestCase {
         skipLessonIntroIfPresent(app)
         let check = app.buttons["检查答案"]
         XCTAssertTrue(check.waitForExistence(timeout: 8))
-        let yes = app.buttons["tf-对"].firstMatch
+        let yes = firstCountingAnswer(app)
         if !yes.isHittable { app.swipeUp() }
         XCTAssertTrue(yes.isHittable)
         yes.tap()
@@ -115,6 +115,9 @@ final class LearningExperienceUITests: XCTestCase {
         let next = app.buttons["继续"].firstMatch
         XCTAssertTrue(next.waitForExistence(timeout: 4))
         XCTAssertTrue(next.isHittable)
+        let panel = app.scrollViews.containing(.button, identifier: "question-report-flag").firstMatch
+        XCTAssertTrue(panel.exists)
+        XCTAssertLessThanOrEqual(yes.frame.maxY, panel.frame.minY)
         capture("upgrade-large-type-feedback")
     }
 
@@ -171,9 +174,18 @@ final class LearningExperienceUITests: XCTestCase {
         XCTAssertTrue(app.buttons["home-continue"].waitForExistence(timeout: 15))
         app.buttons["home-continue"].tap()
         skipLessonIntroIfPresent(app)
-        app.buttons["tf-错"].firstMatch.tap()
+        firstCountingAnswer(app, correct: false).tap()
         app.buttons["检查答案"].tap()
-        XCTAssertTrue(app.buttons["知道了"].waitForExistence(timeout: 5))
+        // The first miss may offer coaching before showing the solution.
+        let reveal = app.buttons["reveal-solution"]
+        if reveal.waitForExistence(timeout: 2) {
+            XCTAssertTrue(app.buttons["guided-retry"].exists)
+            reveal.tap()
+        }
+        let acknowledge = app.buttons["activity-continue"]
+        XCTAssertTrue(acknowledge.waitForExistence(timeout: 5))
+        XCTAssertEqual(acknowledge.label, "知道了")
+        XCTAssertTrue(acknowledge.isHittable)
         capture("upgrade-wrong-answer")
         app.buttons["关闭"].firstMatch.tap()
         app.buttons["lesson-quit"].tap()
@@ -189,21 +201,41 @@ final class LearningExperienceUITests: XCTestCase {
     @MainActor
     func testCompletedLessonCanReturnToTheNextStepWithoutLosingProgress() throws {
         try skipIfIPad()
-        let app = launch()
+        let app = launch(["-cstf.muted", "YES"])
         XCTAssertTrue(app.buttons["home-continue"].waitForExistence(timeout: 15))
         app.buttons["home-continue"].tap()
         skipLessonIntroIfPresent(app)
-        // The checked-in legacy seed is deliberately stable for this flow.
-        for answer in ["对", "对", "5个", "5", "9", "1块", "8", "6人", "3", "4", "7", "4"] {
+        XCTAssertTrue(app.buttons["检查答案"].waitForExistence(timeout: 8))
+        let pictureLesson = app.buttons["answer-option-C"].exists
+        let answers = pictureLesson ? ["3", "5", "5", "8", "6", "10"] :
+            ["对", "对", "5个", "5", "9", "1块", "8", "6人", "3", "4", "7", "4"]
+        for answer in answers {
             XCTAssertTrue(app.buttons["检查答案"].waitForExistence(timeout: 5))
-            if answer == "对" {
-                app.buttons["tf-对"].firstMatch.tap()
+            if pictureLesson {
+                let option = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'answer-option-' AND label == %@", answer)).firstMatch
+                XCTAssertTrue(option.waitForExistence(timeout: 5))
+                if !option.isHittable { app.swipeUp() }
+                option.tap()
+            } else if answer == "对" {
+                firstCountingAnswer(app).tap()
+            } else if app.buttons["eliminate-A"].exists {
+                let options = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'eliminate-'")).allElementsBoundByIndex
+                XCTAssertEqual(options.filter { $0.label == answer }.count, 1)
+                for option in options where option.label != answer { option.tap() }
+            } else if app.buttons["检查答案"].label == "选满两个算式" {
+                let sums = app.buttons.matching(NSPredicate(format: "label MATCHES %@", "[0-9]+ [+] [0-9]+")).allElementsBoundByIndex
+                let matches = sums.filter { button in
+                    button.label.components(separatedBy: " + ").compactMap(Int.init).reduce(0, +) == Int(answer)
+                }
+                XCTAssertEqual(matches.count, 2)
+                matches.forEach { $0.tap() }
             } else if app.textFields.firstMatch.exists {
                 app.textFields.firstMatch.tap()
                 app.textFields.firstMatch.typeText(answer)
             } else {
                 app.buttons[answer].firstMatch.tap()
             }
+            XCTAssertTrue(app.buttons["检查答案"].isEnabled)
             app.buttons["检查答案"].tap()
             let next = app.buttons["继续"].firstMatch
             XCTAssertTrue(next.waitForExistence(timeout: 5))
@@ -235,8 +267,9 @@ extension LearningExperienceUITests {
         next.tap()
         next.tap()
         app.buttons["onboarding-notify-later"].tap()
-        XCTAssertTrue(app.buttons["intro-next"].waitForExistence(timeout: 6) ||
-                      app.buttons["intro-start"].exists || app.buttons["检查答案"].exists)
+        XCTAssertTrue(app.buttons["intro-start"].waitForExistence(timeout: 6))
+        XCTAssertTrue(app.staticTexts["起始活动 · 数学游戏"].exists)
+        XCTAssertFalse(app.buttons["home-continue"].exists)
         XCTAssertFalse(app.buttons["daily-reward-claim"].exists)
         skipLessonIntroIfPresent(app)
         XCTAssertTrue(app.buttons["检查答案"].waitForExistence(timeout: 6))
@@ -247,19 +280,36 @@ extension LearningExperienceUITests {
     @MainActor
     func testContinueOpensNextLessonWithoutReturningToHome() {
         let app = launch(["-uitest-route", "result", "-cstf.muted", "YES"])
-        for _ in 0..<8 {
-            let action = app.buttons["result-continue"]
-            XCTAssertTrue(action.waitForExistence(timeout: 8))
-            if action.label == "开始下一课" {
-                action.tap()
-                skipLessonIntroIfPresent(app)
-                XCTAssertTrue(app.buttons["检查答案"].waitForExistence(timeout: 5))
-                XCTAssertFalse(app.buttons["home-continue"].exists)
-                return
-            }
-            action.tap()
-        }
-        XCTFail("The next unlocked lesson was never offered")
+        let action = app.buttons["result-continue"]
+        XCTAssertTrue(action.waitForExistence(timeout: 10))
+        XCTAssertEqual(action.label, "开始下一课")
+        XCTAssertTrue(action.isHittable)
+        XCTAssertFalse(app.buttons["result-review-mistakes"].exists)
+        action.tap()
+        skipLessonIntroIfPresent(app)
+        XCTAssertTrue(app.buttons["检查答案"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["home-continue"].exists)
+    }
+
+    @MainActor
+    func testUnitAndBookEndOfferAnImmediateWayForward() {
+        let unit = launch(["-uitest-book", "g1up-2026", "-uitest-route", "result-unit-end", "-cstf.muted", "YES"])
+        let next = unit.buttons["result-continue"]
+        XCTAssertTrue(next.waitForExistence(timeout: 15))
+        XCTAssertEqual(next.label, "开始下一课")
+        capture("end-of-unit")
+        next.tap()
+        XCTAssertTrue(unit.staticTexts["认识 1 到 5"].waitForExistence(timeout: 6))
+        unit.terminate()
+
+        let book = launch(["-uitest-book", "g1up-2026", "-uitest-route", "result-book-end", "-cstf.muted", "YES"])
+        let done = book.buttons["result-continue"]
+        XCTAssertTrue(done.waitForExistence(timeout: 15))
+        XCTAssertEqual(done.label, "回到路线")
+        capture("end-of-book")
+        done.tap()
+        XCTAssertTrue(book.buttons["lesson-row-g1up-2026-u101-kp1"].firstMatch.waitForExistence(timeout: 6))
+        XCTAssertFalse(book.buttons["home-continue"].exists)
     }
 
     @MainActor
@@ -270,17 +320,30 @@ extension LearningExperienceUITests {
         skipLessonIntroIfPresent(app)
         let speaker = app.buttons["tts-play"].firstMatch
         XCTAssertTrue(speaker.waitForExistence(timeout: 5))
+        XCTAssertEqual(speaker.label, "朗读题目")
         speaker.tap()
         try await Task.sleep(for: .milliseconds(290))
         capture("audit-talking")
         XCTAssertEqual(speaker.value as? String, "正在朗读")
-        let floor = app.buttons["answer-option-A"]
+        let desks = app.buttons["answer-option-B"]
+        XCTAssertEqual(desks.label, "3")
+        desks.tap()
+        XCTAssertTrue(desks.isSelected)
+        app.buttons["检查答案"].tap()
+        XCTAssertTrue(app.buttons["继续"].firstMatch.waitForExistence(timeout: 5))
+        app.terminate()
+
+        // The textbook now opens with desks. Exercise the four-floor control
+        // separately, with the same selection and grading checks.
+        let building = launch(["-uitest-route", "math-floor", "-cstf.muted", "YES"])
+        let floor = building.buttons["answer-option-A"]
+        XCTAssertTrue(floor.waitForExistence(timeout: 10))
         XCTAssertEqual(floor.label, "第2层")
         floor.tap()
         XCTAssertTrue(floor.isSelected)
         capture("audit-floor")
-        app.buttons["检查答案"].tap()
-        XCTAssertTrue(app.buttons["继续"].firstMatch.waitForExistence(timeout: 5))
+        building.buttons["检查答案"].tap()
+        XCTAssertTrue(building.staticTexts["答对了！"].waitForExistence(timeout: 5))
     }
 
     @MainActor
@@ -290,8 +353,7 @@ extension LearningExperienceUITests {
         XCTAssertTrue(focus.waitForExistence(timeout: 12))
         capture("audit-focus")
         focus.tap()
-        XCTAssertTrue(app.buttons["tf-对"].firstMatch.waitForExistence(timeout: 5))
-        app.buttons["tf-对"].firstMatch.tap()
+        firstCountingAnswer(app).tap()
         app.buttons["检查答案"].tap()
         app.buttons["activity-continue"].tap()
         app.buttons["review-result-done"].tap()
@@ -310,6 +372,10 @@ extension LearningExperienceUITests {
         app.buttons["加一"].tap()
         app.buttons["加一"].tap()
         XCTAssertEqual(app.textFields["answer-field"].value as? String, "12")
+        // Revised u5-kp1 asks for the missing stickers from 9 to 16.
+        // Preserve the positive-step assertion, then step back to 7.
+        for _ in 0..<5 { app.buttons["减一"].tap() }
+        XCTAssertEqual(app.textFields["answer-field"].value as? String, "7")
         capture("audit-track")
         app.buttons["检查答案"].tap()
         XCTAssertTrue(app.staticTexts["答对了！"].waitForExistence(timeout: 4))
@@ -375,5 +441,28 @@ extension LearningExperienceUITests {
         XCTAssertTrue(roof.isSelected)
         house.buttons["检查答案"].tap()
         XCTAssertTrue(house.staticTexts["答对了！"].waitForExistence(timeout: 4))
+    }
+}
+
+extension LearningExperienceUITests {
+    @MainActor
+    func testAutomaticPromptExplanationAndNextPrompt() throws {
+        let app = launch(["-uitest-book", "g1up-2026", "-cstf.muted", "NO", "-cstf.autoNarrate", "YES"])
+        XCTAssertTrue(app.buttons["home-continue"].waitForExistence(timeout: 12))
+        app.buttons["home-continue"].tap()
+        skipLessonIntroIfPresent(app)
+        let speaker = app.buttons["tts-play"].firstMatch
+        XCTAssertTrue(speaker.wait(for: \.label, toEqual: "停止朗读", timeout: 5))
+        XCTAssertEqual(speaker.value as? String, "正在朗读")
+        app.buttons["answer-option-B"].tap()
+        app.buttons["检查答案"].tap()
+        let explanation = app.buttons["explanation-replay"]
+        XCTAssertTrue(explanation.wait(for: \.label, toEqual: "停止朗读解析", timeout: 5))
+        XCTAssertEqual(speaker.label, "朗读题目")
+        app.buttons["activity-continue"].tap()
+        XCTAssertTrue(speaker.wait(for: \.label, toEqual: "停止朗读", timeout: 5))
+        XCTAssertFalse(explanation.exists)
+        speaker.tap()
+        XCTAssertTrue(speaker.wait(for: \.label, toEqual: "朗读题目", timeout: 3))
     }
 }

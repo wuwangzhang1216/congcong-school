@@ -30,14 +30,19 @@ struct PrivacyPolicyView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
                 if let policy {
-                    Text(policy.title).duoFont(.heading).foregroundStyle(DuoColors.ink)
+                    Text(policy.title).duoFont(.heading, weight: .heavy).foregroundStyle(DuoColors.ink)
+                        .accessibilityAddTraits(.isHeader)
                     Text("更新：\(policy.updated) · \(policy.owner)").duoFont(.caption).foregroundStyle(DuoColors.inkMuted)
                     ForEach(policy.sections, id: \.title) { section in
                         VStack(alignment: .leading, spacing: 10) {
-                            Text(section.title).duoFont(.subhead).foregroundStyle(DuoColors.ink)
-                            Text(section.text).duoFont(.body).foregroundStyle(DuoColors.inkMuted)
+                            Text(section.title).duoFont(.subhead, weight: .bold).foregroundStyle(DuoColors.ink)
+                                .accessibilityAddTraits(.isHeader)
+                            Text(section.text).duoFont(.body).foregroundStyle(DuoColors.ink)
+                                .lineSpacing(6)
+                                .textSelection(.enabled)
                                 .fixedSize(horizontal: false, vertical: true)
-                        }.learningCard()
+                        }
+                        Divider()
                     }
                 } else {
                     Text("隐私说明暂时无法打开，请稍后重试。").duoFont(.body)

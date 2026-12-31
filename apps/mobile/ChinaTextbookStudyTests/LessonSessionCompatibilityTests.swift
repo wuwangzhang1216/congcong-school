@@ -25,6 +25,23 @@ final class LessonSessionCompatibilityTests: XCTestCase {
         let unchanged = lesson("chinese-g1up-u3-kp1")
         XCTAssertTrue(LessonSessionCompatibility.canResume(session(unchanged), lesson: unchanged))
     }
+    func testResumeRequiresAnExactPartitionAndAllowsCorrectedMistakes() {
+        var content = lesson()
+        var question = content.questions[0]
+        question.id = 1
+        content.questions.append(question)
+        var saved = session(content)
+        saved.missedIds = [18, 1]
+        XCTAssertTrue(LessonSessionCompatibility.hasValidQueue(saved, lesson: content))
+        for invalid in [[18, 18], [18, 1], [99], []] {
+            saved.queueIds = invalid
+            XCTAssertFalse(LessonSessionCompatibility.hasValidQueue(saved, lesson: content))
+        }
+        saved.queueIds = [18]
+        saved.missedIds = [99]
+        XCTAssertFalse(LessonSessionCompatibility.hasValidQueue(saved, lesson: content))
+    }
+
     func testAnotherBookCannotResumeTheSession() {
         let original = lesson(); var saved = session(original, key: LessonSessionCompatibility.contentKey(original))
         saved.bookId = "english-g3up"

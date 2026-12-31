@@ -22,12 +22,14 @@ struct DailyGoalRingView: View {
             showGoalSheet = true
         } label: {
             ZStack {
-                // Track
+                // Draw both strokes inside the tappable circle. The compact
+                // ring sits flush against the scrolling map header.
                 Circle()
-                    .stroke(DuoColors.bgSofter, lineWidth: lineWidth)
+                    .strokeBorder(DuoColors.bgSofter, lineWidth: lineWidth)
 
                 // Progress arc
                 Circle()
+                    .inset(by: lineWidth / 2)
                     .trim(from: 0, to: progress)
                     .stroke(
                         isComplete ? DuoColors.bee : DuoColors.primary,
@@ -54,7 +56,7 @@ struct DailyGoalRingView: View {
             }
             .frame(width: size, height: size)
         }
-        .buttonStyle(.plain)
+        .buttonStyle(StudyPressStyle())
         .accessibilityLabel("每日目标，今天 \(progressStore.todayXp) / \(progressStore.dailyGoal) 经验")
         .accessibilityIdentifier("daily-goal")
         .sheet(isPresented: $showGoalSheet) {
@@ -71,23 +73,26 @@ struct DailyGoalRingView: View {
         ScrollView {
             VStack(spacing: 20) {
                 Text("每日目标").duoFont(.heading).foregroundStyle(DuoColors.ink)
-                Text("选择你的每日 XP 目标").duoFont(.body).foregroundStyle(DuoColors.inkMuted)
-                LazyVGrid(columns: [GridItem(.adaptive(minimum: 100))], spacing: 12) {
+                let weekend = Economy.isWeekend()
+                Text(weekend ? "今天周末双倍，每题首次答对得 \(DailyGoalEstimate.xpPerAnswer(weekend: true)) XP" : "每题首次答对得 \(DailyGoalEstimate.xpPerAnswer(weekend: false)) XP，周末双倍")
+                    .duoFont(.caption).foregroundStyle(DuoColors.inkMuted)
+                    .multilineTextAlignment(.center)
+                LazyVGrid(columns: [GridItem(.adaptive(minimum: 130))], spacing: 12) {
                     ForEach(Economy.dailyGoalOptions, id: \.self) { goal in
                         let selected = progressStore.dailyGoal == goal
                         Button {
                             progressStore.setDailyGoal(goal); showGoalSheet = false
                         } label: {
                             VStack(spacing: 4) {
-                                Text("\(goal)").duoNumeral(.heading)
-                                Text("XP").duoFont(.caption)
+                                Text("\(goal) XP").duoNumeral(.heading)
+                                Text("今天约答对 \(DailyGoalEstimate(goal: goal).questions(weekend: weekend)) 题").duoFont(.caption)
                             }
                             .foregroundStyle(selected ? DuoColors.linkInk : DuoColors.ink)
                             .frame(maxWidth: .infinity).padding(.vertical, 16)
                             .background(selected ? DuoColors.selectedFill : DuoColors.surface, in: RoundedRectangle(cornerRadius: Radius.card))
                             .overlay { RoundedRectangle(cornerRadius: Radius.card).strokeBorder(selected ? DuoColors.selectedBorder : DuoColors.border, lineWidth: 2) }
                         }
-                        .buttonStyle(.plain).accessibilityAddTraits(selected ? [.isSelected] : [])
+                        .buttonStyle(StudyPressStyle()).accessibilityAddTraits(selected ? [.isSelected] : [])
                         .accessibilityIdentifier("daily-goal-option-\(goal)")
                     }
                 }

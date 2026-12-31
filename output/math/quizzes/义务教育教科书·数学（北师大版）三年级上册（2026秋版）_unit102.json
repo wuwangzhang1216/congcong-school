@@ -1,0 +1,343 @@
+{
+  "textbook": "（根据2022年版课程标准修订）义务教育教科书·数学三年级上册（北师大版·2026秋版）",
+  "unit": "搭配中的学问",
+  "unit_number": 102,
+  "unit_test": {
+    "title": "搭配中的学问·配套练习",
+    "total_score": 60,
+    "time_minutes": 10,
+    "questions": [
+      {
+        "type": "choice",
+        "question": "校庆旗牌选一种底布和一种图案。白底的星星、月亮、云朵都做了，绿底的星星和月亮做了。还缺哪块旗牌？",
+        "options": [
+          "绿底月亮",
+          "白底云朵",
+          "绿底云朵"
+        ],
+        "answer": "C",
+        "explanation": "白底的三种图案都齐了，绿底还要配星星、月亮、云朵。绿底云朵没有做，所以缺的是绿底云朵。",
+        "knowledge_point": "搭配中的学问",
+        "difficulty": 1,
+        "score": 10,
+        "id": 1020001,
+        "hint": "按绿底分别核对星星、月亮和云朵三种图案。",
+        "audio": {
+          "question": "/audio/2a/2a69695c3e2bb770a98f83b6e32fc5b9e97d5f2779e57df6e20b3eb09110032a.mp3",
+          "explanation": "/audio/d1/d1deacc788b38a1d790ec7fb55b49b4e000654e334cc74a72feb54f80934ddb4.mp3",
+          "options": [
+            "/audio/cc/cce3fc1def743581e56068a1727d586f7a1a5eede3e3f6b3ea6ccde5d8f5c594.mp3",
+            "/audio/d5/d5e3f3f3dfb654cc580302080c3b065518fe947b31fa937747bc10f547cbc631.mp3",
+            "/audio/92/92ffc1302520a9508d4f1822baffc8014ba05b4fcb4b99b5b72062650e7f69c4.mp3"
+          ]
+        }
+      },
+      {
+        "type": "fill_blank",
+        "question": "玩具厂有3种车身样式和4种轮胎颜色，每种车身都能配每种颜色。能设计出多少种不同的小车？填空：___种。",
+        "options": [],
+        "answer": "12",
+        "explanation": "每种车身能配4种轮胎颜色，3种车身共能配出3×4=12种小车。按车身逐种核对，能确保不重复、不遗漏。",
+        "knowledge_point": "搭配中的学问",
+        "difficulty": 1,
+        "score": 10,
+        "id": 1020002,
+        "hint": "先固定一种车身，数数它能配几种轮胎颜色。",
+        "audio": {
+          "question": "/audio/33/33acd2c9e66ead818de42fd537d809a4050c0eab1aa7393e8c478dfbe74de442.mp3",
+          "explanation": "/audio/a1/a10c8561ea2ed2f44da0fda45f88990fa2aef0c88e6314308de8e41a2db1e027.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "matching",
+        "question": "把四种制作方案分别和能组成的搭配总数连起来。",
+        "options": [
+          "2种纸色配2枚印章",
+          "2种盒形配3色丝带",
+          "3种托盘配3种点心",
+          "3种底板配4种磁贴",
+          "6种搭法",
+          "12种搭法",
+          "4种搭法",
+          "9种搭法"
+        ],
+        "answer": "A-3,B-1,C-4,D-2",
+        "explanation": "逐项把两类物品的数量相乘：纸色和印章是2×2=4种，盒形和丝带是2×3=6种，托盘和点心是3×3=9种，底板和磁贴是3×4=12种。每种方案对应一个不同的总数。",
+        "knowledge_point": "搭配中的学问",
+        "difficulty": 1,
+        "score": 10,
+        "id": 1020003,
+        "hint": "先看每种方案里有哪两类物品，再分别数它们能组成多少种搭配。",
+        "audio": {
+          "question": "/audio/82/822a8970c95ac3dd6aabdfeda8f2a1436654b6437f745c2e672edb8b66e9432f.mp3",
+          "explanation": "/audio/5b/5b21293b9a499dff37f258fe721a3b8219a841a6eb4a2b7f826ba14435bd37c6.mp3",
+          "options": [
+            "/audio/d2/d2e60f9667139f2e03175fa29c3c34d4d9821bad16eea2af0fbf04b16da275d1.mp3",
+            "/audio/e7/e76627c901e63060f72fcd54f89b1bd0d0dc44e02ab06b104f8b89caf181c908.mp3",
+            "/audio/68/68b37d0eef178650a59777d8b93556c70a20d370341b076072e70c0ae0598dec.mp3",
+            "/audio/22/22bac16e127d5a9244c7a62f3481e0a219a45f38a6c47ec395dd03db0075eda3.mp3",
+            "/audio/70/70c51b14747362f0a52180655b3af5023a9a691e91fa6b5a2adf53581a758915.mp3",
+            "/audio/99/995bb734298cad9b2a88350d4f57239a7f17b0d1ed245f1255f4479fc40a7134.mp3",
+            "/audio/23/234953fea1b3171daf73fc5362371e13ad966767f763e857fd85704c4eaace0d.mp3",
+            "/audio/68/68b5480e897f6753387edf8fb731a1740517b2ea901c8d9527ca4e22e3ff3ba2.mp3"
+          ]
+        }
+      },
+      {
+        "type": "calculation",
+        "question": "科技节模型有5种外壳，一共做成20种不同款式。每种外壳都能配相同数量的灯罩，一共有多少种灯罩？填一个数。",
+        "options": [],
+        "answer": "4",
+        "explanation": "把20种款式平均分给5种外壳，20÷5=4，所以有4种灯罩。检查：5×4=20，符合题目条件。",
+        "knowledge_point": "搭配中的学问",
+        "difficulty": 1,
+        "score": 10,
+        "id": 1020004,
+        "hint": "把总款式数平均分到每种外壳上。",
+        "audio": {
+          "question": "/audio/fa/fa232a2643aa224d6500818a89d1f8d48dff0d5bf52c40dfecda2dfb230b81d7.mp3",
+          "explanation": "/audio/d6/d6e5d91f31742746dc63df08cf1fefa13f60e9ff49aaf4246b9a5bc8fe39fcb9.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "word_order",
+        "question": "徽章底色按橙、紫、青的顺序排列；同一种底色下，圆纹排在三角纹前。按规则排列这六枚徽章。",
+        "options": [
+          "紫底三角纹",
+          "青底圆纹",
+          "橙底三角纹",
+          "紫底圆纹",
+          "青底三角纹",
+          "橙底圆纹"
+        ],
+        "answer": "橙底圆纹,橙底三角纹,紫底圆纹,紫底三角纹,青底圆纹,青底三角纹",
+        "explanation": "先按橙、紫、青排列底色，再在每种底色下先放圆纹、后放三角纹。检查每种底色都各有两种纹样，六枚徽章都用到了。",
+        "knowledge_point": "搭配中的学问",
+        "difficulty": 1,
+        "score": 10,
+        "id": 1020005,
+        "hint": "先按底色分组，再在每组里比较两种纹样的先后。",
+        "audio": {
+          "question": "/audio/0a/0a7f90fc15839ce13669784d885782fb942248b5b11f4b28534937dcf6c2310d.mp3",
+          "explanation": "/audio/c7/c7cd6f7b09b3a3144c54f6daed4b475fd1394d16de2e51a7abca2b5c407390db.mp3",
+          "options": [
+            "/audio/e1/e1b40b4f51837999d275708d46ee6c0f8fb0604bc5c398ca4bc1bb49eaf0640a.mp3",
+            "/audio/8e/8e88ddc8e4ce80f2f738e1ed672866fd67318fb9a378f1ed2dde5a02ceb80c63.mp3",
+            "/audio/85/854a274f694022f5a9d44bae01b28fc63f3c1582c362c1abc07f53d41ff6df22.mp3",
+            "/audio/6f/6f134dcf825b11cd44336af6645d8a7e839e6fa7030b51d3a83b3db4b11fe706.mp3",
+            "/audio/30/3041f5daaa2484894806e3fcfcb9ebc1dff69d3b2b6973bb00aa9fad7daa7b8a.mp3",
+            "/audio/9e/9ec5a1b834a8f115280050b5efe837552ada5da7c98063385e94e98c57b0eaea.mp3"
+          ]
+        }
+      },
+      {
+        "type": "true_false",
+        "question": "校园展览有3种海报底色和2种边框形状，每种底色都能配每种边框。展出的6张海报组合互不相同，所以所有搭配都已展出。判断这句话。",
+        "options": [],
+        "answer": "对",
+        "explanation": "全部可能的搭配有3×2=6种。展出的6种组合互不相同，数量正好等于全部可能数，因此没有漏掉搭配。",
+        "knowledge_point": "搭配中的学问",
+        "difficulty": 1,
+        "score": 10,
+        "id": 1020006,
+        "hint": "先算所有可能的搭配数，再和展出的不同组合数比较。",
+        "audio": {
+          "question": "/audio/82/821e65910da39991ca6be3a23c62b1e4dfda2dc7c13b3feb5fe55ed57a54845f.mp3",
+          "explanation": "/audio/6f/6f1d762ac8c138cfac6d87424534e8b87d304cce817fd3a8afe571522c2434fb.mp3",
+          "options": []
+        }
+      }
+    ]
+  },
+  "exam": {
+    "title": "搭配中的学问·单元挑战",
+    "total_score": 60,
+    "time_minutes": 15,
+    "questions": [
+      {
+        "type": "matching",
+        "question": "每种图案由一个图形和一种底色组成。把四种制作方案与各自能做出的图案总数配起来。",
+        "options": [
+          "A. 3种图形和2种底色",
+          "B. 4种星星图案和3种纸色",
+          "C. 2种船图案和5种底色",
+          "D. 2种叶片图案和4种贴纸色",
+          "1. 10种图案",
+          "2. 8种图案",
+          "3. 6种图案",
+          "4. 12种图案"
+        ],
+        "answer": "A-3,B-4,C-1,D-2",
+        "explanation": "分别相乘：3×2＝6，4×3＝12，2×5＝10，2×4＝8。按右侧编号依次配对即可。",
+        "knowledge_point": "搭配中的学问",
+        "difficulty": 2,
+        "score": 10,
+        "id": 1029001,
+        "hint": "先分别数清每种方案里的图形数和底色数。",
+        "audio": {
+          "question": "/audio/f5/f58919ffe8cb6a0d247c4d8316d19bda8369713362472aebbc903829b54c169c.mp3",
+          "explanation": "/audio/7c/7c8386460f05d4cad0e82b8ff5d1b6922e40cccba4eb54658614efe49c34901b.mp3",
+          "options": [
+            "/audio/c9/c9001a313c35352ac36faad480a9cc878a27be4e074862e9353a8c6c7ea3daf0.mp3",
+            "/audio/89/898c3a8fd387c4cac50e7db6fc52cd2884c636f89bd11c1a3c5e6c8a2a2fffb8.mp3",
+            "/audio/ba/bae96b2d83a0f80f6876c711cb2ce0a5d50c044f14209bb359f1ff84a4178464.mp3",
+            "/audio/8f/8f1d4b13ab3630ca80fec0b68f8f822e3bd53af559b07ba3da2b346fdfd633a0.mp3",
+            "/audio/6e/6e9d508a387474d824898d563e477d3299d394a7da89d98a4725d2f0ad299e65.mp3",
+            "/audio/10/10d4768d7020825e2e51838aa039a03c8c71ad2c33259e9a0acc72fa486e4f3c.mp3",
+            "/audio/45/4584e427f671482b59761651b3caca804fa628005883a9b4269204be8000b433.mp3",
+            "/audio/86/86e61712859dacfd2d51533efd94974f3a84d46f49f7c5ef23d5fbb208a7c4b0.mp3"
+          ]
+        }
+      },
+      {
+        "type": "fill_blank",
+        "question": "手作铺做贴纸卡，每张选1种星座图案和1种卡纸颜色。图案有4种，一共能做28款不同贴纸卡。卡纸有几种？填空：____种。",
+        "options": [],
+        "answer": "7",
+        "explanation": "每种图案都能配出同样多的颜色。用28÷4＝7，卡纸有7种；检查4×7＝28，符合总数。",
+        "knowledge_point": "搭配中的学问",
+        "difficulty": 2,
+        "score": 10,
+        "id": 1029002,
+        "hint": "把贴纸卡总数平均分成4组，每组对应一种图案。",
+        "audio": {
+          "question": "/audio/65/656e345bd476bca56e221c8fca93ad44d3f8e301eb1ffbd672981a6ebaad1737.mp3",
+          "explanation": "/audio/7a/7a5e49248d5cf30ec1061eafb4ae6bd5566f384102711c43db8ef74e51ca6dea.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "choice",
+        "question": "叶片观察卡选一种叶片照片和一种标题框颜色。照片有3种，框色有4种。小乐把总数算成7种，选出正确的算法和结果。",
+        "options": [
+          "3＋4＝7种",
+          "3×3＝9种",
+          "3×4＝12种",
+          "4×4＝16种"
+        ],
+        "answer": "C",
+        "explanation": "每一种叶片照片都能配4种框色，所以共有3×4＝12种。把两类数量相加会漏掉许多配法。",
+        "knowledge_point": "搭配中的学问",
+        "difficulty": 2,
+        "score": 10,
+        "id": 1029003,
+        "hint": "想一想，每种照片分别能配几种框色。",
+        "audio": {
+          "question": "/audio/21/21953797d9626c7df1984e49d33dbf0fc6f9478729655e97b0f203ea6262f9c5.mp3",
+          "explanation": "/audio/e4/e47f8dff74cf7e6917ba205b4a18e0a1679ba8a968b14d44f673fba0a8b0d60f.mp3",
+          "options": [
+            "/audio/ca/ca51353961e43d4515b1dfdd5dbbd7cf16c47bee5dc34c3eceb616c034157894.mp3",
+            "/audio/6b/6bade44c8f16e2abbc4882e6df09db0f603a2e0d8b209ac4d47d944edb6dacba.mp3",
+            "/audio/c7/c7e3d2e850fd96182f3c26b15d477557a5c8d1a35e6da22ea6a885d6fe3fa6e2.mp3",
+            "/audio/98/98e195a2c9de4fe890c3f890e72d2847023b775dbda05ca9ecad75c8d7f56e0e.mp3"
+          ]
+        }
+      },
+      {
+        "type": "calculation",
+        "question": "给种子包选标记时，每包选一种种子和一种颜色标签。种子有5类，标签有3种颜色，每类种子都能配任一种颜色。一共有多少种搭配？填空：____种。",
+        "options": [],
+        "answer": "15",
+        "explanation": "每类种子能配3种颜色，5类种子共有5×3＝15种搭配。检查时可按每类种子的3种配法数，共15种。",
+        "knowledge_point": "搭配中的学问",
+        "difficulty": 2,
+        "score": 10,
+        "id": 1029004,
+        "hint": "先看每类种子能搭配几种颜色，再数这样的组有几组。",
+        "audio": {
+          "question": "/audio/0c/0cd2a41b5c469d45eff1b2c1d9dc5aef6ff0791ed2ebd4a3dc0e019272525dba.mp3",
+          "explanation": "/audio/4d/4da9f79c3dd8a76a712c2e9d15bd62c14d6f01d4f1e4468a281fa2c6331968fc.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "true_false",
+        "question": "徽章有3种动物图案和4种边框色；熊图案不能配黄色边框，其他组合都能做。能做成11种不同徽章。",
+        "options": [],
+        "answer": "对",
+        "explanation": "不受限制时有3×4＝12种组合。熊图案配黄色边框这一种不能做，12－1＝11种，所以陈述正确。",
+        "knowledge_point": "搭配中的学问",
+        "difficulty": 2,
+        "score": 10,
+        "id": 1029005,
+        "hint": "先算不受限制时有多少种，再数一数被排除的组合。",
+        "audio": {
+          "question": "/audio/98/98986e942445f537dfb1fa7c666f861cafadbe50de455a724b974f8fbfb04cf0.mp3",
+          "explanation": "/audio/03/03529acd68aaa473ac6149107118e7c1e141d21cdcc563a8ceb0a03d0b47483f.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "word_order",
+        "question": "游园会纪念章有4种图案，每种能配2种底色。按“图案种数×底色种数＝纪念章总数”的顺序排好算式。",
+        "options": [
+          "×",
+          "2种底色",
+          "=8种纪念章",
+          "4种图案"
+        ],
+        "answer": "4种图案,×,2种底色,=8种纪念章",
+        "explanation": "先放图案种数，再乘底色种数，结果是4×2＝8种纪念章。检查时确认算式中的两个数量和题目条件一致。",
+        "knowledge_point": "搭配中的学问",
+        "difficulty": 2,
+        "score": 10,
+        "id": 1029006,
+        "hint": "先找表示图案种数的词块，再按题目指定的算式顺序排列。",
+        "audio": {
+          "question": "/audio/f4/f40a9dae3a3c21d7aa694c2f856b66dac9224f037273755b4cb03d305501aae1.mp3",
+          "explanation": "/audio/93/93d1cd7ffba25c2c7faf4749ea144b442b38a01601aaa56c42aa60dc79a89fe5.mp3",
+          "options": [
+            "/audio/e2/e22052f2a8e2869c30916a045efe359a67b2ee5b9d348d34a503ec0c4e922b95.mp3",
+            "/audio/36/36a2c671de9ee2f030ca6165256f8d9973fe94dbc16b8b9697059890ee3888ea.mp3",
+            "/audio/40/40e13d605957422a5d5c8c2e6b6e5d100b5e03f923741a91c8c3e492f7bc5165.mp3",
+            "/audio/66/667292957831215bb8e0ba79878e02d8bf0b0774296b45c030a352faeb6ce3cf.mp3"
+          ]
+        }
+      }
+    ]
+  },
+  "knowledge_summary": [
+    {
+      "point": "搭配中的学问",
+      "core_concept": "搭配时要有顺序、不重复、不遗漏：上衣件数乘裤子条数就是搭配种数。",
+      "key_formula": "搭配种数＝上衣件数×裤子条数",
+      "tips": "先读清题目条件，再列式计算，最后检查结果是否合理。",
+      "common_mistakes": [
+        "没有读清题目条件就列式。",
+        "计算后忘记检查或写单位。"
+      ],
+      "audio": {
+        "point": "/audio/f4/f441fb0214a6bb1b29dd8086ccfc6694631ce98acd801f2c14cbdbf17a555c84.mp3",
+        "core_concept": "/audio/cb/cb2114b24221c40df33b9b74798804779c16b1455372f67bfff3c9dafeddc510.mp3",
+        "key_formula": "/audio/ec/ecbabbf46fc3b42823f0bbf2cee72e3d165426ada36e7ee7b49b40caef239451.mp3",
+        "tips": "/audio/09/094cd5ce3b680de52e3e7ba1b327e42c57b59bdfca15438377eeb07fbaf28c03.mp3",
+        "common_mistakes": [
+          "/audio/bb/bb18f26de0af9cf4cadfeb96184b167db6e3c7de6a872141fd52fdb578db2a13.mp3",
+          "/audio/8c/8c3635bd689d9ff4a7ba8b57c07c344d1c4c1376c64d78bc5d0379e05c02eed0.mp3"
+        ]
+      }
+    }
+  ],
+  "exam_knowledge": {
+    "point": "搭配中的学问·单元挑战",
+    "core_concept": "搭配挑战：有顺序、不重复、不遗漏，种数用乘法算。",
+    "key_formula": "搭配种数＝第一类数量×第二类数量",
+    "tips": "先读清题目条件，再列式计算，最后检查结果是否合理。",
+    "common_mistakes": [
+      "没有读清题目条件就列式。",
+      "计算后忘记检查或写单位。"
+    ],
+    "audio": {
+      "point": "/audio/36/361fc57c9b9f7cc733ffc353fb5fb4236a17d65669da2522cb3ad4a6db5805c6.mp3",
+      "core_concept": "/audio/e9/e9058f80822161e9bbd123d405446f3c7ad42fc6bbd9705d53ca61928f56b8a2.mp3",
+      "key_formula": "/audio/7d/7de38fd45273f636b9130457aee02ac58a5a2ef5dcf673fe1a5e2c2bc2e9b52a.mp3",
+      "tips": "/audio/09/094cd5ce3b680de52e3e7ba1b327e42c57b59bdfca15438377eeb07fbaf28c03.mp3",
+      "common_mistakes": [
+        "/audio/bb/bb18f26de0af9cf4cadfeb96184b167db6e3c7de6a872141fd52fdb578db2a13.mp3",
+        "/audio/8c/8c3635bd689d9ff4a7ba8b57c07c344d1c4c1376c64d78bc5d0379e05c02eed0.mp3"
+      ]
+    }
+  }
+}

@@ -297,3 +297,19 @@ enum League {
         return SettleResult(promoted: promoted, demoted: demoted, gems: gems)
     }
 }
+
+extension League {
+    /// Ties go to the learner. The weekly snapshot is refreshed by LeagueView.
+    enum WeeklyTarget: Equatable {
+        case leading, movingUp, catchRank(rank: Int, xp: Int)
+
+        static func make(_ rows: [StandingEntry], tier: TierId) -> Self? {
+            guard let me = rows.first(where: \.isUser) else { return nil }
+            if me.rank == 1 { return .leading }
+            if tier != .diamond && me.rank <= promoteZone { return .movingUp }
+            let target = tier == .diamond ? me.rank - 1 : promoteZone
+            guard let other = rows.first(where: { $0.rank == target }) else { return nil }
+            return .catchRank(rank: target, xp: max(0, other.xp - me.xp))
+        }
+    }
+}

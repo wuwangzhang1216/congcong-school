@@ -11,7 +11,7 @@ struct StarRevealView: View {
         HStack(spacing: 10) {
             ForEach(0..<3, id: \.self) { index in
                 let size: CGFloat = index == 1 ? 72 : 60
-                let visible = index < revealed
+                let visible = index < (reduceMotion ? earnedStars : revealed)
                 ZStack {
                     StudyIcon(.star, size: size)
                         .saturation(0)
@@ -26,13 +26,15 @@ struct StarRevealView: View {
             }
         }
         .task(id: earnedStars) {
-            revealed = 0
+            let total = min(3, max(0, earnedStars))
+            guard !reduceMotion else { revealed = total; return }
+            guard revealed < total else { return }
             do {
-                try await Task.sleep(for: .milliseconds(350))
-                for index in 0..<min(3, max(0, earnedStars)) {
-                    if index > 0 { try await Task.sleep(for: .milliseconds(300)) }
+                try await Task.sleep(for: .milliseconds(175))
+                for index in revealed..<total {
+                    if index > 0 { try await Task.sleep(for: .milliseconds(155)) }
                     SFXEngine.shared.play(.star)
-                    withAnimation(reduceMotion ? .easeOut(duration: 0.2) : Motion.bounce) {
+                    withAnimation(Motion.bounce) {
                         revealed = index + 1
                     }
                 }

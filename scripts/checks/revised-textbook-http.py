@@ -34,8 +34,16 @@ def main():
 
     books = json.loads((ROOT / "content/editions/2026/catalog.json").read_text())["books"]
     parallel = json.loads((ROOT / "content/editions/five-four/catalog.json").read_text())["books"]
-    jingtong = int((ROOT / "content/editions/jingtong/english-g5up-2026.json").is_file())
-    assert len(data("/data/index.json")["books"]) == 45 + len(books) + len(parallel) + jingtong
+    editions = json.loads((ROOT / "content/editions/parallel.json").read_text())
+    index = data("/data/index.json")["books"]
+    assert set(editions) <= {b["id"] for b in index}
+    assert len(index) == 45 + len(books) + len(parallel) + len(editions) + sum(b["id"].endswith("-54-practice") for b in index)
+    for book_id in editions:
+        get(f"/book/{book_id}/")
+        if (ROOT / "content/readers" / book_id).is_dir():
+            story = data(f"/data/books/{book_id}/stories.json")["stories"][0]
+            get(f"/stories/{book_id}/{story['id']}/")
+            get(story["sentences"][0]["audio"], media=True)
     for book in books:
         for book_id in (book["id"], book["legacyId"]):
             get(f"/book/{book_id}/")

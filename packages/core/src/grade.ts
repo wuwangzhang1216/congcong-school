@@ -28,8 +28,20 @@ function normalizeNumeric(s: string): string {
     .replace(/^0+(\d)/, "$1");
 }
 
+function labels(value: string, count: number): string[] | null {
+  const keys = value.toUpperCase().split(/[、，,]/).map(s => s.trim());
+  if (keys.length < 2 || new Set(keys).size !== keys.length ||
+      keys.some(s => !/^[A-Z]$/.test(s) || s.charCodeAt(0) - 65 >= count)) return null;
+  return keys.sort();
+}
+
+export function multiChoice(q: Pick<Question, "answer" | "options">): string[] | null {
+  return q.options?.includes(q.answer) ? null : labels(q.answer, q.options?.length ?? 0);
+}
+
 /** Resolve full option text first: an answer such as "a < b" is not label A. */
 export function correctChoiceLetter(question: Pick<Question, "answer" | "options">): string | null {
+  if (multiChoice(question)) return null;
   const correct = question.answer.trim();
   const options = question.options ?? [];
   const strip = (text: string) => text.replace(/^[A-D][.、]\s*/i, "");
@@ -57,6 +69,8 @@ export function gradeAnswer(question: Question, userAnswer: string): boolean {
     }
 
     case "choice": {
+      const required = multiChoice(question);
+      if (required) return labels(userAnswer, question.options.length)?.join() === required.join();
       const label = correctChoiceLetter(question);
       return label !== null && userAnswer.normalize("NFKC").trim().toUpperCase() === label;
     }

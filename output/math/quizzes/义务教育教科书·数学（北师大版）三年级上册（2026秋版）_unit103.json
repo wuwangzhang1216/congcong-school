@@ -1,0 +1,793 @@
+{
+  "textbook": "（根据2022年版课程标准修订）义务教育教科书·数学三年级上册（北师大版·2026秋版）",
+  "unit": "探索年月日的秘密",
+  "unit_number": 103,
+  "unit_test": {
+    "title": "探索年月日的秘密·配套练习",
+    "total_score": 240,
+    "time_minutes": 24,
+    "questions": [
+      {
+        "type": "word_order",
+        "question": "年历管理员要把这四个月份按一年中从早到晚排列：十一月、二月、九月、四月。",
+        "options": [
+          "九月",
+          "十一月",
+          "四月",
+          "二月"
+        ],
+        "answer": "二月,四月,九月,十一月",
+        "explanation": "一年从一月开始，月份依次往后。按这个顺序检查，二月、四月、九月、十一月排列正确。",
+        "knowledge_point": "走进年月日",
+        "difficulty": 1,
+        "score": 10,
+        "id": 1030001,
+        "hint": "先找出这几个月里最早的一个。",
+        "audio": {
+          "question": "/audio/90/90753000eb4f4037ad66ed79d9c0fd75256c30d0f83b559b1240e8d7755be44c.mp3",
+          "explanation": "/audio/62/628ceaad5d8d1e670079ecee36ebca198fe30b6e9fbbd8258bae2cb603179e3d.mp3",
+          "options": [
+            "/audio/b5/b5fc3e8d7028c9928b34de8ffa1d38ad085c701b1823a9801aab34772b91ff5f.mp3",
+            "/audio/0e/0eeebf15fc13aa11427f6659ab0f797eeb139de050e52b26a20e4fe90e9208a0.mp3",
+            "/audio/f6/f609adff317f9155de13940b1cfc1f4004df921a08c9e73ab5b7c24fe7ae332b.mp3",
+            "/audio/e5/e5cbf79ae3ef1d9bf3c2bed189af34aab10dd108af11a86fe01eb9c83da364e7.mp3"
+          ]
+        }
+      },
+      {
+        "type": "calculation",
+        "question": "印制年历时，7个大月各要印31张日期贴纸。共要印多少张？",
+        "options": [],
+        "answer": "217",
+        "explanation": "每个大月有31天，7个大月需要7×31＝217张日期贴纸。可以用乘法再检查总数。",
+        "knowledge_point": "走进年月日",
+        "difficulty": 1,
+        "score": 10,
+        "id": 1030002,
+        "hint": "把31张看作一份，算7份一共多少张。",
+        "audio": {
+          "question": "/audio/b2/b290c39c8abc5004c8a9593e7a0650f5ccd677e5ae2d6b0bde8c5ce5743a0055.mp3",
+          "explanation": "/audio/57/57e3cb9d10702c81399b7bcbe2cb2cb047057cb73ce471f37c7881cc88bab811.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "choice",
+        "question": "学校自然观察小组按全年每天一页制作观察册，一本册子有366页。它对应哪种年份？",
+        "options": [
+          "平年，全年365天",
+          "闰年，全年366天",
+          "平年，全年366天",
+          "闰年，全年365天"
+        ],
+        "answer": "B",
+        "explanation": "每天一页且全年每天都记录，页数就是全年的天数。闰年有366天，平年有365天，所以这本观察册对应闰年。",
+        "knowledge_point": "走进年月日",
+        "difficulty": 1,
+        "score": 10,
+        "id": 1030003,
+        "hint": "先把册子的页数和两种年份的全年天数对照。",
+        "audio": {
+          "question": "/audio/5e/5e2900fd72cea9e85ba469a2e5bff591847c12995263fdce84b188cf12cbc0e3.mp3",
+          "explanation": "/audio/bd/bd0ce9116639c4b2798922dc981cb552e360dcc7243c692390e4b36457352c42.mp3",
+          "options": [
+            "/audio/6e/6e5793e9f65a135ab513b1036a57084b605cd86529388cf21d594ae0a7c36ada.mp3",
+            "/audio/17/17d29111a6a1086051fa3107151aae557f83e07bc45f213a9d6833dcfebdf6aa.mp3",
+            "/audio/61/614bfae5171c04ebdec5cb315426935287eccae08e1dc3010766b797b5874cfa.mp3",
+            "/audio/63/63aee2efbe8a961ad3d9652edfbb79f7ebe045e0e1ad35d63979777103e1ca0e.mp3"
+          ]
+        }
+      },
+      {
+        "type": "matching",
+        "question": "把每个季度名称与它包含的月份范围配对。",
+        "options": [
+          "第一季度",
+          "第二季度",
+          "第三季度",
+          "第四季度",
+          "四月至六月",
+          "十月至十二月",
+          "一月至三月",
+          "七月至九月"
+        ],
+        "answer": "A-3,B-1,C-4,D-2",
+        "explanation": "一年分为四个季度，每个季度包含连续的三个月。检查配对后，四个范围合起来正好是全年十二个月。",
+        "knowledge_point": "走进年月日",
+        "difficulty": 1,
+        "score": 10,
+        "id": 1030004,
+        "hint": "先找出包含一月的月份范围。",
+        "audio": {
+          "question": "/audio/cd/cd539fa6fe953be09c21a3540da121a9c924f31c02b3639f029eaeddd983c739.mp3",
+          "explanation": "/audio/78/78b06f4112cbbb0641872165c86bb8a7b7d56e3b9082a4347b41cc9b1e345ea9.mp3",
+          "options": [
+            "/audio/d9/d9dd56bc11f9c2a0a4a05dfee4f369ee0e777e1b3733d67fcfdec197353e1a2b.mp3",
+            "/audio/34/340e62e4543572f4e13c8e8d2b00bafc8bc9110958838616306a83bbed29afd6.mp3",
+            "/audio/1d/1d1b4402fc3fdc1ff53e04db2957c335f87ee12edd18bbe2b53ba66df1449e53.mp3",
+            "/audio/ec/ec15cec668ec34f0efa06216579f82ad9de59e1d50e13848f60dbe8f65e651dd.mp3",
+            "/audio/f9/f9c5e4cdf857416c57b86e5606d1ed9444fd3306d633ffe97a8ed083cac2d5e3.mp3",
+            "/audio/49/4984af0128840f93b329e5d559d9d211acfb37190c424e7ea6e15c9ab66b6694.mp3",
+            "/audio/d1/d1269bd02861d4832c4630a8c49b2bb7a7f9d2be343b36fea2ca5ac1478eef61.mp3",
+            "/audio/17/17cc29814cc674f094aa6dfe1dfe0a9353ed538b26d430b4658db2f999e489bc.mp3"
+          ]
+        }
+      },
+      {
+        "type": "true_false",
+        "question": "班级年历检查员看到六月有30天，便把六月贴进小月区。这个分类正确。",
+        "options": [],
+        "answer": "对",
+        "explanation": "小月有30天，六月有30天，所以把六月归入小月区是正确的。",
+        "knowledge_point": "走进年月日",
+        "difficulty": 1,
+        "score": 10,
+        "id": 1030005,
+        "hint": "想一想小月有多少天，再和六月的天数比较。",
+        "audio": {
+          "question": "/audio/89/89e513d64fac00c8b698e3e02d70bf6b7f17b291223f3a56447291187a6c1dc6.mp3",
+          "explanation": "/audio/49/49a6e66d8fde420a4ce917ed84985073e0f82debc8f6cb80ebdafaef146faef0.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "fill_blank",
+        "question": "校历整理员已将一年中7个大月和4个小月分别贴好标签。12个月里，还有___个月没贴这两种标签。",
+        "options": [],
+        "answer": "1",
+        "explanation": "已贴标签的月份有7＋4＝11个月。12－11＝1，检查：11个月加上1个月正好是12个月。",
+        "knowledge_point": "走进年月日",
+        "difficulty": 1,
+        "score": 10,
+        "id": 1030006,
+        "hint": "先算已经贴好标签的月份一共有多少个。",
+        "audio": {
+          "question": "/audio/27/27f9c0ae8462e78b52732a757f99f944823f8a78fc36d361d47d50ac68ac5eb6.mp3",
+          "explanation": "/audio/75/75fb3a00fe58c4a193b834b8cf76d291e1fb62fea3ca0806ba25482245f41fdd.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "choice",
+        "question": "月历印刷机要挑一个有31天的月份作样本。该选哪一个？",
+        "options": [
+          "四月",
+          "六月",
+          "九月",
+          "十二月"
+        ],
+        "answer": "D",
+        "explanation": "四月、六月、九月各有30天，十二月有31天，只有十二月符合要求。",
+        "knowledge_point": "年月日知多少",
+        "difficulty": 1,
+        "score": 10,
+        "id": 1030101,
+        "hint": "先想想哪些月份有31天，再核对选项中的月份。",
+        "audio": {
+          "question": "/audio/62/62dd31e8e8f2bc4abda001ef1d4d7e50b1b01d214bd688dfd21417e5c6721ac0.mp3",
+          "explanation": "/audio/83/83665a9153b1cf51842fa1124c820d2868ab6a1300891ad07400d5be04b42018.mp3",
+          "options": [
+            "/audio/f6/f609adff317f9155de13940b1cfc1f4004df921a08c9e73ab5b7c24fe7ae332b.mp3",
+            "/audio/72/72fd1e0531e8442ecd1445cbc9296e09e9dd4290f22b387934acc553f5a39db7.mp3",
+            "/audio/b5/b5fc3e8d7028c9928b34de8ffa1d38ad085c701b1823a9801aab34772b91ff5f.mp3",
+            "/audio/01/01b27a641414e3c0ce40e519c2bbd204b24efb3582c4955376d1dd6c8290ca31.mp3"
+          ]
+        }
+      },
+      {
+        "type": "fill_blank",
+        "question": "社区为2023年2月安排每天一张阅读记录贴。2023年是平年，要准备多少张？",
+        "options": [],
+        "answer": "28",
+        "explanation": "平年2月有28天，每天一张，需要准备28张。可以检查：记录贴的张数应和这个月的天数相同。",
+        "knowledge_point": "年月日知多少",
+        "difficulty": 1,
+        "score": 10,
+        "id": 1030102,
+        "hint": "先根据年份条件确定2月有多少天。",
+        "audio": {
+          "question": "/audio/4d/4d820d862d169799a5e327e56b3638ad1122cc6de7156d57d10c6205c2a2bb18.mp3",
+          "explanation": "/audio/24/245941acd1d81b4b341d9ae1e881386982f89dd3fd21c99b0e56de8b80b2e9e8.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "calculation",
+        "question": "2024年是闰年，图书馆把2月和3月每天各贴一张读书提示卡。两个月一共贴多少张？",
+        "options": [],
+        "answer": "60",
+        "explanation": "闰年2月有29天，3月有31天，合起来是29＋31＝60天，所以要贴60张。",
+        "knowledge_point": "年月日知多少",
+        "difficulty": 1,
+        "score": 10,
+        "id": 1030103,
+        "hint": "先分别确定2月和3月的天数，再把两个数相加。",
+        "audio": {
+          "question": "/audio/eb/ebacc759e8a47743eba421c8f2f206316e6676430c4983a18612d4e7b3907650.mp3",
+          "explanation": "/audio/f6/f6c34c79abff331279b7a12f48ad9aeb22cce2106f041ca913b83bb4150fce01.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "true_false",
+        "question": "日历记录员知道2024年是闰年，又按一般每4年有一个闰年的规律推算：2032年也有2月29日。这个推算合理。",
+        "options": [],
+        "answer": "对",
+        "explanation": "从2024年往后按一般每4年一个闰年的规律推算，2028年和2032年都是闰年，因此2032年有2月29日。",
+        "knowledge_point": "年月日知多少",
+        "difficulty": 1,
+        "score": 10,
+        "id": 1030104,
+        "hint": "从2024年开始，每隔4年往后数。",
+        "audio": {
+          "question": "/audio/f6/f6c9631e8a92d9c83ff053c3a7832a1655b6346301c656111ae6033dd4f2903a.mp3",
+          "explanation": "/audio/d8/d82ed268375142470f095645002ebe5fc5fe37028bbb2d226c18d0255a7b04a5.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "matching",
+        "question": "给校园主题展的四张节日卡配上日期，把每个节日和对应日期连起来。",
+        "options": [
+          "儿童节",
+          "国庆节",
+          "元旦",
+          "教师节",
+          "6月1日",
+          "9月10日",
+          "1月1日",
+          "10月1日"
+        ],
+        "answer": "A-1,B-4,C-3,D-2",
+        "explanation": "儿童节是6月1日，国庆节是10月1日，元旦是1月1日，教师节是9月10日。核对时，每个节日和日期都应只配一次。",
+        "knowledge_point": "年月日知多少",
+        "difficulty": 1,
+        "score": 10,
+        "id": 1030105,
+        "hint": "先回想每个节日对应的日期，再检查右侧日期是否都用了一次。",
+        "audio": {
+          "question": "/audio/21/21f72c15f0d7bc544927d27d30ae7769e8505ae4a5cb229dca17e6ec0f6175fa.mp3",
+          "explanation": "/audio/fc/fc62c97caec993791fd89ad4ec18fe7d7721fde114b0874a1849005da34b4623.mp3",
+          "options": [
+            "/audio/a0/a05b667f7d72ab3b687ba4233969214c9e0da3df0f96d8461ea37f2232df00ac.mp3",
+            "/audio/40/404ddd8a664cedff125d997a733c384e00d5f764ff62f6cf468046d5bb87bd47.mp3",
+            "/audio/6b/6be6b4dc3e1dd6a6e55f3108b36044d71b091b48101dbd15211435da922a523e.mp3",
+            "/audio/e2/e2c166bb038a08c0df76cd7e4bbf8b7a0360222e126455ce044ae8e15dc5c30c.mp3",
+            "/audio/d8/d8ecbb41364bf5a3b467e2dc17643af5109b1f7bb05dd49f874f48d2c9991792.mp3",
+            "/audio/13/131b25dc137df8c47f5443f5b1e5f5decf2cbf9a68b236db24723591c432b254.mp3",
+            "/audio/7d/7d1b04d9378634647876bd7fe619c70d55a145b0b056d88a536efb73b77ef059.mp3",
+            "/audio/36/36a26a7e0ac63a6ba6784e0da8054b4da703193a283b3884b7285ef8d555b2f3.mp3"
+          ]
+        }
+      },
+      {
+        "type": "word_order",
+        "question": "把这些月历卡按天数从少到多排好。",
+        "options": [
+          "六月",
+          "平年2月",
+          "七月",
+          "闰年2月"
+        ],
+        "answer": "平年2月,闰年2月,六月,七月",
+        "explanation": "平年2月有28天，闰年2月有29天，六月有30天，七月有31天，按天数从少到多排列即可。",
+        "knowledge_point": "年月日知多少",
+        "difficulty": 1,
+        "score": 10,
+        "id": 1030106,
+        "hint": "先比较两张2月卡，再比较它们与六月、七月的天数。",
+        "audio": {
+          "question": "/audio/52/52459239b23770171d6db07be3fb970dc7320d891a5ae701e7872d068fad19b7.mp3",
+          "explanation": "/audio/cf/cf654c46434b1f27a980bcaa5ec4efe6632f1ddd5019b2ae36e2e496fc06b3ee.mp3",
+          "options": [
+            "/audio/72/72fd1e0531e8442ecd1445cbc9296e09e9dd4290f22b387934acc553f5a39db7.mp3",
+            "/audio/f9/f9d49e0a855868a37620657a29830644585ff529bc30a2ff46d3b007183abb41.mp3",
+            "/audio/c3/c339d0302e52b7fcd0ac2a1a5da499985d7c6f165c7be51c9d87a0a9aa1e3de5.mp3",
+            "/audio/e3/e31ec9473f9150823157e47250495733521944f10258623093f8fc9d4d5382ca.mp3"
+          ]
+        }
+      },
+      {
+        "type": "fill_blank",
+        "question": "学校气象站把一整天分成每格1小时的记录格，要画多少格？填____。",
+        "options": [],
+        "answer": "24",
+        "explanation": "一整天有24小时，每格代表1小时，所以要画24格。",
+        "knowledge_point": "一天有多长",
+        "difficulty": 1,
+        "score": 10,
+        "id": 1030201,
+        "hint": "先想一整天有多少个1小时。",
+        "audio": {
+          "question": "/audio/58/58e82c6d7c976490f3e8a3fff95df7cb01048a514e0bef3b6e0db0f6ef48cee7.mp3",
+          "explanation": "/audio/31/31ac959136650280f9ea4080e064e1339cadcb11c57431ce3c12608465c5dfe7.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "matching",
+        "question": "把每个时长和相等的时长配对。",
+        "options": [
+          "A 1小时",
+          "B 1分钟",
+          "C 1天",
+          "D 半小时",
+          "1 30分钟",
+          "2 60秒",
+          "3 60分钟",
+          "4 24小时"
+        ],
+        "answer": "A-3,B-2,C-4,D-1",
+        "explanation": "1小时等于60分钟，1分钟等于60秒，1天等于24小时，半小时等于30分钟。",
+        "knowledge_point": "一天有多长",
+        "difficulty": 1,
+        "score": 10,
+        "id": 1030202,
+        "hint": "先辨认小时、分钟、秒和天之间的单位关系。",
+        "audio": {
+          "question": "/audio/2f/2f43470d453bbfb6cd74a1751c58e17a61bd211a2e206281a59853e97e9fb811.mp3",
+          "explanation": "/audio/e9/e948b664d604c3ed3179b80f3586c927894d2238589241410e64553b13e8e744.mp3",
+          "options": [
+            "/audio/30/30dcacbf5c9b7d95350fee476774d08135b0099306e80825d656a65f66d0f3da.mp3",
+            "/audio/c6/c6c5edab027b5da32fa3af1cc178093cdfa702ee180c6a141c81f06e8f5ac99b.mp3",
+            "/audio/ab/ab6be8ce24fc6c8b8b3944e9e917c4b732acfa28d2077901c5447bf0258a3718.mp3",
+            "/audio/3b/3b1436907831cccc3ccd14ee3e982b54d1971d8c15d00382141c7ddfa75a65b8.mp3",
+            "/audio/c8/c847ac18fbd38ccaa64ec480c852351bdbe05e75e1c85fdcae9e18c093d3d8b7.mp3",
+            "/audio/3f/3f3d2bca7495d7dddd8df7486980df6b4f43b17c6694a735fdbc812d59205d28.mp3",
+            "/audio/e1/e11c0d8728705754b1d85052e77ec28e166fffb0ebe5ec5d66a7e684fddbe3dc.mp3",
+            "/audio/b8/b8ab457dc83eab1087355114b8a3fe5d02cf33dfa1df30d43d6219b51f76d7bb.mp3"
+          ]
+        }
+      },
+      {
+        "type": "calculation",
+        "question": "游泳课的2分钟计时结束后，老师要把这段时长记成秒数。应记多少秒？",
+        "options": [],
+        "answer": "120",
+        "explanation": "1分钟有60秒，2分钟就是2个60秒，合计120秒。",
+        "knowledge_point": "一天有多长",
+        "difficulty": 1,
+        "score": 10,
+        "id": 1030203,
+        "hint": "先把2分钟看成2个一分钟，再按每分钟的秒数计算。",
+        "audio": {
+          "question": "/audio/c7/c7795a6cb9e26f079c550b618540d75c7c28e9e4b787360a83637289ef93fbdf.mp3",
+          "explanation": "/audio/4c/4c52d27fe23d0c84459e1a28f53e0f287ca15ba91b67722cf417fff3d0cd23dd.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "choice",
+        "question": "社区天文活动的签到表使用24时记时法。报名者下午4时到场，签到栏应填哪一个？",
+        "options": [
+          "16时",
+          "4时",
+          "14时",
+          "24时"
+        ],
+        "answer": "A",
+        "explanation": "下午的时刻换成24时记时法，要在小时数上加12；4加12等于16，所以填16时。",
+        "knowledge_point": "一天有多长",
+        "difficulty": 1,
+        "score": 10,
+        "id": 1030204,
+        "hint": "先判断这是下午的时刻，再想怎样换成24时记时法。",
+        "audio": {
+          "question": "/audio/ad/ad3fb5a886d4c938caa394ebe58c6a287cb151fff35b0cffb27ed829cda03248.mp3",
+          "explanation": "/audio/2c/2c5d455ffcb8f45fbe99bd2349852c086c1c38da6a8aa9a0592786020589f503.mp3",
+          "options": [
+            "/audio/ad/ad6d740385b812adad786683a0425f160edbf5b26adc64a33216d0c59f92b4a6.mp3",
+            "/audio/36/36654697552fc469775f93c3c8318d885464d7f6335e2b8c9e46cb18cf0e7af9.mp3",
+            "/audio/f1/f1ebd750a2802aa54dac5152b6938d18da02f420d2c7293ac08ab8664770c47f.mp3",
+            "/audio/81/81d56a2beb17514d009c6eb3acad2dccbc5aa5a4e2fbdacf6cd4ab0a4e874976.mp3"
+          ]
+        }
+      },
+      {
+        "type": "fill_blank",
+        "question": "巡夜记录按24时记时法记下21时。把它改写成晚上____时。",
+        "options": [],
+        "answer": "9",
+        "explanation": "晚上时刻换成24时记时法时，小时数加12；反过来，21减12等于9，所以是晚上9时。",
+        "knowledge_point": "一天有多长",
+        "difficulty": 1,
+        "score": 10,
+        "id": 1030205,
+        "hint": "把24时记时法的小时数减去12。",
+        "audio": {
+          "question": "/audio/ea/ea37bc87b4437643a0b7eab63a7f6253a78520a2ab6a0fd82d6a62ec5c5d2ce7.mp3",
+          "explanation": "/audio/6e/6e8d5446f7f3d2101851467d389c89316928239767c57689843bd619e73a339f.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "true_false",
+        "question": "判断：小晨上午10时开始做手工，中午12时完成；她做了2小时。",
+        "options": [],
+        "answer": "对",
+        "explanation": "从上午10时到中午12时，经过12减10等于2小时，所以记录正确。",
+        "knowledge_point": "一天有多长",
+        "difficulty": 1,
+        "score": 10,
+        "id": 1030206,
+        "hint": "从开始时刻数到结束时刻，检查相差几小时。",
+        "audio": {
+          "question": "/audio/b8/b83ce0b5a76491eb951103003614e64f0902895ce6d7854c2e8fe7822e561e2b.mp3",
+          "explanation": "/audio/03/03ee168fac1281839463854d10706eb7cc775203eea39876aab0feee4f593a0d.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "choice",
+        "question": "学校把活动签到日期接在8月31日后面，下一张签到格应写哪一天？",
+        "options": [
+          "8月32日",
+          "9月1日",
+          "9月2日",
+          "10月1日"
+        ],
+        "answer": "B",
+        "explanation": "8月有31天，31日之后进入9月，日期从1日重新开始。检查日期顺序，下一天是9月1日。",
+        "knowledge_point": "畅谈年月日",
+        "difficulty": 1,
+        "score": 10,
+        "id": 1030301,
+        "hint": "先想一想8月的最后一天之后，月份会怎样变化。",
+        "audio": {
+          "question": "/audio/7d/7d112cb8b66dbc78b5c7acde8e27d0bb1f419c47364c2929fb8dc3a1f55c8227.mp3",
+          "explanation": "/audio/d0/d0cf154658f1afba6fecd68f5353d30e7d9cc93859c7822b49f80f7303ce37fc.mp3",
+          "options": [
+            "/audio/75/75bdaf5b89b2b11c25fbd16eb0c815f466915ac987a9d8a533b162367efbb46d.mp3",
+            "/audio/19/19e5b95907e338c7d5d634c6891683325c61c70d07dce4c7ddb0e7a62dcc9b61.mp3",
+            "/audio/f9/f92c5908caf6cf091f4ea5e9b078056169d084013ad0979231ff78995ebfa733.mp3",
+            "/audio/36/36a26a7e0ac63a6ba6784e0da8054b4da703193a283b3884b7285ef8d555b2f3.mp3"
+          ]
+        }
+      },
+      {
+        "type": "matching",
+        "question": "把每种月份情况与它的天数配对。",
+        "options": [
+          "平年2月",
+          "闰年2月",
+          "4月",
+          "7月",
+          "30天",
+          "28天",
+          "31天",
+          "29天"
+        ],
+        "answer": "A-2,B-4,C-1,D-3",
+        "explanation": "平年2月有28天，闰年2月有29天；4月有30天，7月有31天。逐项核对月份和天数即可检查配对。",
+        "knowledge_point": "畅谈年月日",
+        "difficulty": 1,
+        "score": 10,
+        "id": 1030302,
+        "hint": "先确认两种二月的情况，再看其他月份。",
+        "audio": {
+          "question": "/audio/96/96966291789fe9125d5b9d7cf0c7f193b401f2179c0f6214c05615fe4d5b2e71.mp3",
+          "explanation": "/audio/52/52f8337580e9aa47713066a70a1d91d6306de4bc2d49ed9e9d177e3fac3cbc8c.mp3",
+          "options": [
+            "/audio/f9/f9d49e0a855868a37620657a29830644585ff529bc30a2ff46d3b007183abb41.mp3",
+            "/audio/e3/e31ec9473f9150823157e47250495733521944f10258623093f8fc9d4d5382ca.mp3",
+            "/audio/3d/3de9755356b6c25389d277712201bcf3c2ae38ae44acf0700e004e48fdba9364.mp3",
+            "/audio/64/64816d4c6f9491b9d2574544cdec29826102ba814eb8823f66935dc8f174d1f9.mp3",
+            "/audio/78/7869fb4d4d29aba9b3b3a07f93e45306b60a13c01adbf167a99b0ff47a7a597d.mp3",
+            "/audio/71/71262fc7cafbf53a5672170a48768b3f3f6ab160514ae8d937413468cff20050.mp3",
+            "/audio/3d/3df53f4be2f8f553487da9242eb0a98679276faa999c9d636961668b607f7740.mp3",
+            "/audio/e2/e28f28bf4f4f7472de1bb482957cc08bf5dfd79a9ecda081429ecbb226a8021c.mp3"
+          ]
+        }
+      },
+      {
+        "type": "word_order",
+        "question": "某个月1日落在星期四栏。请按1日至4日的日期先后，排列它们所在的星期栏。",
+        "options": [
+          "星期六",
+          "星期四",
+          "星期日",
+          "星期五"
+        ],
+        "answer": "星期四,星期五,星期六,星期日",
+        "explanation": "1日是星期四，每过一天，星期栏向后移动一格，所以2日、3日、4日依次是星期五、星期六、星期日。",
+        "knowledge_point": "畅谈年月日",
+        "difficulty": 1,
+        "score": 10,
+        "id": 1030303,
+        "hint": "先定1日对应的星期，再让后面日期每天向后挪一栏。",
+        "audio": {
+          "question": "/audio/2c/2c9b8a4d557fafa4334c426d8107d996a99912b81be98207b99b5bfd4188df35.mp3",
+          "explanation": "/audio/8f/8f153bcdbc2f19bead9f322f1ba30aeb66530174b1bc602d2fbb48c4297860e0.mp3",
+          "options": [
+            "/audio/71/7133f65f7659c904c183a173fd6262081a7a4d95056f7f719f3502eaa720105e.mp3",
+            "/audio/ea/ea121b274ea56478fd0c87ed2af6f1f991aa544bd8a3305c444569bad94c08b2.mp3",
+            "/audio/fa/fa1b51874b3349b0778b08bfbd02a053a5a20d9a359ff1acd13fef312afbc3c7.mp3",
+            "/audio/43/432cc5cdde0c1bcf6e12eba1509551e8ceb89f8ca7abde08f66f9e69d1b02e49.mp3"
+          ]
+        }
+      },
+      {
+        "type": "calculation",
+        "question": "学校制作6月、7月两张签到表，每天一格，两张表一共要画多少个日期格？填一个整数。",
+        "options": [],
+        "answer": "61",
+        "explanation": "6月有30天，7月有31天，合起来是30加31等于61个日期格。检查时，61应等于这两个月的格数之和。",
+        "knowledge_point": "畅谈年月日",
+        "difficulty": 1,
+        "score": 10,
+        "id": 1030304,
+        "hint": "先分别确定两个月的日期格数，再相加。",
+        "audio": {
+          "question": "/audio/0d/0d086917c8e547d66c839693279ec5ed09277d4f0065226b560cdf5a751aeb20.mp3",
+          "explanation": "/audio/db/db6a5e4cada05f4ed993ed5edb0a7d5dc871613103de620c6df0edafdcd714ab.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "true_false",
+        "question": "12月31日的下一天是1月1日。",
+        "options": [],
+        "answer": "对",
+        "explanation": "12月31日是一年的最后一天，接下来进入新的一年，日期从1月1日开始。顺着年历从年末往后检查即可。",
+        "knowledge_point": "畅谈年月日",
+        "difficulty": 1,
+        "score": 10,
+        "id": 1030305,
+        "hint": "顺着日历的日期往后看，想想年份末尾接到哪里。",
+        "audio": {
+          "question": "/audio/86/86f8b7e41886240f23bf649c169091e707c6d547230eb2a95195016477bf0634.mp3",
+          "explanation": "/audio/64/647cafaabb42b8d160c0754123f23283defd0c6b6367c4bc41e127bedd2dbef3.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "fill_blank",
+        "question": "一张月历共要贴31个日期格，志愿者已经贴好20个，还要贴多少个才能贴完？填空：____个。",
+        "options": [],
+        "answer": "11",
+        "explanation": "用总格数减去已经贴好的格数，31减20等于11。检查时，20加11正好是31。",
+        "knowledge_point": "畅谈年月日",
+        "difficulty": 1,
+        "score": 10,
+        "id": 1030306,
+        "hint": "先用总格数减去已经贴好的格数。",
+        "audio": {
+          "question": "/audio/22/22250a2f7257093d530411a9e573c91360a8845d9b01f8ab862ff8eac351b498.mp3",
+          "explanation": "/audio/dd/ddac4fab7df39bbb314e376bdec5878ee59287bb6d9c9fae79c364f1903c8e6f.mp3",
+          "options": []
+        }
+      }
+    ]
+  },
+  "exam": {
+    "title": "探索年月日的秘密·单元挑战",
+    "total_score": 60,
+    "time_minutes": 15,
+    "questions": [
+      {
+        "type": "choice",
+        "question": "园艺社要在月份卡上标出有31天的月份。下面哪张卡应贴进“31天”栏？",
+        "options": [
+          "四月",
+          "十月",
+          "六月",
+          "十一月"
+        ],
+        "answer": "B",
+        "explanation": "十月有31天；四月、六月和十一月各有30天，所以应选十月。",
+        "knowledge_point": "走进年月日",
+        "difficulty": 2,
+        "score": 10,
+        "id": 1039001,
+        "hint": "先想一想，哪些月份是大月。",
+        "audio": {
+          "question": "/audio/c3/c3ea7c69bab6ed78be095e8fccba0ad13fa6a0ad9ae2642c88b67570318bdca1.mp3",
+          "explanation": "/audio/31/3193cde29f3689a6b582f8381cbc3c151bdd66eac0bf59a59ea057e0514b5dc1.mp3",
+          "options": [
+            "/audio/f6/f609adff317f9155de13940b1cfc1f4004df921a08c9e73ab5b7c24fe7ae332b.mp3",
+            "/audio/1e/1e086349cd0e72e972deee8a560ca74ae0355a9c9740722cf75065387a0076c4.mp3",
+            "/audio/72/72fd1e0531e8442ecd1445cbc9296e09e9dd4290f22b387934acc553f5a39db7.mp3",
+            "/audio/0e/0eeebf15fc13aa11427f6659ab0f797eeb139de050e52b26a20e4fe90e9208a0.mp3"
+          ]
+        }
+      },
+      {
+        "type": "calculation",
+        "question": "月历上，平年二月有28个日期格，闰年二月有29个。闰年二月比平年二月多几个日期格？填数字。",
+        "options": [],
+        "answer": "1",
+        "explanation": "用29减28，得到1。闰年二月比平年二月多1个日期格。",
+        "knowledge_point": "年月日知多少",
+        "difficulty": 2,
+        "score": 10,
+        "id": 1039002,
+        "hint": "比较29和28，想想要用什么运算求相差几格。",
+        "audio": {
+          "question": "/audio/e6/e67d636610b2cdc9d03fb4617bc024f280add901e063af7d384e9ef56c0523a4.mp3",
+          "explanation": "/audio/bd/bdf71851604c4da86d5de0e75da6f64d72e88742334f8a3b7d078288b3f34f75.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "word_order",
+        "question": "电子钟显示的四个时刻是22时、5时、16时和9时。请按一天中从早到晚的顺序排列。",
+        "options": [
+          "22时",
+          "5时",
+          "16时",
+          "9时"
+        ],
+        "answer": "5时,9时,16时,22时",
+        "explanation": "这些时刻用24时记时法表示，按一天中先后排列是5时、9时、16时、22时。",
+        "knowledge_point": "一天有多长",
+        "difficulty": 2,
+        "score": 10,
+        "id": 1039003,
+        "hint": "先比较每个时刻的小时数，再从较早的时刻排起。",
+        "audio": {
+          "question": "/audio/41/41bd3305cd890ddb080f4f4bb5f4dba01d48fb8daacf0b0f61289b152d09e73a.mp3",
+          "explanation": "/audio/52/52bee84237ab262d500591d57931f2a2e74c6c64d81b1c1dbfe0377978ec7ec4.mp3",
+          "options": [
+            "/audio/11/11acc862de21256f4cb77a46aa463c7e2eb5bebb86830b7362c1757350e3c858.mp3",
+            "/audio/36/369d963afe49591c17a443c75c5a556ccda8127956b187a33e7775973e8152c1.mp3",
+            "/audio/ad/ad6d740385b812adad786683a0425f160edbf5b26adc64a33216d0c59f92b4a6.mp3",
+            "/audio/50/50dc4176f3d2c892a9c05af12f9a4c83dc523c4bc7fce74e0b97f3ba87a36c39.mp3"
+          ]
+        }
+      },
+      {
+        "type": "fill_blank_text",
+        "question": "小区公告栏的月历最后一天标着9月30日。再往后一天是几月几日？按“数字月数字日”的格式填写，数字用阿拉伯数字，前面不补零。",
+        "options": [],
+        "answer": "10月1日",
+        "explanation": "9月有30天，9月30日的下一天进入10月，是10月1日。",
+        "knowledge_point": "畅谈年月日",
+        "difficulty": 2,
+        "score": 10,
+        "id": 1039004,
+        "hint": "先看9月最后一天是几日，再想下一个月从几日开始。",
+        "audio": {
+          "question": "/audio/9b/9b9935bb40e3887e60b9bcba0898fbbd08e1fb7d3f2596aad9cea30a1d84e679.mp3",
+          "explanation": "/audio/ea/eab7108ada6d55bfe15a1481449cd57f102669af090c7bb489fe804246324dbb.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "calculation",
+        "question": "科学馆一场讲解在11时开始，持续3小时。结束时刻用24时记时法表示是多少时？",
+        "options": [],
+        "answer": "14",
+        "explanation": "从11时开始往后数3小时，11加3等于14，所以结束时刻是14时。",
+        "knowledge_point": "一天有多长",
+        "difficulty": 2,
+        "score": 10,
+        "id": 1039005,
+        "hint": "从11时起，沿时间顺序向后数3小时。",
+        "audio": {
+          "question": "/audio/aa/aa59352f2c17d85a78f456d407255b2c4261a3d06428db575c14b0af14d15caa.mp3",
+          "explanation": "/audio/0e/0e060c9f5d03def9548d0c174bcfa3e06680d103e46edc6aaddedcb098ff76a7.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "fill_blank_text",
+        "question": "学校的闰年主题展要接着填写日历：2月29日的下一天是几月几日？按“数字月数字日”的格式填写，数字用阿拉伯数字，前面不补零。",
+        "options": [],
+        "answer": "3月1日",
+        "explanation": "闰年二月有29天，2月29日之后进入3月，下一天是3月1日。",
+        "knowledge_point": "年月日知多少",
+        "difficulty": 2,
+        "score": 10,
+        "id": 1039006,
+        "hint": "先想一想，闰年的二月最后一天是几月几日。",
+        "audio": {
+          "question": "/audio/7b/7bf569fbeb40ca8cf0ed7e645ce70d204bb88c97a7881272567a987e0252ba5b.mp3",
+          "explanation": "/audio/23/232c9527824a857c4f5b3b4ab3200ee608200bdd4003678593ad8a1c38687067.mp3",
+          "options": []
+        }
+      }
+    ]
+  },
+  "knowledge_summary": [
+    {
+      "point": "走进年月日",
+      "core_concept": "一年有12个月，7个大月31天，4个小月30天，平年365天，闰年366天。",
+      "key_formula": "大月31天，小月30天",
+      "tips": "先读清题目条件，再列式计算，最后检查结果是否合理。",
+      "common_mistakes": [
+        "没有读清题目条件就列式。",
+        "计算后忘记检查或写单位。"
+      ],
+      "audio": {
+        "point": "/audio/b7/b7d95afeb6fe946d669c44ebad1bafbe294c3b99370907dfd6f5420f64fa3743.mp3",
+        "core_concept": "/audio/3c/3c08836353b38738a237071153a671cbd18630025f801adba13942fa07a72da1.mp3",
+        "key_formula": "/audio/55/55ff4e5b88067bb282b6a321e75e688b89abd2ea18c25c453e18b251b43a83d3.mp3",
+        "tips": "/audio/09/094cd5ce3b680de52e3e7ba1b327e42c57b59bdfca15438377eeb07fbaf28c03.mp3",
+        "common_mistakes": [
+          "/audio/bb/bb18f26de0af9cf4cadfeb96184b167db6e3c7de6a872141fd52fdb578db2a13.mp3",
+          "/audio/8c/8c3635bd689d9ff4a7ba8b57c07c344d1c4c1376c64d78bc5d0379e05c02eed0.mp3"
+        ]
+      }
+    },
+    {
+      "point": "年月日知多少",
+      "core_concept": "2月平年28天、闰年29天，一般每4年有一个闰年。",
+      "key_formula": "平年2月28天，闰年2月29天",
+      "tips": "先读清题目条件，再列式计算，最后检查结果是否合理。",
+      "common_mistakes": [
+        "没有读清题目条件就列式。",
+        "计算后忘记检查或写单位。"
+      ],
+      "audio": {
+        "point": "/audio/59/590f6525c762acbb61fad64e4a238ad34d22c59e09652996c5859e40ba57e8d9.mp3",
+        "core_concept": "/audio/be/be9302599a0fad51e7b308427ba54e63a6a66f68e7d64181bf1d8d72c8ef91bd.mp3",
+        "key_formula": "/audio/88/8895499e44c5a5eacbea903a230ebe1226c697ddeae569ad284aac7195e0d0ee.mp3",
+        "tips": "/audio/09/094cd5ce3b680de52e3e7ba1b327e42c57b59bdfca15438377eeb07fbaf28c03.mp3",
+        "common_mistakes": [
+          "/audio/bb/bb18f26de0af9cf4cadfeb96184b167db6e3c7de6a872141fd52fdb578db2a13.mp3",
+          "/audio/8c/8c3635bd689d9ff4a7ba8b57c07c344d1c4c1376c64d78bc5d0379e05c02eed0.mp3"
+        ]
+      }
+    },
+    {
+      "point": "一天有多长",
+      "core_concept": "一天有24小时，1小时＝60分钟，1分钟＝60秒；下午1时到晚上11时，换成24时记时法要把小时数加12。",
+      "key_formula": "1时＝60分，1分＝60秒",
+      "tips": "先读清题目条件，再列式计算，最后检查结果是否合理。",
+      "common_mistakes": [
+        "没有读清题目条件就列式。",
+        "计算后忘记检查或写单位。"
+      ],
+      "audio": {
+        "point": "/audio/11/112f6ebb194d62b9e1efccaca854c56142be5366fb0cbc8d420f1bde7951610a.mp3",
+        "core_concept": "/audio/39/3937ddcb3183988011d1e938370f7d47b75eb652cb9928d30b1dad50bc177067.mp3",
+        "key_formula": "/audio/a1/a1ccac58fc834863cbaef500ea035d491b9acda3db1388063af40753bd782edd.mp3",
+        "tips": "/audio/09/094cd5ce3b680de52e3e7ba1b327e42c57b59bdfca15438377eeb07fbaf28c03.mp3",
+        "common_mistakes": [
+          "/audio/bb/bb18f26de0af9cf4cadfeb96184b167db6e3c7de6a872141fd52fdb578db2a13.mp3",
+          "/audio/8c/8c3635bd689d9ff4a7ba8b57c07c344d1c4c1376c64d78bc5d0379e05c02eed0.mp3"
+        ]
+      }
+    },
+    {
+      "point": "畅谈年月日",
+      "core_concept": "制作年历要先知道这一年1月1日是星期几，再把每个月的天数排进去。",
+      "key_formula": "先定1月1日星期几，再排日期",
+      "tips": "先读清题目条件，再列式计算，最后检查结果是否合理。",
+      "common_mistakes": [
+        "没有读清题目条件就列式。",
+        "计算后忘记检查或写单位。"
+      ],
+      "audio": {
+        "point": "/audio/2d/2daadd32ce4bdf69d7adde1d69a95ecd5aeb9b64aa57a4d7dff51f7b792cc71d.mp3",
+        "core_concept": "/audio/11/1107d5541ff47d537f6b191c1cd3a9e953b353d874036d767fff85c6532a8157.mp3",
+        "key_formula": "/audio/6c/6c5df79187667f1d40f23b8736e1970f813810cb89e987aef057ba6800b0cc9c.mp3",
+        "tips": "/audio/09/094cd5ce3b680de52e3e7ba1b327e42c57b59bdfca15438377eeb07fbaf28c03.mp3",
+        "common_mistakes": [
+          "/audio/bb/bb18f26de0af9cf4cadfeb96184b167db6e3c7de6a872141fd52fdb578db2a13.mp3",
+          "/audio/8c/8c3635bd689d9ff4a7ba8b57c07c344d1c4c1376c64d78bc5d0379e05c02eed0.mp3"
+        ]
+      }
+    }
+  ],
+  "exam_knowledge": {
+    "point": "探索年月日的秘密·单元挑战",
+    "core_concept": "年月日挑战：大月31天、小月30天，闰年2月29天。",
+    "key_formula": "大月31天，小月30天",
+    "tips": "先读清题目条件，再列式计算，最后检查结果是否合理。",
+    "common_mistakes": [
+      "没有读清题目条件就列式。",
+      "计算后忘记检查或写单位。"
+    ],
+    "audio": {
+      "point": "/audio/49/496a0ee9e35dafb3fab8698a9fee2a8057c54949f4555d84a754348b3a2e63c8.mp3",
+      "core_concept": "/audio/b6/b61ad7b61409433788383c5ecfefdcd626538beaf4c7138ebede627ccb723539.mp3",
+      "key_formula": "/audio/55/55ff4e5b88067bb282b6a321e75e688b89abd2ea18c25c453e18b251b43a83d3.mp3",
+      "tips": "/audio/09/094cd5ce3b680de52e3e7ba1b327e42c57b59bdfca15438377eeb07fbaf28c03.mp3",
+      "common_mistakes": [
+        "/audio/bb/bb18f26de0af9cf4cadfeb96184b167db6e3c7de6a872141fd52fdb578db2a13.mp3",
+        "/audio/8c/8c3635bd689d9ff4a7ba8b57c07c344d1c4c1376c64d78bc5d0379e05c02eed0.mp3"
+      ]
+    }
+  }
+}

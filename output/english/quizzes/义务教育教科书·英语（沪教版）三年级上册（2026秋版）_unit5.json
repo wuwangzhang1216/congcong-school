@@ -1,0 +1,703 @@
+{
+  "textbook": "（根据2022年版课程标准修订）义务教育教科书·英语 三年级上册（沪教版·2026秋版）",
+  "unit": "Unit 5 What do we eat?",
+  "unit_number": 5,
+  "unit_test": {
+    "title": "Unit 5 What do we eat?·配套练习",
+    "total_score": 180,
+    "time_minutes": 18,
+    "questions": [
+      {
+        "type": "matching",
+        "question": "按出现顺序，把前四个英文食物词与后四个中文意思配对；后四项依次编号1至4。",
+        "options": [
+          "milk",
+          "juice",
+          "banana",
+          "grape",
+          "葡萄",
+          "牛奶",
+          "果汁",
+          "香蕉"
+        ],
+        "answer": "A-2,B-3,C-4,D-1",
+        "explanation": "milk 是牛奶，juice 是果汁，banana 是香蕉，grape 是葡萄。逐一核对四组意思即可。",
+        "knowledge_point": "Unit 5 核心词汇",
+        "difficulty": 1,
+        "score": 10,
+        "id": 50001,
+        "hint": "先从最熟悉的英文食物词开始找中文意思，再检查每个编号是否只用一次。",
+        "audio": {
+          "question": "/audio/2a/2a519ec426ea629963ff143272c33917e5215b828b487bd22834c8dd795acd82.mp3",
+          "explanation": "/audio/d7/d7bd9ebffc59a9e3bbf3209221d18db8ffdd3ef47b8758bf03e32ef4e06750e1.mp3",
+          "options": [
+            "/audio/9e/9eabf3b7433ead08ef3884159390e7fac4db0ce6ee6fc4c31880eb6d9924b730.mp3",
+            "/audio/33/33426bede2e604854538ab0ee6c537a490900aee7d141026bbf5734a9e0dbe6a.mp3",
+            "/audio/b7/b71409d0c7a2e2f3e8e6361fdf7b6cc3920808709f32005d137763c12d67a39d.mp3",
+            "/audio/2e/2ec34af856992995519a5c0cd2e26aa52f0ff41969cc6cc1d63861690c591996.mp3",
+            "/audio/5a/5afda18c3fd280f176d4bafed0b179fe08b64438aa823a0d9990d10c7198d244.mp3",
+            "/audio/48/484a6b8504f8564ad3a574ab64b89ba3d70dbf0a91352bf838ee4c254f12dc6e.mp3",
+            "/audio/cb/cb0ef5de151b0f2d2b0692c9d9e5ebf707ec7113bf7f081c40ae3fb6d0bf852d.mp3",
+            "/audio/d5/d555decd7fa72774462769ae3066f79eaec5c6237cc62fcf49666f488d168fa7.mp3"
+          ]
+        }
+      },
+      {
+        "type": "word_order",
+        "question": "把词块排成表达喜欢苹果的陈述句，并以 I 开头。",
+        "options": [
+          "apples.",
+          "I",
+          "like"
+        ],
+        "answer": "I,like,apples.",
+        "explanation": "陈述喜欢某物时，先说 I，再说 like，最后说喜欢的东西。喜欢水果时用复数 apples，句末加句号。",
+        "knowledge_point": "Unit 5 核心词汇",
+        "difficulty": 1,
+        "score": 10,
+        "id": 50002,
+        "hint": "先找句首的大写词，再找表示“喜欢”的词。",
+        "audio": {
+          "question": "/audio/75/7510a89ac41d86c020078ead00ff311404a5483868a227db3648ba4e65eb27e8.mp3",
+          "explanation": "/audio/e4/e47ced5e4173dac32c1053eda89bb32c2d1837a8366cfcc1c051025e83388148.mp3",
+          "options": [
+            "/audio/0a/0a32909ee049ed06894dd7d56ba0554424606cf508a57c06f4ce20ed5700ee6f.mp3",
+            "/audio/7f/7f7e65e71f31f277c8e05fd5ff36b260943f50c89e95e7fe019c851ebf453a03.mp3",
+            "/audio/e9/e96ef80c6bcd66cdc46d751a12c3edecba144e98d1b242e2f9e206d1b0e5b3e6.mp3"
+          ]
+        }
+      },
+      {
+        "type": "fill_blank_text",
+        "question": "果摊要给一种黄色、弯弯的水果写英文价签。请用一个 Unit 5 词汇补全空格：____",
+        "options": [],
+        "answer": "banana",
+        "explanation": "黄色、弯弯的水果是 banana。核对价签所指的水果，就能检查填词是否合适。",
+        "knowledge_point": "Unit 5 核心词汇",
+        "difficulty": 1,
+        "score": 10,
+        "id": 50003,
+        "hint": "先想一想哪种常见水果是黄色、弯弯的。",
+        "audio": {
+          "question": "/audio/4c/4c5f896ac8b59b083243404f03508366f8a998569f3f962e4fbd70607a87a0ca.mp3",
+          "explanation": "/audio/21/218aeed15c227b9ce4813b5cd3663bd8bde52a6060793622a6abbf82df0edd20.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "choice",
+        "question": "食堂菜单的“鱼”这一栏，英文应选哪个词？",
+        "options": [
+          "milk",
+          "meat",
+          "fish",
+          "grape"
+        ],
+        "answer": "C",
+        "explanation": "fish 表示鱼，适合放在菜单的鱼类一栏。meat 是肉，milk 是牛奶，grape 是葡萄。",
+        "knowledge_point": "Unit 5 核心词汇",
+        "difficulty": 1,
+        "score": 10,
+        "id": 50004,
+        "hint": "先想清楚菜单这一栏指的是哪种食物，再核对英文词义。",
+        "audio": {
+          "question": "/audio/d8/d8345286d71e5230db1e1e2da9962904e7d47568cacfb6bf4d183718c547e934.mp3",
+          "explanation": "/audio/56/565cb0861c547eb64c2de9c94e2a996211169f090056509e953937932653704e.mp3",
+          "options": [
+            "/audio/9e/9eabf3b7433ead08ef3884159390e7fac4db0ce6ee6fc4c31880eb6d9924b730.mp3",
+            "/audio/c0/c06222063087f14ff9b49fc02735bf708852e4ada6e48ef6c8fa66b7a940e08d.mp3",
+            "/audio/cc/ccef2bf7749633af234a01e78610ea2c5ed02c95fe4d4a7d869ac9fcf781e770.mp3",
+            "/audio/2e/2ec34af856992995519a5c0cd2e26aa52f0ff41969cc6cc1d63861690c591996.mp3"
+          ]
+        }
+      },
+      {
+        "type": "true_false",
+        "question": "果汁瓶上的英文标签写着 milk，这表示瓶里装的是果汁。",
+        "options": [],
+        "answer": "错",
+        "explanation": "milk 是牛奶，juice 才是果汁，所以这个标签并没有表示瓶里装的是果汁。",
+        "knowledge_point": "Unit 5 核心词汇",
+        "difficulty": 1,
+        "score": 10,
+        "id": 50005,
+        "hint": "先看标签上的英文词表示什么，再和瓶中的饮料对照。",
+        "audio": {
+          "question": "/audio/72/72af6d614b85f9585908df5fc7b5a5d16a716e9380e3201b6c589c1fcf450b25.mp3",
+          "explanation": "/audio/6c/6ccb43b6be3cb5560a83fe2b33a091c3f07b32bd57f6e3812c9fd419f3a38640.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "matching",
+        "question": "把前四个英文食物词与后四个中文意思配对；后四项依次编号1至4。",
+        "options": [
+          "apple",
+          "tomato",
+          "carrot",
+          "meat",
+          "肉",
+          "苹果",
+          "西红柿",
+          "胡萝卜"
+        ],
+        "answer": "A-2,B-3,C-4,D-1",
+        "explanation": "apple 是苹果，tomato 是西红柿，carrot 是胡萝卜，meat 是肉；四组配好后可逐项复查。",
+        "knowledge_point": "Unit 5 核心词汇",
+        "difficulty": 1,
+        "score": 10,
+        "id": 50006,
+        "hint": "先配出蔬菜和水果词，再核对剩下的食物词。",
+        "audio": {
+          "question": "/audio/99/99742fd8f1d58c2b3452b4f5d65120a436b645dcfb55b8bc5b312f502a73bb18.mp3",
+          "explanation": "/audio/14/1421466a127104ab3addd40dd34c3e413092199e20aff389c879ba23d3c1ffa5.mp3",
+          "options": [
+            "/audio/94/940614743f31fe555855cd97ac35a457dec51797ea0d110a7d14df68fa6a47c6.mp3",
+            "/audio/76/769fb040255f9bf9f7d0ed26ec48eb53daf17e5803e8e0ff48c2f9c886c9651f.mp3",
+            "/audio/c2/c21111f0b6ab51079bd25a66a8b1269a19883d5a9b37109df0b2e77a2b3a961a.mp3",
+            "/audio/c0/c06222063087f14ff9b49fc02735bf708852e4ada6e48ef6c8fa66b7a940e08d.mp3",
+            "/audio/fb/fb30cf664aa6e2fa7a2cd40a3c60b37ae2e8cd3c4e0d52aef70bf142af9d1a86.mp3",
+            "/audio/38/382c96929e36b543346cc9baa8915e85e6c1d255d3139fd49aa42c297f70036d.mp3",
+            "/audio/85/854d7d4bf3419402b6ccab13b58c17aab44033c8be9045104d0f47f7ff96b43d.mp3",
+            "/audio/5c/5ccabe513b2eec0bae0aceccf49270b036c0a55f748a2ffd8e76be8ce2702e99.mp3"
+          ]
+        }
+      },
+      {
+        "type": "matching",
+        "question": "把四个英文食物词与对应的中文意思配对。",
+        "options": [
+          "milk",
+          "tomato",
+          "meat",
+          "grape",
+          "西红柿",
+          "肉",
+          "牛奶",
+          "葡萄"
+        ],
+        "answer": "A-3,B-1,C-2,D-4",
+        "explanation": "先读前四个英文食物词，再在后四个中文词块中找意思相同的一项。",
+        "knowledge_point": "Unit 5 重点句型",
+        "difficulty": 1,
+        "score": 10,
+        "id": 50007,
+        "hint": "先找你熟悉的食物词，再逐个核对中文意思。",
+        "audio": {
+          "question": "/audio/20/20bc0471612543c2a7ac40100f0ef43690827be577aeb88dfb8ab5e7fa007f5e.mp3",
+          "explanation": "/audio/64/6475ddae43936b5d152a99909652eb790493759e4b92160a6443885c60a4651e.mp3",
+          "options": [
+            "/audio/9e/9eabf3b7433ead08ef3884159390e7fac4db0ce6ee6fc4c31880eb6d9924b730.mp3",
+            "/audio/76/769fb040255f9bf9f7d0ed26ec48eb53daf17e5803e8e0ff48c2f9c886c9651f.mp3",
+            "/audio/c0/c06222063087f14ff9b49fc02735bf708852e4ada6e48ef6c8fa66b7a940e08d.mp3",
+            "/audio/2e/2ec34af856992995519a5c0cd2e26aa52f0ff41969cc6cc1d63861690c591996.mp3",
+            "/audio/85/854d7d4bf3419402b6ccab13b58c17aab44033c8be9045104d0f47f7ff96b43d.mp3",
+            "/audio/fb/fb30cf664aa6e2fa7a2cd40a3c60b37ae2e8cd3c4e0d52aef70bf142af9d1a86.mp3",
+            "/audio/48/484a6b8504f8564ad3a574ab64b89ba3d70dbf0a91352bf838ee4c254f12dc6e.mp3",
+            "/audio/5a/5afda18c3fd280f176d4bafed0b179fe08b64438aa823a0d9990d10c7198d244.mp3"
+          ]
+        }
+      },
+      {
+        "type": "word_order",
+        "question": "食物调查员要询问同学的喜好。把词块排成一个以 What 开头的问题。",
+        "options": [
+          "like?",
+          "you",
+          "What",
+          "do"
+        ],
+        "answer": "What,do,you,like?",
+        "explanation": "询问对方喜欢什么，要按 What do you like? 的语序排列，句末用问号。",
+        "knowledge_point": "Unit 5 重点句型",
+        "difficulty": 1,
+        "score": 10,
+        "id": 50008,
+        "hint": "先找题目指定的开头词，再检查疑问句的语序。",
+        "audio": {
+          "question": "/audio/71/716396ee1b06099a543a337f972736c6a8adb5e137fcb26ce89a0f5f90bee862.mp3",
+          "explanation": "/audio/09/09e03b6e39bef28a69ec94d836380fef5d50157098161b7a5a3ee8d1a7edf83c.mp3",
+          "options": [
+            "/audio/0c/0cb425d6fcdd55be2e165cc9a63ebac34256889c031d0f1aa46c6d1aba4f07f6.mp3",
+            "/audio/17/17927bdf2d3e175802dfe20c2b6f1e1efdc6b94e90929da1dfba2a2ae77c0aa7.mp3",
+            "/audio/d3/d3d628df19e9beaa506bb7f68d99716765918263dcbfd01971f462b948990550.mp3",
+            "/audio/b7/b7f9607fcac325f9f377bf04eac46827407246626cd6f13fb5f3e122f174fb15.mp3"
+          ]
+        }
+      },
+      {
+        "type": "fill_blank_text",
+        "question": "调查同学喜欢的食物，完成问句。从词库 do、is、are 中选一个词：What ____ you like?",
+        "options": [],
+        "answer": "do",
+        "explanation": "句子在询问 you 喜欢什么，使用 What do you like?，所以空格填 do。",
+        "knowledge_point": "Unit 5 重点句型",
+        "difficulty": 1,
+        "score": 10,
+        "id": 50009,
+        "hint": "看看问句的主语是 you，再判断需要哪个词。",
+        "audio": {
+          "question": "/audio/ef/eff1aea294c7b200ca345d9305a8afad6453d3eb8317f4f1e50199a205a4ce7c.mp3",
+          "explanation": "/audio/ee/ee551338f663d7d65cf777aa2deb4d8f56c30b255f9d28d972a530db591a26d8.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "choice",
+        "question": "午餐记录卡上写着 “I like tomato.”。主人想表达喜欢西红柿这种食物，按本单元的写法校正。选出正确的一句。",
+        "options": [
+          "I like a tomatoes.",
+          "I likes tomatoes.",
+          "I like tomatoes.",
+          "I likes tomato."
+        ],
+        "answer": "C",
+        "explanation": "I 后面用 like；表示喜欢西红柿时，tomato 要用复数形式 tomatoes。",
+        "knowledge_point": "Unit 5 重点句型",
+        "difficulty": 1,
+        "score": 10,
+        "id": 50010,
+        "hint": "先保留 I like 的结构，再检查 tomato 的词形。",
+        "audio": {
+          "question": "/audio/02/02f409e8930ba6066d36139778fabe4edf19087ca9884ad3169876db7c95afc3.mp3",
+          "explanation": "/audio/17/17fb4ed6d169345a1616f1ee560bb6f346f60402a490ac095ebf3cf31585bb16.mp3",
+          "options": [
+            "/audio/b5/b53619cae148548370e5f336dae5dec79b396140a77c17d2ac2b0d8512cd4a62.mp3",
+            "/audio/98/98dd1df8287c4302a7dcc75e7b61c417f638401c4f9f396743d5ae9f89ace039.mp3",
+            "/audio/84/84441c54fcf5b1c77edd550c62becef0cac4c73f3193faec6716296fa3542cf5.mp3",
+            "/audio/45/45a5d7ae4e7408dcf633ba52a4fea8397d762199e0a1081993d0703deb7996ea.mp3"
+          ]
+        }
+      },
+      {
+        "type": "true_false",
+        "question": "在句子 “I like grapes.” 里，grapes 是 grape 的复数形式。",
+        "options": [],
+        "answer": "对",
+        "explanation": "grape 的复数形式是 grapes，词尾加 s。",
+        "knowledge_point": "Unit 5 重点句型",
+        "difficulty": 1,
+        "score": 10,
+        "id": 50011,
+        "hint": "先观察 grape 和 grapes 的词尾有什么不同。",
+        "audio": {
+          "question": "/audio/ba/bab7c6fc850e659ada7a3759413b6179793fdf420de794aec3e5a1c3f5c3a827.mp3",
+          "explanation": "/audio/d0/d0029de0884e9df4169bb4b9799a8a11504f632e07dc16f683f9fd0836110ca6.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "word_order",
+        "question": "午餐调查卡要写一句表示喜欢果汁的话。把词块排成以 I 开头的完整句子。",
+        "options": [
+          "juice.",
+          "I",
+          "like"
+        ],
+        "answer": "I,like,juice.",
+        "explanation": "表达“我喜欢果汁”时，按 I like juice. 的语序排列，句末用句号。",
+        "knowledge_point": "Unit 5 重点句型",
+        "difficulty": 1,
+        "score": 10,
+        "id": 50012,
+        "hint": "先找到题目指定的开头词，再确定动词和食物词的位置。",
+        "audio": {
+          "question": "/audio/98/98186809a925b2c24a3321031e535d4b8599a6f2f52738434755cdfcb7a53f55.mp3",
+          "explanation": "/audio/cf/cf6efb752511ed721bcc00128dd4ec1f8ec1e6bb196f8928d15ad16402f2e12e.mp3",
+          "options": [
+            "/audio/73/73b0b8673341413dcec11f26429c5b2a312b65c26d614f87f27ec6c674279e8b.mp3",
+            "/audio/7f/7f7e65e71f31f277c8e05fd5ff36b260943f50c89e95e7fe019c851ebf453a03.mp3",
+            "/audio/e9/e96ef80c6bcd66cdc46d751a12c3edecba144e98d1b242e2f9e206d1b0e5b3e6.mp3"
+          ]
+        }
+      },
+      {
+        "type": "choice",
+        "question": "Read: A funny food face has grape eyes, a tomato nose and a banana smile. Which food is used for the nose?",
+        "options": [
+          "grapes",
+          "carrot",
+          "banana",
+          "tomato"
+        ],
+        "answer": "D",
+        "explanation": "短文说鼻子是 tomato；grapes 是眼睛，banana 是笑脸。",
+        "knowledge_point": "Unit 5 主题阅读",
+        "difficulty": 1,
+        "score": 10,
+        "id": 50013,
+        "hint": "先找到短文里说 nose 的部分，再看它对应什么食物。",
+        "audio": {
+          "question": "/audio/68/683b35d1d991d3e6c038319b312fb8b12417bd5fef0c3c48239dc79601a6b9d2.mp3",
+          "explanation": "/audio/1b/1b1aca7c923fd2a4b578a5f0ef6c095fccc02daa01002f3234c4f9fbfbaa8742.mp3",
+          "options": [
+            "/audio/fb/fbbd19a299fb38866c35d5f7a7dba15097aa63e199303db616577837792fe3f2.mp3",
+            "/audio/c2/c21111f0b6ab51079bd25a66a8b1269a19883d5a9b37109df0b2e77a2b3a961a.mp3",
+            "/audio/b7/b71409d0c7a2e2f3e8e6361fdf7b6cc3920808709f32005d137763c12d67a39d.mp3",
+            "/audio/76/769fb040255f9bf9f7d0ed26ec48eb53daf17e5803e8e0ff48c2f9c886c9651f.mp3"
+          ]
+        }
+      },
+      {
+        "type": "fill_blank_text",
+        "question": "Read Sam's lunch note: “I like bananas.” Complete the report with one word from the word bank: banana, bananas, apples. Sam likes ___.",
+        "options": [],
+        "answer": "bananas",
+        "explanation": "便条里写的是 bananas。转述 Sam 的喜好时，食物名称仍用 bananas。",
+        "knowledge_point": "Unit 5 主题阅读",
+        "difficulty": 1,
+        "score": 10,
+        "id": 50014,
+        "hint": "先在便条里找出 Sam 喜欢的食物，再从词库中选对应的词。",
+        "audio": {
+          "question": "/audio/3a/3a0aaf32d6f71ab552c64561bd5dd7d5834c08653f16087df0e1a61f27bb5a7e.mp3",
+          "explanation": "/audio/91/91b3afd00ec7902082e7f64c01020e58e09f6d2c85923ae8520f921f4769dbe6.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "true_false",
+        "question": "At lunch, May asks, “What do you like?” Ken answers, “I like fish.” Statement: Ken likes meat.",
+        "options": [],
+        "answer": "错",
+        "explanation": "Ken 说他喜欢 fish，不是 meat，所以这句话不符合对话。",
+        "knowledge_point": "Unit 5 主题阅读",
+        "difficulty": 1,
+        "score": 10,
+        "id": 50015,
+        "hint": "找出 Ken 回答中提到的食物，再和陈述句核对。",
+        "audio": {
+          "question": "/audio/df/df12ba4dc600f161feaf8bf19521f02411b12a87f8699268bc7df81165c9fa71.mp3",
+          "explanation": "/audio/a6/a6b7efde077fe4c48792557dbcbbb187a54d99cc6e6fed767b1cc3156afcf6a3.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "matching",
+        "question": "Read the lunch chart: “We have juice, fish, meat and tomatoes.” Match each English food word to its Chinese meaning.",
+        "options": [
+          "juice",
+          "fish",
+          "meat",
+          "tomatoes",
+          "鱼",
+          "果汁",
+          "西红柿",
+          "肉"
+        ],
+        "answer": "A-2,B-1,C-4,D-3",
+        "explanation": "juice 是果汁，fish 是鱼，meat 是肉，tomatoes 是西红柿。逐个核对后，每个词都只对应一个意思。",
+        "knowledge_point": "Unit 5 主题阅读",
+        "difficulty": 1,
+        "score": 10,
+        "id": 50016,
+        "hint": "先从 lunch chart 中找出四种食物，再辨认每个英文词的意思。",
+        "audio": {
+          "question": "/audio/3b/3b977dc5858214c836f42bc2b9c6ca01ac7e9e7027ee284de6401a650a00640b.mp3",
+          "explanation": "/audio/91/9107183b7e3a35a9459fe1a0d85bbd6978f7689970fe36e72fb0f52d4b31f070.mp3",
+          "options": [
+            "/audio/33/33426bede2e604854538ab0ee6c537a490900aee7d141026bbf5734a9e0dbe6a.mp3",
+            "/audio/cc/ccef2bf7749633af234a01e78610ea2c5ed02c95fe4d4a7d869ac9fcf781e770.mp3",
+            "/audio/c0/c06222063087f14ff9b49fc02735bf708852e4ada6e48ef6c8fa66b7a940e08d.mp3",
+            "/audio/14/144fecb8a3216c7fa971c3d8aa8d50d9c1fcee7eeadb26b0a830d0519b5c425a.mp3",
+            "/audio/92/92840c9d6a10cdc29e18bcb3cff6f3e1c1c8254e412d15edbefc96d63fe454ff.mp3",
+            "/audio/cb/cb0ef5de151b0f2d2b0692c9d9e5ebf707ec7113bf7f081c40ae3fb6d0bf852d.mp3",
+            "/audio/85/854d7d4bf3419402b6ccab13b58c17aab44033c8be9045104d0f47f7ff96b43d.mp3",
+            "/audio/fb/fb30cf664aa6e2fa7a2cd40a3c60b37ae2e8cd3c4e0d52aef70bf142af9d1a86.mp3"
+          ]
+        }
+      },
+      {
+        "type": "word_order",
+        "question": "Amy is making a food card. Arrange the three word blocks into a complete sentence beginning with I.",
+        "options": [
+          "tomatoes",
+          "like",
+          "I"
+        ],
+        "answer": "I,like,tomatoes",
+        "explanation": "句型是 I like 加食物名称；tomatoes 表示西红柿，按这个句型排成 I like tomatoes。",
+        "knowledge_point": "Unit 5 主题阅读",
+        "difficulty": 1,
+        "score": 10,
+        "id": 50017,
+        "hint": "先找出句子的开头，再想想表示喜欢的词和食物词应放在哪里。",
+        "audio": {
+          "question": "/audio/99/99c9c36c388ae243f8b15869d14cb47940873df47c7d4d7f2b7f8f6afe15bcfe.mp3",
+          "explanation": "/audio/ee/ee2eb5ca9b63d0a9b36b45b131f4a3628b1ec7558c31eef9fc225b3e0a02f043.mp3",
+          "options": [
+            "/audio/14/144fecb8a3216c7fa971c3d8aa8d50d9c1fcee7eeadb26b0a830d0519b5c425a.mp3",
+            "/audio/e9/e96ef80c6bcd66cdc46d751a12c3edecba144e98d1b242e2f9e206d1b0e5b3e6.mp3",
+            "/audio/7f/7f7e65e71f31f277c8e05fd5ff36b260943f50c89e95e7fe019c851ebf453a03.mp3"
+          ]
+        }
+      },
+      {
+        "type": "choice",
+        "question": "Read the lunch cards. Ella's card says, “I like milk and fish.” Leo's card says, “I like juice and carrots.” Which sentence matches Leo's card?",
+        "options": [
+          "Leo likes milk and fish.",
+          "Ella likes juice and carrots.",
+          "Leo likes juice and carrots.",
+          "Leo likes bananas and tomatoes."
+        ],
+        "answer": "C",
+        "explanation": "Leo 的卡片写着 juice and carrots，所以与第二项相符。核对名字和两种食物即可检查。",
+        "knowledge_point": "Unit 5 主题阅读",
+        "difficulty": 1,
+        "score": 10,
+        "id": 50018,
+        "hint": "先读 Leo 的卡片，再留意卡片上的两种食物。",
+        "audio": {
+          "question": "/audio/e1/e1693e30838b303d426005936eccf544f826da80ab502d636de763a577346569.mp3",
+          "explanation": "/audio/9f/9f66d62de2423777cc9c7cf9d159c167766f9ae0513a9c153a4d0b5b4d9e9962.mp3",
+          "options": [
+            "/audio/1b/1b913fa719457bc49699dc70b57533dddfc78a527a37ac46d9b9037c0ab33d35.mp3",
+            "/audio/26/2652030ab5301290b8b34183b77806856843bd7d3fcd529db7acbf4e322ef683.mp3",
+            "/audio/77/77962f69d0f23d8a18e2244fd69db814b625495e86c504296d18f72871ccac71.mp3",
+            "/audio/77/776454b1e931ff01039e50e7afa7a587c1447b90132eff026d4d9505b751756a.mp3"
+          ]
+        }
+      }
+    ]
+  },
+  "exam": {
+    "title": "Unit 5 What do we eat?·单元挑战",
+    "total_score": 60,
+    "time_minutes": 10,
+    "questions": [
+      {
+        "type": "matching",
+        "question": "把前四个英语食物词和后四个中文意思配起来。",
+        "options": [
+          "milk",
+          "tomato",
+          "grape",
+          "fish",
+          "葡萄",
+          "牛奶",
+          "鱼",
+          "西红柿"
+        ],
+        "answer": "A-2,B-4,C-1,D-3",
+        "explanation": "milk 是牛奶，tomato 是西红柿，grape 是葡萄，fish 是鱼。",
+        "knowledge_point": "Unit 5 核心词汇",
+        "difficulty": 2,
+        "score": 10,
+        "id": 50900,
+        "hint": "先认出每个英语词，再寻找意思相同的中文词。",
+        "audio": {
+          "question": "/audio/58/58ec928c2c3791a140ddb4cb2807a3c1ebf7282882927f83b31137f95382e91b.mp3",
+          "explanation": "/audio/1d/1dbe355aaa3aaddc30759b256d455234e2934acd73fbe33375a4913367714d4b.mp3",
+          "options": [
+            "/audio/9e/9eabf3b7433ead08ef3884159390e7fac4db0ce6ee6fc4c31880eb6d9924b730.mp3",
+            "/audio/76/769fb040255f9bf9f7d0ed26ec48eb53daf17e5803e8e0ff48c2f9c886c9651f.mp3",
+            "/audio/2e/2ec34af856992995519a5c0cd2e26aa52f0ff41969cc6cc1d63861690c591996.mp3",
+            "/audio/cc/ccef2bf7749633af234a01e78610ea2c5ed02c95fe4d4a7d869ac9fcf781e770.mp3",
+            "/audio/5a/5afda18c3fd280f176d4bafed0b179fe08b64438aa823a0d9990d10c7198d244.mp3",
+            "/audio/48/484a6b8504f8564ad3a574ab64b89ba3d70dbf0a91352bf838ee4c254f12dc6e.mp3",
+            "/audio/92/92840c9d6a10cdc29e18bcb3cff6f3e1c1c8254e412d15edbefc96d63fe454ff.mp3",
+            "/audio/85/854d7d4bf3419402b6ccab13b58c17aab44033c8be9045104d0f47f7ff96b43d.mp3"
+          ]
+        }
+      },
+      {
+        "type": "fill_blank_text",
+        "question": "用本单元表示“由水果制成的饮料”的那个词，补全便笺：At lunch, I drink _____.",
+        "options": [],
+        "answer": "juice",
+        "explanation": "juice 表示果汁，是由水果制成的饮料；放进句子后，句意通顺。",
+        "knowledge_point": "Unit 5 核心词汇",
+        "difficulty": 2,
+        "score": 10,
+        "id": 50901,
+        "hint": "先想一想，句子里需要的是食物还是饮料。",
+        "audio": {
+          "question": "/audio/a4/a4694db9aa9a95cb874af2e5b472a47fc21f5a94421801a77e1850914964dc37.mp3",
+          "explanation": "/audio/cb/cb8cf0e84a3a8d1ed0f8b299f68c27398480ebc0675f75519e9197225fe29b89.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "word_order",
+        "question": "把词块排成询问“我们吃什么”的英语问句，每块用一次。",
+        "options": [
+          "eat?",
+          "What",
+          "we",
+          "do"
+        ],
+        "answer": "What,do,we,eat?",
+        "explanation": "英语问句中 What 放在开头，接着是 do 和 we，最后是 eat。读一遍可以检查它是否像一个完整问句。",
+        "knowledge_point": "Unit 5 重点句型",
+        "difficulty": 2,
+        "score": 10,
+        "id": 50902,
+        "hint": "先找问句开头的疑问词，再排列其他词块。",
+        "audio": {
+          "question": "/audio/df/dfbfd851ebcf67e5655637dae901d96b6b379e98c1b49da2733d08014100125b.mp3",
+          "explanation": "/audio/2f/2f4127d26a1d22cf4d339a6384f40c4b4d6e981868fd47fb729abd5dc71b6f05.mp3",
+          "options": [
+            "/audio/de/decfe8cb09a79733abbb61813332dfb2568b7b46de13c736a9c01767eb259734.mp3",
+            "/audio/d3/d3d628df19e9beaa506bb7f68d99716765918263dcbfd01971f462b948990550.mp3",
+            "/audio/41/416dc3d1cd097bb011d06e91c8cd9739fbeba81ccdb7186be13c6ae28cd2e58a.mp3",
+            "/audio/b7/b7f9607fcac325f9f377bf04eac46827407246626cd6f13fb5f3e122f174fb15.mp3"
+          ]
+        }
+      },
+      {
+        "type": "choice",
+        "question": "班级投票中，Ava 选了好几个苹果作为喜欢的水果。她应该在记录卡上写哪句话？",
+        "options": [
+          "I like apple.",
+          "I like apples.",
+          "I likes apples.",
+          "I am like apples."
+        ],
+        "answer": "B",
+        "explanation": "喜欢苹果要说 I like apples。I 后面用 like，表示多个苹果时用 apples。",
+        "knowledge_point": "Unit 5 重点句型",
+        "difficulty": 2,
+        "score": 10,
+        "id": 50903,
+        "hint": "检查 I 后面的动词，再检查表示多个水果的词形。",
+        "audio": {
+          "question": "/audio/bf/bfad32c5504951cde8851f86e18db6b9dbdcc0e44db88340b1d7ea93b68097b5.mp3",
+          "explanation": "/audio/81/810aa64f90da15e8bd5fafac99a470953dbc099319e0c1301885d375b381e2fa.mp3",
+          "options": [
+            "/audio/33/33e9e9aa6f5a76f1533041556b00e1aaad430b82854fb84439fbcec3dff1e967.mp3",
+            "/audio/9d/9dbb1046a5f8aad32e06cc48b20a864568dc9a525477b8b39d8b3206e1a2dcfe.mp3",
+            "/audio/f4/f4191378f3f845fe94ace340d530742b7c6334cab4cc0b56c71241c76f2e12ee.mp3",
+            "/audio/ce/cef446429007b3964f4b52584a1b43129fad08e63f388b0017f9cd3f9379cc13.mp3"
+          ]
+        }
+      },
+      {
+        "type": "true_false",
+        "question": "阅读短文：At lunch, Ben eats a tomato and drinks milk. He likes fish. 判断：Ben likes fish.",
+        "options": [],
+        "answer": "对",
+        "explanation": "短文直接说 He likes fish，所以“Ben likes fish”与短文一致。",
+        "knowledge_point": "Unit 5 主题阅读",
+        "difficulty": 2,
+        "score": 10,
+        "id": 50904,
+        "hint": "找出短文中说明 Ben 喜好的那句话，再和判断句核对。",
+        "audio": {
+          "question": "/audio/88/884f0a9b968e4a84fdc53106240fd2a5099298776666800182da3b9dd8c7b27d.mp3",
+          "explanation": "/audio/07/078b5918f2030b6f6d5c8d5bf835a9d219822827cc80cb15e7436e600e08f839.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "matching",
+        "question": "把前四条英语描述和合适的食物词配起来。",
+        "options": [
+          "I can be red or green and grow on a tree.",
+          "I grow in a bunch.",
+          "I am orange and grow underground.",
+          "I am a drink made from fruit.",
+          "juice",
+          "grapes",
+          "carrot",
+          "apple"
+        ],
+        "answer": "A-4,B-2,C-3,D-1",
+        "explanation": "能红也能绿、长在树上的对应 apple；成串生长的是 grapes；橙色且长在地下的是 carrot；水果制成的饮料是 juice。",
+        "knowledge_point": "Unit 5 主题阅读",
+        "difficulty": 2,
+        "score": 10,
+        "id": 50905,
+        "hint": "先圈出每条描述里的颜色、生长方式或食物类别线索。",
+        "audio": {
+          "question": "/audio/91/91a4bd90e9aeef1179d392a7c95227553187d683cc3f0b0ebc6254999fdaf554.mp3",
+          "explanation": "/audio/0a/0ac47937fef26dfd08361be6b1120dbb77c53a22c53517a50e9736bc48d966e0.mp3",
+          "options": [
+            "/audio/7f/7f6fea95462992ca09bccd831f889aad288d1845a095dfe546979679866b753c.mp3",
+            "/audio/54/54ad0567ce53f6752f460b02a2ad4f0ad508581c526f7f34acc0adf2bb84ea64.mp3",
+            "/audio/bc/bc8fa88d47e90dd9859a264bf622e35ba95c418adf896100aa11d46abfbca221.mp3",
+            "/audio/e0/e02c03dcbd907c12d3084f6e426f96953175a2a4dccbfc4a9b44f9184a560599.mp3",
+            "/audio/33/33426bede2e604854538ab0ee6c537a490900aee7d141026bbf5734a9e0dbe6a.mp3",
+            "/audio/fb/fbbd19a299fb38866c35d5f7a7dba15097aa63e199303db616577837792fe3f2.mp3",
+            "/audio/c2/c21111f0b6ab51079bd25a66a8b1269a19883d5a9b37109df0b2e77a2b3a961a.mp3",
+            "/audio/94/940614743f31fe555855cd97ac35a457dec51797ea0d110a7d14df68fa6a47c6.mp3"
+          ]
+        }
+      }
+    ]
+  },
+  "knowledge_summary": [
+    {
+      "point": "Unit 5 核心词汇",
+      "core_concept": "核心词汇：milk, juice, apple, banana, grape, tomato, carrot, fish, meat",
+      "key_formula": "What do you like? — I like apples.",
+      "tips": "喜欢水果用复数：I like apples / bananas / grapes。",
+      "common_mistakes": [
+        "水果忘了加 s。"
+      ],
+      "audio": {
+        "point": "/audio/63/635352a84c4e485bfc0a5fb6362d646308557914c25ae20a06b513fca51bab8d.mp3",
+        "core_concept": "/audio/81/817ba3933152f63f08e1cf5bcaef90bd026646d831381a6ae40802d504eae17d.mp3",
+        "key_formula": "/audio/43/43809d0199815e5a604fdb9f822296599b7078ed46cb1ac7ac620fec199301e9.mp3",
+        "tips": "/audio/b3/b3b1f466c6bff96da0cb6b116d07c3d65411dcecdba7e0af27a0afd2264f100d.mp3",
+        "common_mistakes": [
+          "/audio/a8/a86e394c3c9c742bcaa779e1366b4050c91c886a39d22598e2369831196b268c.mp3"
+        ]
+      }
+    },
+    {
+      "point": "Unit 5 重点句型",
+      "core_concept": "重点句型：What do you like? I like apples.",
+      "key_formula": "What do you like? — I like apples.",
+      "tips": "喜欢水果用复数：I like apples / bananas / grapes。",
+      "common_mistakes": [
+        "水果忘了加 s。"
+      ],
+      "audio": {
+        "point": "/audio/1b/1b646b429039d1317eb1b9f0e268d5cba099e17c82ad12da2b0f67a37c0281ac.mp3",
+        "core_concept": "/audio/53/53499fb370bd10c09f079c6ca21e3daa43ee23e97fada87e682921a1a9c65f9d.mp3",
+        "key_formula": "/audio/43/43809d0199815e5a604fdb9f822296599b7078ed46cb1ac7ac620fec199301e9.mp3",
+        "tips": "/audio/b3/b3b1f466c6bff96da0cb6b116d07c3d65411dcecdba7e0af27a0afd2264f100d.mp3",
+        "common_mistakes": [
+          "/audio/a8/a86e394c3c9c742bcaa779e1366b4050c91c886a39d22598e2369831196b268c.mp3"
+        ]
+      }
+    },
+    {
+      "point": "Unit 5 主题阅读",
+      "core_concept": "阅读：《A funny food face》",
+      "key_formula": "What do you like? — I like apples.",
+      "tips": "喜欢水果用复数：I like apples / bananas / grapes。",
+      "common_mistakes": [
+        "水果忘了加 s。"
+      ],
+      "audio": {
+        "point": "/audio/06/0662d5abf1ad6373ed88f9d4b589f27b6d9b6a8a3544f75cec1da1154b9c6a1d.mp3",
+        "core_concept": "/audio/fb/fb35208139032cfa7df30de08cfa0053d1b9a3eee708d4270429c39ad9ae9e8a.mp3",
+        "key_formula": "/audio/43/43809d0199815e5a604fdb9f822296599b7078ed46cb1ac7ac620fec199301e9.mp3",
+        "tips": "/audio/b3/b3b1f466c6bff96da0cb6b116d07c3d65411dcecdba7e0af27a0afd2264f100d.mp3",
+        "common_mistakes": [
+          "/audio/a8/a86e394c3c9c742bcaa779e1366b4050c91c886a39d22598e2369831196b268c.mp3"
+        ]
+      }
+    }
+  ],
+  "exam_knowledge": {
+    "point": "第 5 单元挑战",
+    "core_concept": "核心词汇：milk, juice, apple, banana, grape, tomato, carrot, fish, meat",
+    "key_formula": "What do you like? — I like apples.",
+    "tips": "喜欢水果用复数：I like apples / bananas / grapes。",
+    "common_mistakes": [
+      "水果忘了加 s。"
+    ],
+    "audio": {
+      "point": "/audio/cc/cc46a39ea0669e4dc680b1b4c072e272e8a37b80909f38e841da72bb73506377.mp3",
+      "core_concept": "/audio/81/817ba3933152f63f08e1cf5bcaef90bd026646d831381a6ae40802d504eae17d.mp3",
+      "key_formula": "/audio/43/43809d0199815e5a604fdb9f822296599b7078ed46cb1ac7ac620fec199301e9.mp3",
+      "tips": "/audio/b3/b3b1f466c6bff96da0cb6b116d07c3d65411dcecdba7e0af27a0afd2264f100d.mp3",
+      "common_mistakes": [
+        "/audio/a8/a86e394c3c9c742bcaa779e1366b4050c91c886a39d22598e2369831196b268c.mp3"
+      ]
+    }
+  }
+}

@@ -3,11 +3,58 @@ import Foundation
 import WidgetKit
 #endif
 
+/// One launch boundary for UI tests, hosted tests and temporary preview
+/// arguments. It must be in force before a store migrates its first value.
+enum StudyAutomation {
+    static let hosted = ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil
+        || ProcessInfo.processInfo.environment["XCTestBundlePath"] != nil
+        || Bundle.allBundles.contains { $0.bundlePath.hasSuffix(".xctest") }
+
+    static func isTemporary(arguments: [String], hosted: Bool) -> Bool {
+        hosted || arguments.contains {
+            $0.hasPrefix("-uitest") || $0.hasPrefix("-cstf.") || $0 == "-mockUpdate"
+                || $0 == "-appUpdate.skipped" || $0 == "-UIPreferredContentSizeCategoryName"
+        }
+    }
+
+    static let active = isTemporary(arguments: ProcessInfo.processInfo.arguments, hosted: hosted)
+
+    /// The runner issues one UUID for both launches of a resume test. Never
+    /// accept paths or arbitrary defaults domains from launch arguments.
+    static func sessionID(arguments: [String]) -> UUID? {
+        guard arguments.contains("-uitest"),
+              let index = arguments.firstIndex(of: "-uitest-session"),
+              arguments.indices.contains(index + 1) else { return nil }
+        return UUID(uuidString: arguments[index + 1])
+    }
+
+    static let session = sessionID(arguments: ProcessInfo.processInfo.arguments)
+    // The icon test shares a preference suite across launches but deliberately
+    // starts with fresh activity. Only the lesson journey reloads its progress.
+    static let resumesLesson = session != nil && ProcessInfo.processInfo.arguments.contains("-uitest-resume")
+    private static let identifier = (session ?? UUID()).uuidString
+    static let preferences: UserDefaults = active
+        ? UserDefaults(suiteName: "cstf.automation." + identifier)! : .standard
+    static let directory: URL? = active
+        ? FileManager.default.temporaryDirectory.appendingPathComponent("cstf-automation-" + identifier, isDirectory: true) : nil
+
+    static var canChangeIcon: Bool {
+        #if DEBUG && targetEnvironment(simulator)
+        if ProcessInfo.processInfo.arguments.contains("-uitest") { return true }
+        #endif
+        return !active
+    }
+}
+
 /// Read/write JSON snapshots under `Application Support/cstf/`.
 /// Used by ProgressStore (and any future per-user state).
 enum PersistenceService {
     private static var root: URL {
         let fm = FileManager.default
+        if let directory = StudyAutomation.directory {
+            try? fm.createDirectory(at: directory, withIntermediateDirectories: true)
+            return directory
+        }
         let base = (try? fm.url(for: .applicationSupportDirectory,
                                 in: .userDomainMask,
                                 appropriateFor: nil,
@@ -46,33 +93,16 @@ enum PersistenceService {
 
     /// App Group shared between the main app and the widget extension.
     /// Must match both targets' `com.apple.security.application-groups`.
-    static let appGroupId = "group.com.wuwangzhang1216.congcongschool"
+    static let appGroupId = StreakSnapshot.appGroupId
 
     /// Filename of the snapshot JSON inside the App Group container.
-    /// The widget extension reads this file with its own tiny decoder —
-    /// keep the JSON keys stable (schema versioned via `schema`).
-    static let widgetSnapshotFilename = "widget-snapshot.json"
+    static let widgetSnapshotFilename = StreakSnapshot.filename
 
     /// Lightweight, denormalised state the widget needs. Raw date-keyed
     /// fields (`lastActiveDate` / `lastXpDate` / `streakFreezes`) are
     /// included so the widget can re-derive "today" values after midnight
     /// without the app running.
-    struct WidgetSnapshot: Codable, Equatable {
-        var schema: Int
-        /// Raw stored streak (chain length as of `lastActiveDate`).
-        var streak: Int
-        /// `displayStreak` semantics at save time: the streak studying today
-        /// could still continue (shield coverage included), else 0.
-        var effectiveStreak: Int
-        var streakFreezes: Int
-        var studiedToday: Bool
-        var lastActiveDate: String   // yyyy-MM-dd, "" = never studied
-        var hearts: Int
-        var dailyGoal: Int
-        var todayXp: Int             // already zeroed when lastXpDate != savedAtDay
-        var lastXpDate: String       // yyyy-MM-dd, "" = never earned XP
-        var savedAtDay: String       // yyyy-MM-dd the snapshot was computed for
-    }
+    typealias WidgetSnapshot = StreakSnapshot
 
     /// Last snapshot bytes written this process — skip redundant disk writes
     /// and (more importantly) redundant WidgetKit timeline reloads.
@@ -106,7 +136,8 @@ enum PersistenceService {
             dailyGoal: p.dailyGoal ?? Economy.defaultDailyGoal,
             todayXp: p.lastXpDate == today ? (p.todayXp ?? 0) : 0,
             lastXpDate: p.lastXpDate ?? "",
-            savedAtDay: today
+            savedAtDay: today,
+            pandaActivity: p.pandaActivity
         )
     }
 
@@ -114,6 +145,7 @@ enum PersistenceService {
     /// Silently no-ops when the container is unavailable (e.g. entitlement
     /// missing on an ad-hoc build) — never affects the main save path.
     static func syncWidgetSnapshot(from p: UserProgress, now: Date = Date()) {
+        guard !StudyAutomation.active else { return }
         guard let container = FileManager.default
             .containerURL(forSecurityApplicationGroupIdentifier: appGroupId)
         else { return }
@@ -123,11 +155,11 @@ enum PersistenceService {
         encoder.outputFormatting = [.sortedKeys]
         guard let data = try? encoder.encode(snapshot) else { return }
         guard data != lastSnapshotData else { return }
-        lastSnapshotData = data
 
         let url = container.appendingPathComponent(widgetSnapshotFilename)
         do {
             try data.write(to: url, options: .atomic)
+            lastSnapshotData = data
         } catch {
             return
         }

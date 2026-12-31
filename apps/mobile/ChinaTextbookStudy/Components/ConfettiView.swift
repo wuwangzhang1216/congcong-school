@@ -1,11 +1,7 @@
 import SwiftUI
 import UIKit
 
-/// CAEmitterLayer-based confetti burst — ported from `ConfettiCanvas.tsx`.
-/// ~140 particles × 3 shapes × 8 Duolingo colors.
-///
-/// Wave F：`burstDuration` 控制喷射时长（epic 开箱要更长的余韵）；
-/// Reduce Motion 打开时整个礼花直接跳过。
+/// Two short bursts from each side of the central score.
 struct ConfettiView: UIViewRepresentable {
     var active: Bool
     /// 持续喷射的秒数（默认 0.3 = 原短爆）。
@@ -16,21 +12,37 @@ struct ConfettiView: UIViewRepresentable {
     }
 
     func updateUIView(_ uiView: ConfettiHostView, context: Context) {
-        if active {
-            uiView.fire(burstDuration: burstDuration)
-        }
+        uiView.setActive(active, duration: burstDuration)
     }
 }
 
 final class ConfettiHostView: UIView {
     private var hasFired = false
 
-    func fire(burstDuration: Double = 0.3) {
-        guard !hasFired else { return }
-        hasFired = true
-        // Reduce Motion：不放礼花（声音与文字反馈仍在）。
-        guard !UIAccessibility.isReduceMotionEnabled else { return }
+    private var pendingBurst: Double?
 
+    func setActive(_ active: Bool, duration: Double) {
+        guard active, !UIAccessibility.isReduceMotionEnabled else {
+            pendingBurst = nil
+            hasFired = false
+            layer.sublayers?.compactMap { $0 as? CAEmitterLayer }.forEach { $0.removeFromSuperlayer() }
+            return
+        }
+        guard !hasFired else { return }
+        pendingBurst = duration
+        fireIfReady()
+    }
+
+    override func layoutSubviews() {
+        super.layoutSubviews()
+        fireIfReady()
+    }
+
+    private func fireIfReady() {
+        // SwiftUI can deliver the trigger before UIKit has laid out the host.
+        guard let burstDuration = pendingBurst, !bounds.isEmpty else { return }
+        pendingBurst = nil
+        hasFired = true
         let colors: [UIColor] = [
             UIColor(red: 0.345, green: 0.8, blue: 0.008, alpha: 1),     // feather
             UIColor(red: 0.11, green: 0.69, blue: 0.965, alpha: 1),     // macaw
@@ -42,35 +54,39 @@ final class ConfettiHostView: UIView {
             UIColor(red: 0.078, green: 0.831, blue: 0.957, alpha: 1),   // sea
         ]
 
-        // Two fountain points at 30% and 70% width
-        for xFraction in [0.3, 0.7] {
+        let shapes = [
+            makeConfettiImage(size: CGSize(width: 6, height: 12), radius: 2),
+            makeConfettiImage(size: CGSize(width: 7, height: 7), radius: 3.5)
+        ]
+        for xFraction in [0.19, 0.81] {
             let emitter = CAEmitterLayer()
-            emitter.emitterPosition = CGPoint(x: bounds.width * xFraction, y: bounds.height * 0.25)
+            emitter.emitterPosition = CGPoint(x: bounds.width * xFraction, y: bounds.height * 0.36)
             emitter.emitterSize = CGSize(width: 10, height: 10)
             emitter.emitterShape = .point
-            emitter.renderMode = .additive
+            emitter.renderMode = .unordered
 
             var cells: [CAEmitterCell] = []
-            for color in colors {
+            for (index, color) in colors.enumerated() {
                 let cell = CAEmitterCell()
-                cell.birthRate = 10  // ~70 per fountain over burst
-                cell.lifetime = 3.2
-                cell.lifetimeRange = 0.5
-                cell.velocity = 300
+                cell.birthRate = 9
+                cell.lifetime = 1.65
+                cell.lifetimeRange = 0.25
+                cell.velocity = min(365, max(240, bounds.height * 0.43))
                 cell.velocityRange = 100
                 cell.emissionRange = .pi * 0.4
                 cell.emissionLongitude = -.pi / 2 // upward
                 cell.spin = 3
                 cell.spinRange = 6
-                cell.scale = 0.08
-                cell.scaleRange = 0.04
-                cell.yAcceleration = 280  // gravity
-                cell.alphaSpeed = -0.3     // fade in last portion
+                cell.contentsScale = traitCollection.displayScale
+                cell.scale = 0.85
+                cell.scaleRange = 0.2
+                cell.yAcceleration = 475
+                cell.alphaSpeed = -0.54
 
                 cell.color = color.cgColor
 
-                // Random shape: small square for rect/ribbon
-                cell.contents = makeConfettiImage(size: CGSize(width: 12, height: 12), color: color)
+                // The sprite is white; colour is applied once by the cell.
+                cell.contents = shapes[index % shapes.count]
 
                 cells.append(cell)
             }
@@ -83,23 +99,18 @@ final class ConfettiHostView: UIView {
                 emitter.birthRate = 0
             }
             // Remove layer after particles die
-            DispatchQueue.main.asyncAfter(deadline: .now() + burstDuration + 3.7) {
+            DispatchQueue.main.asyncAfter(deadline: .now() + burstDuration + 2) {
                 emitter.removeFromSuperlayer()
             }
         }
     }
 
-    private func makeConfettiImage(size: CGSize, color: UIColor) -> CGImage? {
-        let renderer = UIGraphicsImageRenderer(size: size)
-        let img = renderer.image { ctx in
-            color.setFill()
-            // Random shape: 60% rect, 40% circle
-            if Int.random(in: 0...4) < 3 {
-                ctx.fill(CGRect(origin: .zero, size: size))
-            } else {
-                ctx.cgContext.fillEllipse(in: CGRect(origin: .zero, size: size))
-            }
-        }
-        return img.cgImage
+    private func makeConfettiImage(size: CGSize, radius: CGFloat) -> CGImage? {
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = traitCollection.displayScale
+        return UIGraphicsImageRenderer(size: size, format: format).image { _ in
+            UIColor.white.setFill()
+            UIBezierPath(roundedRect: CGRect(origin: .zero, size: size), cornerRadius: radius).fill()
+        }.cgImage
     }
 }

@@ -3,28 +3,50 @@ import SwiftUI
 struct DownloadEntryButton: View {
     @ObservedObject private var downloader = AssetDownloader.shared
     @State private var open = false
+    var compact = false
     var body: some View {
         Button { open = true } label: {
-            HStack(spacing: 12) {
-                Image(systemName: "arrow.down.circle.fill").font(.system(size: 26, weight: .bold))
-                    .foregroundStyle(DuoColors.linkInk)
-                VStack(alignment: .leading, spacing: 3) {
-                    Text("下载管理").duoFont(.subhead).foregroundStyle(DuoColors.ink)
-                    Text(detail).duoFont(.caption).foregroundStyle(DuoColors.inkMuted)
-                }
-                Spacer(minLength: 0)
-                Image(systemName: "chevron.right").font(.body.bold()).foregroundStyle(DuoColors.inkMuted)
+            if compact {
+                Text("下载管理")
+                    .duoFont(.body, weight: .bold).foregroundStyle(DuoColors.linkInk)
+                    .frame(minWidth: 44, minHeight: 44)
+                    .accessibilityValue(detail)
+            } else {
+                fullLabel
             }
-            .frame(minHeight: 46).contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(StudyPressStyle())
         .accessibilityIdentifier("resource-center")
         .sheet(isPresented: $open) { DownloadCenter(downloader: downloader) }
     }
 
+    private var fullLabel: some View {
+        HStack(spacing: 12) {
+            Image(systemName: "arrow.down.circle.fill").font(.system(size: 26, weight: .bold))
+                .foregroundStyle(DuoColors.linkInk)
+            VStack(alignment: .leading, spacing: 3) {
+                Text("下载管理").duoFont(.subhead).foregroundStyle(DuoColors.ink)
+                if !downloader.inFlight.isEmpty || !downloader.paused.isEmpty || !downloader.bookErrors.isEmpty {
+                    Text(detail).duoFont(.caption).foregroundStyle(DuoColors.inkMuted)
+                }
+            }
+            Spacer(minLength: 0)
+            Image(systemName: "chevron.right").font(.body.bold()).foregroundStyle(DuoColors.inkMuted)
+        }
+        .frame(minHeight: 46).contentShape(Rectangle())
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("下载管理")
+        .accessibilityValue(detail)
+    }
+
     private var detail: String {
-        if !downloader.inFlight.isEmpty { return "\(downloader.inFlight.count) 本处理中 · 查看进度" }
+        let running = downloader.inFlight.subtracting(downloader.paused)
+        if running.count == 1, let book = running.first, let phase = downloader.phases[book] {
+            return phase.rawValue
+        }
+        if !running.isEmpty { return "\(running.count) 本处理中" }
         if !downloader.bookErrors.isEmpty { return "\(downloader.bookErrors.count) 本需要重试" }
+        if !downloader.paused.isEmpty { return "\(downloader.paused.count) 本已暂停" }
         return "离线课本、音频与存储空间"
     }
 }
@@ -32,20 +54,24 @@ struct DownloadEntryButton: View {
 struct DownloadProgress: View {
     let entry: ManifestEntry
     @ObservedObject var downloader: AssetDownloader
+    private var paused: Bool { downloader.paused.contains(entry.id) }
     private var phase: AssetDownloader.Phase { downloader.phases[entry.id] ?? .queued }
     private var progress: Double { downloader.bookProgress[entry.id] ?? 0 }
 
     var body: some View {
         VStack(spacing: 6) {
             HStack {
-                if phase != .queued { ProgressView().controlSize(.small).accessibilityHidden(true) }
-                Text(phase.rawValue).duoFont(.caption).foregroundStyle(DuoColors.linkInk)
+                if phase != .queued && !paused { ProgressView().controlSize(.small).accessibilityHidden(true) }
+                Text(paused ? "已暂停" : phase.rawValue).duoFont(.caption).foregroundStyle(DuoColors.linkInk)
                 Spacer()
                 if phase == .book || phase == .audio {
                     Text("\(Int(progress * 100))%").duoNumeral(.caption).foregroundStyle(DuoColors.linkInk)
                 }
                 if phase != .installing && phase != .removing {
-                    Button("取消") { downloader.cancel(entry.id) }
+                    Button(paused ? "继续下载" : phase == .queued ? "取消排队" : "暂停") {
+                        if paused { downloader.start(entry) } else { downloader.cancel(entry.id) }
+                    }
+                        .buttonStyle(StudyPressStyle())
                         .duoFont(.caption).foregroundStyle(DuoColors.linkInk)
                         .frame(minWidth: 44, minHeight: 44)
                         .accessibilityIdentifier("cancel-\(entry.id)")
@@ -64,6 +90,7 @@ struct DownloadCenter: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.dynamicTypeSize) private var type
     @State private var query = ""
+    @State private var showLegacy = false
     @State private var searching = false
     @State private var filter = Filter.all
     @State private var books: [Book] = []
@@ -74,27 +101,31 @@ struct DownloadCenter: View {
 
     private var shown: [Book] {
         let text = query.trimmingCharacters(in: .whitespacesAndNewlines)
+        let available = Set(downloader.manifest?.books.map(\.id) ?? [])
         return books.filter { book in
+            guard available.contains(book.id) else { return false }
+            if filter == .all, text.isEmpty, !showLegacy, book.supersededBy != nil,
+               !pending(book.id), !downloader.hasBookData(book.id) { return false }
             guard (book.fullName + book.gradeName + book.semesterName + (book.subjectName ?? ""))
                 .localizedStandardContains(text) || text.isEmpty || String(book.grade) == text else { return false }
             switch filter {
             case .tasks: return pending(book.id)
-            case .offline: return downloader.isBookDownloaded(book.id)
+            case .offline: return downloader.hasBookData(book.id)
             case .all: return true
             }
         }
     }
 
     private func pending(_ id: String) -> Bool {
-        downloader.inFlight.contains(id) || downloader.bookErrors[id] != nil
+        downloader.inFlight.contains(id) || downloader.bookErrors[id] != nil || downloader.paused.contains(id)
     }
 
     var body: some View {
         NavigationStack {
             VStack(spacing: 8) {
-                Picker("资源状态", selection: $filter) {
+                Picker("资源状态", selection: $filter.withStudyFeedback) {
                     ForEach(Filter.allCases, id: \.self) { f in
-                        let n = downloader.inFlight.union(downloader.bookErrors.keys).count
+                        let n = downloader.inFlight.union(downloader.bookErrors.keys).union(downloader.paused).count
                         Text(f == .tasks && n > 0 ? "任务 \(n)" : f.rawValue).tag(f)
                     }
                 }
@@ -106,8 +137,13 @@ struct DownloadCenter: View {
                     Spacer()
                 } else if books.isEmpty || downloader.manifest == nil {
                     Spacer()
+                    StudyIcon(.book, size: 72)
                     Text("暂时无法读取课本目录").duoFont(.subhead)
-                    Button("重新加载") { Task { await load() } }.frame(minHeight: 44)
+                    Text("已保存的课本仍能离线学习。")
+                        .duoFont(.caption).foregroundStyle(DuoColors.inkMuted)
+                    Button("重新加载") { Task { await load() } }
+                        .buttonStyle(ChunkyButtonStyle(.primary)).frame(maxWidth: 300)
+                        .padding(.top, 8)
                     Spacer()
                 } else {
                     ScrollView {
@@ -117,6 +153,7 @@ struct DownloadCenter: View {
                                 Text(!query.isEmpty ? "没有找到这本课本，试试年级或学科。" :
                                      filter == .tasks ? "没有进行中的任务" : "还没有完整下载的课本")
                                     .duoFont(.body).foregroundStyle(DuoColors.inkMuted)
+                                    .multilineTextAlignment(.center)
                                     .frame(maxWidth: .infinity).padding(.top, 28)
                                 Button("查看全部课本") { searching = false; query = ""; filter = .all }
                                     .buttonStyle(ChunkyButtonStyle(.secondary))
@@ -136,7 +173,8 @@ struct DownloadCenter: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("完成") { dismiss() }.accessibilityIdentifier("downloads-done")
+                    Button("完成") { StudyActionFeedback.perform { dismiss() } }
+                        .tint(DuoColors.linkInk).accessibilityIdentifier("downloads-done")
                 }
             }
             .searchable(text: $query, isPresented: $searching, placement: .navigationBarDrawer(displayMode: .always), prompt: "搜索课本、年级或学科")
@@ -148,7 +186,7 @@ struct DownloadCenter: View {
                 storage = ByteCountFormatter.string(fromByteCount: bytes, countStyle: .file)
             }
             .alert("移除离线资源？", isPresented: Binding(get: { removing != nil }, set: { if !$0 { removing = nil } }), presenting: removing) { book in
-                Button("移除", role: .destructive) { downloader.remove(book.id) }
+                Button("移除", role: .destructive) { StudyActionFeedback.perform { downloader.remove(book.id) } }
                 Button("取消", role: .cancel) {}
             } message: { book in
                 Text("将移除《\(book.fullName)》和本册独用的音频。学习记录与错题会保留，之后可以重新下载。")
@@ -158,62 +196,93 @@ struct DownloadCenter: View {
 
     private var summary: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Label(storage.map { "课本与音频已用 \($0)" } ?? "正在统计占用空间…", systemImage: "internaldrive.fill")
-                .duoFont(.subhead).foregroundStyle(DuoColors.linkInk)
-            Text("每次下载一本，包含课本和音频。可以关闭此页继续学习。内置课本无需下载即可练习。")
-                .duoFont(.caption).foregroundStyle(DuoColors.inkMuted)
+            Label(storage.map { "课本和音频共占 \($0)" } ?? "正在统计占用空间…", systemImage: "internaldrive.fill")
+                .duoFont(.caption, weight: .bold).foregroundStyle(DuoColors.inkMuted)
+            if filter == .tasks {
+                Text("课本逐本下载。关闭此页后仍会继续。")
+                    .duoFont(.caption).foregroundStyle(DuoColors.inkMuted)
+            } else if filter == .all && query.isEmpty && books.contains(where: { $0.supersededBy != nil }) {
+                Toggle("包含未下载的旧版课本", isOn: $showLegacy.withStudyFeedback)
+                    .duoFont(.caption, weight: .bold)
+                    .tint(DuoColors.primary)
+                    .accessibilityIdentifier("downloads-legacy")
+            }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(14).background(DuoColors.selectedFill, in: .rect(cornerRadius: Radius.card))
     }
 
     private func row(_ book: Book, entry: ManifestEntry) -> some View {
-        let installed = downloader.isBookDownloaded(book.id)
-        let partial = !installed && downloader.hasBookData(book.id)
-        let busy = downloader.inFlight.contains(book.id)
+        let availability = downloader.offlineState(entry)
+        let installed = availability == .ready
+        let busy = downloader.inFlight.contains(book.id) && !downloader.paused.contains(book.id)
+        let resumable = !installed && !busy && downloader.canResume(entry)
         let problem = downloader.bookErrors[book.id]
+        let paused = !busy && !installed && downloader.paused.contains(book.id)
         let layout = type >= .xxLarge ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8))
                                       : AnyLayout(HStackLayout(spacing: 10))
         return VStack(alignment: .leading, spacing: 10) {
             layout {
                 VStack(alignment: .leading, spacing: 6) {
-                    Text(book.fullName).duoFont(.subhead).foregroundStyle(DuoColors.ink)
+                    Text(book.fullName).duoFont(.body, weight: .bold).foregroundStyle(DuoColors.ink)
                         .fixedSize(horizontal: false, vertical: true)
                     if installed {
-                        Label("已下载 · 可离线学习", systemImage: "checkmark.circle.fill")
-                            .duoFont(.caption).foregroundStyle(DuoColors.successInk)
-                    } else {
-                        if partial {
-                            Text("可离线练习 · 含部分音频").duoFont(.caption).foregroundStyle(DuoColors.successInk)
+                        if filter != .offline && AssetDownloader.removable(entry.id) {
+                            Text("已下载").duoFont(.caption, weight: .bold).foregroundStyle(DuoColors.successInk)
                         }
-                        Text("课本 \(size(entry.data.bytes)) · 音频 \(size(entry.audio.bytes))")
-                            .duoFont(.caption).foregroundStyle(DuoColors.inkMuted)
+                    } else if !busy {
+                        let bytes = size(entry.data.bytes + entry.audio.bytes)
+                        let status = availability == .needsAudio ? "缺少音频 · " : availability == .needsUpdate ? "有新版本 · " : ""
+                        Text(status + bytes)
+                            .duoFont(.caption, weight: .semibold)
+                            .foregroundStyle(DuoColors.inkMuted)
+                            .accessibilityLabel(status + "课本 \(size(entry.data.bytes))，音频 \(size(entry.audio.bytes))")
                     }
                 }.frame(maxWidth: .infinity, alignment: .leading)
                 if !busy {
                     if installed && AssetDownloader.removable(entry.id) {
-                        Button("移除") { removing = book }
-                            .disabled(!downloader.inFlight.isEmpty)
-                            .frame(minWidth: 56, minHeight: 44)
-                            .accessibilityIdentifier("remove-\(entry.id)")
+                        Button(role: .destructive) { StudyActionFeedback.perform { removing = book } } label: {
+                            Text("移除").duoFont(.caption, weight: .bold)
+                                .frame(minWidth: 56, minHeight: 44)
+                                .contentShape(Rectangle())
+                        }
+                        .disabled(!downloader.inFlight.isEmpty)
+                        .accessibilityHint(book.fullName)
+                        .accessibilityIdentifier("remove-\(entry.id)")
                     } else if !installed {
                         Button { downloader.start(entry) } label: {
-                            Text(problem != nil ? "重试" : partial ? "补全" : "下载")
-                                .duoFont(.subhead).foregroundStyle(DuoColors.linkInk)
-                                .padding(.horizontal, 14).frame(minHeight: 44)
+                            Label(resumable ? "续传" : paused ? "重新下载" : problem != nil ? "重试" : availability.action,
+                                  systemImage: resumable ? "play.fill" : "arrow.down.to.line")
+                                .duoFont(.caption, weight: .heavy).foregroundStyle(DuoColors.linkInk)
+                                .fixedSize(horizontal: true, vertical: true)
+                                .padding(.horizontal, 12).frame(minHeight: 44)
                                 .background(DuoColors.selectedFill, in: .capsule)
                         }
-                        .buttonStyle(.plain)
+                        .buttonStyle(StudyPressStyle())
                         .accessibilityHint(book.fullName)
                         .accessibilityIdentifier("download-\(entry.id)")
                     } else {
-                        Text("内置").duoFont(.caption).foregroundStyle(DuoColors.inkMuted)
+                        Text("内置").duoFont(.caption, weight: .bold).foregroundStyle(DuoColors.successInk)
+                            .padding(.horizontal, 10).padding(.vertical, 6)
+                            .background(DuoColors.correctFill, in: .capsule)
                     }
                 }
             }
             if busy { DownloadProgress(entry: entry, downloader: downloader) }
+            if paused {
+                HStack {
+                    Text("已暂停").duoFont(.body).foregroundStyle(DuoColors.inkMuted)
+                    Spacer()
+                    Button("取消任务") { downloader.discardPaused(entry) }
+                        .buttonStyle(StudyPressStyle())
+                        .frame(minHeight:44).accessibilityIdentifier("discard-\(entry.id)")
+                }
+            }
             if let problem { Text(problem).duoFont(.caption).foregroundStyle(DuoColors.errorInk) }
-        }.learningCard()
+        }
+        .padding(.vertical, 10)
+        .overlay(alignment: .bottom) {
+            Rectangle().fill(DuoColors.border).frame(height: 1)
+        }
     }
 
     private func size(_ bytes: Int64) -> String { ByteCountFormatter.string(fromByteCount: bytes, countStyle: .file) }

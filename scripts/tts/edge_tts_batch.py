@@ -80,6 +80,9 @@ PHONETIC_SPEECH = {
     "ü": "迂", "ū": "乌", "ú": "无", "ǔ": "五", "ù": "物",
     "ˇ": "第三声，上声。", "ˋ": "第四声，去声。",
     "ˉ": "第一声，阴平。", "ˊ": "第二声，阳平。",
+    "/taɪm/": "time", "/wɪn/": "win", "/raɪd/": "ride", "/pɪn/": "pin",
+    "/ɡʌm/": "gum", "/kjuːb/": "cube", "/fluːt/": "flute", "/mjuːl/": "mule",
+    "/p/": "The first sound in pen.", "/b/": "The first sound in bed.",
     "/ɪ/": "The short i sound, as in sit.",
     "/ɑː/": "The long ah sound, as in father.",
     "/ɔː/": "The aw sound, as in saw.",
@@ -215,7 +218,12 @@ async def synth_one(
                 out_path.write_bytes(audio)
                 return True, ""
         except Exception as e:  # noqa: BLE001 - 批量任务里任何错误都重试
-            last_err = f"{type(e).__name__}: {e}"
+            # Avoid writing a signed WebSocket URL into the retry log.
+            if hasattr(e, "status"):
+                last_err = f"{type(e).__name__} HTTP {e.status}"
+            else:
+                detail = re.sub(r"(?:https?|wss?)://\S+", "[url]", str(e))
+                last_err = f"{type(e).__name__}: {detail}"
         # Cool down the whole batch so queued first attempts cannot flood the
         # service while a failed worker backs off. Do not sleep after exhaustion.
         base = min(backoff_max, backoff_base * 2 ** min(attempt, 30))

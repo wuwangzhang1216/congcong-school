@@ -43,7 +43,12 @@ def cleaned(value):
 
 
 def fix_questions(audio):
+    # The legacy option map has no entries for independently voiced editions.
+    # Leave these lessons untouched even on a text-only checkout.
+    narrated = {f.parent.name for f in (ROOT / 'content/readers').glob('*/stories.json')}
     for path in BOOKS.glob('*/lessons/*.json'):
+        if path.parent.parent.name in narrated:
+            continue
         original = read(path)
         lesson = cleaned(original)
         for q in lesson['questions']:

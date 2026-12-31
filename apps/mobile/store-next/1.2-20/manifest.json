@@ -1,0 +1,34 @@
+{
+  "bundleId": "com.wuwangzhang1216.congcongschool",
+  "version": "1.2",
+  "build": "20",
+  "update": true,
+  "primaryLocale": "zh-Hans",
+  "locales": {
+    "zh-Hans": "zh"
+  },
+  "screenshotRoot": "Screenshots",
+  "displays": {
+    "APP_IPHONE_67": {
+      "size": [
+        1320,
+        2868
+      ],
+      "count": 10
+    },
+    "APP_IPHONE_61": {
+      "size": [
+        1206,
+        2622
+      ],
+      "count": 10
+    },
+    "APP_IPAD_PRO_3GEN_129": {
+      "size": [
+        2064,
+        2752
+      ],
+      "count": 10
+    }
+  }
+}

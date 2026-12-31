@@ -23,3 +23,27 @@ struct ManifestBundle: Codable, Hashable {
         return location.appendingPathComponent(name)
     }
 }
+
+/// Only mirror immutable releases published and verified on both origins.
+/// Relative paths, other publishers and unmirrored tags stay on their original route.
+enum ReleaseDownloadRoutes {
+    static let mirrorHost = "d3nmsqi4n72idj.cloudfront.net"
+    static let mirroredTag = "v1.9.6-ios-resources"
+    private static let verifiedTags: Set<String> = [mirroredTag, "v1.9.5-ios-resources"]
+
+    static func requests(for url: URL) -> [URLRequest] {
+        var direct = URLRequest(url: url)
+        let name = url.lastPathComponent
+        let tag = url.deletingLastPathComponent().lastPathComponent
+        guard verifiedTags.contains(tag),
+              name == "ios-manifest.json" || name.range(of: #"^(data|audio-ios)-[A-Za-z0-9_-]+\.zip$"#, options: .regularExpression) != nil,
+              url.absoluteString == "https://github.com/wuwangzhang1216/congcong-school/releases/download/\(tag)/\(name)",
+              let mirror = URL(string: "https://\(mirrorHost)/ios/\(tag)/\(name)")
+        else { return [direct] }
+        var primary = URLRequest(url: mirror)
+        // Limit inactivity on the first route, not total download time.
+        direct.timeoutInterval = 60
+        primary.timeoutInterval = 15
+        return [primary, direct]
+    }
+}

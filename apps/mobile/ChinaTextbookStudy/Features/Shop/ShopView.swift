@@ -22,18 +22,28 @@ struct ShopView: View {
             case .backdrops: "课程背景"
             }
         }
-
-        var icon: StudyIcon.Kind {
-            switch self {
-            case .supplies: .heart
-            case .skins: .profile
-            case .themes: .star
-            case .backdrops: .book
-            }
-        }
     }
+
     /// 未拥有的装扮点开先看大图确认（ios-economy-15）——不再一击误买。
     @State private var previewItem: CosmeticItem?
+    @State private var category = Category.skins
+    @State private var pendingShelf: Category?
+    @State private var shelfHeight: CGFloat = 0
+    @Namespace private var categorySelector
+
+    private struct Shelves: PreferenceKey {
+        static var defaultValue: [Category: CGRect] = [:]
+        static func reduce(value: inout [Category: CGRect], nextValue: () -> [Category: CGRect]) {
+            value.merge(nextValue(), uniquingKeysWith: { _, new in new })
+        }
+    }
+
+    private func shelf(_ section: Category) -> some View {
+        GeometryReader { area in
+            Color.clear.preference(key: Shelves.self, value: [section: area.frame(in: .named("shelves"))])
+        }
+    }
+
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.horizontalSizeClass) private var widthClass
@@ -45,41 +55,96 @@ struct ShopView: View {
         ScrollViewReader { proxy in
             ScrollView {
                 VStack(alignment: .leading, spacing: Space.xl) {
-                    balanceHeader
-                    powerUps.id(Category.supplies)
-                    cosmeticSection(.skins, items: Cosmetics.mascotSkins)
-                    cosmeticSection(.themes, items: Cosmetics.uiThemes.map(\.item))
-                    cosmeticSection(.backdrops, items: Cosmetics.lessonBackdrops.map(\.item))
+                    if category == .supplies {
+                        powerUps
+                        if progressStore.hearts >= ProgressStore.maxHearts && progressStore.streakFreezes >= Economy.maxFreezes {
+                            Button("去试穿装扮") {
+                                HapticEngine.shared.tap()
+                                category = .skins
+                            }
+                            .buttonStyle(ChunkyButtonStyle(.secondary))
+                            .accessibilityIdentifier("shop-try-outfits")
+                        }
+                    } else {
+                        cosmeticSection(.skins, items: Cosmetics.mascotSkins)
+                        cosmeticSection(.themes, items: Cosmetics.uiThemes.map(\.item))
+                        cosmeticSection(.backdrops, items: Cosmetics.lessonBackdrops.map(\.item))
+                    }
                 }
+                .id("shop-top")
                 .frame(maxWidth: 860)
                 .padding(LearningLayout.pagePadding)
                 .frame(maxWidth: .infinity)
+            }
+            .background {
+                GeometryReader { area in
+                    Color.clear.onChange(of: area.size.height, initial: true) { _, height in shelfHeight = height }
+                }
+            }
+            .coordinateSpace(name: "shelves")
+            .onPreferenceChange(Shelves.self) { frames in
+                // Switching from supplies rebuilds the collection. Its scroll
+                // targets become available with the first set of shelf frames.
+                guard category != .supplies, let top = frames[.skins]?.minY else { return }
+                if let pendingShelf, frames[pendingShelf] != nil {
+                    self.pendingShelf = nil
+                    proxy.scrollTo(pendingShelf, anchor: .top)
+                    return
+                }
+                // At the end of the list the last shelf may be shorter than
+                // the viewport. Keep the highlighted button aligned with it.
+                let end = frames[.backdrops]?.maxY ?? .infinity
+                let visible = Category.allCases.last { (frames[$0]?.minY ?? .infinity) <= 98 }
+                if end <= shelfHeight - LearningLayout.pagePadding + 2 && top < 0 {
+                    category = .backdrops
+                } else {
+                    category = visible ?? .skins
+                }
             }
             .safeAreaInset(edge: .top, spacing: 0) {
                 HStack(spacing: Space.s) {
                     ForEach(Category.allCases, id: \.self) { section in
                         Button {
-                            withAnimation(reduceMotion ? nil : Motion.reveal) {
-                                proxy.scrollTo(section, anchor: .top)
+                            HapticEngine.shared.tap()
+                            SFXEngine.shared.play(.tap)
+                            let wasSupplies = category == .supplies
+                            category = section
+                            if section == .supplies {
+                                pendingShelf = nil
+                                proxy.scrollTo("shop-top", anchor: .top)
+                            } else if wasSupplies {
+                                pendingShelf = section
+                            } else {
+                                withAnimation(reduceMotion ? nil : Motion.reveal) {
+                                    proxy.scrollTo(section, anchor: .top)
+                                }
                             }
                         } label: {
-                            VStack(spacing: Space.xs) {
-                                StudyIcon(section.icon, size: 28)
-                                Text(section.rawValue).duoFont(.caption).foregroundStyle(DuoColors.ink)
-                            }
-                            .frame(maxWidth: .infinity, minHeight: 48)
-                            .contentShape(Rectangle())
+                            Text(section.rawValue)
+                                .duoFont(.body, weight: .bold)
+                                .foregroundStyle(category == section ? DuoColors.linkInk : DuoColors.inkMuted)
+                                .frame(maxWidth: .infinity, minHeight: 44)
+                                .padding(.vertical, 3)
+                                .overlay(alignment: .bottom) {
+                                    if category == section {
+                                        Capsule().fill(DuoColors.secondary)
+                                            .frame(height: 4)
+                                            .matchedGeometryEffect(id: "shop-selection", in: categorySelector)
+                                    }
+                                }
+                                .contentShape(Rectangle())
                         }
-                        .buttonStyle(.plain)
+                        .buttonStyle(StudyPressStyle())
+                        .accessibilityAddTraits(category == section ? .isSelected : [])
                         .accessibilityLabel("跳到\(section.title)")
                     }
                 }
+                .animation(reduceMotion ? nil : Motion.reveal, value: category)
                 .frame(maxWidth: 860)
                 .padding(.horizontal, LearningLayout.pagePadding)
-                .padding(.vertical, Space.xs)
                 .frame(maxWidth: .infinity)
+                .background(alignment: .bottom) { Rectangle().fill(DuoColors.border).frame(height: 2) }
                 .background(DuoColors.bg)
-                .overlay(alignment: .bottom) { Rectangle().fill(DuoColors.border).frame(height: 1) }
             }
         }
         .background(DuoColors.canvas.ignoresSafeArea())
@@ -94,7 +159,7 @@ struct ShopView: View {
                                 in: .rect(cornerRadius: Radius.card))
                     .padding(Space.m)
                     .allowsHitTesting(false)
-                    .transition(.opacity)
+                    .transition(reduceMotion ? .opacity : .opacity.combined(with: .offset(y: 12)))
             }
         }
         .task(id: notice?.id) {
@@ -105,78 +170,37 @@ struct ShopView: View {
                 withAnimation(reduceMotion ? nil : Motion.reveal) { self.notice = nil }
             } catch { /* A newer notice has replaced this one. */ }
         }
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                HStack(spacing: 5) {
+                    StudyIcon(.gem, size: 23)
+                    Text("\(progressStore.gems)").duoNumeral(.body)
+                        .contentTransition(.numericText())
+                        .foregroundStyle(DuoColors.linkInk)
+                }
+                .animation(reduceMotion ? nil : Motion.reveal, value: progressStore.gems)
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel("剩余 \(progressStore.gems) 颗宝石")
+                .accessibilityIdentifier("shop-balance")
+            }
+        }
         .navigationTitle("商店")
         .navigationBarTitleDisplayMode(.inline)
         .sheet(item: $previewItem) { item in
             CosmeticPreviewSheet(
-                item: item,
-                gems: progressStore.gems,
-                preview: { cosmeticPreview(item, large: true) },
-                onConfirm: { confirmPurchase(item) }
+                initial: item, store: progressStore,
+                preview: { cosmeticPreview($0, large: true) },
+                onConfirm: { choice in
+                    if progressStore.isOwned(choice.id) {
+                        previewItem = nil
+                        if !progressStore.isEquipped(choice.id) {
+                            tapCosmetic(choice, owned: true, equipped: false)
+                        }
+                    } else { confirmPurchase(choice) }
+                }
             )
             .presentationDetents([.large])
             .presentationDragIndicator(.visible)
-        }
-    }
-
-    // MARK: - Balance
-
-    private var balanceHeader: some View {
-        let layout = typeSize.isAccessibilitySize
-            ? AnyLayout(VStackLayout(spacing: Space.s))
-            : AnyLayout(HStackLayout(spacing: Space.m))
-        return layout {
-            VStack(alignment: .leading, spacing: Space.xs) {
-                Text("我的宝石").duoFont(.body, weight: .bold)
-                HStack(spacing: Space.s) {
-                    StudyIcon(.gem, size: 34)
-                    Text("\(progressStore.gems)")
-                        .duoNumeral(.display)
-                        .contentTransition(.numericText())
-                        .lineLimit(1).minimumScaleFactor(0.6)
-                }
-                Text("做任务赚宝石，给聪聪换装。")
-                    .duoFont(.caption)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-            .foregroundStyle(.white)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .accessibilityElement(children: .combine)
-            ZStack(alignment: .bottomLeading) {
-                MascotView(mood: .proud, size: 116)
-                    .padding(.leading, Space.s)
-                StudyIcon(.chest, size: 54).offset(x: -7, y: 7)
-                StudyIcon(.star, size: 25).rotationEffect(.degrees(18)).offset(x: -4, y: -70)
-                StudyIcon(.star, size: 17).rotationEffect(.degrees(-18)).offset(x: 98, y: -90)
-            }
-            .accessibilityHidden(true)
-        }
-        .frame(maxWidth: 490)
-        .frame(maxWidth: .infinity)
-        .padding(.top, 35)
-        .padding(.bottom, 22)
-        .padding(.horizontal, Space.l)
-        .background {
-            ZStack {
-                LinearGradient(colors: [Color(hex: 0x443786), Color(hex: 0x6553C6)],
-                               startPoint: .topLeading, endPoint: .bottomTrailing)
-                GeometryReader { area in
-                    if area.size.width > 600 {
-                        let margin = (area.size.width - 490) / 4
-                        ForEach([margin, area.size.width - margin], id: \.self) { x in
-                            StudyIcon(.gem, size: 54)
-                                .rotationEffect(.degrees(-18))
-                                .opacity(0.26).position(x: x, y: 111)
-                            StudyIcon(.star, size: 20)
-                                .rotationEffect(.degrees(15))
-                                .opacity(0.55).position(x: x+13, y: 65)
-                        }
-                    }
-                }
-                .allowsHitTesting(false)
-                MarketAwning()
-            }
-            .clipShape(.rect(cornerRadius: Radius.large))
         }
     }
 
@@ -187,8 +211,9 @@ struct ShopView: View {
         let shieldsFull = progressStore.streakFreezes >= Economy.maxFreezes
         return VStack(alignment: .leading, spacing: Space.m) {
             sectionHeader(Category.supplies.title)
-            LazyVGrid(columns: [GridItem(.adaptive(minimum: typeSize.isAccessibilitySize ? 440 : 310),
-                                         spacing: Space.m)], spacing: Space.m) {
+            LazyVGrid(columns: typeSize.isAccessibilitySize
+                      ? [GridItem(.flexible())]
+                      : [GridItem(.adaptive(minimum: 310), spacing: Space.m)], spacing: Space.m) {
                 functionalRow(
                     icon: .heart, title: "补满红心",
                     subtitle: "\(progressStore.hearts) / \(ProgressStore.maxHearts) 颗",
@@ -237,7 +262,7 @@ struct ShopView: View {
                     Label("已满", systemImage: "checkmark")
                         .duoFont(.caption, weight: .bold).foregroundStyle(DuoColors.successInk)
                 } else if canPurchase {
-                    costPill(cost, enabled: true)
+                    price(cost, enabled: true)
                 } else {
                     Text("还差 \(cost - progressStore.gems) 宝石")
                         .duoFont(.caption).foregroundStyle(DuoColors.inkMuted)
@@ -245,9 +270,10 @@ struct ShopView: View {
             }
             .padding(Space.m)
             .background(DuoColors.surface, in: .rect(cornerRadius: Radius.card))
-            .overlay { RoundedRectangle(cornerRadius: Radius.card).strokeBorder(DuoColors.border, lineWidth: 2) }
+            .overlay { RoundedRectangle(cornerRadius: Radius.card).strokeBorder(
+                canPurchase ? DuoColors.selectedBorder : DuoColors.border, lineWidth: 2) }
         }
-        .buttonStyle(ChunkyChipStyle(isCapsule: false))
+        .buttonStyle(ChunkyChipStyle(ledgeColor: canPurchase ? DuoColors.selectedBorder : .clear, isCapsule: false))
         .fixedSize(horizontal: false, vertical: true)
         .disabled(!canPurchase)
         .accessibilityLabel("\(title)，\(subtitle)，\(full ? "已满" : "需要 \(cost) 宝石")")
@@ -255,34 +281,38 @@ struct ShopView: View {
             get: { confirmingPowerUp == title },
             set: { if !$0, confirmingPowerUp == title { confirmingPowerUp = nil } }
         ), titleVisibility: .visible) {
-            Button("确认购买", action: action)
+            Button("确认购买") { StudyActionFeedback.perform(action) }
             Button("取消", role: .cancel) {}
         } message: {
             Text("购买后还剩 \(max(0, progressStore.gems - cost)) 宝石。")
         }
     }
 
-    private func costPill(_ cost: Int, enabled: Bool) -> some View {
+    private func price(_ cost: Int, enabled: Bool) -> some View {
         HStack(spacing: 4) {
             StudyIcon(.gem, size: 17)
-            Text("\(cost)").duoNumeral(.caption)
+            Text("\(cost)").duoNumeral(.body)
         }
         .foregroundStyle(enabled ? DuoColors.linkInk : DuoColors.inkMuted)
-        .padding(.horizontal, 10).padding(.vertical, 6)
-        .background((enabled ? DuoColors.linkInk : DuoColors.inkMuted).opacity(0.16), in: .capsule)
     }
 
     // MARK: - Cosmetics
 
     private func cosmeticSection(_ section: Category, items: [CosmeticItem]) -> some View {
         VStack(alignment: .leading, spacing: 12) {
-            sectionHeader(section.title)
+            HStack {
+                sectionHeader(section.title)
+                Spacer()
+                Text("已拥有 \(items.filter { progressStore.isOwned($0.id) }.count)/\(items.count)")
+                    .duoNumeral(.caption).foregroundStyle(DuoColors.inkMuted).fixedSize()
+            }
             LazyVGrid(columns: typeSize.isAccessibilitySize ? [GridItem(.flexible())] : [GridItem(.adaptive(minimum: 102), spacing: 12)], spacing: 12) {
                     ForEach(items) { item in
                         cosmeticTile(item)
                     }
             }
         }
+        .background { shelf(section) }
         .id(section)
     }
 
@@ -307,31 +337,16 @@ struct ShopView: View {
                 .frame(maxWidth: .infinity)
                 .frame(height: item.type == .mascotSkin ? outfitSize + 12 : 92)
                 .padding(.horizontal, 6)
-                .overlay(alignment: .topTrailing) {
-                    if equipped {
-                        Image(systemName: "checkmark.circle.fill")
-                            .font(.system(size: 20))
-                            .symbolRenderingMode(.palette)
-                            .foregroundStyle(.white, DuoColors.actionFace)
-                            .padding(6)
-                    } else if owned {
-                        Image(systemName: "checkmark.seal.fill")
-                            .font(.system(size: 18))
-                            .foregroundStyle(item.rarity.color)
-                            .padding(6)
-                    }
-                }
-
-                Text(item.name).duoFont(.caption, weight: .bold).foregroundStyle(DuoColors.ink)
+                Text(item.name).duoFont(.body, weight: .bold).foregroundStyle(DuoColors.ink)
                     .multilineTextAlignment(.center)
 
                 Group {
                     if equipped {
-                        Text("使用中").duoFont(.caption).foregroundStyle(DuoColors.successInk)
+                        Text("使用中").duoFont(.body, weight: .bold).foregroundStyle(DuoColors.successInk)
                     } else if owned {
-                        Text("点击使用").duoFont(.caption).foregroundStyle(DuoColors.linkInk)
+                        Text("使用").duoFont(.body, weight: .bold).foregroundStyle(DuoColors.linkInk)
                     } else {
-                        costPill(item.cost, enabled: affordable)
+                        price(item.cost, enabled: affordable)
                     }
                 }
                 .frame(minHeight: 30)
@@ -347,6 +362,7 @@ struct ShopView: View {
         .buttonStyle(ChunkyChipStyle(ledgeColor: equipped ? DuoColors.primaryDark : DuoColors.border,
                                      isCapsule: false))
         .fixedSize(horizontal: false, vertical: true)
+        .animation(reduceMotion ? nil : Motion.reveal, value: equipped)
         .accessibilityAddTraits(equipped ? .isSelected : [])
         .accessibilityIdentifier("cosmetic-\(item.id)")
         .accessibilityLabel("\(item.name)，\(equipped ? "使用中" : owned ? "已拥有，点击使用" : "\(item.cost) 宝石，点击预览")")
@@ -354,7 +370,12 @@ struct ShopView: View {
 
     /// 已拥有 → 一击装备；未拥有 → 先弹预览确认 sheet（ios-economy-15）。
     private func tapCosmetic(_ item: CosmeticItem, owned: Bool, equipped: Bool) {
-        if equipped { return }
+        if equipped {
+            HapticEngine.shared.tap()
+            SFXEngine.shared.play(.tap)
+            previewItem = item
+            return
+        }
         if owned {
             HapticEngine.shared.tap(); SFXEngine.shared.play(.tap)
             progressStore.equipCosmetic(item)
@@ -365,7 +386,7 @@ struct ShopView: View {
         }
     }
 
-    /// 预览 sheet 里点了「确认购买」。
+    /// 预览中确认购买并使用。
     private func confirmPurchase(_ item: CosmeticItem) {
         previewItem = nil
         guard progressStore.gems >= item.cost else {
@@ -407,7 +428,6 @@ struct ShopView: View {
     /// `large` = the confirm sheet's hero rendition of the same preview.
     @ViewBuilder
     private func cosmeticPreview(_ item: CosmeticItem, large: Bool = false) -> some View {
-        let scale: CGFloat = large ? 2 : 1
         switch item.type {
         case .mascotSkin:
             if large {
@@ -418,80 +438,129 @@ struct ShopView: View {
 
         case .uiTheme:
             if let data = Cosmetics.uiThemes.first(where: { $0.item.id == item.id })?.data {
-                ZStack {
-                    RoundedRectangle(cornerRadius: 10 * scale).fill(data.bg)
-                    VStack(spacing: 5 * scale) {
-                        Capsule().fill(data.primary).frame(width: 46 * scale, height: 13 * scale)
-                        HStack(spacing: 5 * scale) {
-                            Circle().fill(data.accent).frame(width: 13 * scale, height: 13 * scale)
-                            Capsule().fill(data.primary.opacity(0.35)).frame(width: 28 * scale, height: 8 * scale)
+                if large {
+                    LessonStyleSample(primary: data.primary, accent: data.accent, dark: data.isDark)
+                        .background(data.bg, in: .rect(cornerRadius: Radius.card))
+                } else {
+                    ZStack {
+                        RoundedRectangle(cornerRadius: 10).fill(data.bg)
+                        VStack(spacing: 5) {
+                            Capsule().fill(data.primary).frame(width: 46, height: 13)
+                            HStack(spacing: 5) {
+                                Circle().fill(data.accent).frame(width: 13, height: 13)
+                                Capsule().fill(data.primary.opacity(0.35)).frame(width: 28, height: 8)
+                            }
                         }
                     }
+                    .frame(width: 74, height: 60)
+                    .overlay { RoundedRectangle(cornerRadius: 10).strokeBorder(.black.opacity(0.10), lineWidth: 1) }
                 }
-                .frame(width: 74 * scale, height: 60 * scale)
-                .overlay { RoundedRectangle(cornerRadius: 10 * scale).strokeBorder(.black.opacity(0.10), lineWidth: 1) }
             }
 
         case .lessonBackdrop:
             if let data = Cosmetics.lessonBackdrops.first(where: { $0.item.id == item.id })?.data {
                 ZStack {
                     if data.stops.isEmpty {
-                        RoundedRectangle(cornerRadius: 10 * scale).fill(data.bg)
+                        RoundedRectangle(cornerRadius: large ? Radius.card : 10).fill(data.bg)
                     } else {
-                        RoundedRectangle(cornerRadius: 10 * scale)
+                        RoundedRectangle(cornerRadius: large ? Radius.card : 10)
                             .fill(LinearGradient(colors: data.stops, startPoint: .top, endPoint: .bottom))
                     }
-                    Image(systemName: "text.alignleft")
-                        .font(.system(size: 17 * scale, weight: .bold))
-                        .foregroundStyle(data.needsOverlay ? .white.opacity(0.85) : DuoColors.eel.opacity(0.45))
+                    if large {
+                        LessonStyleSample(primary: DuoColors.primary, accent: DuoColors.secondary, dark: data.needsOverlay)
+                    } else {
+                        Image(systemName: "text.alignleft")
+                            .font(.system(size: 17, weight: .bold))
+                            .foregroundStyle(data.needsOverlay ? .white.opacity(0.85) : DuoColors.eel.opacity(0.45))
+                    }
                 }
-                .frame(width: 74 * scale, height: 60 * scale)
-                .overlay { RoundedRectangle(cornerRadius: 10 * scale).strokeBorder(.black.opacity(0.10), lineWidth: 1) }
+                .frame(width: large ? nil : 74, height: large ? nil : 60)
+                .overlay { RoundedRectangle(cornerRadius: large ? Radius.card : 10).strokeBorder(.black.opacity(0.10), lineWidth: 1) }
             }
         }
     }
 
 }
 
-/// Match the shop tab's striped roof. Each valance has a lit top, a
-/// curved hem and a hard shadow. More stripes fit across a larger window.
-private struct MarketAwning: View {
+/// A local sample lets children judge the colours against text and a marked
+/// answer without equipping the item or changing any progress.
+private struct LessonStyleSample: View {
+    let primary: Color
+    let accent: Color
+    let dark: Bool
+
     var body: some View {
-        Canvas { ctx, size in
-            let count = max(5, Int(size.width / 80) * 2 + 1)
-            let width = size.width / CGFloat(count)
-            for index in 0..<count {
-                let x = CGFloat(index) * width
-                let pink = index.isMultiple(of: 2)
-                let top = Color(hex: pink ? 0xFF92AC : 0xFFFFEB)
-                let edge = Color(hex: pink ? 0xFF4E7D : 0xFFDD93)
-                let bottom = Color(hex: pink ? 0xC53768 : 0xE8AA65)
-                let stripe = Path(roundedRect: CGRect(x: x, y: -20, width: width + 0.5, height: 49),
-                                  cornerRadius: 13)
-                ctx.fill(stripe.offsetBy(dx: 0, dy: 9), with: .color(.black.opacity(0.15)))
-                ctx.fill(stripe.offsetBy(dx: 0, dy: 4), with: .color(bottom))
-                ctx.fill(stripe, with: .linearGradient(Gradient(colors: [top, edge]),
-                                                       startPoint: .zero, endPoint: CGPoint(x: 0, y: 28)))
-                ctx.fill(Path(CGRect(x: x, y: 13, width: width, height: 2)), with: .color(.white.opacity(0.28)))
+        VStack(spacing: 14) {
+            StyledProgressBar(progress: 0.62, height: 12, fillColor: primary, trackColor: .gray.opacity(0.23))
+            HStack(spacing: 12) {
+                MascotView(mood: .think, size: 58)
+                Text("2 + 3 = ?").duoNumeral(.heading)
+                    .foregroundStyle(dark ? .white : DuoColors.eel)
             }
-            let counter = Path(CGRect(x: 0, y: size.height - 14, width: size.width, height: 14))
-            ctx.fill(counter, with: .color(Color(hex: 0xB9603F)))
-            ctx.fill(Path(CGRect(x: 0, y: size.height - 16, width: size.width, height: 11)), with: .color(Color(hex: 0xED9862)))
-            ctx.fill(Path(CGRect(x: 0, y: size.height - 20, width: size.width, height: 8)), with: .color(Color(hex: 0xFFD68B)))
+            HStack(spacing: 10) {
+                ForEach(4...6, id: \.self) { n in
+                    Text("\(n)").duoNumeral(.subhead)
+                        .foregroundStyle(DuoColors.navy)
+                        .frame(maxWidth: .infinity, minHeight: 44)
+                        .background(.white, in: .rect(cornerRadius: 10))
+                        .overlay {
+                            RoundedRectangle(cornerRadius: 10)
+                                .fill(n == 5 ? accent.opacity(0.18) : .clear)
+                                .strokeBorder(n == 5 ? accent : Color.gray.opacity(0.3), lineWidth: 2)
+                        }
+                }
+            }
+            Text("检查答案").duoFont(.button).foregroundStyle(Color.white)
+                .frame(maxWidth: .infinity, minHeight: 44)
+                .background(DuoColors.underWhite(primary, minimum: 3.25), in: .rect(cornerRadius: 12))
         }
-        .accessibilityHidden(true)
+        .padding(Space.l)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("课程示例预览")
+        .allowsHitTesting(false)
     }
 }
 
 // MARK: - 装扮预览确认 sheet（ios-economy-15）
 
-/// 大图预览 + 价格 + 明确的「确认购买」——孩子不会再因为点了一下小格子
+/// 大图预览 + 价格 + 明确的「购买并使用」——孩子不会再因为点了一下小格子
 /// 就意外花掉宝石。
 private struct CosmeticPreviewSheet<Preview: View>: View {
-    let item: CosmeticItem
-    let gems: Int
-    @ViewBuilder let preview: () -> Preview
-    let onConfirm: () -> Void
+    let initial: CosmeticItem
+    @ObservedObject var store: ProgressStore
+    @ViewBuilder let preview: (CosmeticItem) -> Preview
+    let onConfirm: (CosmeticItem) -> Void
+    @State private var trying: CosmeticItem?
+    private var item: CosmeticItem { trying ?? initial }
+    private var gems: Int { store.gems }
+    private var owned: Bool { store.isOwned(item.id) }
+    private var equipped: Bool { store.isEquipped(item.id) }
+    private var options: [CosmeticItem] { Cosmetics.items(of: initial.type) }
+    private var position: Int { options.firstIndex { $0.id == item.id } ?? 0 }
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    private func choose(_ offset: Int) {
+        let items = options
+        guard !items.isEmpty else { return }
+        HapticEngine.shared.tap()
+        SFXEngine.shared.play(.tap)
+        trying = items[(position + offset + items.count) % items.count]
+    }
+
+    private func browse(_ offset: Int) -> some View {
+        Button {
+            choose(offset)
+        } label: {
+            Image(systemName: offset < 0 ? "chevron.left" : "chevron.right")
+                .font(.system(size: 17, weight: .heavy)).foregroundStyle(DuoColors.linkInk)
+                .frame(width: 46, height: 46)
+                .background(DuoColors.selectedFill, in: Circle())
+        }
+        .buttonStyle(ChunkyChipStyle(ledgeColor: DuoColors.selectedBorder))
+        .accessibilityLabel(offset < 0 ? "上一个预览" : "下一个预览")
+        .accessibilityIdentifier(offset < 0 ? "outfit-prev" : "outfit-next")
+    }
+
     @Environment(\.dismiss) private var dismiss
 
     private var affordable: Bool { gems >= item.cost }
@@ -499,35 +568,37 @@ private struct CosmeticPreviewSheet<Preview: View>: View {
     var body: some View {
         ScrollView {
             VStack(spacing: 16) {
-                Capsule()
-                    .fill(Color.clear)
-                    .frame(height: 4)
-                    .padding(.top, 8)
-
-                if item.type == .mascotSkin {
-                    preview()
-                } else {
-                    preview()
-                        .frame(maxWidth: 280, minHeight: 180)
-                        .background(item.rarity.color.opacity(0.14), in: .rect(cornerRadius: Radius.large))
+                HStack(spacing: 10) {
+                    browse(-1)
+                    VStack(spacing: 4) {
+                        Text(item.name).duoFont(.heading).foregroundStyle(DuoColors.ink)
+                            .accessibilityIdentifier("outfit-name")
+                        Text("\(item.rarity.label) · \(position + 1) / \(options.count)")
+                            .duoNumeral(.caption).foregroundStyle(DuoColors.inkMuted)
+                    }
+                    .multilineTextAlignment(.center)
+                    .frame(maxWidth: .infinity)
+                    browse(1)
                 }
+                .frame(maxWidth: 380)
+                .padding(.top, 12)
+                preview(item)
+                    .frame(maxWidth: item.type == .mascotSkin ? 380 : 300)
+                    .contentShape(Rectangle())
+                    .simultaneousGesture(DragGesture(minimumDistance: 24).onEnded { gesture in
+                        let delta = gesture.translation
+                        guard abs(delta.width) > 50, abs(delta.width) > 1.8 * abs(delta.height) else { return }
+                        choose(delta.width < 0 ? 1 : -1)
+                    })
+                    .animation(reduceMotion ? nil : .easeOut(duration: 0.18), value: item.id)
 
                 VStack(spacing: 6) {
-                    Text(item.name)
-                        .duoFont(.heading)
-                        .foregroundStyle(DuoColors.ink)
-                    HStack(spacing: 5) {
-                        StudyIcon(.gem, size: 24)
-                        Text("\(item.cost)").duoNumeral(.subhead)
-                    }
-                    .foregroundStyle(affordable ? DuoColors.linkInk : DuoColors.inkMuted)
                     Text(item.description).duoFont(.body).foregroundStyle(DuoColors.ink)
-                    Text(affordable
-                         ? "购买后自动使用，还剩 \(gems - item.cost) 宝石。"
-                         : "还差 \(item.cost - gems) 宝石，完成学习任务就能获得。")
-                        .duoFont(.caption)
-                        .foregroundStyle(DuoColors.inkMuted)
                         .multilineTextAlignment(.center)
+                    if !owned && !affordable {
+                        Text("完成每日任务可以获得宝石")
+                            .duoFont(.body).foregroundStyle(DuoColors.inkMuted)
+                    }
                 }
 
             }.learningContent()
@@ -535,20 +606,38 @@ private struct CosmeticPreviewSheet<Preview: View>: View {
         .safeAreaInset(edge: .bottom, spacing: 0) {
             LearningActionDock {
                 VStack(spacing: 10) {
-                    Button {
-                        onConfirm()
-                    } label: {
+                    if !owned {
                         HStack(spacing: 6) {
-                            StudyIcon(.gem, size: 24)
-                            Text("确认购买  \(item.cost)")
+                            StudyIcon(.gem, size: 20)
+                            Text(affordable
+                                 ? "现有 \(gems) 宝石 · 买后剩 \(gems - item.cost)"
+                                 : "现有 \(gems) 宝石 · 还差 \(item.cost - gems)")
+                                .duoFont(.caption, weight: .bold)
+                                .multilineTextAlignment(.center)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
+                        .foregroundStyle(affordable ? DuoColors.linkInk : DuoColors.ink)
+                        .accessibilityElement(children: .combine)
+                        .accessibilityIdentifier("cosmetic-balance")
+                    }
+                    Button {
+                        onConfirm(item)
+                    } label: {
+                        if owned {
+                            Text(equipped ? "使用中" : "立即使用")
+                        } else {
+                            HStack(spacing: 6) {
+                                StudyIcon(.gem, size: 24)
+                                Text("购买并使用  \(item.cost)")
+                            }
                         }
                     }
-                    .buttonStyle(ChunkyButtonStyle(affordable ? .primary : .disabled))
-                    .disabled(!affordable)
-                    .accessibilityIdentifier("cosmetic-confirm-buy")
+                    .buttonStyle(ChunkyButtonStyle(!equipped && (owned || affordable) ? .primary : .disabled))
+                    .disabled(equipped || (!owned && !affordable))
+                    .accessibilityIdentifier(owned ? "cosmetic-confirm-owned" : "cosmetic-confirm-buy")
 
-                    Button("再想想") { dismiss() }
-                        .buttonStyle(ChunkyButtonStyle(.ghost))
+                    Button("关闭") { dismiss() }
+                        .buttonStyle(ChunkyButtonStyle(equipped ? .primary : .ghost))
                         .accessibilityIdentifier("cosmetic-cancel-buy")
                 }
             }
@@ -561,6 +650,7 @@ private struct CosmeticPreviewSheet<Preview: View>: View {
 /// outfit remains untouched until the store confirms the purchase.
 private struct OutfitPreview: View {
     let item: CosmeticItem
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var selection: MascotPose = .wave
     @State private var replay = 0
 
@@ -574,28 +664,33 @@ private struct OutfitPreview: View {
     }
     @Environment(\.dynamicTypeSize) private var typeSize
 
+    @Environment(\.horizontalSizeClass) private var previewWidth
     private var tint: Color {
         item.rarity == .common ? DuoColors.macaw : item.rarity.color
     }
 
     var body: some View {
+        let scale: CGFloat = previewWidth == .compact ? 0.95 : 1
         VStack(spacing: Space.m) {
             ZStack {
                 Circle()
                     .fill(.white.opacity(0.28))
-                    .frame(width: 200)
+                    .frame(width: 200 * scale)
                 Ellipse()
                     .fill(tint.opacity(0.22))
-                    .frame(width: 132, height: 16).offset(y: 98)
+                    .frame(width: 132 * scale, height: 16).offset(y: 98 * scale)
                 StudyIcon(.star, size: 33)
                     .rotationEffect(.degrees(-18)).offset(x: -104, y: -58)
                 StudyIcon(.star, size: 23)
                     .rotationEffect(.degrees(20)).offset(x: 102, y: 45)
-                MascotView(mood: performance.mood, size: 205, reactTo: performance.reaction,
+                MascotView(mood: performance.mood, size: 205 * scale, reactTo: performance.reaction,
                            reactKey: replay, skin: item.id)
-                    .transition(.opacity)
+                    .id(item.id)
+                    .transition(reduceMotion ? .identity : .asymmetric(
+                        insertion: .scale(scale: 0.86, anchor: .bottom).combined(with: .opacity),
+                        removal: .opacity))
             }
-            .frame(maxWidth: .infinity, minHeight: 252)
+            .frame(maxWidth: .infinity, minHeight: 252 * scale)
             .background(LinearGradient(colors: [tint.opacity(0.08), tint.opacity(0.30)],
                                        startPoint: .top, endPoint: .bottom),
                         in: .rect(cornerRadius: Radius.large))
@@ -630,6 +725,8 @@ private struct OutfitPreview: View {
                 Image(pose.artwork(skin: item.id))
                     .resizable().scaledToFit()
                     .frame(width: 32, height: 36)
+                    .scaleEffect(selected && !reduceMotion ? 1.12 : 1)
+                    .animation(reduceMotion ? nil : Motion.reveal, value: selected)
                     .accessibilityHidden(true)
                 Text(title).duoFont(.caption, weight: .bold)
                     .foregroundStyle(selected ? DuoColors.linkInk : DuoColors.ink)

@@ -1,0 +1,1017 @@
+{
+  "textbook": "（根据2022年版课程标准修订）义务教育教科书·数学三年级上册（北师大版·2026秋版）",
+  "unit": "认识图形",
+  "unit_number": 5,
+  "unit_test": {
+    "title": "认识图形·配套练习",
+    "total_score": 300,
+    "time_minutes": 30,
+    "questions": [
+      {
+        "type": "choice",
+        "question": "小悠想用直吸管摆出一个拐角，哪种摆法能表示一个角？",
+        "options": [
+          "两根吸管一端接在同一点，向不同方向伸开",
+          "两根吸管平行摆放，中间留着空隙",
+          "两根吸管的端头相对，但没有碰到",
+          "用一根弯曲的吸管弯出弧线"
+        ],
+        "answer": "A",
+        "explanation": "角的两条边要从同一个顶点出发。第一种摆法的两根直吸管在一端相接，并向不同方向伸开，符合角的组成特点。",
+        "knowledge_point": "认识角",
+        "difficulty": 1,
+        "score": 10,
+        "id": 50001,
+        "hint": "先看两根直吸管是否在同一个端点相接。",
+        "audio": {
+          "question": "/audio/bd/bd34f1f2c1c50b3ad3890cce8d84fe2a28f8aee0c3e1bda519e9b3bd11446632.mp3",
+          "explanation": "/audio/d3/d37405c4d86dcbb58b728c100db724bd910feb31d5c2cf20f2af7cb34a1f8d5d.mp3",
+          "options": [
+            "/audio/3d/3d341c6d8d8eb2638b204de1ba75084cb4a2b0ede7cd3db2c7eb4a343a32c7c5.mp3",
+            "/audio/7a/7a5f3819eb7fba81d6c4b83db3cb646c4461d0140b8eada1a1367bc2b84b83c1.mp3",
+            "/audio/49/4963246562c4484a16b75b9316f3a285c86a4d85013265de279ebe12d68a1e37.mp3",
+            "/audio/7d/7db01fe4b3da88bdb6c52c4469dc9f1e059c5b644839be2e9238a58f59e8f50c.mp3"
+          ]
+        }
+      },
+      {
+        "type": "true_false",
+        "question": "操场上，两条直线标记从同一点向外伸；标记张得更开时，形成的角更大。",
+        "options": [],
+        "answer": "对",
+        "explanation": "角的大小看两条边的张开程度。张得更开，角就更大；比较时看两条标记之间的开口。",
+        "knowledge_point": "认识角",
+        "difficulty": 1,
+        "score": 10,
+        "id": 50002,
+        "hint": "先比较两条标记之间的开口。",
+        "audio": {
+          "question": "/audio/e6/e6959120e9583a7d0ea3715c9e0e1e4b07dcf3bb114292fe3ebe26363c58b7ba.mp3",
+          "explanation": "/audio/19/19dab560c6a885b9d279c937972a418986507f5aa3b0d33de170428b2b5ece20.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "word_order",
+        "question": "按“条件在前、结果在后”的顺序，把词块排成一句通顺的话。",
+        "options": [
+          "路口角的大小",
+          "不会改变",
+          "把地图上两条相交的路延长后"
+        ],
+        "answer": "把地图上两条相交的路延长后,路口角的大小,不会改变",
+        "explanation": "延长道路只是把两条边画得更远，路口处的张开程度没有改变，所以角的大小不变。检查时关注相交处的开口，而不是线段的长短。",
+        "knowledge_point": "认识角",
+        "difficulty": 1,
+        "score": 10,
+        "id": 50003,
+        "hint": "先找出表示道路变化的词块，再看其余词块怎样组成结果。",
+        "audio": {
+          "question": "/audio/f3/f374290468b84417007cb2c53e73016617dc11b1fe43820f608179fd28660d19.mp3",
+          "explanation": "/audio/0c/0c4ed21d3f445f195f23412df087bf1a0f09a1bea37efcd5bfe7ffa2fad37871.mp3",
+          "options": [
+            "/audio/1c/1c4772f15c5cbcc36843a12f8517f495a82385e5990679b78fe085639efdff65.mp3",
+            "/audio/81/8133a09d9c7dac16fcd9f48dfb0e4a7299a0857302569e23b1ccfc26e9f17393.mp3",
+            "/audio/3d/3d96d3b56361faf06c8010d28931a300ca392f92d80abb80c4d100b36680cfdd.mp3"
+          ]
+        }
+      },
+      {
+        "type": "matching",
+        "question": "把每条说法和对应的结果配成一对。",
+        "options": [
+          "A. 两边张得更开",
+          "B. 把两边画粗",
+          "C. 两边相接的端点",
+          "D. 由同一点伸出的两条直边",
+          "1. 组成一个角",
+          "2. 角的顶点",
+          "3. 角大小不变",
+          "4. 角变大"
+        ],
+        "answer": "A-4,B-3,C-2,D-1",
+        "explanation": "两边张得更开，角会变大；线条画粗不改变张开程度；两边相接的端点是顶点；从同一点伸出的两条直边组成一个角。",
+        "knowledge_point": "认识角",
+        "difficulty": 1,
+        "score": 10,
+        "id": 50004,
+        "hint": "先找出说“两边相接处”的左项，再想它在角中叫什么。",
+        "audio": {
+          "question": "/audio/ec/ec11be2681c163ee69407aea679b148e6a3dedbdf55f4d0f19a0f6673c81831a.mp3",
+          "explanation": "/audio/74/7400e13411559d8408b9eb98b3f43a0583159aa6e6ca5dcb80cb7602c50c1502.mp3",
+          "options": [
+            "/audio/71/717b5b95904f65db6d6b006ce36e9b6ce68f1e12bc7e63d618b0044781fc0ccb.mp3",
+            "/audio/cb/cbec78423fbc786e03c4c72cb21f9e06df6ad8ea855d7ecb3c389d1f49185f1a.mp3",
+            "/audio/38/38a3a29322f33c883588bd86a8c37ebfa8dc452ab444c2cf29e4bfc963f94540.mp3",
+            "/audio/d2/d2c492be12a8c53497ffe25599d917474b6c3468ae5b304b0cdf5fc5cdbb7375.mp3",
+            "/audio/c3/c376a3286a704274e8536824530a5f8bb9b5cade4a02769ca74e5e51d6a7a863.mp3",
+            "/audio/a3/a32151e8d9fbc80b3ecc7e6090eb37461e0cb8481d87822236db0f6834feb757.mp3",
+            "/audio/62/628b60fa68055e162c990f83a5862ff013bee718255d811f2a2880802bf01b54.mp3",
+            "/audio/62/62b2123309c14f8d0fe1f0d4273060a7234ea89caa4489c22f31443450e2b354.mp3"
+          ]
+        }
+      },
+      {
+        "type": "fill_blank_text",
+        "question": "帐篷支架的两根杆夹成一个角。把整个支架在地上转个方向后，杆与杆张开的程度____。（只填“改变”或“不改变”）",
+        "options": [],
+        "answer": "不改变",
+        "explanation": "整个支架转动只改变朝向，没有改变两根杆之间的张开程度，所以角的大小不变。检查时看两根杆之间的开口有没有被单独调整。",
+        "knowledge_point": "认识角",
+        "difficulty": 1,
+        "score": 10,
+        "id": 50005,
+        "hint": "先分清是支架整体转了方向，还是两根杆之间的开口变了。",
+        "audio": {
+          "question": "/audio/7c/7cd0a10a56179111f44d13496cb0880e2f526b9c27819821a0f1aacfb408f8f7.mp3",
+          "explanation": "/audio/c1/c142bfe23a20bb765255a8942b525a0784e71d6dae4713e23dd84593bcc6ecf9.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "choice",
+        "question": "小雨用三角尺的直角核对窗框拐角，两边恰好分别重合。这个拐角是什么角？",
+        "options": [
+          "锐角",
+          "没有角",
+          "钝角",
+          "直角"
+        ],
+        "answer": "D",
+        "explanation": "三角尺的直角与窗框拐角的两边分别重合，说明两个角的张开大小相等，因此窗框拐角是直角。",
+        "knowledge_point": "认识角",
+        "difficulty": 1,
+        "score": 10,
+        "id": 50006,
+        "hint": "先认清用来核对的三角尺上的角。",
+        "audio": {
+          "question": "/audio/01/0146b3e033eabfb709951bb4f043477162e091d02b4f25c7227f678867b57a52.mp3",
+          "explanation": "/audio/d0/d02fc7a620d84efdf2a69e11e88fa1ac10422406ba22944547044de8704c0bb6.mp3",
+          "options": [
+            "/audio/d5/d5c7cc65ddcb4a1a5a4e3f5df74ea77be6fb209dbaf1b3085e95eb841f384755.mp3",
+            "/audio/03/03aa89e420eedfb2788a929368e65296944ee51a947d996219a311ad8c1a13a3.mp3",
+            "/audio/69/698fd6915a5fa7832af2b02c4c4902668c880a09096e29ce42a13ce0e6eeda5b.mp3",
+            "/audio/4f/4fdbe82d414a683978fa012cec46cf5ac1c5fc99207efae27f6414b8c1ab2dd9.mp3"
+          ]
+        }
+      },
+      {
+        "type": "choice",
+        "question": "把两个角的顶点重合，再把一条边对齐，让它们朝同一侧张开。甲角的另一条边越过乙角的另一条边。哪个角更大？",
+        "options": [
+          "两个角一样大",
+          "乙角",
+          "甲角",
+          "条件不足"
+        ],
+        "answer": "C",
+        "explanation": "两角的顶点和一条边对齐后，甲角的另一边越过乙角的另一边，说明甲角张得更开，所以甲角更大。",
+        "knowledge_point": "比一比",
+        "difficulty": 1,
+        "score": 10,
+        "id": 50101,
+        "hint": "先固定两个角的顶点和一条边，再观察另一条边的位置。",
+        "audio": {
+          "question": "/audio/48/485a10e82d8164d5c60b4bfe7b752d92d6457400def2e59c70681b414ae8da20.mp3",
+          "explanation": "/audio/ec/ec94610cdb3960e9f917dc48f3ecd638071d59eaf6bd36190e07e055ac012952.mp3",
+          "options": [
+            "/audio/6c/6cb8ecb7de7e0714ed5e5cd06e4bbc0339aed22e9d2190753ab5f443d8c8a5b8.mp3",
+            "/audio/66/668a8813230ec1169a46432c906ff37b7338569103649a1a4df1e6662d0e67a8.mp3",
+            "/audio/a4/a445bb8619c9c2f53ab8305f9887d43dbb69048fad3b5142bfc04777344ae4e9.mp3",
+            "/audio/64/6462122cf95a24746c9f701b6d646abeae63b613a033859eb4c8aeec7d27807b.mp3"
+          ]
+        }
+      },
+      {
+        "type": "true_false",
+        "question": "玩具剪刀甲的塑料片比剪刀乙的长。两把剪刀打开后，铰链处的张开程度相同，那么两把剪刀夹出的角一样大。",
+        "options": [],
+        "answer": "对",
+        "explanation": "角的大小看两边张开的程度，不看边的长短。两把剪刀张开程度相同，所以夹出的角一样大。",
+        "knowledge_point": "比一比",
+        "difficulty": 1,
+        "score": 10,
+        "id": 50102,
+        "hint": "比较两把剪刀的张开程度，不要只看塑料片的长度。",
+        "audio": {
+          "question": "/audio/9d/9d2f855824a955e1568be29a65b0b00289aa6eb3ebf788b7e0a15f81a6ac9d05.mp3",
+          "explanation": "/audio/d9/d91c4e4a01f2b37c7b9fab1d6bd3807eef8ef5330fd7db60da96403bc82f4ad9.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "fill_blank_text",
+        "question": "把卡片的一角和直角尺的直角顶点、一条边对齐，并让它们朝同一侧张开。卡片的另一边落在直角里面。按词库填空：卡片角是____。（词库：锐角、直角、钝角）",
+        "options": [],
+        "answer": "锐角",
+        "explanation": "卡片的另一边落在直角里面，说明卡片角比直角小。比直角小的角是锐角；可检查它没有张到直角的边界。",
+        "knowledge_point": "比一比",
+        "difficulty": 1,
+        "score": 10,
+        "id": 50103,
+        "hint": "先看卡片的另一边落在直角边界的哪一侧。",
+        "audio": {
+          "question": "/audio/05/0560f7a7130a2488fea055b3272334d623b787bf649b5b69e4efdd5b3f8f2217.mp3",
+          "explanation": "/audio/9d/9d48a3194fc97f352c252257e6a96b323a300959eb5a13b23026db0af1a84b23.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "word_order",
+        "question": "把钝角、锐角、直角按从小到大的顺序排列。",
+        "options": [
+          "钝角",
+          "直角",
+          "锐角"
+        ],
+        "answer": "锐角,直角,钝角",
+        "explanation": "锐角小于直角，钝角大于直角，所以从小到大是锐角、直角、钝角。检查时看每种角是否都用了一次。",
+        "knowledge_point": "比一比",
+        "difficulty": 1,
+        "score": 10,
+        "id": 50104,
+        "hint": "先把每种角和直角比较大小。",
+        "audio": {
+          "question": "/audio/41/4174c17a005d3b972ff622e3161451e951ce5e4b8dd6ecf5fddaa049aa3631e9.mp3",
+          "explanation": "/audio/b0/b0efc42177dc8188735f8fcd3efd11de3f7024fd1cdd30664d07fa4ab279f36b.mp3",
+          "options": [
+            "/audio/69/698fd6915a5fa7832af2b02c4c4902668c880a09096e29ce42a13ce0e6eeda5b.mp3",
+            "/audio/4f/4fdbe82d414a683978fa012cec46cf5ac1c5fc99207efae27f6414b8c1ab2dd9.mp3",
+            "/audio/d5/d5c7cc65ddcb4a1a5a4e3f5df74ea77be6fb209dbaf1b3085e95eb841f384755.mp3"
+          ]
+        }
+      },
+      {
+        "type": "matching",
+        "question": "把每条描述和对应的角名称配起来。",
+        "options": [
+          "A 小于直角的角",
+          "B 和直角一样大的角",
+          "C 大于直角且小于平角的角",
+          "D 两条边方向相反、共成一直线的角",
+          "1 平角",
+          "2 钝角",
+          "3 锐角",
+          "4 直角"
+        ],
+        "answer": "A-3,B-4,C-2,D-1",
+        "explanation": "锐角小于直角，直角与直角相等，钝角大于直角且小于平角；两条边方向相反、共成一直线的是平角。逐项核对即可。",
+        "knowledge_point": "比一比",
+        "difficulty": 1,
+        "score": 10,
+        "id": 50105,
+        "hint": "先找出和直角大小相同的描述，再判断其他角与直角的大小关系。",
+        "audio": {
+          "question": "/audio/a8/a85fd754cbfbabbf9a99dbde9ffbd4a7badceb1811e52fb5a11b51663f3ab76e.mp3",
+          "explanation": "/audio/9c/9c2c3c061a754ff618e518c6f6e4ddbd31bfaecea2baf237fe57b61b52bf26ff.mp3",
+          "options": [
+            "/audio/c0/c0e7bae30d8c66a750fe195a6855cf613847c46b1253d93e1871a7d3a089544e.mp3",
+            "/audio/c3/c308d55f8dd0f9a277b82d2ea675747a237f552f0b8e48d4d9b3477e76199793.mp3",
+            "/audio/20/20dbd4476a5501376b254e572ae180f8346da6d1d80e13aeaadb2be21882ef0f.mp3",
+            "/audio/c2/c241315f8a34f22abf2bb1cd6b9594455070c55409abcbee900c89de68bd1dc2.mp3",
+            "/audio/9c/9c431a85372681ddff29d19c48482fdf544ca1cee70668ac766d664b0dca638f.mp3",
+            "/audio/2e/2ed9308f10a465c206c0f2c09a2bc171d85b637b91df8ba202a06fd7f0bf99c5.mp3",
+            "/audio/3c/3c4a4fb71d25a0ec4b92bf07832ff51bf8ef676c8be378a099bd72b9be69a546.mp3",
+            "/audio/65/6539fd9a0e46e4206563f7afa27e80dfcf419b6c6499959b9e80e55f0c4aa5e8.mp3"
+          ]
+        }
+      },
+      {
+        "type": "choice",
+        "question": "钟面指到3时整，时针指向3，分针指向12。两针之间较小的角是哪种角？",
+        "options": [
+          "钝角",
+          "锐角",
+          "平角",
+          "直角"
+        ],
+        "answer": "D",
+        "explanation": "从12到3是钟面的四分之一圈，形成直角。可以用方形物品的一个角检查：两针形成的角和它一样大。",
+        "knowledge_point": "比一比",
+        "difficulty": 1,
+        "score": 10,
+        "id": 50106,
+        "hint": "先观察从12到3占钟面整圈的多少。",
+        "audio": {
+          "question": "/audio/fc/fc5effa1809df9388105a7517843ee2624400b41a6fccc33fb80e91c4d2f7bed.mp3",
+          "explanation": "/audio/fa/fa81dec49908d6571115abf45703d0f8e4d2995cec2e21774dd375c8b40d1852.mp3",
+          "options": [
+            "/audio/69/698fd6915a5fa7832af2b02c4c4902668c880a09096e29ce42a13ce0e6eeda5b.mp3",
+            "/audio/d5/d5c7cc65ddcb4a1a5a4e3f5df74ea77be6fb209dbaf1b3085e95eb841f384755.mp3",
+            "/audio/b9/b934e7d6c69b7b9a7ef87cb887018f820f92e67fc80f3dc738da43552773c620.mp3",
+            "/audio/4f/4fdbe82d414a683978fa012cec46cf5ac1c5fc99207efae27f6414b8c1ab2dd9.mp3"
+          ]
+        }
+      },
+      {
+        "type": "choice",
+        "question": "折纸时，小禾把三角板直角的顶点与风车叶片夹角的顶点对齐，一条边重合，另一条边落在直角内部。这个夹角是哪类角？",
+        "options": [
+          "钝角",
+          "直角",
+          "锐角"
+        ],
+        "answer": "C",
+        "explanation": "一条边重合后，另一条边落在直角内部，说明这个夹角比直角小，所以是锐角。",
+        "knowledge_point": "认识直角",
+        "difficulty": 1,
+        "score": 10,
+        "id": 50201,
+        "hint": "先看另一条边落在三角板直角的哪一侧。",
+        "audio": {
+          "question": "/audio/b0/b0eac8ab877a2da6bdac24668816caa215182b5c99dc79f5ebb323bfe08bf514.mp3",
+          "explanation": "/audio/38/3829e199bb2dbc97acb8cf801e13287ce06332302bcf46c68bc485984a7849f3.mp3",
+          "options": [
+            "/audio/69/698fd6915a5fa7832af2b02c4c4902668c880a09096e29ce42a13ce0e6eeda5b.mp3",
+            "/audio/4f/4fdbe82d414a683978fa012cec46cf5ac1c5fc99207efae27f6414b8c1ab2dd9.mp3",
+            "/audio/d5/d5c7cc65ddcb4a1a5a4e3f5df74ea77be6fb209dbaf1b3085e95eb841f384755.mp3"
+          ]
+        }
+      },
+      {
+        "type": "matching",
+        "question": "把前四个角的大小描述与后四个角的名称配对。",
+        "options": [
+          "比直角小",
+          "和直角一样大",
+          "比直角大但小于平角",
+          "两边成一条直线",
+          "钝角",
+          "直角",
+          "锐角",
+          "平角"
+        ],
+        "answer": "A-3,B-2,C-1,D-4",
+        "explanation": "比直角小的是锐角，和直角一样大的是直角；比直角大但小于平角的是钝角，两边成一条直线的是平角。",
+        "knowledge_point": "认识直角",
+        "difficulty": 1,
+        "score": 10,
+        "id": 50202,
+        "hint": "先逐个判断大小描述与直角的关系，再找对应的名称。",
+        "audio": {
+          "question": "/audio/9f/9f3a998e304f3d8161c3d7dd368c963268058ea59d328112a123b016425607f5.mp3",
+          "explanation": "/audio/22/22f27e2e9c0dffb7a7526022e8fb9e9da47353fa4fcb550e730694ad8fce76fe.mp3",
+          "options": [
+            "/audio/24/2402c8bb7ed6ba25d3d57eb37a9b6b5fe6c175bee31cf0f1f81aa23df57e7057.mp3",
+            "/audio/ea/ea3f2cbfc433edc69d0dee463f77dc3fe63cbf751f114d9df28a6da9b3f235f7.mp3",
+            "/audio/8c/8c21da7dbbd4483ee1c155ee238025dec9a64064d35d2cf27f7e9e07ac5d02b6.mp3",
+            "/audio/a7/a7ec841e7d6c322acede4440cfec9e144409481726fd695b76367d9fc68ad6b6.mp3",
+            "/audio/69/698fd6915a5fa7832af2b02c4c4902668c880a09096e29ce42a13ce0e6eeda5b.mp3",
+            "/audio/4f/4fdbe82d414a683978fa012cec46cf5ac1c5fc99207efae27f6414b8c1ab2dd9.mp3",
+            "/audio/d5/d5c7cc65ddcb4a1a5a4e3f5df74ea77be6fb209dbaf1b3085e95eb841f384755.mp3",
+            "/audio/b9/b934e7d6c69b7b9a7ef87cb887018f820f92e67fc80f3dc738da43552773c620.mp3"
+          ]
+        }
+      },
+      {
+        "type": "fill_blank",
+        "question": "从长方形卡纸左上角剪掉一小块，斜剪线只碰上边和左边，没有碰到另外三个顶点。那三个未被剪到的顶点中，还剩几个直角？填空：____ 个。",
+        "options": [],
+        "answer": "3",
+        "explanation": "剪线没有碰到另外三个顶点，它们原来的两条边仍然成直角，所以还剩三个直角。",
+        "knowledge_point": "认识直角",
+        "difficulty": 1,
+        "score": 10,
+        "id": 50203,
+        "hint": "只数剪线没有碰到的原有顶点。",
+        "audio": {
+          "question": "/audio/29/29fe412b646f44ef845d5ff08bba5c745fdd9879a0da3d4ad81d9461ccd53f2c.mp3",
+          "explanation": "/audio/e6/e65be0e94688cb9e5f62099499d3d614136ccc5408ac248728ddf48aa56b96c2.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "true_false",
+        "question": "只把三角板直角的顶点放到纸角顶点上，不让任何边重合，也足以确认纸角是直角。",
+        "options": [],
+        "answer": "错",
+        "explanation": "只对齐顶点不能比较两个角的大小。还要让一条边重合，再比较另一条边的位置。",
+        "knowledge_point": "认识直角",
+        "difficulty": 1,
+        "score": 10,
+        "id": 50204,
+        "hint": "想想除了顶点，还需要比较两个角的什么。",
+        "audio": {
+          "question": "/audio/33/339ff004b3001bffd45452eb3f2efac34f4e6637c4ecbba14f3493d0f5c8adf3.mp3",
+          "explanation": "/audio/ef/efe8d5862ced2f36841726f3a2dd03b46ebbf03d836ebeb48b5869187eb6883f.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "word_order",
+        "question": "把用三角板检查纸角是否为直角的三个动作排成顺序。",
+        "options": [
+          "让两角的一条边重合",
+          "观察两角的另一边是否重合",
+          "把两个角的顶点对齐"
+        ],
+        "answer": "把两个角的顶点对齐,让两角的一条边重合,观察两角的另一边是否重合",
+        "explanation": "先对齐两个顶点，再让一条边重合，最后看另一边是否也重合。两边都重合，说明纸角是直角。",
+        "knowledge_point": "认识直角",
+        "difficulty": 1,
+        "score": 10,
+        "id": 50205,
+        "hint": "先找出进行其他比较前必须完成的动作。",
+        "audio": {
+          "question": "/audio/b6/b615e4649080d151b5cbc37c493c592170ad8896242d0733d3536997a0ffbc7e.mp3",
+          "explanation": "/audio/8a/8af91983288d7ccb8422645049fcb0a7d623ce6c4d1f78e79707af3623a03b1f.mp3",
+          "options": [
+            "/audio/25/25b45e1732cbeaaf634b092cbbaea23722c711146a23fc68e237bb8a011bade1.mp3",
+            "/audio/14/14911fefd18c9c4edb1d66bf8a545a23d73a00a1e1abef7663fc6857dfc4c80e.mp3",
+            "/audio/eb/eb9506bc645b672d6bc47008a84b5014071ed9f933d1ca11b55e096b00e9fadd.mp3"
+          ]
+        }
+      },
+      {
+        "type": "choice",
+        "question": "卡纸上的一个角已与三角板直角完全重合。把卡纸转动半圈后，这个角会变成什么？",
+        "options": [
+          "仍是直角",
+          "锐角",
+          "钝角"
+        ],
+        "answer": "A",
+        "explanation": "转动卡纸只改变角的朝向，不会改变两边张开的大小，所以它仍是直角。",
+        "knowledge_point": "认识直角",
+        "difficulty": 1,
+        "score": 10,
+        "id": 50206,
+        "hint": "想一想，整体转动卡纸会不会改变两边张开的大小。",
+        "audio": {
+          "question": "/audio/86/86d916119d62499d1b537da2938dccef51e9c8ab3a5860c885dbaee857a1944e.mp3",
+          "explanation": "/audio/dd/dd7ac2b3e71035886600d004ce2d52078626558fcf917c8e905c054887598172.mp3",
+          "options": [
+            "/audio/c8/c8559d98c89984c961a9930fedf7c961d68fe7b5cf23f542910843a5cbe592f8.mp3",
+            "/audio/d5/d5c7cc65ddcb4a1a5a4e3f5df74ea77be6fb209dbaf1b3085e95eb841f384755.mp3",
+            "/audio/69/698fd6915a5fa7832af2b02c4c4902668c880a09096e29ce42a13ce0e6eeda5b.mp3"
+          ]
+        }
+      },
+      {
+        "type": "true_false",
+        "question": "长方形桌垫的上边量得12厘米。只要桌垫确实是长方形，下边就也长12厘米。",
+        "options": [],
+        "answer": "对",
+        "explanation": "长方形的对边相等，所以它的下边和上边一样长。",
+        "knowledge_point": "长方形与正方形",
+        "difficulty": 1,
+        "score": 10,
+        "id": 50301,
+        "hint": "先想想长方形哪两条边互为对边。",
+        "audio": {
+          "question": "/audio/47/47b18d2b0c354f093f22c915f3b56820a66a8d4f4c2252f1c7fb9aeee6b47330.mp3",
+          "explanation": "/audio/c5/c5eb3dcb47a3f94efdb2097947ef30f25c5d00bbe833cbb75b86d31d5a82b22f.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "fill_blank_text",
+        "question": "木牌有四个直角，四条边都长6厘米。请填最具体的图形名称，只填三个字：这块木牌是___。",
+        "options": [],
+        "answer": "正方形",
+        "explanation": "四条边都相等、四个角都是直角的四边形是正方形。",
+        "knowledge_point": "长方形与正方形",
+        "difficulty": 1,
+        "score": 10,
+        "id": 50302,
+        "hint": "边长和角的特点都要检查。",
+        "audio": {
+          "question": "/audio/df/df86de41437cf76191a8f3404bd98cc0f999a530685a9afab3e0c595a61183dd.mp3",
+          "explanation": "/audio/49/49bff58cf003a4c09a05f840ec61e71de4011009d922e93b5b920e89b5b174b7.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "word_order",
+        "question": "实验员按“先写图形，再写角的数量，最后写角的类型”记录检查结果。把词块排成一句话。",
+        "options": [
+          "四个角",
+          "都是直角",
+          "长方形模型的"
+        ],
+        "answer": "长方形模型的,四个角,都是直角",
+        "explanation": "长方形的四个角都是直角。按题目要求，记录要先写图形，再写角的数量和类型。",
+        "knowledge_point": "长方形与正方形",
+        "difficulty": 1,
+        "score": 10,
+        "id": 50303,
+        "hint": "先找表示图形名称的词块，再按记录顺序排后两块。",
+        "audio": {
+          "question": "/audio/13/1340cbd4cc23f76737362852f6cb9d569178927766ca706a23f2bf89c5650af6.mp3",
+          "explanation": "/audio/ff/ff40f3eeb3c5a61afbd8cb91514a22c40d5f99954a64ee2fd43c07ae25f5360f.mp3",
+          "options": [
+            "/audio/e8/e815e1fed5496f8d49906ae219571f5bafb714fd04babfa947ffadf4338e9f68.mp3",
+            "/audio/e6/e6472eb06b1a3c7a2e39593abb7b9d05a32b838372cf0944ef8e24c1c2ae4d33.mp3",
+            "/audio/eb/ebc25e76257377de569c56898fee1cfe05bc6b6f884679e12a8e90482c219b40.mp3"
+          ]
+        }
+      },
+      {
+        "type": "choice",
+        "question": "学校把图形卡分别放入“正方形”柜和“长方形”柜，一张卡可以放进所有符合它的柜子。正方形卡片应放进哪些柜子？",
+        "options": [
+          "只放进“正方形”柜",
+          "只放进“长方形”柜",
+          "两个柜都能放",
+          "两个柜都不能放"
+        ],
+        "answer": "C",
+        "explanation": "正方形有四个直角，对边相等，符合长方形的特征；它也符合正方形的特征，所以两个柜子都能放。",
+        "knowledge_point": "长方形与正方形",
+        "difficulty": 1,
+        "score": 10,
+        "id": 50304,
+        "hint": "先检查正方形是否满足长方形的特征。",
+        "audio": {
+          "question": "/audio/8a/8ac2e8f3f4bc9e033f5a237b4a965339ca48e63f3aae9923b80e76f06630aac0.mp3",
+          "explanation": "/audio/b2/b210d3b0a798839706a5cb59d010c47690e6707f4f2e37ff91a2e0d8212e1db1.mp3",
+          "options": [
+            "/audio/de/de3ffe472f5464ce14b43afa7eea524f57cd2c2fb6d32b74d3b9f869ccaabe0a.mp3",
+            "/audio/88/88ee6471bddbe366baa9ca457d43862962ea9ca2b13f77ee3fa244ac262937bf.mp3",
+            "/audio/2a/2a2da03ad72442a1bdc0f7571c4944a8df1aa95d1d9a0b94ae449ce170066697.mp3",
+            "/audio/0b/0ba7d62d9af3dd3db53798a005d069a8049478198916a32abffd3396e95c8fa7.mp3"
+          ]
+        }
+      },
+      {
+        "type": "matching",
+        "question": "把四张图形记录卡与对应的边长描述配成对。",
+        "options": [
+          "A 长方形，长9厘米、宽4厘米",
+          "B 正方形，边长3厘米",
+          "C 长方形，长7厘米、宽2厘米",
+          "D 正方形，边长6厘米",
+          "1 两条边各7厘米，另两条各2厘米",
+          "2 四条边各6厘米",
+          "3 四条边各3厘米",
+          "4 两条边各9厘米，另两条各4厘米"
+        ],
+        "answer": "A-4,B-3,C-1,D-2",
+        "explanation": "长方形的两组对边分别相等；正方形的四条边都相等。依此核对，每张记录卡都能配到唯一的边长描述。",
+        "knowledge_point": "长方形与正方形",
+        "difficulty": 1,
+        "score": 10,
+        "id": 50305,
+        "hint": "先看清每张卡上的图形名称和已知边长，再利用边长特点配对。",
+        "audio": {
+          "question": "/audio/9b/9bc6b4e11fea67fa46d557501ee147413f3901354f89f5ba5a47c2fa943389f8.mp3",
+          "explanation": "/audio/69/69cf150ed812377c5a9be2359813bf18a7b83c717b4d951fa3279d1b1d9c5f59.mp3",
+          "options": [
+            "/audio/60/6094708f7cbb405dd81a262a79df47c2e542f91c076aa88ddc6119a085807e55.mp3",
+            "/audio/7d/7d065cb78a876e145d56eb99b75fe880114ada3f85eb48a00f0126a59c0cb969.mp3",
+            "/audio/1a/1a0188a027becc94614bd797e2bd8df515f6b52515084bb19faeec666d20b5eb.mp3",
+            "/audio/2b/2b2f5aa74b4843a6236dcb99028ebeb369e8dc1621cbc377f9538eb0653c80fc.mp3",
+            "/audio/7b/7b7fb58ea2ece9f3cf3746769d9ea799e68180fd70df24cf55a76391f004d45a.mp3",
+            "/audio/ed/ed927b54b5f30e05668d0b16d36dea68d28aeb3ae3db54118568dc2d1703f9e7.mp3",
+            "/audio/91/9159a4b6e214075dce427292bf3ef46c448419f957cc968671197f4180db7cf3.mp3",
+            "/audio/3a/3a63d943d7629be6229f14998e22cc0e0e849c01d544d72566ed80fe51833606.mp3"
+          ]
+        }
+      },
+      {
+        "type": "calculation",
+        "question": "一根32厘米的细绳恰好沿正方形相框的四边围一圈，没有重叠。相框每条边长多少厘米？",
+        "options": [],
+        "answer": "8",
+        "explanation": "正方形四条边一样长，把绳子的总长度平均分成四份：32÷4=8。检查：8×4=32厘米，正好围一圈。",
+        "knowledge_point": "长方形与正方形",
+        "difficulty": 1,
+        "score": 10,
+        "id": 50306,
+        "hint": "先把细绳的总长度平均分给四条边。",
+        "audio": {
+          "question": "/audio/32/326925f36d447ec9e83fa7fab0c56e8aebf68ff328d808a9a4c255c25a96465b.mp3",
+          "explanation": "/audio/ed/edc8afa157b1743342a495aa7d0cceab276f23a335bb625eb0290798a86c1d70.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "choice",
+        "question": "小芸要用同一枚箭头印章在纸带上盖两次，两个图案都要大小相同、尖端朝上。第二次该怎样放？",
+        "options": [
+          "转半圈后再盖",
+          "向右挪动，不改变印章方向",
+          "把印章拉宽后再盖",
+          "换成圆形印章"
+        ],
+        "answer": "B",
+        "explanation": "只把印章向右挪动，大小和朝向都不变，两个图案就能符合要求。",
+        "knowledge_point": "欣赏与设计",
+        "difficulty": 1,
+        "score": 10,
+        "id": 50401,
+        "hint": "想一想，怎样改变印章的位置，同时不改变它的大小和朝向？",
+        "audio": {
+          "question": "/audio/c2/c201ef6acf3c2a6889666038fe5ae67fa3a6a11bdd377513790e9dc9c663c693.mp3",
+          "explanation": "/audio/86/86d71f74a26d22c0a357f14a6dd15b1e8a3ebcc9783b9507f9cbe21f610ab3d6.mp3",
+          "options": [
+            "/audio/0a/0a7af39d44002aae259a8b41d805a7ac4cc5c9639fe42c62a27c5bdf8e962d6e.mp3",
+            "/audio/b8/b8a3b0745d9723c28fba54c48c5876092def7023715aec9012598598b94d365f.mp3",
+            "/audio/8d/8d86e4c7582d333c8c0b4a86ec12c20c8e95c8f699c4a3be694aad993a34a0d4.mp3",
+            "/audio/e8/e8fa4c180f3f9d666329961d6a36683afd8808f344417081f610e9ef880b4439.mp3"
+          ]
+        }
+      },
+      {
+        "type": "true_false",
+        "question": "把一块三角形纸片转到新方向，它的边长不会因此变长或变短。",
+        "options": [],
+        "answer": "对",
+        "explanation": "转动会改变图形的朝向，不会拉伸或缩小图形，所以边长不变。",
+        "knowledge_point": "欣赏与设计",
+        "difficulty": 1,
+        "score": 10,
+        "id": 50402,
+        "hint": "想一想，只改变纸片的朝向时，它的大小有没有变化？",
+        "audio": {
+          "question": "/audio/83/83adc3e9b251b62e3c28b8d32eb310cc962b6090b410e07a503d6d098ece5f81.mp3",
+          "explanation": "/audio/c8/c8515840aa9ebc16bc45cb567e0564056d525e5607bdac3bf2058a1b1a2797b1.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "matching",
+        "question": "把每种摆法和它产生的变化配对。",
+        "options": [
+          "A. 把印章向右挪一格",
+          "B. 把印章原地转半圈",
+          "C. 每隔一格盖一枚相同花形",
+          "D. 把纸片拉长后再描",
+          "1. 图形大小变了",
+          "2. 朝向变成相反方向",
+          "3. 位置改变，朝向不变",
+          "4. 排成有间隔的重复图案"
+        ],
+        "answer": "A-3,B-2,C-4,D-1",
+        "explanation": "向右挪动只改变位置；原地转半圈会改变朝向；间隔盖相同花形会形成重复排列；拉长纸片会改变图形大小。",
+        "knowledge_point": "欣赏与设计",
+        "difficulty": 1,
+        "score": 10,
+        "id": 50403,
+        "hint": "先观察每种摆法改变的是位置、朝向、排列，还是图形本身。",
+        "audio": {
+          "question": "/audio/81/81bc45aecd82df6bfdda2a71c949c3e2156507357c66f6ba9e7760b5e36f4321.mp3",
+          "explanation": "/audio/69/6921b0351eb2e0216570d8e015f4952c45e382bf126e9cd002c928deced50f39.mp3",
+          "options": [
+            "/audio/d5/d5a933c5f1174999fc7523edd77f294f0ce8aab59ae02cc4d31d6c5f964e119d.mp3",
+            "/audio/3b/3b10636e945af928186cd573cc510e4f172762f2b9f6c40476ecf91b845fff1a.mp3",
+            "/audio/82/820a0efbc916a1d717aab8f4c93f97cae17940c1cb0baa3301cc59bfbd498ff2.mp3",
+            "/audio/52/52bef75bc66a86110681c7b35fdfb6067607a7b808b060fda4bbabfd93b089cb.mp3",
+            "/audio/55/55a97b27d726545f024fd49f101ae709b5c480a63d5d637074347c595cf515f1.mp3",
+            "/audio/7e/7e7ed4c80d95ff8739c30ae824b5ada37f2f41e5588837802c54babe1ffcb614.mp3",
+            "/audio/63/63e1edbaba2ed154c6b9cb0c3f5fc9f5951a31c10436fe2ba35df5c4c7a554f5.mp3",
+            "/audio/08/08bd3cb5e309964fa6b7dbf4bc2e82fd46dece49120072dcad3421606d432cf0.mp3"
+          ]
+        }
+      },
+      {
+        "type": "word_order",
+        "question": "把同一图形摆成一条边框，请排列制作步骤：先定好摆放路线；图形摆好后，再检查各处间隔。",
+        "options": [
+          "重复摆放同一图形",
+          "检查各处间隔",
+          "确定摆放路线"
+        ],
+        "answer": "确定摆放路线,重复摆放同一图形,检查各处间隔",
+        "explanation": "先确定图形要摆放的路线，再重复摆放，最后检查间隔是否合适。",
+        "knowledge_point": "欣赏与设计",
+        "difficulty": 1,
+        "score": 10,
+        "id": 50404,
+        "hint": "先找出开始摆放图形之前要做的事。",
+        "audio": {
+          "question": "/audio/bc/bc0ede309dfe6b6597e35603862e9aa6e0cd93c60d898941ba61d57bca93e066.mp3",
+          "explanation": "/audio/1c/1c4a9dc2001dd57cd6648236915a1aa174c671f6398b9a6d44dc51db2cb8d814.mp3",
+          "options": [
+            "/audio/41/411a159144b2aed335479d4ee66917f9da3e1b5c5914f442f54006e985f8fa19.mp3",
+            "/audio/6f/6ff336417a4c9787b9b4c0565d2577468bdf4cffa42631ff8d433790eb976e10.mp3",
+            "/audio/7a/7a9fb4dd182165095abfb4de52e979a66d0e5c394f0e3d1fae6bfed5bff9d108.mp3"
+          ]
+        }
+      },
+      {
+        "type": "choice",
+        "question": "小林用同一枚箭头印章沿纸带盖四次，要求尖端依次朝左、朝右、朝左、朝右。每次盖下一枚前，怎样处理印章？",
+        "options": [
+          "只向右移动，不改变方向",
+          "每次把图形拉长",
+          "每次转半圈后再向右移动",
+          "每次换一种图形"
+        ],
+        "answer": "C",
+        "explanation": "每次转半圈，箭头尖端就会从左变右，或从右变左，能形成题目要求的交替方向。",
+        "knowledge_point": "欣赏与设计",
+        "difficulty": 1,
+        "score": 10,
+        "id": 50405,
+        "hint": "比较相邻两枚箭头的尖端方向，想想印章需要转到什么方向。",
+        "audio": {
+          "question": "/audio/fe/fe774f8f9ac51a7ce38d4f6c01898e2b9f7d78d4b93b0919e6705c1272d626fc.mp3",
+          "explanation": "/audio/2b/2be4d1bd224fd01ac4a025be68bef4949b74bc86cb573b44f0ae5c55cce66315.mp3",
+          "options": [
+            "/audio/a7/a7721bef093725f79d218b3cbdc5ede223f1b0f222d73e0eedb51d2904d150a9.mp3",
+            "/audio/71/71c014844e2abb72de6717089dbd991035875269d97100731922b55eb84d6b2f.mp3",
+            "/audio/d5/d5f3144f69f16cfd8ab9e2f026eeff295dc217df6368c9ab7bf82a61603299b8.mp3",
+            "/audio/7a/7a3f24b6cce95dac6bf4ebd887a443c55a83c9febc697a198743c23770698241.mp3"
+          ]
+        }
+      },
+      {
+        "type": "calculation",
+        "question": "小凯用同一朵花形印章在纸带上从左到右盖了6次，每相邻两朵之间留1个空格。一共留几个空格？",
+        "options": [],
+        "answer": "5",
+        "explanation": "6朵花排成一列，相邻的花之间有5处间隔，所以要留5个空格。",
+        "knowledge_point": "欣赏与设计",
+        "difficulty": 1,
+        "score": 10,
+        "id": 50406,
+        "hint": "先数相邻两朵花之间有几处间隔。",
+        "audio": {
+          "question": "/audio/0e/0e633736590792e8ecb3b187be2cc8775d5d35b2c6433db9db06b49d4b56bf2e.mp3",
+          "explanation": "/audio/5c/5c95627bc1cd8cc12d4432493d62350b2f44036a9824f4ffc2850566c063069e.mp3",
+          "options": []
+        }
+      }
+    ]
+  },
+  "exam": {
+    "title": "认识图形·单元挑战",
+    "total_score": 60,
+    "time_minutes": 15,
+    "questions": [
+      {
+        "type": "choice",
+        "question": "小禾在方格纸上画小窗，窗框拐角和一个小方格的角一样大。这个拐角是什么角？",
+        "options": [
+          "直角",
+          "钝角",
+          "锐角",
+          "无法判断"
+        ],
+        "answer": "A",
+        "explanation": "方格的角是直角，和它一样大的角也是直角。",
+        "knowledge_point": "认识直角",
+        "difficulty": 2,
+        "score": 10,
+        "id": 59001,
+        "hint": "先把窗框拐角和小方格的角对照。",
+        "audio": {
+          "question": "/audio/b8/b8559996829b79cc72a155da3e3826e11e9a4919fd625ae670edeab5b4bdb5fd.mp3",
+          "explanation": "/audio/d1/d19b50cbe70918003946a5a6d7428022862364e0692cd8a9b294819536bdc446.mp3",
+          "options": [
+            "/audio/4f/4fdbe82d414a683978fa012cec46cf5ac1c5fc99207efae27f6414b8c1ab2dd9.mp3",
+            "/audio/69/698fd6915a5fa7832af2b02c4c4902668c880a09096e29ce42a13ce0e6eeda5b.mp3",
+            "/audio/d5/d5c7cc65ddcb4a1a5a4e3f5df74ea77be6fb209dbaf1b3085e95eb841f384755.mp3",
+            "/audio/f4/f4b763a1000c10ccce89c1d34a55eebab3daf5a152ff519da9a2d41083387e6d.mp3"
+          ]
+        }
+      },
+      {
+        "type": "matching",
+        "question": "把前四条描述和后四条结论配对。前四条依次记为A到D，后四条依次记为1到4。",
+        "options": [
+          "折纸尖角比直角小",
+          "窗格角与直角一样大",
+          "扇面开口比直角大，但没张成直线",
+          "只知道角的两边各长3厘米",
+          "钝角",
+          "角的大小无法判断",
+          "锐角",
+          "直角"
+        ],
+        "answer": "A-3,B-4,C-1,D-2",
+        "explanation": "比直角小的是锐角，和直角一样大的是直角；比直角大但没张成直线的是钝角。只知道两边的长度，不能判断角的大小。",
+        "knowledge_point": "比一比",
+        "difficulty": 2,
+        "score": 10,
+        "id": 59002,
+        "hint": "先把能和直角比较的描述分类，再看哪条描述没有提供开口大小的信息。",
+        "audio": {
+          "question": "/audio/71/712c823d66a3f7ca6f74de291915abf26e3e9be26f993426175a248a14450481.mp3",
+          "explanation": "/audio/59/5932a5831bd823f1e1a858fce1efa08d02641eafbe489489a6f552d95f025519.mp3",
+          "options": [
+            "/audio/06/066b34e92e17875d5f0cf7d30eafb1da6dc3c0b161d253578f21e1af945edbb8.mp3",
+            "/audio/69/6956ecf5aea036408582cd8dddb3057960f23a03a4e18a042f2e6320a5faeb94.mp3",
+            "/audio/af/af236b3e2b6a4a74845520080cdd715b78bf2878bb50f3321f57a3eb9ef83e6b.mp3",
+            "/audio/c7/c7496d5f44d652855d67cbb9ea0ff2d6b1baa40f9d141d4deb1782225480afda.mp3",
+            "/audio/69/698fd6915a5fa7832af2b02c4c4902668c880a09096e29ce42a13ce0e6eeda5b.mp3",
+            "/audio/10/104151d2e63d08e9863075b93065b502bdc8cd9099f3d64f7dbb42cdac694c68.mp3",
+            "/audio/d5/d5c7cc65ddcb4a1a5a4e3f5df74ea77be6fb209dbaf1b3085e95eb841f384755.mp3",
+            "/audio/4f/4fdbe82d414a683978fa012cec46cf5ac1c5fc99207efae27f6414b8c1ab2dd9.mp3"
+          ]
+        }
+      },
+      {
+        "type": "fill_blank",
+        "question": "长方形相框的上边长12厘米。它的下边长____厘米。",
+        "options": [],
+        "answer": "12",
+        "explanation": "长方形的对边相等，所以相框的下边和上边一样长，是12厘米。",
+        "knowledge_point": "长方形与正方形",
+        "difficulty": 2,
+        "score": 10,
+        "id": 59003,
+        "hint": "先找出上边和下边在长方形中的位置关系。",
+        "audio": {
+          "question": "/audio/dd/dd6ce630aa38a2b771620562e42389d56b18503f079f5f26a9a7a51e4d9aa2a9.mp3",
+          "explanation": "/audio/4a/4af4e935324acdb35a1ac048498d1e2e422eb3b3149e3de12a439ab67d88616a.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "choice",
+        "question": "美术小组要设计一个拐角是直角的边框，哪种画法能做到？",
+        "options": [
+          "先向右画，再斜着向右上画",
+          "先向右画，再向左画",
+          "先向右画，再向上画",
+          "先向右画，再斜着向右下画"
+        ],
+        "answer": "C",
+        "explanation": "向右和向上是互相垂直的方向，这样画出的拐角是直角。其他画法形成的拐角不是直角。",
+        "knowledge_point": "欣赏与设计",
+        "difficulty": 2,
+        "score": 10,
+        "id": 59004,
+        "hint": "先看两段边的方向是否互相垂直。",
+        "audio": {
+          "question": "/audio/af/afb2a2441e70a07e5aa8ca2b4815c5b23fb4fcef79ffb352dd6627dfad4484c3.mp3",
+          "explanation": "/audio/10/10ccd24942db33f8d8a068a5a1243798496db6a92a06fbc76d8a0ea1e85a042d.mp3",
+          "options": [
+            "/audio/1b/1b3bc78360800eb967e9fb1a0f9c439b097238f9c7721d743199af6d0b84489e.mp3",
+            "/audio/ea/ea66a8ac54a24befd675056dbfef464b621918341d56bedf8d875b196dea2444.mp3",
+            "/audio/3f/3f91ccb1aeb1e1d31f638ccdd9e6a99eeb4b109156715aadca5f4710bedcc9ca.mp3",
+            "/audio/9c/9cd212b79f4041cac55db64305a1a0c6f28456bfc416677f5486416147446f26.mp3"
+          ]
+        }
+      },
+      {
+        "type": "calculation",
+        "question": "一个正方形装饰边框的周长是36厘米，四条边一样长。每条边长多少厘米？",
+        "options": [],
+        "answer": "9",
+        "explanation": "正方形四条边一样长，用周长36厘米除以4，得到每条边长9厘米。",
+        "knowledge_point": "长方形与正方形",
+        "difficulty": 2,
+        "score": 10,
+        "id": 59005,
+        "hint": "把总周长平均分给四条边。",
+        "audio": {
+          "question": "/audio/94/948451b5a7d81e9c5b9d955e8fad2c3f6f8151de53f831b26149a6e5d793f30c.mp3",
+          "explanation": "/audio/04/04fd77ca0c3471b37b771d7307d0ff0beab9f2e7506281a3fc2e84e267d0b7d4.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "choice",
+        "question": "画出的甲角两条边各长2厘米，张口比直角小；乙角两条边各长5厘米，张口比直角大。哪个角更大？",
+        "options": [
+          "乙角更大",
+          "甲角更大",
+          "两个角一样大",
+          "只凭边长不能比较"
+        ],
+        "answer": "A",
+        "explanation": "甲角比直角小，乙角比直角大，所以乙角更大。角的大小看张开的程度，不看两条边画得多长。",
+        "knowledge_point": "认识角",
+        "difficulty": 2,
+        "score": 10,
+        "id": 59006,
+        "hint": "先分别比较两个角的张口和直角的大小。",
+        "audio": {
+          "question": "/audio/f1/f1773505f119a4eab82c058d1ce88ff9c714c80a59a8f13d377f149d78415b52.mp3",
+          "explanation": "/audio/53/537d39cee380e49c62c324c8cca43dc5bab79ad3ea1c170937138e5d3a589ba1.mp3",
+          "options": [
+            "/audio/c7/c7537ab2a2e234520842e62499db3c38ac5d3aff880af8e522dfd715a867a399.mp3",
+            "/audio/15/15ef4648a71153f98972355d81a78f93889b9d91fc2ae4e36ad9929f4cf2d64e.mp3",
+            "/audio/6c/6cb8ecb7de7e0714ed5e5cd06e4bbc0339aed22e9d2190753ab5f443d8c8a5b8.mp3",
+            "/audio/bc/bc4bcbe7852431e094a8d6587dbf87eaf71efbb301e03c6d5e2c5f2fbfa783c8.mp3"
+          ]
+        }
+      }
+    ]
+  },
+  "knowledge_summary": [
+    {
+      "point": "认识角",
+      "core_concept": "角有一个顶点和两条边，角的大小只与两条边张开的程度有关。",
+      "key_formula": "角：1个顶点、2条边；张开越大角越大",
+      "tips": "先读清题目条件，再列式计算，最后检查结果是否合理。",
+      "common_mistakes": [
+        "没有读清题目条件就列式。",
+        "计算后忘记检查或写单位。"
+      ],
+      "audio": {
+        "point": "/audio/7d/7de10a2ef4c1e5907c3c5200d4d185665f8589014e38218149bd11d2eebba9ad.mp3",
+        "core_concept": "/audio/a3/a3472e20b9fea2be7f0871340bf7e09e5b32074e6be2812489fdc03a9e6627b9.mp3",
+        "key_formula": "/audio/77/77e649cbb3f0c674207f606b20c1492f2dba14de5dce061e3503ae0577621de6.mp3",
+        "tips": "/audio/09/094cd5ce3b680de52e3e7ba1b327e42c57b59bdfca15438377eeb07fbaf28c03.mp3",
+        "common_mistakes": [
+          "/audio/bb/bb18f26de0af9cf4cadfeb96184b167db6e3c7de6a872141fd52fdb578db2a13.mp3",
+          "/audio/8c/8c3635bd689d9ff4a7ba8b57c07c344d1c4c1376c64d78bc5d0379e05c02eed0.mp3"
+        ]
+      }
+    },
+    {
+      "point": "比一比",
+      "core_concept": "比角的大小，把顶点和一条边重合，再看另一条边。锐角比直角小，钝角比直角大、比平角小。",
+      "key_formula": "锐角＜直角＜钝角",
+      "tips": "先读清题目条件，再列式计算，最后检查结果是否合理。",
+      "common_mistakes": [
+        "没有读清题目条件就列式。",
+        "计算后忘记检查或写单位。"
+      ],
+      "audio": {
+        "point": "/audio/d3/d35bdbc9f7a3f869d9d1df6829c88054efbbb741bae38b38e38163f10c6ca6e1.mp3",
+        "core_concept": "/audio/59/595fdcad6f37c0ff6ff750d40e44f870fcdb778a2ff78cb22c6ffdbe79380ab4.mp3",
+        "key_formula": "/audio/9e/9e3c11b85fa3b4b3159df1a1f084a1583a1d9785f82b706ccc75a6835443dc55.mp3",
+        "tips": "/audio/09/094cd5ce3b680de52e3e7ba1b327e42c57b59bdfca15438377eeb07fbaf28c03.mp3",
+        "common_mistakes": [
+          "/audio/bb/bb18f26de0af9cf4cadfeb96184b167db6e3c7de6a872141fd52fdb578db2a13.mp3",
+          "/audio/8c/8c3635bd689d9ff4a7ba8b57c07c344d1c4c1376c64d78bc5d0379e05c02eed0.mp3"
+        ]
+      }
+    },
+    {
+      "point": "认识直角",
+      "core_concept": "判断是不是直角，用三角板上的直角比一比。比直角小的叫锐角，比直角大且比平角小的叫钝角。",
+      "key_formula": "用三角板的直角来比",
+      "tips": "先读清题目条件，再列式计算，最后检查结果是否合理。",
+      "common_mistakes": [
+        "没有读清题目条件就列式。",
+        "计算后忘记检查或写单位。"
+      ],
+      "audio": {
+        "point": "/audio/1e/1e7b2025865c1551fce7028ea373413dfb11dd0d0891cc41ef7e0e3d22395102.mp3",
+        "core_concept": "/audio/92/9287ead7984af38f442f71a0b4683172e95def7471b2a9f8ba9730c084f3bc30.mp3",
+        "key_formula": "/audio/e4/e450dd56fd54e571dcb179a32afd31d6730ec35427281d6cf75f944792c8271f.mp3",
+        "tips": "/audio/09/094cd5ce3b680de52e3e7ba1b327e42c57b59bdfca15438377eeb07fbaf28c03.mp3",
+        "common_mistakes": [
+          "/audio/bb/bb18f26de0af9cf4cadfeb96184b167db6e3c7de6a872141fd52fdb578db2a13.mp3",
+          "/audio/8c/8c3635bd689d9ff4a7ba8b57c07c344d1c4c1376c64d78bc5d0379e05c02eed0.mp3"
+        ]
+      }
+    },
+    {
+      "point": "长方形与正方形",
+      "core_concept": "长方形对边相等，正方形四条边都相等，它们都有4个直角；正方形是特殊的长方形。",
+      "key_formula": "长方形对边相等，正方形四边相等",
+      "tips": "先读清题目条件，再列式计算，最后检查结果是否合理。",
+      "common_mistakes": [
+        "没有读清题目条件就列式。",
+        "计算后忘记检查或写单位。"
+      ],
+      "audio": {
+        "point": "/audio/d0/d07869bab1a625fb711d828e20de96d4a1cf11bb24443cc9ba5e221401dc6603.mp3",
+        "core_concept": "/audio/c7/c70e5077c5c5d7d072d4cd46df61fd21fa6ff6feaeda0aa6291695aac2272090.mp3",
+        "key_formula": "/audio/f5/f507fd5b2d14d5e05c1b00e8a5e49bdc2304dda3bcef00d189cff8cea7fb41f3.mp3",
+        "tips": "/audio/09/094cd5ce3b680de52e3e7ba1b327e42c57b59bdfca15438377eeb07fbaf28c03.mp3",
+        "common_mistakes": [
+          "/audio/bb/bb18f26de0af9cf4cadfeb96184b167db6e3c7de6a872141fd52fdb578db2a13.mp3",
+          "/audio/8c/8c3635bd689d9ff4a7ba8b57c07c344d1c4c1376c64d78bc5d0379e05c02eed0.mp3"
+        ]
+      }
+    },
+    {
+      "point": "欣赏与设计",
+      "core_concept": "用图形拼图案，可以把图形移动、转动，重复使用同一个图形能形成有规律的图案。",
+      "key_formula": "移动、转动图形，拼出规律图案",
+      "tips": "先读清题目条件，再列式计算，最后检查结果是否合理。",
+      "common_mistakes": [
+        "没有读清题目条件就列式。",
+        "计算后忘记检查或写单位。"
+      ],
+      "audio": {
+        "point": "/audio/4d/4d03e2eb349deea9dbeebc11191cd233c4b64ca9397c8109e064d34c0a7fc0f5.mp3",
+        "core_concept": "/audio/c8/c896464c52556c401594c7e73442efdccdb48d8a3f26e0803a43aebffd9aa3eb.mp3",
+        "key_formula": "/audio/e7/e7ed075aeec58bc9daa6bb13d52f019296a10a79884eb3f7b891247cc9778763.mp3",
+        "tips": "/audio/09/094cd5ce3b680de52e3e7ba1b327e42c57b59bdfca15438377eeb07fbaf28c03.mp3",
+        "common_mistakes": [
+          "/audio/bb/bb18f26de0af9cf4cadfeb96184b167db6e3c7de6a872141fd52fdb578db2a13.mp3",
+          "/audio/8c/8c3635bd689d9ff4a7ba8b57c07c344d1c4c1376c64d78bc5d0379e05c02eed0.mp3"
+        ]
+      }
+    }
+  ],
+  "exam_knowledge": {
+    "point": "认识图形·单元挑战",
+    "core_concept": "认识图形挑战：锐角＜直角＜钝角，长方形对边相等，正方形四边相等。",
+    "key_formula": "锐角＜直角＜钝角",
+    "tips": "先读清题目条件，再列式计算，最后检查结果是否合理。",
+    "common_mistakes": [
+      "没有读清题目条件就列式。",
+      "计算后忘记检查或写单位。"
+    ],
+    "audio": {
+      "point": "/audio/53/53edbe8b9e838fe93a374217f733c9cf903b31aef442cbb0250ef2a274a4308c.mp3",
+      "core_concept": "/audio/10/10cc960d8c8657abda570389d23b3ad987bc4365b8af5fdb29c562ee815718c7.mp3",
+      "key_formula": "/audio/9e/9e3c11b85fa3b4b3159df1a1f084a1583a1d9785f82b706ccc75a6835443dc55.mp3",
+      "tips": "/audio/09/094cd5ce3b680de52e3e7ba1b327e42c57b59bdfca15438377eeb07fbaf28c03.mp3",
+      "common_mistakes": [
+        "/audio/bb/bb18f26de0af9cf4cadfeb96184b167db6e3c7de6a872141fd52fdb578db2a13.mp3",
+        "/audio/8c/8c3635bd689d9ff4a7ba8b57c07c344d1c4c1376c64d78bc5d0379e05c02eed0.mp3"
+      ]
+    }
+  }
+}

@@ -8,11 +8,10 @@ options:
 settings:
   base:
     SWIFT_VERSION: "5.9"
-    MARKETING_VERSION: "1.0"
-    CURRENT_PROJECT_VERSION: "6"
+    MARKETING_VERSION: "1.2"
+    CURRENT_PROJECT_VERSION: "20"
     GENERATE_INFOPLIST_FILE: YES
     INFOPLIST_KEY_CFBundleDisplayName: "聪聪学堂"
-    INFOPLIST_KEY_UILaunchScreen_Generation: YES
     INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: "UIInterfaceOrientationPortrait"
     INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
     INFOPLIST_KEY_LSApplicationCategoryType: "public.app-category.education"
@@ -32,12 +31,34 @@ targets:
     platform: iOS
     sources:
       - path: ChinaTextbookStudy
+        excludes:
+          - Resources/SchoolVoices
+      - path: ChinaTextbookStudy/Resources/SchoolVoices
+        type: folder
+        buildPhase: resources
+      - path: Shared
     resources:
+      - path: ChinaTextbookStudy/Resources/number-workshop.json
       - path: ChinaTextbookStudy/Resources/seed-index.json
       - path: ChinaTextbookStudy/Resources/seed-data.zip
+      - path: ChinaTextbookStudy/Resources/grade-three.zip
+      - path: ChinaTextbookStudy/Resources/edition-corrections.zip
+      - path: ChinaTextbookStudy/Resources/edition-voices.zip
       - path: ChinaTextbookStudy/Resources/PrivacyInfo.xcprivacy
       - path: ChinaTextbookStudy/Resources/privacy-policy.json
       - path: ChinaTextbookStudy/Resources/Assets.xcassets
+    info:
+      path: ChinaTextbookStudy/Info.plist
+      properties:
+        CFBundleDisplayName: 聪聪学堂
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleURLTypes:
+          - CFBundleURLName: com.wuwangzhang1216.congcongschool.study
+            CFBundleURLSchemes: [cstf]
+        UIBackgroundModes: [fetch]
+        BGTaskSchedulerPermittedIdentifiers:
+          - com.wuwangzhang1216.congcongschool.refresh
     entitlements:
       path: ChinaTextbookStudy/ChinaTextbookStudy.entitlements
       properties:
@@ -53,11 +74,14 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.wuwangzhang1216.congcongschool
+        INFOPLIST_KEY_UILaunchStoryboardName: LaunchScreen
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES: "AppIconExcited AppIconProud AppIconTired AppIconLonging AppIconPout AppIconSad AppIconSleeping"
   ChinaTextbookStudyWidget:
     type: app-extension
     platform: iOS
     sources:
+      - path: Shared
       - path: ChinaTextbookStudyWidget
         excludes:
           - "Info.plist"
@@ -71,6 +95,8 @@ targets:
       path: ChinaTextbookStudyWidget/Info.plist
       properties:
         CFBundleDisplayName: 聪聪学堂
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         NSExtension:
           NSExtensionPointIdentifier: com.apple.widgetkit-extension
     settings:

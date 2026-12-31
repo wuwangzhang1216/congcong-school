@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="23094" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" launchScreen="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="p3B-7n-i4v">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23084"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <scenes>
+        <scene sceneID="V0Q-Je-J1K">
+            <objects>
+                <viewController id="p3B-7n-i4v" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="xAt-Ru-f66">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <subviews>
+                            <imageView userInteractionEnabled="NO" contentMode="scaleAspectFit" image="PandaWave" translatesAutoresizingMaskIntoConstraints="NO" id="mQa-in-wZ6">
+                                <rect key="frame" x="108.5" y="338" width="176" height="176"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" constant="176" id="SZF-Gf-oXy"/>
+                                    <constraint firstAttribute="height" constant="176" id="SXl-L3-fcb"/>
+                                </constraints>
+                            </imageView>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="聪聪学堂" textAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="tag-ur-Ay1">
+                                <rect key="frame" x="136.5" y="744" width="120" height="36"/>
+                                <fontDescription key="fontDescription" type="system" weight="heavy" pointSize="30"/>
+                                <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                        </subviews>
+                        <color key="backgroundColor" red="0.3450980392" green="0.8" blue="0.0078431373" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                        <constraints>
+                            <constraint firstItem="mQa-in-wZ6" firstAttribute="centerX" secondItem="xAt-Ru-f66" secondAttribute="centerX" id="10E-1b-fGa"/>
+                            <constraint firstItem="mQa-in-wZ6" firstAttribute="centerY" secondItem="xAt-Ru-f66" secondAttribute="centerY" id="tZv-E0-vro"/>
+                            <constraint firstItem="tag-ur-Ay1" firstAttribute="centerX" secondItem="xAt-Ru-f66" secondAttribute="centerX" id="2Bk-LF-dxo"/>
+                            <constraint firstAttribute="bottom" secondItem="tag-ur-Ay1" secondAttribute="bottom" constant="72" id="o6q-UB-L9Q"/>
+                        </constraints>
+                    </view>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="7tS-zp-JuD" sceneMemberID="firstResponder"/>
+            </objects>
+        </scene>
+    </scenes>
+    <resources>
+        <image name="PandaWave" width="132" height="132"/>
+    </resources>
+</document>

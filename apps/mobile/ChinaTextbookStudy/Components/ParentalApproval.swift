@@ -136,7 +136,7 @@ struct ParentalShareButton<Label: View>: View {
 
     var body: some View {
         Button {
-            showApproval = true
+            StudyActionFeedback.perform { showApproval = true }
         } label: {
             label()
         }

@@ -31,10 +31,11 @@ final class PRFixTests: XCTestCase {
     ]
 
     private func clearCloudDefaults() {
-        for key in Self.cloudDefaultsKeys { UserDefaults.standard.removeObject(forKey: key) }
+        for key in Self.cloudDefaultsKeys { StudyAutomation.preferences.removeObject(forKey: key) }
     }
 
     override func setUp() async throws {
+        try XCTSkipUnless(StudyAutomation.directory != nil, "测试必须使用独立的学习进度目录")
         savedProgress = try? Data(contentsOf: PersistenceService.url(for: "progress.json"))
         savedPrefs = try? Data(contentsOf: PersistenceService.url(for: "prefs.json"))
         store = ProgressStore()
@@ -45,6 +46,7 @@ final class PRFixTests: XCTestCase {
     }
 
     override func tearDown() async throws {
+        guard StudyAutomation.directory != nil else { return }
         clearCloudDefaults()
         for (name, data) in [("progress.json", savedProgress), ("prefs.json", savedPrefs)] {
             let url = PersistenceService.url(for: name)
@@ -179,19 +181,19 @@ final class PRFixTests: XCTestCase {
         // 前置：从没对云端那份档做过决定（全新安装时云端为空的老用户就是这样）。
         XCTAssertTrue(ProgressStore.shouldOfferCloudRestore(
             local: snapshot(xp: 0, lessons: 0),
-            restoreHandled: UserDefaults.standard.bool(forKey: ProgressStore.cloudRestoreHandledKey),
+            restoreHandled: StudyAutomation.preferences.bool(forKey: ProgressStore.cloudRestoreHandledKey),
             promptShowing: false
         ), "空档 + 没做过决定 = 该问「要恢复吗」")
 
         store.resetProgress()
 
         XCTAssertTrue(
-            UserDefaults.standard.bool(forKey: ProgressStore.cloudRestoreHandledKey),
+            StudyAutomation.preferences.bool(forKey: ProgressStore.cloudRestoreHandledKey),
             "重置必须落盘成一次决定"
         )
         XCTAssertFalse(ProgressStore.shouldOfferCloudRestore(
             local: snapshot(xp: 0, lessons: 0),
-            restoreHandled: UserDefaults.standard.bool(forKey: ProgressStore.cloudRestoreHandledKey),
+            restoreHandled: StudyAutomation.preferences.bool(forKey: ProgressStore.cloudRestoreHandledKey),
             promptShowing: false
         ), "重置之后不该再把本机当成新设备来问")
 
@@ -253,9 +255,6 @@ final class PRFixTests: XCTestCase {
     func testCloudReadStaysUnknownUntilGraceElapses() throws {
         let t0 = day("2026-08-26")
         let first = store.cloudRead(now: t0)
-        if case .archive = first {
-            throw XCTSkip("这台测试机的 iCloud 键值库里已经有备份，跳过空态断言")
-        }
         XCTAssertEqual(first, .unknown, "首次读不到值只能是「未知」")
         XCTAssertEqual(store.cloudRead(now: t0.addingTimeInterval(60)), .unknown)
         XCTAssertEqual(
@@ -268,9 +267,7 @@ final class PRFixTests: XCTestCase {
     /// iCloud 变更通知到货 = 云端状态已确认（后续镜像放行）。
     func testCloudChangeNotificationConfirmsCloudState() throws {
         let t0 = day("2026-08-26")
-        if case .archive = store.cloudRead(now: t0) {
-            throw XCTSkip("这台测试机的 iCloud 键值库里已经有备份，跳过空态断言")
-        }
+        XCTAssertEqual(store.cloudRead(now: t0), .unknown)
         store.handleCloudStoreChangedExternally(now: t0)
         XCTAssertEqual(store.cloudRead(now: t0), .empty)
     }

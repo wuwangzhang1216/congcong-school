@@ -44,7 +44,7 @@ enum MascotTriggers {
 
         if ctx.isCorrect {
             if isLastQuestion && ctx.isPerfectSession { return .levelup }
-            if ctx.combo == 3 || ctx.combo == 5 || ctx.combo == 10 { return .levelup }
+            if AnswerMilestone.at(ctx.combo) != nil { return .levelup }
             return .correct
         }
         return .wrong

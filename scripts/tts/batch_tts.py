@@ -106,6 +106,7 @@ def main():
     parser = argparse.ArgumentParser(description="Qwen3-TTS 批量从 manifest 合成")
     parser.add_argument("--manifest", default=str(MANIFEST_PATH))
     parser.add_argument("--audio-root", default=str(AUDIO_ROOT))
+    parser.add_argument("--model-dir", type=Path, help="本地 CustomVoice 快照目录，离线加载")
     parser.add_argument("--model-size", default="1.7B", choices=["0.6B", "1.7B"])
     parser.add_argument("--shard", default="0/1",
                         help="N/M 分片：当前是第 N 片，总共 M 片（0-indexed）")
@@ -154,11 +155,14 @@ def main():
 
     device, dtype, attn_impl = get_device()
 
-    print(f"🔄 加载模型 Qwen/Qwen3-TTS-12Hz-{args.model_size}-CustomVoice ...")
+    if args.model_dir and not (args.model_dir / "config.json").is_file():
+        parser.error("--model-dir 需要指向包含 config.json 的模型目录")
+    model_path = str(args.model_dir) if args.model_dir else f"Qwen/Qwen3-TTS-12Hz-{args.model_size}-CustomVoice"
+    print(f"🔄 加载模型 {model_path} ...")
     from qwen_tts import Qwen3TTSModel
 
     model = Qwen3TTSModel.from_pretrained(
-        f"Qwen/Qwen3-TTS-12Hz-{args.model_size}-CustomVoice",
+        model_path,
         device_map=device,
         dtype=dtype,
         attn_implementation=attn_impl,

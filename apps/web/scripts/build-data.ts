@@ -107,6 +107,14 @@ function audioFor(text: string | undefined | null, pinyin = false): string | und
   return undefined;
 }
 
+// Luna editions carry their own spoken prompts. The legacy text hash can
+// point at another recording (for example, a blank read as its answer).
+function installedAudio(_key: string, value: unknown) {
+  if (typeof value !== "string" || !value.startsWith("/audio/")) return value;
+  const source = value.slice("/audio/".length).replace(/\.mp3$/, ".opus");
+  return audioIndex?.has(source) ? value : undefined;
+}
+
 function stripOptionPrefix(opt: string): string {
   return opt.replace(/^[A-Da-d][.、]\s*/, "");
 }
@@ -161,6 +169,7 @@ function sampleUniform<T>(items: T[], cap: number): T[] {
 }
 
 function decorateQuestion(q: Question, pinyin = false): Question {
+  if (q.audio?.question) return q;
   const audio: NonNullable<Question["audio"]> = {};
   const qa = audioFor(q.question, pinyin);
   if (qa) audio.question = qa;
@@ -178,6 +187,7 @@ function decorateQuestion(q: Question, pinyin = false): Question {
 function decorateKnowledge<T extends { point: string; core_concept: string; key_formula: string; tips: string; common_mistakes: string[]; audio?: unknown }>(
   ks: T, pinyin = false,
 ): T {
+  if (ks.audio) return ks;
   const audio: Record<string, unknown> = {};
   const p = audioFor(ks.point, pinyin); if (p) audio.point = p;
   const c = audioFor(ks.core_concept, pinyin); if (c) audio.core_concept = c;
@@ -593,6 +603,20 @@ async function processTextbook(
   const bookDir = path.join(DATA_DST, "books", bookId);
   await fs.mkdir(bookDir, { recursive: true });
 
+  // Narrated readers already use the client schema, including evidence and
+  // lesson IDs. Keep them separate from the older, raw sentence arrays.
+  for (const kind of ["stories", "passages"] as const) {
+    const file = path.join(REPO_ROOT, "content", "readers", bookId, kind + ".json");
+    if (!existsSync(file)) continue;
+    const dest = path.join(bookDir, kind + ".json");
+    const doc = JSON.parse(await fs.readFile(file, "utf8"), installedAudio);
+    if (existsSync(dest) || doc.bookId !== bookId || doc.subject !== subject.id ||
+        !Array.isArray(doc[kind]) || !doc[kind].length) {
+      throw new Error(`Duplicate or invalid ${kind} for ${bookId}`);
+    }
+    await fs.writeFile(dest, JSON.stringify(doc, null, 2));
+  }
+
   // 处理每个单元 → 拆成多个 lesson
   const allLessons: Lesson[] = [];
   // 单元挑战课（不进 outline.lessons / 路径普通节点，单独写文件）
@@ -602,7 +626,7 @@ async function processTextbook(
     const quizPath = path.join(quizDir, `${stem}_unit${unit.unit_number}.json`);
     let quiz: QuizFile;
     try {
-      quiz = JSON.parse(await fs.readFile(quizPath, "utf-8"));
+      quiz = JSON.parse(await fs.readFile(quizPath, "utf-8"), installedAudio);
     } catch {
       if (outline.edition) throw new Error(`Missing edition quiz: ${quizPath}`);
       console.warn(`    ⚠️  缺失题库: ${stem}_unit${unit.unit_number}.json`);
@@ -610,6 +634,7 @@ async function processTextbook(
     }
 
     const pinyin = subject.id === "chinese" && grade === 1;
+    if (quiz.exam_knowledge) decorateKnowledge(quiz.exam_knowledge, pinyin);
     quiz.knowledge_summary.forEach(ks => decorateKnowledge(ks, pinyin));
     quiz.unit_test.questions.forEach(q => decorateQuestion(normalizeQuestionType(q), pinyin));
     quiz.exam?.questions?.forEach(q => decorateQuestion(normalizeQuestionType(q), pinyin));
@@ -709,7 +734,7 @@ async function processTextbook(
         kpIndex: unitLessons.length,
         kpTotal: unitLessons.length,
         questions: picked,
-        knowledge: null,
+        knowledge: quiz.exam_knowledge ?? null,
       });
       unit.examLessonId = examLessonId;
       unit.examQuestionCount = picked.length;
@@ -799,9 +824,9 @@ async function main() {
   const audio = await buildAudioIndex();
   console.log(`🔊 已索引 ${audio.size} 个 TTS 音频文件`);
 
-  // 构建课文听读 + 故事阅读（在教材处理之前跑一次，得到 bookId → 有无课文/故事 的映射）
-  const booksWithPassages = await buildPassages();
-  const booksWithStories = await buildStories();
+  // 先处理旧版听读与故事。新版分册读物随教材一起写入。
+  await buildPassages();
+  await buildStories();
 
   const books: Book[] = [];
   let totalLessons = 0;
@@ -833,10 +858,10 @@ async function main() {
     for (const outlineFile of outlineFiles) {
       const result = await processTextbook(subject, outlineFile, outlineDir, quizDir);
       if (!result) continue;
-      if (booksWithPassages.has(result.book.id)) {
+      if (existsSync(path.join(DATA_DST, "books", result.book.id, "passages.json"))) {
         result.book.hasPassages = true;
       }
-      if (booksWithStories.has(result.book.id)) {
+      if (existsSync(path.join(DATA_DST, "books", result.book.id, "stories.json"))) {
         result.book.hasStories = true;
       }
       books.push(result.book);
@@ -859,6 +884,9 @@ async function main() {
   }
 
   // 排序：先按学科 (math 最前)，再按学期 (上 → 下)，再按年级
+  const parallelEditions = new Set<string>(JSON.parse(await fs.readFile(
+    path.join(REPO_ROOT, "content", "editions", "parallel.json"), "utf8",
+  )));
   const subjectOrder: Record<string, number> = {
     math: 0,
     chinese: 1,
@@ -872,7 +900,8 @@ async function main() {
     if (a.semester !== b.semester) return a.semester === "up" ? -1 : 1;
     if (a.grade !== b.grade) return a.grade - b.grade;
     // A parallel school system must not become the fallback book for existing learners.
-    return Number(a.schoolSystem === "5-4") - Number(b.schoolSystem === "5-4");
+    return Number(a.schoolSystem === "5-4") - Number(b.schoolSystem === "5-4")
+      || Number(parallelEditions.has(a.id)) - Number(parallelEditions.has(b.id));
   });
 
   const index: SiteIndex = {

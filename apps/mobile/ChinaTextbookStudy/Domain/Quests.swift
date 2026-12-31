@@ -93,3 +93,35 @@ enum Quests {
         ]
     }
 }
+
+extension Quests {
+    /// Lock the three objectives before today's first study mutation. This
+    /// prevents a review from erasing its own reward or creating another one.
+    static func freeze(_ p: inout UserProgress, now: Date) {
+        let date = SRS.todayString(now: now)
+        guard p.planDay != date else { return }
+        p.planQuests = personalized(p,now:now).map(\.id)
+        p.planDay = date
+    }
+
+    static func personalized(_ p: UserProgress, now: Date = Date()) -> [Quest] {
+        let date = SRS.todayString(now: now)
+        if p.planDay == date, let ids = p.planQuests {
+            let saved = ids.compactMap { id in pool.first { $0.id == id } }
+            if saved.count == 3 && Set(saved.map(\.kind)).count == 3 { return saved }
+        }
+        if p.claimedQuests?.contains(where: { $0.hasPrefix(date+":") }) == true {
+            return daily(for:date)
+        }
+        let recent = (1...7).compactMap { p.xpHistory?[SRS.dateString(daysFromNow:-$0,now:now)] }.filter { $0 > 0 }
+        let usual = recent.isEmpty ? 0 : recent.reduce(0,+)/recent.count
+        let due = SRS.dueEntries(p.mistakesBank,now:now).count
+        func objective(_ kind:QuestKind, _ count:Int) -> Quest {
+            pool.first { $0.kind == kind && $0.target == count }!
+        }
+        let xp = objective(.earnXP, usual >= 100 ? 100 : usual >= 55 ? 60 : 30)
+        let lessons = objective(.finishLessons,usual >= 100 && due == 0 ? 3 : usual >= 60 ? 2 : 1)
+        let extra = due > 0 ? objective(.reviewMistakes,due >= 3 ? 3 : 1) : objective(.readTexts,usual >= 100 ? 2 : 1)
+        return [xp,lessons,extra]
+    }
+}

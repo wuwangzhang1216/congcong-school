@@ -1,6 +1,71 @@
 import SwiftUI
 import UniformTypeIdentifiers
 
+private struct SettingsSwitch: View {
+    let title: String
+    @Binding var isOn: Bool
+
+    var body: some View {
+        Toggle(isOn: $isOn.withStudyFeedback) {
+            Text(title).duoFont(.body, weight: .semibold).foregroundStyle(DuoColors.ink)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .accessibilityLabel(title)
+        .tint(DuoColors.actionFace)
+        .padding(.vertical, 11)
+    }
+}
+
+/// The lesson sheet and the full settings page edit the same preferences.
+struct SoundSettingsGroup: View {
+    @ObservedObject var settings: SettingsStore
+
+    var body: some View {
+        VStack(spacing: 0) {
+            SettingsSwitch(title: "音效", isOn: $settings.effectsEnabled)
+                .accessibilityHint("按钮、答题反馈与庆祝的声音")
+            divider
+            SettingsSwitch(title: "语音朗读", isOn: Binding(
+                get: { !settings.isMuted },
+                set: { settings.isMuted = !$0 }
+            ))
+            .accessibilityHint("题干、选项和解析的声音")
+            divider
+            SettingsSwitch(title: "触感反馈", isOn: $settings.hapticEnabled)
+                .accessibilityHint("点选、判题和完成练习时轻振提示")
+            divider
+            SettingsSwitch(title: "自动朗读", isOn: $settings.autoNarrate)
+                .accessibilityHint("进入新题目时自动朗读题干")
+            if settings.effectsEnabled && !settings.isMuted && settings.autoNarrate {
+                divider
+                HStack {
+                    Text("鼓励语音").duoFont(.body, weight: .semibold).foregroundStyle(DuoColors.ink)
+                    Spacer()
+                    Picker("鼓励语音", selection: $settings.spokenFeedback.withStudyFeedback) {
+                        ForEach(AnswerReaction.SpokenFeedback.allCases, id: \.self) { mode in
+                            Text(mode.label).tag(mode)
+                        }
+                    }
+                    .pickerStyle(.menu)
+                    .labelsHidden()
+                    .accessibilityLabel("鼓励语音")
+                    .accessibilityValue(settings.spokenFeedback.label)
+                    .accessibilityIdentifier("spoken-feedback")
+                }
+                .frame(minHeight: 52)
+            }
+        }
+        .padding(.horizontal, 14)
+        .padding(.vertical, 4)
+        .background(DuoColors.surface, in: .rect(cornerRadius: Radius.card))
+        .overlay { RoundedRectangle(cornerRadius: Radius.card).strokeBorder(DuoColors.border, lineWidth: 2) }
+    }
+
+    private var divider: some View {
+        Rectangle().fill(DuoColors.border).frame(height: 1)
+    }
+}
+
 /// App settings — appearance, sound & haptics, data, about.
 struct SettingsView: View {
     @ObservedObject var progressStore: ProgressStore
@@ -42,6 +107,8 @@ struct SettingsView: View {
                 layout {
                     VStack(alignment: .leading, spacing: Space.xl) {
                         appearanceSection
+                        PandaIconSetting(progressStore: progressStore)
+                        PandaWidgetSetting(progressStore: progressStore)
                         reminderSection
                         soundSection
                     }
@@ -65,8 +132,10 @@ struct SettingsView: View {
         .parentalApproval(isPresented: $showReminderApproval, reason: "开启学习提醒前，请家长确认。提醒只由这台设备发送，可以随时关闭。", onApprove: enableReminders)
         .confirmationDialog("确定要重置全部学习进度吗？此操作无法撤销。", isPresented: $showResetConfirm, titleVisibility: .visible) {
             Button("重置进度", role: .destructive) {
-                progressStore.resetProgress()
-                HapticEngine.shared.success()
+                StudyActionFeedback.perform {
+                    progressStore.resetProgress()
+                    HapticEngine.shared.success()
+                }
             }
             Button("取消", role: .cancel) {}
         }
@@ -84,26 +153,70 @@ struct SettingsView: View {
                         withAnimation(reduceMotion ? nil : Motion.press) { settings.appearance = mode }
                     } label: {
                         VStack(spacing: Space.s) {
-                            Image(systemName: mode == .system ? "circle.lefthalf.filled" : mode == .light ? "sun.max.fill" : "moon.fill")
-                                .font(.system(size: 20, weight: .bold))
+                            appearancePreview(mode)
+                                .frame(width: 54, height: 40)
                                 .accessibilityHidden(true)
-                            Text(mode.label).duoFont(.caption, weight: selected ? .bold : .medium)
+                            Text(mode.label).duoFont(.body, weight: selected ? .bold : .medium)
                         }
                         .foregroundStyle(selected ? DuoColors.linkInk : DuoColors.inkMuted)
                         .frame(maxWidth: .infinity, minHeight: 66)
-                        .padding(.vertical, Space.xs)
+                        .padding(.vertical, 10)
                         .background(selected ? DuoColors.selectedFill : DuoColors.surfaceAlt,
                                     in: .rect(cornerRadius: Radius.control))
                         .overlay {
                             RoundedRectangle(cornerRadius: Radius.control)
                                 .strokeBorder(selected ? DuoColors.selectedBorder : DuoColors.border, lineWidth: 2)
                         }
+                        .overlay(alignment: .topTrailing) {
+                            if selected {
+                                Image(systemName: "checkmark.circle.fill")
+                                    .font(.system(size: 17, weight: .heavy))
+                                    .symbolRenderingMode(.palette)
+                                    .foregroundStyle(.white, Color(hex: 0x096992))
+                                    .padding(6)
+                                    .transition(reduceMotion ? .identity : .scale.combined(with: .opacity))
+                                    .accessibilityHidden(true)
+                            }
+                        }
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(StudyPressStyle())
                     .accessibilityAddTraits(selected ? .isSelected : [])
+                    .accessibilityIdentifier("settings-appearance-\(mode.rawValue)")
                 }
             }
         }
+    }
+
+    /// The same miniature lesson under each appearance. The split preview
+    /// communicates that the system option follows both light and dark.
+    private func appearancePreview(_ mode: AppAppearance) -> some View {
+        ZStack {
+            if mode != .dark {
+                previewFace(dark: false)
+            }
+            if mode != .light {
+                previewFace(dark: true)
+                    .mask(alignment: .trailing) {
+                        Rectangle().frame(width: mode == .system ? 27 : 54)
+                    }
+            }
+        }
+        .clipShape(.rect(cornerRadius: 8))
+        .overlay {
+            RoundedRectangle(cornerRadius: 8).strokeBorder(DuoColors.ink.opacity(0.2), lineWidth: 1)
+        }
+    }
+
+    private func previewFace(dark: Bool) -> some View {
+        let ink = dark ? Color.white : DuoColors.navy
+        return VStack(alignment: .leading, spacing: 4) {
+            Capsule().fill(ink).frame(width: 24, height: 4)
+            Capsule().fill(ink.opacity(0.25)).frame(height: 3)
+            Capsule().fill(DuoColors.primary).frame(height: 8)
+        }
+        .padding(.horizontal, 7)
+        .frame(maxHeight: .infinity)
+        .background(dark ? DuoColors.navy : Color.white)
     }
 
     // MARK: - Streak reminder
@@ -136,7 +249,7 @@ struct SettingsView: View {
     private var reminderSection: some View {
         section("提醒") {
             VStack(alignment: .leading, spacing: 8) {
-                toggleRow("连胜提醒", icon: "bell.badge.fill", tint: DuoColors.fox, isOn: Binding(
+                SettingsSwitch(title: "连胜提醒", isOn: Binding(
                     get: { settings.streakReminderEnabled },
                     set: { wanted in
                         if wanted {
@@ -150,10 +263,6 @@ struct SettingsView: View {
                 if settings.streakReminderEnabled {
                     divider
                     HStack(spacing: 12) {
-                        Image(systemName: "clock.fill")
-                            .font(.system(size: 18, weight: .heavy))
-                            .foregroundStyle(DuoColors.secondary)
-                            .frame(width: 26)
                         Text("提醒时间").duoFont(.body).foregroundStyle(DuoColors.ink)
                         Spacer()
                         DatePicker("提醒时间", selection: reminderTimeBinding, displayedComponents: .hourAndMinute)
@@ -163,16 +272,12 @@ struct SettingsView: View {
                     }
                     .padding(.vertical, 8)
                 }
-                Text(deniedHint
-                     ? "系统未授权通知，请到「设置 › 通知 › 聪聪学堂」中开启。"
-                     : "每天 \(settings.reminderTimeLabel) 提醒你保住连胜；当天已学习则自动跳过。")
-                    .duoFont(.caption)
-                    .foregroundStyle(deniedHint ? DuoColors.errorInk : DuoColors.inkMuted)
-                    .padding(.horizontal, 2)
-                    .padding(.bottom, 10)
+                ReminderStatusView(deniedHint: deniedHint)
+                divider
+                ReleaseNotificationSetting()
             }
             .padding(.horizontal, 14)
-            .padding(.top, 4)
+            .padding(.vertical, 4)
             .background(DuoColors.surface, in: .rect(cornerRadius: Radius.card))
             .overlay { RoundedRectangle(cornerRadius: Radius.card).strokeBorder(DuoColors.border, lineWidth: 2) }
         }
@@ -197,35 +302,8 @@ struct SettingsView: View {
 
     private var soundSection: some View {
         section("声音与触感") {
-            VStack(spacing: 0) {
-                toggleRow("音效", icon: "speaker.wave.2.fill", tint: DuoColors.secondary, isOn: $settings.effectsEnabled)
-                divider
-                toggleRow("语音朗读", icon: "waveform", tint: DuoColors.linkInk, isOn: Binding(
-                    get: { !settings.isMuted },
-                    set: { settings.isMuted = !$0 }
-                ))
-                divider
-                toggleRow("触感反馈", icon: "hand.tap.fill", tint: DuoColors.beetle, isOn: $settings.hapticEnabled)
-                divider
-                toggleRow("自动朗读", icon: "text.bubble.fill", tint: DuoColors.fox, isOn: $settings.autoNarrate)
-            }
-            .padding(.horizontal, 14)
-            .padding(.vertical, 4)
-            .background(DuoColors.surface, in: .rect(cornerRadius: Radius.card))
-            .overlay { RoundedRectangle(cornerRadius: Radius.card).strokeBorder(DuoColors.border, lineWidth: 2) }
+            SoundSettingsGroup(settings: settings)
         }
-    }
-
-    private func toggleRow(_ title: String, icon: String, tint: Color, isOn: Binding<Bool>) -> some View {
-        HStack(spacing: 12) {
-            Image(systemName: icon).font(.system(size: 18, weight: .heavy)).foregroundStyle(tint).frame(width: 26)
-            Text(title).duoFont(.body).foregroundStyle(DuoColors.ink)
-                .accessibilityHidden(true)
-            Spacer()
-            Toggle(title, isOn: isOn).labelsHidden().tint(DuoColors.primary)
-                .accessibilityLabel(title)
-        }
-        .padding(.vertical, 12)
     }
 
     private var divider: some View {
@@ -246,8 +324,8 @@ struct SettingsView: View {
                 ParentalShareButton(identifier: "backup-export", makeFile: {
                     try ParentalShareFile.write(progressStore.exportBackupData(), filename: backupFilename)
                 }) {
-                    dataRow(icon: "square.and.arrow.up.fill", tint: DuoColors.primary, title: "导出存档",
-                            subtitle: "家长确认后保存 JSON 备份，网页版也能导入")
+                    dataRow(title: "导出存档",
+                            subtitle: "家长确认后保存备份，网页版也能导入")
                 }
 
                 divider
@@ -256,51 +334,53 @@ struct SettingsView: View {
                     importError = nil
                     showImportPicker = true
                 } label: {
-                    dataRow(icon: "square.and.arrow.down.fill", tint: DuoColors.secondary, title: "导入存档",
-                            subtitle: importedFlash ? "导入成功！进度已更新 🎉" : "从备份文件恢复进度（会覆盖当前进度）")
+                    dataRow(title: "导入存档",
+                            subtitle: importedFlash ? "进度已更新" : "从文件恢复，会覆盖当前进度")
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(StudyPressStyle())
                 .accessibilityIdentifier("backup-import")
 
                 if let importError {
-                    Text(importError)
-                        .duoFont(.micro)
-                        .foregroundStyle(DuoColors.danger)
+                    Label(importError, systemImage: "exclamationmark.circle.fill")
+                        .duoFont(.caption)
+                        .foregroundStyle(DuoColors.errorInk)
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .padding(.bottom, 10)
                 }
 
                 divider
 
+                CloudSyncRow(progressStore: progressStore)
+                divider
+
                 // 从 iCloud 恢复（iosstore-6）：换机时恢复弹窗依赖 iCloud 同步时序，
                 // 没弹出来 / 手滑点了「暂不」的用户必须还有一条自己动手的路。
                 Button { lookUpCloudBackup() } label: {
-                    dataRow(icon: "icloud.and.arrow.down.fill", tint: DuoColors.beetle,
-                            title: "从 iCloud 恢复存档",
-                            subtitle: cloudRestoreNote ?? "换了新手机？把 iCloud 里的进度找回来（会覆盖当前进度）")
+                    dataRow(title: "从 iCloud 恢复存档",
+                            subtitle: cloudRestoreNote ?? "恢复后会覆盖当前进度")
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(StudyPressStyle())
                 .accessibilityIdentifier("cloud-restore")
 
                 divider
 
                 // 已报告的问题（Wave E2 小旗子）。
                 Button { showReports = true } label: {
-                    dataRow(icon: "flag.fill", tint: DuoColors.fox, title: "已报告的问题",
+                    dataRow(title: "已报告的问题",
                             subtitle: progressStore.reports.isEmpty
-                                ? "还没有报告过题目问题"
+                                ? "暂无记录"
                                 : "共 \(progressStore.reports.count) 条 · 只保存在本机")
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(StudyPressStyle())
                 .accessibilityIdentifier("reports-list")
 
                 divider
 
                 Button(role: .destructive) { showResetConfirm = true } label: {
-                    dataRow(icon: "trash.fill", tint: DuoColors.danger, title: "重置学习进度",
-                            subtitle: "建议先导出备份", titleColor: DuoColors.danger)
+                    dataRow(title: "重置学习进度",
+                            subtitle: "建议先导出备份", titleColor: DuoColors.errorInk)
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(StudyPressStyle())
             }
             .padding(.horizontal, 14)
             .padding(.vertical, 4)
@@ -322,7 +402,7 @@ struct SettingsView: View {
             ),
             titleVisibility: .visible
         ) {
-            Button("覆盖并导入", role: .destructive) { confirmImport() }
+            Button("覆盖并导入", role: .destructive) { StudyActionFeedback.perform { confirmImport() } }
             Button("取消", role: .cancel) { pendingImport = nil }
         }
         .confirmationDialog(
@@ -333,7 +413,7 @@ struct SettingsView: View {
             ),
             titleVisibility: .visible
         ) {
-            Button("恢复并覆盖", role: .destructive) { confirmCloudRestore() }
+            Button("恢复并覆盖", role: .destructive) { StudyActionFeedback.perform { confirmCloudRestore() } }
             Button("取消", role: .cancel) { pendingCloudImport = nil }
         }
         .sheet(isPresented: $showReports) {
@@ -342,20 +422,15 @@ struct SettingsView: View {
     }
 
     private func dataRow(
-        icon: String,
-        tint: Color,
         title: String,
         subtitle: String,
         titleColor: Color = DuoColors.ink
     ) -> some View {
         HStack(spacing: 12) {
-            Image(systemName: icon)
-                .font(.system(size: 17, weight: .heavy))
-                .foregroundStyle(tint)
-                .frame(width: 26)
-            VStack(alignment: .leading, spacing: 2) {
-                Text(title).duoFont(.body).foregroundStyle(titleColor)
+            VStack(alignment: .leading, spacing: 4) {
+                Text(title).duoFont(.body, weight: .semibold).foregroundStyle(titleColor)
                 Text(subtitle).duoFont(.caption).foregroundStyle(DuoColors.inkMuted)
+                    .fixedSize(horizontal: false, vertical: true)
             }
             Spacer()
             Image(systemName: "chevron.right")
@@ -389,6 +464,10 @@ struct SettingsView: View {
     /// 读一次 iCloud 备份：有就弹「覆盖确认」，没有 / 还没同步好就给一句人话。
     private func lookUpCloudBackup() {
         cloudRestoreNote = nil
+        guard !CloudSyncService.shared.pausedForAccount else {
+            cloudRestoreNote = "请先确认当前 iCloud 账号。"
+            return
+        }
         switch progressStore.cloudRead() {
         case .archive(let envelope):
             pendingCloudImport = envelope
@@ -410,7 +489,13 @@ struct SettingsView: View {
 
     private func confirmCloudRestore() {
         guard let envelope = pendingCloudImport else { return }
-        progressStore.applyCloudRestore(envelope)   // 内部已做全量刷新
+        guard !CloudSyncService.shared.pausedForAccount,
+              case .archive(let latest) = progressStore.cloudRead(), latest == envelope else {
+            pendingCloudImport = nil
+            cloudRestoreNote = "存档或账号已变化，请重新查看。"
+            return
+        }
+        progressStore.applyCloudRestore(envelope)
         pendingCloudImport = nil
         cloudRestoreNote = "恢复成功！进度已经回来啦 🎉"
         HapticEngine.shared.success()
@@ -438,16 +523,17 @@ struct SettingsView: View {
                     Spacer()
                     Text(appVersion).duoFont(.caption).foregroundStyle(DuoColors.inkMuted)
                 }
+                AppUpdateRow()
                 Button { showPrivacy = true } label: {
-                    Label("隐私政策与数据说明", systemImage: "hand.raised.fill")
+                    Text("隐私政策与数据说明")
                         .duoFont(.body).foregroundStyle(DuoColors.linkInk)
                         .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
                         .contentShape(Rectangle())
                 }
-                    .buttonStyle(.plain)
+                    .buttonStyle(StudyPressStyle())
                     .accessibilityIdentifier("privacy-policy")
                 Text("教材内容版权归原出版方所有，客户端代码 MIT 开源。")
-                    .duoFont(.micro)
+                    .duoFont(.caption)
                     .foregroundStyle(DuoColors.inkMuted)
             }
             .padding(16)
@@ -460,7 +546,7 @@ struct SettingsView: View {
 
     private func section<Content: View>(_ title: String, @ViewBuilder content: () -> Content) -> some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text(title).duoFont(.subhead).foregroundStyle(DuoColors.ink)
+            Text(title).duoFont(.subhead, weight: .heavy).foregroundStyle(DuoColors.ink)
                 .accessibilityAddTraits(.isHeader)
             content()
         }
@@ -521,9 +607,9 @@ struct ReportsListSheet: View {
                             Text("导出")
                                 .duoFont(.caption)
                         }
-                        .foregroundStyle(DuoColors.primary)
+                        .foregroundStyle(DuoColors.successInk)
                         .padding(.horizontal, 12)
-                        .padding(.vertical, 7)
+                        .frame(minHeight: 44)
                         .background(DuoColors.primary.opacity(0.12), in: .capsule)
                     }
 
@@ -532,18 +618,24 @@ struct ReportsListSheet: View {
             .padding(.top, 18)
 
             Text("这些反馈只保存在这台设备上，不会上传。")
-                .duoFont(.micro)
+                .duoFont(.body)
                 .foregroundStyle(DuoColors.inkMuted)
 
             if progressStore.reports.isEmpty {
-                VStack(spacing: 10) {
-                    MascotView(mood: .happy, size: 80)
-                    Text("还没有报告过问题")
-                        .duoFont(.caption)
-                        .foregroundStyle(DuoColors.inkMuted)
+                ScrollView {
+                    VStack(spacing: 10) {
+                        MascotView(mood: .happy, size: 80)
+                        Text("还没有报告过问题")
+                            .duoFont(.body, weight: .bold)
+                            .foregroundStyle(DuoColors.ink)
+                        Label("在答题反馈中点小旗，可以记录有疑问的题。", systemImage: "flag.fill")
+                            .duoFont(.caption)
+                            .foregroundStyle(DuoColors.inkMuted)
+                            .multilineTextAlignment(.leading)
+                    }
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 16)
                 }
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, 30)
             } else {
                 ScrollView {
                     VStack(spacing: 10) {
@@ -560,12 +652,12 @@ struct ReportsListSheet: View {
                                         .foregroundStyle(DuoColors.ink)
                                     if let text = report.questionText, !text.isEmpty {
                                         Text(MathText.render(text))
-                                            .duoFont(.caption)
-                                            .foregroundStyle(DuoColors.inkMuted)
-                                            .lineLimit(2)
+                                            .duoFont(.body)
+                                            .foregroundStyle(DuoColors.ink)
+                                            .fixedSize(horizontal: false, vertical: true)
                                     }
                                     Text("\(report.lessonId) · 第 \(report.questionId) 题 · \(dateLabel(report.createdAt))")
-                                        .duoFont(.micro)
+                                        .duoFont(.caption)
                                         .foregroundStyle(DuoColors.inkMuted)
                                 }
                                 Spacer(minLength: 0)
@@ -592,7 +684,7 @@ struct ReportsListSheet: View {
             }
         }
         .background(DuoColors.bg)
-        .presentationDetents([.medium, .large])
+        .presentationDetents([.large])
         .presentationDragIndicator(.visible)
     }
 }

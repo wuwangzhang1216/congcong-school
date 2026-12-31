@@ -5,3 +5,11 @@ DerivedData/
 .build/
 xcuserdata/
 *.xcuserstate
+
+# Recreated from pinned GitHub Release files before xcodegen.
+/ChinaTextbookStudy/Resources/seed-data.zip
+/ChinaTextbookStudy/Resources/grade-three.zip
+/ChinaTextbookStudy/Resources/edition-corrections.zip
+/ChinaTextbookStudy/Resources/edition-voices.zip
+/ChinaTextbookStudy/Resources/SchoolVoices/*.csta
+/ChinaTextbookStudy/Resources/SchoolVoices/catalog.sqlite

@@ -37,3 +37,10 @@ describe("choice grading (issue #2)", () => {
     expect(gradeAnswer(question, "")).toBe(false);
   });
 });
+
+it("requires the exact unordered selection for multiple answers", () => {
+  const q = {type: "choice", answer: "A、C", options: ["甲", "乙", "丙"]} as Question;
+  expect(correctChoiceLetter(q)).toBeNull();
+  for (const selection of ["A、C", "C、A", "c, a"]) expect(gradeAnswer(q, selection)).toBe(true);
+  for (const selection of ["A", "C", "A、B、C", "A、C、C", "A、C、D"]) expect(gradeAnswer(q, selection)).toBe(false);
+});

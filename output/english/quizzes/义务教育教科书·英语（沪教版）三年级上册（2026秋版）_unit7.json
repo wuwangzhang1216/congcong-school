@@ -1,0 +1,673 @@
+{
+  "textbook": "（根据2022年版课程标准修订）义务教育教科书·英语 三年级上册（沪教版·2026秋版）",
+  "unit": "Unit 7 What do we know about weather?",
+  "unit_number": 7,
+  "unit_test": {
+    "title": "Unit 7 What do we know about weather?·配套练习",
+    "total_score": 180,
+    "time_minutes": 18,
+    "questions": [
+      {
+        "type": "choice",
+        "question": "天气记录要给野餐日贴标签：天空明亮，太阳照着，几乎看不到云。选出描述这种天气的词。",
+        "options": [
+          "rainy",
+          "sun",
+          "sunny",
+          "cloudy"
+        ],
+        "answer": "C",
+        "explanation": "sunny 描述晴朗的天气；sun 是太阳这个物体的名称。",
+        "knowledge_point": "Unit 7 核心词汇",
+        "difficulty": 1,
+        "score": 10,
+        "id": 70001,
+        "hint": "先想一想，题目要找的是描述天气的词，还是天空中的物体。",
+        "audio": {
+          "question": "/audio/53/5391f46799b93ad7e2855405f918e330768b6b7bbc6885b7263088382b027d2b.mp3",
+          "explanation": "/audio/68/68943e52d53e11bbaf5b61299cb77daab49a0edc8638b1a58c0a1ac353a88cb8.mp3",
+          "options": [
+            "/audio/bb/bb2bc18d0c970a557a7948b52f7298361b1331160a3a2d6394e2ccca1a50cd06.mp3",
+            "/audio/5c/5c599f056fa5ae276d57e2d77a4f2f033b268ab777b826c6aa79952415486fb5.mp3",
+            "/audio/91/9133f88ff7582f3b4c59dde07f30a6a50b86d266ed4f7acc5b9b17a216a75d8a.mp3",
+            "/audio/66/66e29777581e6680e4b1173c747c29fd716f98f914c2adec720d3f6e30ac1ed7.mp3"
+          ]
+        }
+      },
+      {
+        "type": "matching",
+        "question": "把左边的英文词块与右边对应的中文意思连起来。",
+        "options": [
+          "sun",
+          "cloudy",
+          "rain",
+          "windy",
+          "雨",
+          "有风的",
+          "太阳",
+          "多云的"
+        ],
+        "answer": "A-3,B-4,C-1,D-2",
+        "explanation": "sun 是太阳，cloudy 是多云的，rain 是雨，windy 是有风的。逐个核对词义即可检查配对。",
+        "knowledge_point": "Unit 7 核心词汇",
+        "difficulty": 1,
+        "score": 10,
+        "id": 70002,
+        "hint": "先分清英文词是在说自然物，还是在描述天气状态。",
+        "audio": {
+          "question": "/audio/a1/a1585f45f95705aef5fbe171637702ff6523cca92ba8c4ed23bbaf5ec6ab8592.mp3",
+          "explanation": "/audio/a3/a3cf97767c30784c49ec67d11d55c5e2acfad8aaea8c0975e236f36087c7b178.mp3",
+          "options": [
+            "/audio/5c/5c599f056fa5ae276d57e2d77a4f2f033b268ab777b826c6aa79952415486fb5.mp3",
+            "/audio/66/66e29777581e6680e4b1173c747c29fd716f98f914c2adec720d3f6e30ac1ed7.mp3",
+            "/audio/52/52fc0cf5e1eac6f01c58bae26312c7ea0a5428d49392a06e8a832d89841bdb2f.mp3",
+            "/audio/92/923dfa3f3950f313b58bcaeb32d735a82671ecb4f1c0bc600ad6bfb5c9089959.mp3",
+            "/audio/8e/8e623a56f706f794ed84d0ef8bd0ddbbdea1d90fc52766609c1307b2cddcf9cc.mp3",
+            "/audio/46/46436498c85429615e24bc41ca37343eab13988b49374f1be02901559e554a3f.mp3",
+            "/audio/47/47d0e7f7e5b521cf401bf85dcb1a1caf4748c86963211bdf198ba55b46acd677.mp3",
+            "/audio/3d/3d5e147697560bc68f7134dcfe0aa506385373e9b4c1e0ae413f9be8f10d2ff1.mp3"
+          ]
+        }
+      },
+      {
+        "type": "word_order",
+        "question": "把词块排成一个以 How 开头、询问天气的问句。",
+        "options": [
+          "weather?",
+          "How",
+          "the",
+          "is"
+        ],
+        "answer": "How,is,the,weather?",
+        "explanation": "询问天气时说 How is the weather? 检查时确认 How 在句首，weather 后有问号。",
+        "knowledge_point": "Unit 7 核心词汇",
+        "difficulty": 1,
+        "score": 10,
+        "id": 70003,
+        "hint": "先找疑问词 How，并把它放在句首。",
+        "audio": {
+          "question": "/audio/52/52a098a6e5b9364c3d4e54bcd83a740fa5d484fca92c9d0e467466c71155c3a6.mp3",
+          "explanation": "/audio/35/35971a79fd3980fa306f16a6cfc8bb266f6cdca3956b388160c482e853d37af5.mp3",
+          "options": [
+            "/audio/c7/c74eec284b83767e7f1ea2f8ac907317c4c75a4c8bc5244de9af8297c11ca17c.mp3",
+            "/audio/6b/6bd39f2261629ba709c6d4b956f5487c065899669a131d855300c7423c75788b.mp3",
+            "/audio/9f/9f668c4634c576cad8902654f0480e78a9a9fc07e4ad182de1fbe596ff89a5b7.mp3",
+            "/audio/cb/cbc3aaa953754426f08303f7604e648c7fc5a65d2b1b715f4143e58c9786ba31.mp3"
+          ]
+        }
+      },
+      {
+        "type": "choice",
+        "question": "雨点正在落下。天气卡需要一个形容天气的词，不是“雨”这种东西的名称。该选哪个英文词？",
+        "options": [
+          "rainy",
+          "rain",
+          "sunny",
+          "windy"
+        ],
+        "answer": "A",
+        "explanation": "rainy 描述下雨的天气；rain 是雨这个自然物的名称。",
+        "knowledge_point": "Unit 7 核心词汇",
+        "difficulty": 1,
+        "score": 10,
+        "id": 70004,
+        "hint": "留意题目要的是描述天气的词，而不是自然物的名称。",
+        "audio": {
+          "question": "/audio/da/da1f2637ca593891145a9136df18a063d5d6f044c86d2500e4cab3274a479591.mp3",
+          "explanation": "/audio/d0/d0440b3d705a084ad270f9908d2828edc6dec238ac3873d3abe5acc182351da2.mp3",
+          "options": [
+            "/audio/bb/bb2bc18d0c970a557a7948b52f7298361b1331160a3a2d6394e2ccca1a50cd06.mp3",
+            "/audio/52/52fc0cf5e1eac6f01c58bae26312c7ea0a5428d49392a06e8a832d89841bdb2f.mp3",
+            "/audio/91/9133f88ff7582f3b4c59dde07f30a6a50b86d266ed4f7acc5b9b17a216a75d8a.mp3",
+            "/audio/92/923dfa3f3950f313b58bcaeb32d735a82671ecb4f1c0bc600ad6bfb5c9089959.mp3"
+          ]
+        }
+      },
+      {
+        "type": "fill_blank_text",
+        "question": "风把树叶吹得摇摆。用 wind 的形容词形式补全天气记录：It is ____。",
+        "options": [],
+        "answer": "windy",
+        "explanation": "wind 表示风，形容词形式是 windy。句子描述天气，所以空格填 windy。",
+        "knowledge_point": "Unit 7 核心词汇",
+        "difficulty": 1,
+        "score": 10,
+        "id": 70005,
+        "hint": "先看提示词 wind，再想空格需要哪种词性。",
+        "audio": {
+          "question": "/audio/21/21b0f17ce9379cf76c16f15e2f8dc10977de05d946b6e3c0d5f1526b83e12372.mp3",
+          "explanation": "/audio/30/309d687d8f8406f4921e19b56056ad28ba8eb2fc2c34e3762508d0db01894fd9.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "true_false",
+        "question": "判断对错：cloud 是云这个东西，cloudy 是描述多云天气的词。",
+        "options": [],
+        "answer": "对",
+        "explanation": "这句话正确。cloud 表示云，cloudy 描述多云的天气；可以检查这两个词分别指物体和天气状态。",
+        "knowledge_point": "Unit 7 核心词汇",
+        "difficulty": 1,
+        "score": 10,
+        "id": 70006,
+        "hint": "先看句子是否区分了物体名称和天气描述。",
+        "audio": {
+          "question": "/audio/54/54e5556d8364c71a565c971d114bf8be8e9683d4dc090b29ef2cc65de28dfb19.mp3",
+          "explanation": "/audio/f7/f78a6f2a702b9777e54e35dcda767e03c305c95197af7844ec098e84c766a99e.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "word_order",
+        "question": "把词块排成一个询问天气的问句，并让 How 开头。",
+        "options": [
+          "weather?",
+          "the",
+          "How",
+          "is"
+        ],
+        "answer": "How,is,the,weather?",
+        "explanation": "疑问词 How 开头，接 is，再接 the weather，组成询问天气的问句。",
+        "knowledge_point": "Unit 7 重点句型",
+        "difficulty": 1,
+        "score": 10,
+        "id": 70007,
+        "hint": "先找疑问词，再看剩下的词怎样组成问句。",
+        "audio": {
+          "question": "/audio/d7/d7cf1a980b03a113aac4b76647d5dd20d86960b4bdd49c10115ebc03057e9af2.mp3",
+          "explanation": "/audio/5c/5c4f6273a5f9b90164198f2b8bf3ab337ef89cba4e33d1f37899ded241c8bf0a.mp3",
+          "options": [
+            "/audio/c7/c74eec284b83767e7f1ea2f8ac907317c4c75a4c8bc5244de9af8297c11ca17c.mp3",
+            "/audio/9f/9f668c4634c576cad8902654f0480e78a9a9fc07e4ad182de1fbe596ff89a5b7.mp3",
+            "/audio/6b/6bd39f2261629ba709c6d4b956f5487c065899669a131d855300c7423c75788b.mp3",
+            "/audio/cb/cbc3aaa953754426f08303f7604e648c7fc5a65d2b1b715f4143e58c9786ba31.mp3"
+          ]
+        }
+      },
+      {
+        "type": "fill_blank_text",
+        "question": "词库：wind，windy。天气记录员看见大风吹动树枝，要写：It is ____.",
+        "options": [],
+        "answer": "windy",
+        "explanation": "It is 后面要用描述天气的词。windy 表示有风的，wind 是“风”这个名词。",
+        "knowledge_point": "Unit 7 重点句型",
+        "difficulty": 1,
+        "score": 10,
+        "id": 70008,
+        "hint": "先看 It is 后面需要描述天气的词，还是表示事物的名词。",
+        "audio": {
+          "question": "/audio/01/01fbcd1e6fc8c8107d8286c2d3c6262d75a713cae3d817bd62a3b06d7e5ace2c.mp3",
+          "explanation": "/audio/45/45148ca3281a4967e0b3b8c1e193896537e3e81e47d9bd3a3676064ee0378092.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "matching",
+        "question": "把每个天气英文词和对应的中文意思配起来。",
+        "options": [
+          "sunny",
+          "cloudy",
+          "rainy",
+          "windy",
+          "下雨的",
+          "有风的",
+          "晴朗的",
+          "多云的"
+        ],
+        "answer": "A-3,B-4,C-1,D-2",
+        "explanation": "sunny 表示晴朗的，cloudy 表示多云的，rainy 表示下雨的，windy 表示有风的。可逐个核对词尾和天气意思。",
+        "knowledge_point": "Unit 7 重点句型",
+        "difficulty": 1,
+        "score": 10,
+        "id": 70009,
+        "hint": "先读每个英文词，想想它表示哪种天气。",
+        "audio": {
+          "question": "/audio/a0/a03dcbafc86369891891619d57ef54408c9936936c0e789a308e8e323c713af9.mp3",
+          "explanation": "/audio/a9/a9417e99203918f050181022eb3fa4659123aa7cf769a54b2b1ff5a2ecfdfa07.mp3",
+          "options": [
+            "/audio/91/9133f88ff7582f3b4c59dde07f30a6a50b86d266ed4f7acc5b9b17a216a75d8a.mp3",
+            "/audio/66/66e29777581e6680e4b1173c747c29fd716f98f914c2adec720d3f6e30ac1ed7.mp3",
+            "/audio/bb/bb2bc18d0c970a557a7948b52f7298361b1331160a3a2d6394e2ccca1a50cd06.mp3",
+            "/audio/92/923dfa3f3950f313b58bcaeb32d735a82671ecb4f1c0bc600ad6bfb5c9089959.mp3",
+            "/audio/3c/3c125978c5df69044a6dd24d26e3814eb017ffb66d4858686484bbafbeb308ed.mp3",
+            "/audio/46/46436498c85429615e24bc41ca37343eab13988b49374f1be02901559e554a3f.mp3",
+            "/audio/24/244c2d8092413163dd4103bbbfcf6818c2f13f58a8ed5ab12b9a642ddbeb497b.mp3",
+            "/audio/3d/3d5e147697560bc68f7134dcfe0aa506385373e9b4c1e0ae413f9be8f10d2ff1.mp3"
+          ]
+        }
+      },
+      {
+        "type": "true_false",
+        "question": "判断这句话：In a weather report, sunny describes the weather, and sun names the sun.",
+        "options": [],
+        "answer": "对",
+        "explanation": "sunny 用来描述天气，sun 是太阳这个名词，所以这句话正确。",
+        "knowledge_point": "Unit 7 重点句型",
+        "difficulty": 1,
+        "score": 10,
+        "id": 70010,
+        "hint": "先分别想想 sunny 和 sun 指什么，再检查句子。",
+        "audio": {
+          "question": "/audio/69/69c3aeecd7bf0a5bd5e0ffb24c255a39151758d737bd7423ca83ccc091ea3524.mp3",
+          "explanation": "/audio/cc/cc12ae62e8c7e568b3100b607ccd12efb8cfc73b69b1b806c7fa0d4aa87f9acf.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "choice",
+        "question": "天气播报员要写一条句型和词形都正确的天气句，选哪一句？",
+        "options": [
+          "It is sunny.",
+          "It is sun.",
+          "It are sunny.",
+          "It sunny is."
+        ],
+        "answer": "A",
+        "explanation": "It is 后面用 sunny 描述天气；sun 是名词，不能直接放在这里。It are 和 It sunny is 的语序或动词形式也不正确。",
+        "knowledge_point": "Unit 7 重点句型",
+        "difficulty": 1,
+        "score": 10,
+        "id": 70011,
+        "hint": "先检查 It is 后面是不是用了描述天气的词。",
+        "audio": {
+          "question": "/audio/4b/4bfee30315616deb7c6dbe3af974d382c9c1384ba675ddc692624c6114820647.mp3",
+          "explanation": "/audio/91/9114b913edec58c0bca12d2e73e78833a2e7823947e3702b960f379b665149e9.mp3",
+          "options": [
+            "/audio/23/234827980df7e1d3d83e36abb63e56ad00151b6f44e208f5ac1cc07afb156f87.mp3",
+            "/audio/d7/d7d71ab5faee82d0dd0d3c1c75c6c8950bc0bb1649dd9128bc349b20af002015.mp3",
+            "/audio/14/14e832c0dc629c793543cc72501cbf9e0fdd2f3c5ccfc3fafd623e48bd97d2e7.mp3",
+            "/audio/70/70a221a25ee43bccf279bddcc173a75faaf369ea4b57f55b7f1145724aa83b51.mp3"
+          ]
+        }
+      },
+      {
+        "type": "fill_blank_text",
+        "question": "词库：sun，cloud，rain，wind。完成句子：The ____ gives us light in the daytime.",
+        "options": [],
+        "answer": "sun",
+        "explanation": "白天给我们光亮的是太阳，英语是 sun。其他词分别表示云、雨和风。",
+        "knowledge_point": "Unit 7 重点句型",
+        "difficulty": 1,
+        "score": 10,
+        "id": 70012,
+        "hint": "先看句子说的是哪一种事物会给我们光亮。",
+        "audio": {
+          "question": "/audio/a3/a3634cd7dbc7d5cf944858274efe5f5e83f40ca637354a2e67f3e24ef6a7d8f8.mp3",
+          "explanation": "/audio/1f/1f82856fb8880d9e4e89186edf5ca45a29943665be1b317df965afc2aa56d0ae.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "choice",
+        "question": "At recess, Nina sees leaves sweep along the path, and her pinwheel spins quickly. Which sentence fits the weather report?",
+        "options": [
+          "It is sunny.",
+          "It is rainy.",
+          "It is cloudy.",
+          "It is windy."
+        ],
+        "answer": "D",
+        "explanation": "树叶被风吹着移动，风车也快速转动，说明有风，所以用“It is windy.”",
+        "knowledge_point": "Unit 7 主题阅读",
+        "difficulty": 1,
+        "score": 10,
+        "id": 70013,
+        "hint": "先找出短文中最能说明天气的现象。",
+        "audio": {
+          "question": "/audio/04/04996d5d28cdd6cbd8d61b713a09b17b0813e4e21ead5e61eb1d83b3e2ee6f41.mp3",
+          "explanation": "/audio/6b/6b82f4af11c19500395115156c74dd84faf1143fe57a1716e21ea38c4e6946f6.mp3",
+          "options": [
+            "/audio/23/234827980df7e1d3d83e36abb63e56ad00151b6f44e208f5ac1cc07afb156f87.mp3",
+            "/audio/3a/3af6fbdda2231744f43df380fd80d6202fbe27b3f5b1a3c238781e06524f1538.mp3",
+            "/audio/5e/5e44c138aff06a91fd3e5b94e2c8a6f67d4c6f1663a437e9c3d22a32e8926f4f.mp3",
+            "/audio/cf/cff39fb44fe358f5d9a43b51c4c5b4d85fa07a323490e0d16d6284443e060d99.mp3"
+          ]
+        }
+      },
+      {
+        "type": "matching",
+        "question": "把左边四个天气词分别和右边的中文意思配对。",
+        "options": [
+          "sunny",
+          "cloudy",
+          "rainy",
+          "windy",
+          "下雨的",
+          "有风的",
+          "多云的",
+          "晴朗的"
+        ],
+        "answer": "A-4,B-3,C-1,D-2",
+        "explanation": "sunny 表示晴朗的，cloudy 表示多云的，rainy 表示下雨的，windy 表示有风的。配好后可以逐个核对词尾和天气意思。",
+        "knowledge_point": "Unit 7 主题阅读",
+        "difficulty": 1,
+        "score": 10,
+        "id": 70014,
+        "hint": "先认出每个词描述的是哪一种天气，再找对应的意思。",
+        "audio": {
+          "question": "/audio/0d/0db8b346263f0b650b67e324b7c7144075b177f122a98490144eab3680efa042.mp3",
+          "explanation": "/audio/67/6776d24cb281d5cbe17cd5fb843bfc65bc4a00c1eba0fcd220e1c350d134ff38.mp3",
+          "options": [
+            "/audio/91/9133f88ff7582f3b4c59dde07f30a6a50b86d266ed4f7acc5b9b17a216a75d8a.mp3",
+            "/audio/66/66e29777581e6680e4b1173c747c29fd716f98f914c2adec720d3f6e30ac1ed7.mp3",
+            "/audio/bb/bb2bc18d0c970a557a7948b52f7298361b1331160a3a2d6394e2ccca1a50cd06.mp3",
+            "/audio/92/923dfa3f3950f313b58bcaeb32d735a82671ecb4f1c0bc600ad6bfb5c9089959.mp3",
+            "/audio/3c/3c125978c5df69044a6dd24d26e3814eb017ffb66d4858686484bbafbeb308ed.mp3",
+            "/audio/46/46436498c85429615e24bc41ca37343eab13988b49374f1be02901559e554a3f.mp3",
+            "/audio/3d/3d5e147697560bc68f7134dcfe0aa506385373e9b4c1e0ae413f9be8f10d2ff1.mp3",
+            "/audio/24/244c2d8092413163dd4103bbbfcf6818c2f13f58a8ed5ab12b9a642ddbeb497b.mp3"
+          ]
+        }
+      },
+      {
+        "type": "word_order",
+        "question": "把天气问句排好：How 放开头，weather? 放最后。",
+        "options": [
+          "weather?",
+          "the",
+          "How",
+          "is"
+        ],
+        "answer": "How,is,the,weather?",
+        "explanation": "英语天气问句按“How is the weather?”排列。检查时看 How 是否开头、weather? 是否结尾。",
+        "knowledge_point": "Unit 7 主题阅读",
+        "difficulty": 1,
+        "score": 10,
+        "id": 70015,
+        "hint": "先按提示确定第一个和最后一个词块。",
+        "audio": {
+          "question": "/audio/c4/c420419819b22433dd3eb53b172637fe5f50c85628c9998855a5976780a667b0.mp3",
+          "explanation": "/audio/43/4348fe34efbd3a93dbe4ba84b032ddefa0edd4cd466c8bd9ede7d2af476805ca.mp3",
+          "options": [
+            "/audio/c7/c74eec284b83767e7f1ea2f8ac907317c4c75a4c8bc5244de9af8297c11ca17c.mp3",
+            "/audio/9f/9f668c4634c576cad8902654f0480e78a9a9fc07e4ad182de1fbe596ff89a5b7.mp3",
+            "/audio/6b/6bd39f2261629ba709c6d4b956f5487c065899669a131d855300c7423c75788b.mp3",
+            "/audio/cb/cbc3aaa953754426f08303f7604e648c7fc5a65d2b1b715f4143e58c9786ba31.mp3"
+          ]
+        }
+      },
+      {
+        "type": "fill_blank_text",
+        "question": "用一个英文天气形容词补空：Rain is falling steadily at the school gate. It is ____.",
+        "options": [],
+        "answer": "rainy",
+        "explanation": "句子说雨正持续落下，描述这种天气用 rainy。检查答案是否是天气形容词，而不是表示雨这种东西的 rain。",
+        "knowledge_point": "Unit 7 主题阅读",
+        "difficulty": 1,
+        "score": 10,
+        "id": 70016,
+        "hint": "先看句子中正在发生的天气现象，再想对应的形容词。",
+        "audio": {
+          "question": "/audio/82/82df085d824c6b35473d8c15d233800ce66eda72c412cdd3951600ed27d3a972.mp3",
+          "explanation": "/audio/bf/bf12c898e3cc37468dc0e51d14458090610e61a26f06f64c477831cb8ff34d66.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "true_false",
+        "question": "In “The sun is bright,” sun names the thing in the sky, not the weather adjective sunny.",
+        "options": [],
+        "answer": "对",
+        "explanation": "这句话里的 sun 表示太阳这个事物；sunny 才是表示晴朗的天气形容词。",
+        "knowledge_point": "Unit 7 主题阅读",
+        "difficulty": 1,
+        "score": 10,
+        "id": 70017,
+        "hint": "注意区分表示太阳的名词和表示天气的形容词。",
+        "audio": {
+          "question": "/audio/36/364eeb64d0c055fd18758d3bc93cdf069ad31abeb8c6d9882a7fe368c52b1d73.mp3",
+          "explanation": "/audio/2b/2b87433a4dd729e213b22fcf33a8a62de7e00c630bf41d5b7103d98f440f3bf2.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "choice",
+        "question": "Read the weather note: Clouds cover the sun. The playground looks grey, but no rain is falling. Which sentence fits the note?",
+        "options": [
+          "It is cloudy.",
+          "It is sunny.",
+          "It is windy.",
+          "It is rainy."
+        ],
+        "answer": "A",
+        "explanation": "云遮住了太阳，操场看起来灰蒙蒙的，天气记录应写“It is cloudy.”没有下雨的线索，因此不选 rainy。",
+        "knowledge_point": "Unit 7 主题阅读",
+        "difficulty": 1,
+        "score": 10,
+        "id": 70018,
+        "hint": "找出天气记录里最明显的天空状况。",
+        "audio": {
+          "question": "/audio/c2/c247616aeee8ddbf32ac81b20a99127e3ff17b21d612a503e69d2f8efcd844cf.mp3",
+          "explanation": "/audio/10/106ea26bd5d1f8347c01af46c6061d1a37585704d437c32ec68bde34eac42645.mp3",
+          "options": [
+            "/audio/5e/5e44c138aff06a91fd3e5b94e2c8a6f67d4c6f1663a437e9c3d22a32e8926f4f.mp3",
+            "/audio/23/234827980df7e1d3d83e36abb63e56ad00151b6f44e208f5ac1cc07afb156f87.mp3",
+            "/audio/cf/cff39fb44fe358f5d9a43b51c4c5b4d85fa07a323490e0d16d6284443e060d99.mp3",
+            "/audio/3a/3af6fbdda2231744f43df380fd80d6202fbe27b3f5b1a3c238781e06524f1538.mp3"
+          ]
+        }
+      }
+    ]
+  },
+  "exam": {
+    "title": "Unit 7 What do we know about weather?·单元挑战",
+    "total_score": 60,
+    "time_minutes": 10,
+    "questions": [
+      {
+        "type": "matching",
+        "question": "按列表顺序，把前四个英语词和后四个中文意思一一配对。",
+        "options": [
+          "sun",
+          "cloudy",
+          "rain",
+          "windy",
+          "有风的",
+          "雨",
+          "太阳",
+          "多云的"
+        ],
+        "answer": "A-3,B-4,C-2,D-1",
+        "explanation": "sun 是“太阳”，cloudy 是“多云的”，rain 是“雨”，windy 是“有风的”。",
+        "knowledge_point": "Unit 7 核心词汇",
+        "difficulty": 2,
+        "score": 10,
+        "id": 70900,
+        "hint": "先看英语词表示物体还是天气状况，再找对应的中文意思。",
+        "audio": {
+          "question": "/audio/bf/bffc4c5ece84ad9da5a796e5a7bcd2aa5317fc695f9ed44a6e84fecf6c596f69.mp3",
+          "explanation": "/audio/a8/a81cb88079f4627c479db12c693e7f12b521c86705eb11447f320bbbef907c75.mp3",
+          "options": [
+            "/audio/5c/5c599f056fa5ae276d57e2d77a4f2f033b268ab777b826c6aa79952415486fb5.mp3",
+            "/audio/66/66e29777581e6680e4b1173c747c29fd716f98f914c2adec720d3f6e30ac1ed7.mp3",
+            "/audio/52/52fc0cf5e1eac6f01c58bae26312c7ea0a5428d49392a06e8a832d89841bdb2f.mp3",
+            "/audio/92/923dfa3f3950f313b58bcaeb32d735a82671ecb4f1c0bc600ad6bfb5c9089959.mp3",
+            "/audio/46/46436498c85429615e24bc41ca37343eab13988b49374f1be02901559e554a3f.mp3",
+            "/audio/8e/8e623a56f706f794ed84d0ef8bd0ddbbdea1d90fc52766609c1307b2cddcf9cc.mp3",
+            "/audio/47/47d0e7f7e5b521cf401bf85dcb1a1caf4748c86963211bdf198ba55b46acd677.mp3",
+            "/audio/3d/3d5e147697560bc68f7134dcfe0aa506385373e9b4c1e0ae413f9be8f10d2ff1.mp3"
+          ]
+        }
+      },
+      {
+        "type": "fill_blank_text",
+        "question": "从词库 sunny、cloudy、windy 中选一个词填空：The weather word made from cloud is ____.",
+        "options": [],
+        "answer": "cloudy",
+        "explanation": "cloud 加上 y 变成 cloudy，表示“多云的”，所以它是由 cloud 构成的天气词。",
+        "knowledge_point": "Unit 7 核心词汇",
+        "difficulty": 2,
+        "score": 10,
+        "id": 70901,
+        "hint": "先找词库里哪个天气词和 cloud 有相同的词根。",
+        "audio": {
+          "question": "/audio/df/dfdd14efe86b485af9cdc70b48bc1a63d2a031f35adf4165ccc77d246d54920c.mp3",
+          "explanation": "/audio/ba/bad03ddcd45e91e60a14670dbbeadb2ec00ff77d9919bd36caca106d2db4bab5.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "word_order",
+        "question": "把词块排成自然的英文句子：句子以 It 开头，表达“今天有风”。",
+        "options": [
+          "today.",
+          "windy",
+          "is",
+          "It"
+        ],
+        "answer": "It,is,windy,today.",
+        "explanation": "句子先用 It is 作开头，接着用 windy 描述天气，最后用 today 表示今天。完整的句子是 It is windy today.",
+        "knowledge_point": "Unit 7 重点句型",
+        "difficulty": 2,
+        "score": 10,
+        "id": 70902,
+        "hint": "先确定句首，再把表示天气的词放在 is 后面。",
+        "audio": {
+          "question": "/audio/fe/fe1498eaa97aac91098f296b5593aa7384e9bb6a9d8a0dad08a221a2c7dc04cc.mp3",
+          "explanation": "/audio/14/14d43219db7723d184312e328f6b98fafa7ec86ed67d2d0a12868a73fdb44138.mp3",
+          "options": [
+            "/audio/6f/6f2bf3f73a9d72fa60dc78102622981210e84f0834ecaa8a592538274c798761.mp3",
+            "/audio/92/923dfa3f3950f313b58bcaeb32d735a82671ecb4f1c0bc600ad6bfb5c9089959.mp3",
+            "/audio/cb/cbc3aaa953754426f08303f7604e648c7fc5a65d2b1b715f4143e58c9786ba31.mp3",
+            "/audio/9f/9f72247c749699698c43ea0f56b9b1ffb6f44a179a010edcbcf2b972454d6785.mp3"
+          ]
+        }
+      },
+      {
+        "type": "choice",
+        "question": "一张图画着太阳这个物体。给图画配英文名称时，哪个词表示物体本身，而不是天气？",
+        "options": [
+          "sunny",
+          "sun",
+          "cloud",
+          "windy"
+        ],
+        "answer": "B",
+        "explanation": "sun 表示“太阳”这个物体；sunny 表示“晴朗的”，是描述天气的词。",
+        "knowledge_point": "Unit 7 重点句型",
+        "difficulty": 2,
+        "score": 10,
+        "id": 70903,
+        "hint": "先分清题目要给物体命名，还是描述天气状况。",
+        "audio": {
+          "question": "/audio/ea/ea82845304409526d81aac43872e48a8b33c0616e324b42a13e5c5a08799a8b0.mp3",
+          "explanation": "/audio/f2/f238b16d8ed5fbabc535119a1977c99b87ea61b51cb213a95f2da732d126a296.mp3",
+          "options": [
+            "/audio/91/9133f88ff7582f3b4c59dde07f30a6a50b86d266ed4f7acc5b9b17a216a75d8a.mp3",
+            "/audio/5c/5c599f056fa5ae276d57e2d77a4f2f033b268ab777b826c6aa79952415486fb5.mp3",
+            "/audio/2f/2f3a254ed28900e7e511c51852b8d3acebb435946e327e9a3dfc6637cc3dcb25.mp3",
+            "/audio/92/923dfa3f3950f313b58bcaeb32d735a82671ecb4f1c0bc600ad6bfb5c9089959.mp3"
+          ]
+        }
+      },
+      {
+        "type": "true_false",
+        "question": "读便条：“I like windy days best. Today it is sunny.” 判断这句话：The writer likes windy days best.",
+        "options": [],
+        "answer": "对",
+        "explanation": "便条中写着“I like windy days best.”，说明写便条的人最喜欢有风的日子。",
+        "knowledge_point": "Unit 7 主题阅读",
+        "difficulty": 2,
+        "score": 10,
+        "id": 70904,
+        "hint": "先找便条里直接说最喜欢哪种天气的句子。",
+        "audio": {
+          "question": "/audio/03/03adc459209fc6d48532c5f2f39bdfdfbe1e3e006521402353c0dda208721440.mp3",
+          "explanation": "/audio/e7/e7f43f4e5fd3b718f47b2da52b765f35f1ac3cc2de47931346834b580e38dcc6.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "fill_blank_text",
+        "question": "从词库 is、are、do 中选一个词完成问句：How ____ the weather?",
+        "options": [],
+        "answer": "is",
+        "explanation": "询问天气时用句型“How is the weather?”，主语 the weather 前面用 is。",
+        "knowledge_point": "Unit 7 主题阅读",
+        "difficulty": 2,
+        "score": 10,
+        "id": 70905,
+        "hint": "先回想询问天气的固定问句，再看主语 the weather。",
+        "audio": {
+          "question": "/audio/b0/b055089466094b7db239f7eb563521d708b40a7ce82e4085e6a3be1566b49d1c.mp3",
+          "explanation": "/audio/49/49a1fc7c9999c2182c259c0e6566c13a492adbf9890a265e538118f7fe70c23e.mp3",
+          "options": []
+        }
+      }
+    ]
+  },
+  "knowledge_summary": [
+    {
+      "point": "Unit 7 核心词汇",
+      "core_concept": "核心词汇：sunny, sun, cloudy, cloud, rainy, rain, windy, wind",
+      "key_formula": "How is the weather? — It is sunny.",
+      "tips": "sun 太阳→sunny 晴朗，cloud 云→cloudy 多云，rain 雨→rainy 下雨，wind 风→windy 有风。",
+      "common_mistakes": [
+        "sun 和 sunny 混用。"
+      ],
+      "audio": {
+        "point": "/audio/9d/9dd1532cea20d505a6fe49c6f685a43120e338eb15139b733a31d8ef8d4c752b.mp3",
+        "core_concept": "/audio/c5/c5304dd182a83a1587053fd8e01bda1f3b8036d2954c9b1797381f07ee2b5271.mp3",
+        "key_formula": "/audio/b4/b4870589af7ba868153906d23759fbd1b27e4eeb5c70cfda8371a99eb3d55bec.mp3",
+        "tips": "/audio/f8/f8f3d4cdc51341287819aa81118570b69c8f73c2336874aec8c6486745043272.mp3",
+        "common_mistakes": [
+          "/audio/c9/c9f14c16aa01b3f9b1c34cf0338bfec86f699d3990d91fe25cc9c61bca6bff99.mp3"
+        ]
+      }
+    },
+    {
+      "point": "Unit 7 重点句型",
+      "core_concept": "重点句型：How is the weather? It is sunny.",
+      "key_formula": "How is the weather? — It is sunny.",
+      "tips": "sun 太阳→sunny 晴朗，cloud 云→cloudy 多云，rain 雨→rainy 下雨，wind 风→windy 有风。",
+      "common_mistakes": [
+        "sun 和 sunny 混用。"
+      ],
+      "audio": {
+        "point": "/audio/93/93b491dcc06e4afd547f37864a8794c9b7ddd6c9d0f975d24dcdc6cf7f7238e6.mp3",
+        "core_concept": "/audio/f6/f6a96375986d4c3c527d00fcbf23a25554274f20c26653e4d11aecf84e93af1d.mp3",
+        "key_formula": "/audio/b4/b4870589af7ba868153906d23759fbd1b27e4eeb5c70cfda8371a99eb3d55bec.mp3",
+        "tips": "/audio/f8/f8f3d4cdc51341287819aa81118570b69c8f73c2336874aec8c6486745043272.mp3",
+        "common_mistakes": [
+          "/audio/c9/c9f14c16aa01b3f9b1c34cf0338bfec86f699d3990d91fe25cc9c61bca6bff99.mp3"
+        ]
+      }
+    },
+    {
+      "point": "Unit 7 主题阅读",
+      "core_concept": "阅读：《We like different weather》",
+      "key_formula": "How is the weather? — It is sunny.",
+      "tips": "sun 太阳→sunny 晴朗，cloud 云→cloudy 多云，rain 雨→rainy 下雨，wind 风→windy 有风。",
+      "common_mistakes": [
+        "sun 和 sunny 混用。"
+      ],
+      "audio": {
+        "point": "/audio/f9/f903d735d0af2dced6b26cf0f757a10e072d22a05761235db0e4ed1cba92229c.mp3",
+        "core_concept": "/audio/04/04959e9ec66215d76a7d5c98d452db79c91321111d9d0326144420b735da0ac2.mp3",
+        "key_formula": "/audio/b4/b4870589af7ba868153906d23759fbd1b27e4eeb5c70cfda8371a99eb3d55bec.mp3",
+        "tips": "/audio/f8/f8f3d4cdc51341287819aa81118570b69c8f73c2336874aec8c6486745043272.mp3",
+        "common_mistakes": [
+          "/audio/c9/c9f14c16aa01b3f9b1c34cf0338bfec86f699d3990d91fe25cc9c61bca6bff99.mp3"
+        ]
+      }
+    }
+  ],
+  "exam_knowledge": {
+    "point": "第 7 单元挑战",
+    "core_concept": "核心词汇：sunny, sun, cloudy, cloud, rainy, rain, windy, wind",
+    "key_formula": "How is the weather? — It is sunny.",
+    "tips": "sun 太阳→sunny 晴朗，cloud 云→cloudy 多云，rain 雨→rainy 下雨，wind 风→windy 有风。",
+    "common_mistakes": [
+      "sun 和 sunny 混用。"
+    ],
+    "audio": {
+      "point": "/audio/47/47709fa54f7ef7f65459f09081c99b388ab44d2eaca573009b0360f6f374d2ad.mp3",
+      "core_concept": "/audio/c5/c5304dd182a83a1587053fd8e01bda1f3b8036d2954c9b1797381f07ee2b5271.mp3",
+      "key_formula": "/audio/b4/b4870589af7ba868153906d23759fbd1b27e4eeb5c70cfda8371a99eb3d55bec.mp3",
+      "tips": "/audio/f8/f8f3d4cdc51341287819aa81118570b69c8f73c2336874aec8c6486745043272.mp3",
+      "common_mistakes": [
+        "/audio/c9/c9f14c16aa01b3f9b1c34cf0338bfec86f699d3990d91fe25cc9c61bca6bff99.mp3"
+      ]
+    }
+  }
+}

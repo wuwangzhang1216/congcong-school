@@ -68,6 +68,64 @@ final class GradeTests: XCTestCase {
         XCTAssertFalse(Grade.gradeAnswer(question: qq, userAnswer: "13"))
     }
 
+    func testNumberRequiresOneCompleteDecimal() {
+        for kind in [QuestionType.fillBlank, .calculation, .wordProblem] {
+            let number = q(type: kind, answer: "49")
+            for valid in ["49.0", "＋０４９．００", " 049 "] {
+                XCTAssertTrue(Grade.gradeAnswer(question: number, userAnswer: valid), valid)
+            }
+            for wrong in ["4+9", "4－9", "4×9", "4÷9", "4/9", "4(9)", "4，9", "4 9",
+                          "4米9", "4.9", "−49", "49%", "4.9e1", "49.0000001"] {
+                XCTAssertFalse(Grade.gradeAnswer(question: number, userAnswer: wrong), wrong)
+            }
+        }
+        let negative = q(type: .calculation, answer: "-0.5")
+        for valid in ["−.50", "－０．５", "-0.5"] {
+            XCTAssertTrue(Grade.gradeAnswer(question: negative, userAnswer: valid), valid)
+        }
+        XCTAssertFalse(Grade.gradeAnswer(question: negative, userAnswer: "+0.5"))
+    }
+
+    func testReadingTextPreservesNumbersUnitsAndGrouping() {
+        for (answer, wrong) in [("1.2米", "12米"), ("120毫米", "1.20毫米"), ("20和4", "2.0和4"),
+                                ("5票", ".5票"), ("4年", ".4年"), ("28", "2.8"), ("3×6+4", "3×(6+4)"),
+                                ("1.2米", "1.2厘米"), ("7:20", "720"), ("10月1日", "10月1.日"),
+                                ("12", "1，2"), ("12", "1 2"), ("−2℃", "2℃"), ("1/8", "18")] {
+            let question = q(type: .fillBlankText, answer: answer)
+            XCTAssertFalse(Grade.gradeAnswer(question: question, userAnswer: wrong), "\(answer) vs \(wrong)")
+        }
+        for (answer, equivalent) in [("1.2米", " １．２ 米。"), ("－2℃", "−２℃"),
+                                     ("3×(6+4)", "３ × （６ ＋ ４）"), ("7:20", "７：２０")] {
+            XCTAssertTrue(Grade.gradeAnswer(question: q(type: .fillBlankText, answer: answer),
+                                            userAnswer: equivalent), equivalent)
+        }
+    }
+
+    func testEnglishTextPreservesMeaningfulWordBoundaries() {
+        let phrase = q(type: .fillBlankText, answer: "I'm fine, thank you")
+        XCTAssertTrue(Grade.gradeAnswer(question: phrase, userAnswer: "  I’m   FINE，thank you! "))
+        XCTAssertTrue(Grade.gradeAnswer(question: q(type: .fillBlankText, answer: "USA"), userAnswer: "U.S.A."))
+        XCTAssertTrue(Grade.gradeAnswer(question: q(type: .fillBlankText, answer: "can't"), userAnswer: "CAN’T"))
+        XCTAssertFalse(Grade.gradeAnswer(question: q(type: .fillBlankText, answer: "we'll"), userAnswer: "well"))
+        XCTAssertFalse(Grade.gradeAnswer(question: q(type: .fillBlankText, answer: "now here"), userAnswer: "nowhere"))
+        XCTAssertTrue(Grade.gradeAnswer(question: q(type: .fillBlankText, answer: "你好"), userAnswer: "你 好！"))
+        XCTAssertTrue(Grade.gradeAnswer(question: q(type: .fillBlankText, answer: "十一"), userAnswer: "十 一。"))
+    }
+
+    func testToneMarksAndFractionsAreSignificant() {
+        let sound = q(type: .fillBlankText, answer: "lǜ")
+        XCTAssertTrue(Grade.gradeAnswer(question: sound, userAnswer: "LU\u{0308}\u{0300}"))
+        XCTAssertFalse(Grade.gradeAnswer(question: sound, userAnswer: "lù"))
+        XCTAssertFalse(Grade.gradeAnswer(question: sound, userAnswer: "lǚ"))
+        let fraction = q(type: .fillBlank, answer: "-1/2")
+        XCTAssertTrue(Grade.gradeAnswer(question: fraction, userAnswer: "−１ ／ ２"))
+        for other in ["-12", "−1/3", "1/2", "1÷2"] {
+            XCTAssertFalse(Grade.gradeAnswer(question: fraction, userAnswer: other))
+        }
+        XCTAssertFalse(Grade.gradeAnswer(question: q(type: .fillBlankText, answer: "a+(b×c)"),
+                                         userAnswer: "(a+b)×c"))
+    }
+
     func testFillBlankText() {
         let qq = q(type: .fillBlankText, answer: "你好")
         XCTAssertTrue(Grade.gradeAnswer(question: qq, userAnswer: "你好"))
@@ -88,6 +146,22 @@ final class GradeTests: XCTestCase {
         XCTAssertTrue(Grade.gradeAnswer(question: qq, userAnswer: "A-1,B-2,C-3,D-4"))
         XCTAssertTrue(Grade.gradeAnswer(question: qq, userAnswer: "D-4,A-1,C-3,B-2"))
         XCTAssertFalse(Grade.gradeAnswer(question: qq, userAnswer: "A-2,B-1,C-3,D-4"))
+        XCTAssertFalse(Grade.gradeAnswer(question: qq, userAnswer: "A-2,A-1,B-2,C-3,D-4"))
+        XCTAssertFalse(Grade.gradeAnswer(question: qq, userAnswer: "A-1,B-2,C-3,D-4,Z"))
+        XCTAssertFalse(Grade.gradeAnswer(question: qq, userAnswer: "A-1,B-2,C-3,D-4,"))
+    }
+
+    func testAutomaticPairingNeedsAnEntireValidBoard() {
+        let options = ["大", "长", "短", "小"]
+        let pair = q(type: .matching, answer: "A-2,B-1", options: options)
+        XCTAssertTrue(pair.isCompletePairing("B-1,A-2"))
+        XCTAssertFalse(pair.isCompletePairing("B-1"))
+        XCTAssertFalse(pair.isCompletePairing("A-1,B-2"))
+        XCTAssertFalse(pair.isCompletePairing("A-2,B-1,B-1"))
+        XCTAssertFalse(q(type: .choice, answer: pair.answer, options: options).isCompletePairing(pair.answer))
+        for malformed in ["", "A-1", "A-2,B-2", "A-1,B-3"] {
+            XCTAssertFalse(q(type: .matching, answer: malformed, options: options).isCompletePairing(malformed))
+        }
     }
 
     func testEmptyAnswerFails() {
@@ -490,7 +564,56 @@ final class LearningToolsTests: XCTestCase {
     }
 
     @MainActor
+    func testSessionPriorityAndBackgroundActivation() async {
+        let entered = expectation(description: "record, then ambient")
+        entered.expectedFulfillmentCount = 2
+        let coordinator = AudioSessionCoordinator { mode in
+            XCTAssertFalse(Thread.isMainThread)
+            XCTAssertNotEqual(mode, .spokenAudio)
+            entered.fulfill()
+            return true
+        }
+        let recording = await coordinator.beginRecording()
+        XCTAssertTrue(recording)
+        let prompt = await coordinator.beginSpokenAudio()
+        XCTAssertTrue(prompt)
+        coordinator.endSpokenAudio()
+        let tap = await coordinator.ensureAmbient()
+        XCTAssertTrue(tap)
+        coordinator.endRecording()
+        let restored = await coordinator.ensureAmbient()
+        XCTAssertTrue(restored)
+        await fulfillment(of: [entered], timeout: 2)
+    }
+
+    @MainActor
+    func testChangingOrMutingPromptCancelsPendingPlayback() async throws {
+        await SeedInstaller.prepare()
+        let settings = SettingsStore.shared
+        let audio = AudioPlayer.shared
+        let muted = settings.isMuted
+        defer { audio.stop(); settings.isMuted = muted }
+        settings.isMuted = false
+        let lesson = try DataLoader.shared.loadLesson(bookId: "g1up-2026", lessonId: "g1up-2026-u101-kp1")
+        let path = try XCTUnwrap(lesson.questions.first?.audio?.question)
+        let completions = audio.queueCompletionCount
+        audio.narrate(text: "第一题", path: path)
+        await Task.yield()
+        audio.narrate(text: "下一题", path: path)
+        XCTAssertEqual(audio.spokenQuestion, "下一题")
+        settings.isMuted = true
+        try await Task.sleep(for: .milliseconds(250))
+        XCTAssertFalse(audio.isPlaying)
+        XCTAssertNil(audio.spokenQuestion)
+        XCTAssertNil(audio.nowPlayingIndex)
+        XCTAssertEqual(audio.queueCompletionCount, completions)
+        XCTAssertEqual(audio.speechLevel, 0)
+    }
+
+    @MainActor
     func testOfflineOpeningLessonDrivesSpeechAndStopsCleanly() async throws {
+        // XCTest can start before RootView.task on a clean device.
+        await SeedInstaller.prepare()
         let audio = AudioPlayer.shared
         let settings = SettingsStore.shared
         let muted = settings.isMuted

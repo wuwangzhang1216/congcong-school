@@ -107,6 +107,12 @@ class BatchTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(self.calls[0]["rate"], "-5%")
         self.assertEqual(self.calls[0]["voice"], "zh-CN-XiaoxiaoNeural")
 
+    def test_pronunciation_pairs_use_speakable_english(self):
+        self.assertEqual(batch.spoken_text("/taɪm/"), "time")
+        self.assertEqual(batch.spoken_text("/kjuːb/"), "cube")
+        self.assertEqual(batch.spoken_text("/p/"), "The first sound in pen.")
+        self.assertEqual(batch.spoken_text("time"), "time")
+
     async def test_isolated_phonetic_keeps_original_cache_identity(self):
         entry = item(text="ǔ")
         with patch.object(batch.edge_tts, "Communicate", self.stream_class()):

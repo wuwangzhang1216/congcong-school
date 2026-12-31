@@ -14,7 +14,7 @@ extension Outline {
                 let lessonId = "\(bookId)-u\(unit.unitNumber)-kp\(i + 1)"
                 rows.append(PathLessonMeta(
                     id: lessonId,
-                    title: kp.name,
+                    title: LessonPreview.title(lessonId: lessonId, fallback: kp.name),
                     unitNumber: unit.unitNumber,
                     unitTitle: unit.title,
                     kpIndex: i,

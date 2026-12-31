@@ -1,0 +1,881 @@
+{
+  "textbook": "（根据2022年版课程标准修订）义务教育教科书·数学三年级上册（北师大版·2026秋版）",
+  "unit": "记录我们的校园",
+  "unit_number": 101,
+  "unit_test": {
+    "title": "记录我们的校园·配套练习",
+    "total_score": 240,
+    "time_minutes": 24,
+    "questions": [
+      {
+        "type": "choice",
+        "question": "巡查时，米米确认实验室在花坛东边。哪条文字记录准确保留了这个位置关系？",
+        "options": [
+          "花坛在实验室东边",
+          "花坛在校门东边",
+          "实验室在花坛北边",
+          "实验室在花坛东边"
+        ],
+        "answer": "D",
+        "explanation": "记录要保留谁在谁的哪一边。实验室在花坛东边，正是选项B的意思。",
+        "knowledge_point": "美丽的校园",
+        "difficulty": 1,
+        "score": 10,
+        "id": 1010001,
+        "hint": "先找出记录中的两个地点，再核对谁在东边。",
+        "audio": {
+          "question": "/audio/8f/8f01d3175b19b48fa1c7171b5f369421139b68d80c5199870ef13f3649ce7fe8.mp3",
+          "explanation": "/audio/81/81ece2266032aa026b1a751ecdda0767dd920fac37bbae8df6ec466e5e0082b6.mp3",
+          "options": [
+            "/audio/5f/5f567a09f21ae0e130abf51ab17b965f0ab8d5edf2a0956f003d8e4d8ba20e4e.mp3",
+            "/audio/50/50e0c309e503b626c0919f37d4c282cfca1734b9e10c3654a7631a16d75ebc0a.mp3",
+            "/audio/75/753ca7b66e07a2e90791f4f6104bc772267ad93a4eb68820820678e890d982ff.mp3",
+            "/audio/74/740c9a32c39e5c93925ed6f41731dc0f8668f4a8edebf97c5a8facf8c5a5f361.mp3"
+          ]
+        }
+      },
+      {
+        "type": "true_false",
+        "question": "小组的校园图上，方向标的北箭头指向纸张右侧；记录显示操场在图书馆北边。把操场画在图书馆右边，符合记录。",
+        "options": [],
+        "answer": "对",
+        "explanation": "方向标的北箭头指向纸张右侧，所以图上的北边也在右侧。操场在图书馆北边，画在图书馆右边符合记录。",
+        "knowledge_point": "美丽的校园",
+        "difficulty": 1,
+        "score": 10,
+        "id": 1010002,
+        "hint": "先看北箭头在纸面上指向哪一侧，再判断北边应画在哪里。",
+        "audio": {
+          "question": "/audio/a0/a003065cc8c3dc94d7590bb9e65f866e07a0d1b2646484e3aacf15a11963db5d.mp3",
+          "explanation": "/audio/dc/dc72f375c4059f3baf5db95f76e29399cb66a0100207f22c062b591e5e4a5590.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "matching",
+        "question": "把前四条地点关系和后四条同一位置关系的反向说法配对。前四项依次记为A到D，后四项依次记为1到4。",
+        "options": [
+          "花坛在校门北边",
+          "水池在操场东边",
+          "图书馆在旗台南边",
+          "食堂在教学楼西边",
+          "操场在水池西边",
+          "旗台在图书馆北边",
+          "教学楼在食堂东边",
+          "校门在花坛南边"
+        ],
+        "answer": "A-4,B-1,C-2,D-3",
+        "explanation": "反向描述同一位置关系时，地点顺序要调换，方向也要换成相反方向：北与南相反，东与西相反。",
+        "knowledge_point": "美丽的校园",
+        "difficulty": 1,
+        "score": 10,
+        "id": 1010003,
+        "hint": "先找出每组相同的两个地点，再把方向换成相反方向。",
+        "audio": {
+          "question": "/audio/6a/6af00208b898f631fd481f33bb743e6cb691806f6bfafe7bf5f75ab119e629cc.mp3",
+          "explanation": "/audio/6a/6aed35124b51e0a88ae5a0e3f60ab6fed15ea3aedfd9cfb0ddb3811332251240.mp3",
+          "options": [
+            "/audio/16/16a9f6b1a83d343d896844fb2fb82f16e24216b9931443b8e876638bd907413b.mp3",
+            "/audio/4a/4aee9214d9b8a35bc134ce42dc3e247adb770efbabc539e244f8fe8b9a951cdf.mp3",
+            "/audio/f3/f35e7f4aeb34d61c97b22c31bc046a4e6958cabebacc0aa628a8450d934cef34.mp3",
+            "/audio/e4/e48c708913c7c1d376643155e6b7349a9e85da9ad76ff92d8f153eb4b5ca2be5.mp3",
+            "/audio/95/95c32f7f2c82ae9b63123d0b0b48eb1ac84737fcc788d33cca6dec4cafecf65b.mp3",
+            "/audio/8a/8aef770408e40dd24e9a2b2969aacce0a3c35db6cb333a3ff81d1bf0c910f5f2.mp3",
+            "/audio/3d/3d3ef9b88a94e641b6cf58544d535677c904fc2e15299e0ad65464dc6d590025.mp3",
+            "/audio/15/15c04e7f84b431669e27f3863142a217bcf790ba61f6d2d3fb08c49119b7e7bd.mp3"
+          ]
+        }
+      },
+      {
+        "type": "fill_blank_text",
+        "question": "小组画图时把方向标的北箭头画向纸面的右边。校医室在校门北边，校医室应画在校门的____（左边、右边、上方、下方）。",
+        "options": [],
+        "answer": "右边",
+        "explanation": "北箭头指向纸面右边，图上的北边就在右侧。校医室在校门北边，所以应画在校门右边。",
+        "knowledge_point": "美丽的校园",
+        "difficulty": 1,
+        "score": 10,
+        "id": 1010004,
+        "hint": "先用方向标确定图上的北对应纸面的哪一侧。",
+        "audio": {
+          "question": "/audio/cb/cb31ef6ea41bf8fda5c2354c67751db730257c29cacf1f9de8387e12f948fa21.mp3",
+          "explanation": "/audio/12/122049d5daaf91953ea401b980143dfe96ea04acf1f0173a77ad62969f5fe4b0.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "word_order",
+        "question": "把记录校园的步骤按“实地记录—按方位画图—补充图面说明”的顺序排好。",
+        "options": [
+          "按方位把地点画在图上",
+          "补上方向标和地点名称",
+          "观察并记下地点关系"
+        ],
+        "answer": "观察并记下地点关系,按方位把地点画在图上,补上方向标和地点名称",
+        "explanation": "先在校园里观察并记录地点关系，再按实际方位画图，最后补上方向标和地点名称，别人才能看懂平面图。",
+        "knowledge_point": "美丽的校园",
+        "difficulty": 1,
+        "score": 10,
+        "id": 1010005,
+        "hint": "先找出在校园现场完成的那一步，再按题目给出的三个阶段排序。",
+        "audio": {
+          "question": "/audio/59/595481f61b6aad915351e471656688f497502f0853c8b397d06e05b56b782423.mp3",
+          "explanation": "/audio/55/55e508916a5adad386d61bd76620c4dec6f8a78aff0acdf3a319df4e6efdec10.mp3",
+          "options": [
+            "/audio/71/71d79a9a690e641f60aa18b350d6f4aa48782665f3b03e94edc614bb7d0b4532.mp3",
+            "/audio/17/17ae40ca49824c4da07355ba68babe04748d3af4a8a107c2d43ee86ece3c53bd.mp3",
+            "/audio/13/13b384e85ca09a09d0f23697747072a12a2bcefe846e453d67e0a2dc841967ed.mp3"
+          ]
+        }
+      },
+      {
+        "type": "choice",
+        "question": "平面图的北箭头朝纸面上方，记录写着食堂在校门西边。哪种画法与记录相符？",
+        "options": [
+          "食堂画在校门左边",
+          "食堂画在校门右边",
+          "食堂画在校门上方",
+          "食堂画在校门下方"
+        ],
+        "answer": "A",
+        "explanation": "北朝上时，左边是西，右边是东。食堂在校门西边，所以要画在校门左边。",
+        "knowledge_point": "美丽的校园",
+        "difficulty": 1,
+        "score": 10,
+        "id": 1010006,
+        "hint": "先把北箭头对应到纸面的方向，再确定西边在哪一侧。",
+        "audio": {
+          "question": "/audio/ed/edd46f8506fd4a61381d6b2f9b5859066b7e45130ce63e273a9baef61de08f21.mp3",
+          "explanation": "/audio/61/61f403b075f6d1bbc088622161b111752e673d3fc2e6ab55f8051cb5c8b15e95.mp3",
+          "options": [
+            "/audio/41/416d9cd5d1dc3a8f7bff1bbd0a7a08460750a30ee049e42991b9bfb5e053bfe7.mp3",
+            "/audio/6d/6da2b0cff0d2022cd1a1409b1db20411cf1985c3bb42e76f789eac5de8a5c33e.mp3",
+            "/audio/82/8200a45fdc5dc66886ef828f60927d68e0b8a801bf7e4bbf422539506e2c6f1f.mp3",
+            "/audio/36/36914d30e9b5e7280e349a87109c64994693a03dc1920a57b9094272d7f3aa36.mp3"
+          ]
+        }
+      },
+      {
+        "type": "word_order",
+        "question": "校工从校门出发，先向东走到升旗台，再向南走到花圃。把路线词块按行走先后排好。",
+        "options": [
+          "向南",
+          "花圃",
+          "校门",
+          "升旗台",
+          "向东"
+        ],
+        "answer": "校门,向东,升旗台,向南,花圃",
+        "explanation": "路线从校门开始，先向东到升旗台，再向南到花圃，按行走顺序排列即可。",
+        "knowledge_point": "校园里的八个方向",
+        "difficulty": 1,
+        "score": 10,
+        "id": 1010101,
+        "hint": "先找出发地点，再按题目中的先后连接方向和地点。",
+        "audio": {
+          "question": "/audio/0b/0bbe72b7900366432e7226021392d7a75a6c424de916a0ea5f288e7d6b666df5.mp3",
+          "explanation": "/audio/31/3181fecee513adc8d60f643d76a425e024d5dec74ee23e6f12847c4d373d2908.mp3",
+          "options": [
+            "/audio/31/3117dc240faa350cb450bb8559b02bdd6760e4a1f019c328a2fe157e3dcf6f42.mp3",
+            "/audio/f2/f2dd383b78c3a0467f17410fac41cfbbdf0627130afc96874129b6554a4dfdeb.mp3",
+            "/audio/84/8496982378f31997077dd2d55c35f74841ce0c557392ca48f9b2a46588565a56.mp3",
+            "/audio/0c/0c21f4b864555a36d039c13238081bc529d1e7361d4d3829b2d5e22f7b594d02.mp3",
+            "/audio/71/711de9b9a1011c7dfc807f71cb3b360df397ac2b5b684f3efb9587314c560e0f.mp3"
+          ]
+        }
+      },
+      {
+        "type": "matching",
+        "question": "把左侧 A 到 D 的斜方向词，与右侧 1 到 4 的组成方向配对。",
+        "options": [
+          "A 东北",
+          "B 东南",
+          "C 西南",
+          "D 西北",
+          "1 南与西之间",
+          "2 北与东之间",
+          "3 北与西之间",
+          "4 南与东之间"
+        ],
+        "answer": "A-2,B-4,C-1,D-3",
+        "explanation": "东北由北和东之间的方向组成，东南、西南、西北也分别对应东与南、西与南、西与北之间。",
+        "knowledge_point": "校园里的八个方向",
+        "difficulty": 1,
+        "score": 10,
+        "id": 1010102,
+        "hint": "先看每个斜方向名称中的两个字，再找右侧对应的两个正方向。",
+        "audio": {
+          "question": "/audio/a5/a58972ed8cdb98ae08f2fa17f5e7610bcf0dab790adab84b31c94d4008788142.mp3",
+          "explanation": "/audio/34/340a505a91c2bf9c214f611f1882ab1230bea77af64b1f3bcdb99948f9a3d690.mp3",
+          "options": [
+            "/audio/7a/7a8caeafbc5400384907b0f79792361dcf0235dd2d8203ea32828bc014960932.mp3",
+            "/audio/c4/c4e62518ed1fb5a956f1040eaa0429a0156094b59092110b8dff93faa5f1194c.mp3",
+            "/audio/fa/fafc4a398dd1df5b78f4ec541f9f88cda05d3bdcd54aa11d0be9bada6cf2b5fe.mp3",
+            "/audio/a5/a5fc1f53b9c5f4b1450f0bf947db0f29c07e0a07970bffd80fe5c76391cd2403.mp3",
+            "/audio/81/81e74d0859313b65401c0de7c8fae4e8a1ca5a21acea1ed699573247024c3830.mp3",
+            "/audio/a6/a6979ba55867dc088616f7ffa5d9399af6c9e0e4ff0ef34ee5fe4c506e3d41b2.mp3",
+            "/audio/a8/a8331b01fd512407a2b37eaffbcf1427e0410cc9bf1643f7a1c1c4474a6abc6d.mp3",
+            "/audio/92/92a46c08463069e87750d88c93dc47e9efc25cf023459880e847933a725dad28.mp3"
+          ]
+        }
+      },
+      {
+        "type": "fill_blank_text",
+        "question": "方向词库：东北、东南、西南、西北。校园地图上，水池在旗杆的西边和南边交会处。请从词库中填入一个方向词，说明水池相对旗杆的位置：____。",
+        "options": [],
+        "answer": "西南",
+        "explanation": "从旗杆看，水池在西边和南边之间，所以在西南方向。",
+        "knowledge_point": "校园里的八个方向",
+        "difficulty": 1,
+        "score": 10,
+        "id": 1010103,
+        "hint": "先把题目给出的两个方向合在一起判断。",
+        "audio": {
+          "question": "/audio/09/09fa5b11f8b027eb341465feb0fbf405a5de2a9d0421b04c7a5e5c058ff7c1eb.mp3",
+          "explanation": "/audio/9c/9ca23e06911ffe564cface82d9d7441e813398e38fd6842543526d9b09ec9798.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "choice",
+        "question": "校园地图上方是北，右方是东。校医室标在操场的右上方。从操场看校医室，应该朝哪个方向？",
+        "options": [
+          "西北",
+          "东南",
+          "东北",
+          "西南"
+        ],
+        "answer": "C",
+        "explanation": "地图上方是北、右方是东，右上方就是东北方向。",
+        "knowledge_point": "校园里的八个方向",
+        "difficulty": 1,
+        "score": 10,
+        "id": 1010104,
+        "hint": "先把地图上的上方和右方分别换成方向词。",
+        "audio": {
+          "question": "/audio/6d/6dbec83115a1fdc148c11e0d6555d476036bbbf578e9df84026b27a6c53bd391.mp3",
+          "explanation": "/audio/9c/9c9089d0f8226368badbf5726c8552d55c07bbeedb04a80ea693f22a902b776b.mp3",
+          "options": [
+            "/audio/8d/8d8a2b55416586696033dbb70df71ad930a66fb002a04431208810badd0e0865.mp3",
+            "/audio/66/66772fa47f784f71f169ff7ea56c568fe50535fedbdb3c8ce49b2306cb765b67.mp3",
+            "/audio/af/afbb7b05e56cb4a3f4a26a3499cd78786d8567e6f497433842d5fe206ded074c.mp3",
+            "/audio/51/511a4f6a57b1123aaff4429bcea10f3249ff2782fabf1fc754afbacb086816f1.mp3"
+          ]
+        }
+      },
+      {
+        "type": "true_false",
+        "question": "校园平面图标出，垃圾分类点在食堂的东南方。小林从垃圾分类点看食堂，食堂仍在东南方。",
+        "options": [],
+        "answer": "错",
+        "explanation": "从食堂看垃圾分类点在东南方，反过来从垃圾分类点看食堂就在西北方。",
+        "knowledge_point": "校园里的八个方向",
+        "difficulty": 1,
+        "score": 10,
+        "id": 1010105,
+        "hint": "交换观察地点时，想一想两个地点的方向是否也要交换。",
+        "audio": {
+          "question": "/audio/83/83571a8ebe69ce57ec1542ea32e3677e6b60b3800d45b60f466eca455b5632fe.mp3",
+          "explanation": "/audio/c0/c09a535161b78d897a9f481cefcbdbf4ff7728c4ebe65a42bf3847693bf9267f.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "matching",
+        "question": "请把左侧 A 到 D 的方向词，与右侧 1 到 4 的相反方向配成一组。",
+        "options": [
+          "A 东",
+          "B 南",
+          "C 西北",
+          "D 东北",
+          "1 西",
+          "2 西南",
+          "3 北",
+          "4 东南"
+        ],
+        "answer": "A-1,B-3,C-4,D-2",
+        "explanation": "东和西相对，南和北相对；西北与东南相对，东北与西南相对。",
+        "knowledge_point": "校园里的八个方向",
+        "difficulty": 1,
+        "score": 10,
+        "id": 1010106,
+        "hint": "先找出东西、南北这两组相对方向，再判断斜方向。",
+        "audio": {
+          "question": "/audio/31/31f555814fcc44e7fe000a3fcf1f66740a30a785619c09f22d873a142ed69f09.mp3",
+          "explanation": "/audio/b2/b28b965b2a024669dc18a91eb37cb2676bb74ea682b9d73d09f8c8c18a604fdd.mp3",
+          "options": [
+            "/audio/92/92c418f287d3f1758ddee4d31c27625f54ceb92b64e1179c1711376cad1b89a8.mp3",
+            "/audio/45/45a97d85c3fc8ff3aa6871c3e63bbaea1ba83ac8f27af1825d7ba0b20bbc859b.mp3",
+            "/audio/eb/eb0e27b3faf91f6d2030f547afb97e8ae5e2122e69cee4ea200033db1c380e3f.mp3",
+            "/audio/5b/5bfec1d84b93955d79b51aee83bc70174583b263e429bd6f748a45b7e6e59c88.mp3",
+            "/audio/bf/bf46c65062b74d1d1efbf996cca3207b7a40a2c57d815feb90b121a45aa62a2b.mp3",
+            "/audio/70/7061c2c949d33e5969630aac1577245e9371c33be86df2057bf38b0db617d49f.mp3",
+            "/audio/0a/0abddf00baed2d5600219ca21064cfccf0075c01cb18845ab24bdad3d9441951.mp3",
+            "/audio/8a/8a577074f816b2fbfc0981c85706bb196a83e0b214ea072cc77c8377a465f770.mp3"
+          ]
+        }
+      },
+      {
+        "type": "choice",
+        "question": "体育课集合时，小禾面向领操台站立，球筐在她正后方。球筐是几点钟方向？",
+        "options": [
+          "3点钟方向",
+          "6点钟方向",
+          "12点钟方向",
+          "9点钟方向"
+        ],
+        "answer": "B",
+        "explanation": "以小禾为中心，正后方对应6点钟方向。可以检查：球筐在她身后，不在前方或左右两侧。",
+        "knowledge_point": "有趣的“几点钟方向”",
+        "difficulty": 1,
+        "score": 10,
+        "id": 1010201,
+        "hint": "先确认球筐相对小禾的位置。",
+        "audio": {
+          "question": "/audio/02/023071d08814e0d7ccb653bfe4fd666834ce151d018dda661c2703b622270882.mp3",
+          "explanation": "/audio/15/15e542d384b5f7cbd4d8c10cdd9ca5d5d3d8443890ad576690d62e2bdf8ed03c.mp3",
+          "options": [
+            "/audio/66/6690e73c508a3c4329d9dcf23f307587247e9acf6ac50477dde48abada125f85.mp3",
+            "/audio/2a/2a1d3113eaf7199bc1faeb675d3f6bd82a01fa78a234d0aa4d521037083e306a.mp3",
+            "/audio/71/71cd1cfcc4111bfee17cac1ba9d8cde6de824fa9b652492d0ceb862084656426.mp3",
+            "/audio/98/98954eca4e7a82c6a572023aa3b2129b25997636f253eac2f8fa75040c222bf2.mp3"
+          ]
+        }
+      },
+      {
+        "type": "true_false",
+        "question": "小雨面向校门站着，把左手正侧方的扫帚记作9点钟方向，这说明现在的钟表时间是9点。",
+        "options": [],
+        "answer": "错",
+        "explanation": "9点钟方向表示扫帚相对小雨的位置，不表示现在的钟表时间。",
+        "knowledge_point": "有趣的“几点钟方向”",
+        "difficulty": 1,
+        "score": 10,
+        "id": 1010202,
+        "hint": "先区分位置方向和钟表显示的时间。",
+        "audio": {
+          "question": "/audio/fa/fa2db85a2569a5733ff3a7edb7b172c01a2e6610af99ace193b392565f6cc657.mp3",
+          "explanation": "/audio/97/97eb56335455157942bca6abef6d20d22ec918965a400e7642d528a379db5ed3.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "fill_blank",
+        "question": "小可面向书架整理书本，垃圾桶在她右手边正侧方。她把垃圾桶记作__点钟方向。",
+        "options": [],
+        "answer": "3",
+        "explanation": "以小可为中心，右手边正侧方是3点钟方向。检查时可以确认垃圾桶在她的右侧，不在前后方。",
+        "knowledge_point": "有趣的“几点钟方向”",
+        "difficulty": 1,
+        "score": 10,
+        "id": 1010203,
+        "hint": "先找出垃圾桶相对小可是在前、后、左还是右。",
+        "audio": {
+          "question": "/audio/ba/ba42de74929f360e5e880bd70fcfe4ea44536e8d06de1706ade040af42fd2453.mp3",
+          "explanation": "/audio/1c/1c271766211fda9d8c74125a3bd16e47d3d375455a43b782e22da4f71eddfb31.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "matching",
+        "question": "把每组朝向和目标方位配上对应的钟点方向。",
+        "options": [
+          "面北看北方",
+          "面北看南方",
+          "面东看南方",
+          "面西看南方",
+          "9点钟方向",
+          "12点钟方向",
+          "6点钟方向",
+          "3点钟方向"
+        ],
+        "answer": "A-2,B-3,C-4,D-1",
+        "explanation": "面北时，北方在前方、南方在后方；面东时，南方在右侧；面西时，南方在左侧。分别对应12、6、3、9点钟方向。",
+        "knowledge_point": "有趣的“几点钟方向”",
+        "difficulty": 1,
+        "score": 10,
+        "id": 1010204,
+        "hint": "每组先确定观察者面朝哪里，再判断目标在他的哪一侧。",
+        "audio": {
+          "question": "/audio/14/14e13b5bd930cc29ea7f0cf71ed61bd08d0f01c7cb231a99580a31ba1d089451.mp3",
+          "explanation": "/audio/e0/e0b96fcd0e85494a94d7aea9f58d823a960ff97c7ac7cf036fa1dfbfa0b17610.mp3",
+          "options": [
+            "/audio/cc/cc23e8ad50f6035db72856894c912f750d44e3d6313319670c04ade3381dd8a3.mp3",
+            "/audio/61/61f0fdab150ebf0596b868a0edcac613c05582f0a17974fa90af6e4833386db2.mp3",
+            "/audio/ae/ae48a6c3d96078ff5ff41df1e9515a106dd29028d5db324f9af68a1a62c73e02.mp3",
+            "/audio/be/be095c4d1362b641c38a9833e11fc3f7c03f5df83107f6501c4a9b25ab3624ed.mp3",
+            "/audio/98/98954eca4e7a82c6a572023aa3b2129b25997636f253eac2f8fa75040c222bf2.mp3",
+            "/audio/71/71cd1cfcc4111bfee17cac1ba9d8cde6de824fa9b652492d0ceb862084656426.mp3",
+            "/audio/2a/2a1d3113eaf7199bc1faeb675d3f6bd82a01fa78a234d0aa4d521037083e306a.mp3",
+            "/audio/66/6690e73c508a3c4329d9dcf23f307587247e9acf6ac50477dde48abada125f85.mp3"
+          ]
+        }
+      },
+      {
+        "type": "word_order",
+        "question": "按“面向条件—身体一侧—对应方位”的顺序，把词块排成一句完整的话。",
+        "options": [
+          "右手边",
+          "对应",
+          "东方",
+          "面向北方时"
+        ],
+        "answer": "面向北方时,右手边,对应,东方",
+        "explanation": "先交代面向北方，再说右手边对应东方。检查时，面向北方时右手在东侧。",
+        "knowledge_point": "有趣的“几点钟方向”",
+        "difficulty": 1,
+        "score": 10,
+        "id": 1010205,
+        "hint": "先找出表示面向条件的词块。",
+        "audio": {
+          "question": "/audio/b4/b49023be45bf6b19b091a78d34e6db63f23b25816beb192c49bd894d6b0e1a19.mp3",
+          "explanation": "/audio/b7/b77efb697001fabac168b55ff3e6926003e443e20ad30dcb2959932d6a71a274.mp3",
+          "options": [
+            "/audio/a8/a87a1648299ded02907a0322a86914e3651659ba5763cd923d44774c448a04b5.mp3",
+            "/audio/13/13ee1bff225941c9a058a047b8cf619780587856f3ad16fcced9d1a5d6bc8cca.mp3",
+            "/audio/e6/e688d9fed98b9b1729d5d4f61ddab8bab493d1e9b52df3b1a22731fbfe2f2a40.mp3",
+            "/audio/04/04600359b5e7c14d00cba252a1edbb482765bd3b441912fc35c66096fdac3e5c.mp3"
+          ]
+        }
+      },
+      {
+        "type": "choice",
+        "question": "小宇面向校门时，旗杆在他的左侧正侧方。他原地转身，面朝与原来相反的方向后，旗杆在几点钟方向？",
+        "options": [
+          "9点钟方向",
+          "3点钟方向",
+          "6点钟方向",
+          "12点钟方向"
+        ],
+        "answer": "B",
+        "explanation": "转身后，小宇的左右两侧交换了。旗杆原来在左侧，转身后就在右侧，对应3点钟方向。",
+        "knowledge_point": "有趣的“几点钟方向”",
+        "difficulty": 1,
+        "score": 10,
+        "id": 1010206,
+        "hint": "想一想，原地转身后，原来的左侧会变成哪一侧。",
+        "audio": {
+          "question": "/audio/1e/1e9ee849a481ee26934648cabc7aad90d7930dc6ff32e3593c19ff9949435ae9.mp3",
+          "explanation": "/audio/6e/6e2d2ba2991cd742e5b0b8ace9a6bcfe17f4431e198613bd2c95d1abc7c32e03.mp3",
+          "options": [
+            "/audio/98/98954eca4e7a82c6a572023aa3b2129b25997636f253eac2f8fa75040c222bf2.mp3",
+            "/audio/66/6690e73c508a3c4329d9dcf23f307587247e9acf6ac50477dde48abada125f85.mp3",
+            "/audio/2a/2a1d3113eaf7199bc1faeb675d3f6bd82a01fa78a234d0aa4d521037083e306a.mp3",
+            "/audio/71/71cd1cfcc4111bfee17cac1ba9d8cde6de824fa9b652492d0ceb862084656426.mp3"
+          ]
+        }
+      },
+      {
+        "type": "choice",
+        "question": "校园导览图上方表示北，右边表示东。记录显示花坛在教学楼东边，小安却把花坛画在教学楼左边。要改正这处位置，应怎么做？",
+        "options": [
+          "把花坛移到教学楼右边",
+          "把花坛移到教学楼上边",
+          "把花坛移到教学楼下边",
+          "把地图上的北改成东"
+        ],
+        "answer": "A",
+        "explanation": "图上右边代表东，所以花坛应画在教学楼右侧。画在上边或下边表示的是南北方向，不符合记录。",
+        "knowledge_point": "介绍美丽的校园",
+        "difficulty": 1,
+        "score": 10,
+        "id": 1010301,
+        "hint": "先把东和地图上的左右对应起来。",
+        "audio": {
+          "question": "/audio/4d/4d84e4242f9bd2c7ad8b21ad44bdfc94b796d484e27802f1a83e0a616aae3e87.mp3",
+          "explanation": "/audio/37/37df7f521521c0f4d29c60d4ffe0b775f19f2e23cc7a11f8d8d544b9a48c40e5.mp3",
+          "options": [
+            "/audio/58/5836e21791e8d579644b41854ac5b152c1a98bdd4febe3845fb5d938c7f14263.mp3",
+            "/audio/60/607dcb323d1cd0948c180c7fbbe76f9f2d186c0591d83e5c346ad344ea6ce3fa.mp3",
+            "/audio/e3/e33d0d1403dbf54f6739a4a598adfeb2c43171c39d85411bf04fcea99978d910.mp3",
+            "/audio/f2/f2549d0d9919b27cafb58de0693f6e55d67e23acf68179756be07e4f8958682c.mp3"
+          ]
+        }
+      },
+      {
+        "type": "matching",
+        "question": "校园导览记录：以操场为中心，教学楼在北边，食堂在南边，医务室在东边，花园在西边。请把四个地点和位置配对。",
+        "options": [
+          "教学楼",
+          "食堂",
+          "医务室",
+          "花园",
+          "在操场的西边",
+          "在操场的北边",
+          "在操场的东边",
+          "在操场的南边"
+        ],
+        "answer": "A-2,B-4,C-3,D-1",
+        "explanation": "教学楼、食堂、医务室、花园分别在操场的北、南、东、西边。逐一按记录核对即可。",
+        "knowledge_point": "介绍美丽的校园",
+        "difficulty": 1,
+        "score": 10,
+        "id": 1010302,
+        "hint": "先找出以操场为中心的四个方向，再逐个配对。",
+        "audio": {
+          "question": "/audio/e0/e03c82a442d7f46815208b1038cbd1e21290367fef769fa8549fc18a08ffe1f8.mp3",
+          "explanation": "/audio/70/70968e9d814c5798c7c9c125ea6a1a67d1fc6a93ec11345de0203e6824e331c7.mp3",
+          "options": [
+            "/audio/e4/e4969066e72f737b1ea312a1b9409a985dc2e7becbefc251f62857978e159b09.mp3",
+            "/audio/27/27123468bae1583e0e7287e5338a62bcb858b30fc6ab7d1da53b96cbadb0cbc9.mp3",
+            "/audio/ed/ed68774b87e86008ef9aad2055b6017c67278c284a2a8f0aedd5cfe62e96d4f1.mp3",
+            "/audio/e7/e7f732b522b3abdec8c921ab9735e06a118bfd28fcd1dfc7156f0f631d15cfed.mp3",
+            "/audio/3a/3aaa4bf9a25b82ca896043b8d591d78b00855902714fbe0f7c205936f3fe8363.mp3",
+            "/audio/80/805af36729c83ffceaa70f8c193a24ffbb5ba261a10899329de0004dc93f2c8a.mp3",
+            "/audio/ab/aba4c252d69d86bf6275c027ada2238d2fb22dab8927e5aea0bfab85de92e4ec.mp3",
+            "/audio/a6/a67fd1d42e5de2e8b0170d8d586e1b012a69c85c0a5efa2f04969d1e9fdef14a.mp3"
+          ]
+        }
+      },
+      {
+        "type": "word_order",
+        "question": "根据路线记录“从校门出发，向北到操场，再向西到礼堂”，把词块排成一段完整的带路话。",
+        "options": [
+          "先向北到操场",
+          "再向西走",
+          "最后到礼堂",
+          "从校门出发"
+        ],
+        "answer": "从校门出发,先向北到操场,再向西走,最后到礼堂",
+        "explanation": "介绍路线要按实际经过的先后顺序说：从校门出发，先到操场，再走向礼堂。",
+        "knowledge_point": "介绍美丽的校园",
+        "difficulty": 1,
+        "score": 10,
+        "id": 1010303,
+        "hint": "先找出路线的起点，再看接下来经过哪些地方。",
+        "audio": {
+          "question": "/audio/d4/d4cbab17ca374ae0b11f56e2a8554e83bcfaebfbe53608206391eb9e76a34a65.mp3",
+          "explanation": "/audio/e6/e6433f18954e1ffa0b5e3434c956873e40e5944b22fda56040af07e629435c10.mp3",
+          "options": [
+            "/audio/68/6826dc694fe74c1b765507a07c00a4e1ec0465e02fa2ceee5cffec8ed4fdfddb.mp3",
+            "/audio/eb/ebc7c1a31eae6a75e4a92545969b18ab4619c6f67c55b614cdd062b6936e3956.mp3",
+            "/audio/d5/d5d51f4080a50c218e6facc4770379dab8b4684ec8ab04af5de80f40a6b2178e.mp3",
+            "/audio/78/78b1381811d318428122c5b54fdfb7da3be551e128f690bc420ad2c1636ab544.mp3"
+          ]
+        }
+      },
+      {
+        "type": "fill_blank_text",
+        "question": "记录的顺序是校门、花坛、操场。介绍时写：“从校门出发，____经过花坛，再到操场。”空格只填“先”或“再”中的一个顺序词。",
+        "options": [],
+        "answer": "先",
+        "explanation": "从校门出发后先经过花坛，接着才到操场，所以空格填“先”。可以按记录的经过顺序检查句子。",
+        "knowledge_point": "介绍美丽的校园",
+        "difficulty": 1,
+        "score": 10,
+        "id": 1010304,
+        "hint": "看从校门出发后，先到花坛还是操场。",
+        "audio": {
+          "question": "/audio/ab/abbd09b748dfda7547f5799b6feb61b4cc647bc4149245fc9548910d978d8be0.mp3",
+          "explanation": "/audio/3a/3adc2b893c892339c7a6be064bf982dd4b5976fec3ac0e085e2fbbf7828def92.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "true_false",
+        "question": "校工记录：医务室在食堂北边。有人说：“食堂在医务室南边。”这句话符合记录。",
+        "options": [],
+        "answer": "对",
+        "explanation": "医务室在食堂北边，反过来看，食堂就在医务室南边，所以这句话符合记录。",
+        "knowledge_point": "介绍美丽的校园",
+        "difficulty": 1,
+        "score": 10,
+        "id": 1010305,
+        "hint": "把观察的位置换到医务室，再判断食堂在哪边。",
+        "audio": {
+          "question": "/audio/23/2313c17ad08fcc2b76423f67e7a8eeb5ef00a4096126e2fce99a3416af3dadc4.mp3",
+          "explanation": "/audio/01/01050fcc99981c5cbaae4706bf69caf1c264fc92252eba2bc6d3221e453d4f86.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "choice",
+        "question": "导览卡记着花园位于教学楼西边。讲解员从教学楼走去花园，应该朝哪个方向走？",
+        "options": [
+          "北",
+          "南",
+          "西",
+          "东"
+        ],
+        "answer": "C",
+        "explanation": "从教学楼看，花园在西边，所以从教学楼走向花园要朝西。",
+        "knowledge_point": "介绍美丽的校园",
+        "difficulty": 1,
+        "score": 10,
+        "id": 1010306,
+        "hint": "以教学楼为起点，读清花园在它的哪一边。",
+        "audio": {
+          "question": "/audio/9c/9c3becbf8609abb12425f724194c2d547df7e731cfd0e14a2ec31bd108102bd3.mp3",
+          "explanation": "/audio/4d/4df36f2b19c03bfff612a8f2a8dd91a18023efc851cad080f5f1b1cea30bfff1.mp3",
+          "options": [
+            "/audio/34/340996d7276e145a6c00016ace14d4ed6942b482cda617a92f8bd507bb334424.mp3",
+            "/audio/0a/0a99fe84438601d20c66c50914f216e339ef3dcf4d5f25ca2f10257339f0eefa.mp3",
+            "/audio/2f/2f73974dd58fe3e3ee86db61a8ecf42c33ec83b39d39522cb85add1497ed282c.mp3",
+            "/audio/16/168a08e2228919ef40e17b0cd8679f8169b80b143f1359b1cd37bf655fca6ba3.mp3"
+          ]
+        }
+      }
+    ]
+  },
+  "exam": {
+    "title": "记录我们的校园·单元挑战",
+    "total_score": 60,
+    "time_minutes": 15,
+    "questions": [
+      {
+        "type": "choice",
+        "question": "校园志愿者准备画平面图，约定北箭头朝纸面上方。记录卡写着：喷泉在宣传栏的东边，宣传栏在花圃的南边。哪条图上记录符合这两条信息？",
+        "options": [
+          "喷泉在宣传栏左边，宣传栏在花圃下边",
+          "喷泉在宣传栏右边，宣传栏在花圃下边",
+          "喷泉在宣传栏右边，宣传栏在花圃上边",
+          "喷泉在宣传栏下边，宣传栏在花圃右边"
+        ],
+        "answer": "B",
+        "explanation": "北箭头朝上时，东边在右侧，南边在下方。只有第一条记录同时符合两处位置关系。",
+        "knowledge_point": "美丽的校园",
+        "difficulty": 2,
+        "score": 10,
+        "id": 1019001,
+        "hint": "先把东、西、南、北换成图纸上的左右和上下。",
+        "audio": {
+          "question": "/audio/4d/4d86ac8d14c69e0a3d34c7ebfe39c38ea4fcd80a2d3908c8526c8c9c614e60e1.mp3",
+          "explanation": "/audio/6f/6f670d8ef20993c8bec7d33af0537fffdbdf6b49a8f5759cfaf6a8d147a427a9.mp3",
+          "options": [
+            "/audio/81/813627818d057be8819a2897451a987d2ccbee9ac2be5a5dcbe8caa1f95f6414.mp3",
+            "/audio/e7/e796b555fd4425631d4a43eba4949f0dbd165e4c27db1491b7416a3b3188123c.mp3",
+            "/audio/e3/e30031f48282ad35da01a7c606564712580d7800439658b4bc7bdc4512871f12.mp3",
+            "/audio/9b/9bc1607dc39ef296fcdec99cedb2629e72f4c93020c375387d93c64931f2f8a1.mp3"
+          ]
+        }
+      },
+      {
+        "type": "fill_blank_text",
+        "question": "操场在校门的西北方。小林从操场沿直线回校门，应朝 ____ 方向走。词库：东南、西北、东北、西南。",
+        "options": [],
+        "answer": "东南",
+        "explanation": "从校门到操场是西北方向，原路返回就要朝相反的东南方向走。",
+        "knowledge_point": "校园里的八个方向",
+        "difficulty": 2,
+        "score": 10,
+        "id": 1019002,
+        "hint": "先确定从校门到操场的方向，再想回去时要朝哪个相反方向。",
+        "audio": {
+          "question": "/audio/b6/b62d52254c492c9466db11a5e8aab0ff74be41204a71c164f2a9a1535ada014c.mp3",
+          "explanation": "/audio/99/99f18c733c3d93f45d7fdf8e8cfec58bfedd7bb54e9347508b374326580f4ea6.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "matching",
+        "question": "把每种观察情况和对应方向配对。左侧四项按顺序记作 A、B、C、D，右侧四项按顺序记作 1、2、3、4。",
+        "options": [
+          "面朝北看12点",
+          "面朝北看3点",
+          "面朝南看3点",
+          "面朝东看3点",
+          "东",
+          "南",
+          "北",
+          "西"
+        ],
+        "answer": "A-3,B-1,C-4,D-2",
+        "explanation": "12点是正前方，面朝北时正前方是北；3点是右侧。面朝北时右侧是东，面朝南时右侧是西，面朝东时右侧是南。",
+        "knowledge_point": "有趣的“几点钟方向”",
+        "difficulty": 2,
+        "score": 10,
+        "id": 1019003,
+        "hint": "先确定面朝方向的正前方，再判断3点方向在观察者的哪一侧。",
+        "audio": {
+          "question": "/audio/1f/1f8b1a06dfe77fc2a37df31cebee6cfda681d7fd597c7f479a285ddfb4b90480.mp3",
+          "explanation": "/audio/23/23775a4581bbe289673fb7166f5902bb74ee98589961f27286ee0ed44011cab1.mp3",
+          "options": [
+            "/audio/79/797039ba8cfaeafd6b885936b821b821aa69d9393d8619f54f3aa8cad938ccbe.mp3",
+            "/audio/23/2382d1a2166bcbadc19e122e46a674a4749a2e8d2aea945dc468fba48719349a.mp3",
+            "/audio/62/62bb343cd922d379e772ac6d5453c37f9a0b0a7bc93507a8457f3b98e296c6bc.mp3",
+            "/audio/25/2578753d065a6f1d366b1d99260e81f80f32e5f4a2212e1e3f3efa9044f1daff.mp3",
+            "/audio/16/168a08e2228919ef40e17b0cd8679f8169b80b143f1359b1cd37bf655fca6ba3.mp3",
+            "/audio/0a/0a99fe84438601d20c66c50914f216e339ef3dcf4d5f25ca2f10257339f0eefa.mp3",
+            "/audio/34/340996d7276e145a6c00016ace14d4ed6942b482cda617a92f8bd507bb334424.mp3",
+            "/audio/2f/2f73974dd58fe3e3ee86db61a8ecf42c33ec83b39d39522cb85add1497ed282c.mp3"
+          ]
+        }
+      },
+      {
+        "type": "word_order",
+        "question": "图书管理员在做校园导览牌。按“地点、在、参照物、的、方向”的句式排列词块，写清阅览室的位置。",
+        "options": [
+          "的",
+          "西边",
+          "阅览室",
+          "教学楼",
+          "在"
+        ],
+        "answer": "阅览室,在,教学楼,的,西边",
+        "explanation": "按给定句式，先说要介绍的地点，再用“在”连接参照物和方向，组成“阅览室在教学楼的西边”。",
+        "knowledge_point": "介绍美丽的校园",
+        "difficulty": 2,
+        "score": 10,
+        "id": 1019004,
+        "hint": "先找出句式中要介绍的地点，再依照给定句式排列其余词块。",
+        "audio": {
+          "question": "/audio/07/075d186704771c8f0ceadc3e06ec36dd2de1113825be9940a41d82ff20649410.mp3",
+          "explanation": "/audio/e9/e9d527bc2e2fd4ef096d25fc4d12b35293e6c5bb8187db0cfe8bbc0272694f30.mp3",
+          "options": [
+            "/audio/85/8583aacc8786606f92a9d78da2d25750c322aea74fd6295af9ae5592c8aefdc6.mp3",
+            "/audio/ed/ed2e221d3236a387c44da23d16268c215e0b39b8d2ccd03c03c51d6436bc2499.mp3",
+            "/audio/33/330a5f08281bf147f8d1b5f6e30abc34c9aa23c4f9fa5b56971eb34e66f5dd48.mp3",
+            "/audio/e4/e4969066e72f737b1ea312a1b9409a985dc2e7becbefc251f62857978e159b09.mp3",
+            "/audio/85/8561b8357943d1e90249ee0a6b5d91066a27c99345d817ead4eb027a75cc2a45.mp3"
+          ]
+        }
+      },
+      {
+        "type": "true_false",
+        "question": "校园草图没有北箭头或其他方向标记时，仅凭纸面上方不能认定那一侧是北方。",
+        "options": [],
+        "answer": "对",
+        "explanation": "纸面上方不一定代表北方。北箭头等方向标记能帮助读图的人确定实际方位。",
+        "knowledge_point": "美丽的校园",
+        "difficulty": 2,
+        "score": 10,
+        "id": 1019005,
+        "hint": "想一想，图纸的摆放方向和真实方向之间需要什么参照。",
+        "audio": {
+          "question": "/audio/2e/2e98f7dcd9350fe4e2795ee744836091bb116c57fa89f82cffde911459b2112f.mp3",
+          "explanation": "/audio/22/22e6ac9cc340a520e59c497157d3ca717676c96a29952eee22ec4111c19e3326.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "choice",
+        "question": "维修员从教学楼出发，先向北走到花坛，再向东走到温室。温室相对教学楼在什么方向？",
+        "options": [
+          "东南",
+          "西北",
+          "东北",
+          "西南"
+        ],
+        "answer": "C",
+        "explanation": "从教学楼到温室的路线先向北，再向东，所以温室在教学楼的东北方向。",
+        "knowledge_point": "校园里的八个方向",
+        "difficulty": 2,
+        "score": 10,
+        "id": 1019006,
+        "hint": "分别记下路线向北和向东的两段，再合起来判断方向。",
+        "audio": {
+          "question": "/audio/39/3964bd015fab72d08420c096b3c7996692e6e13f182db42943e0e4e05135ee6b.mp3",
+          "explanation": "/audio/44/448810cb9f2bcc77699da7c5b6ab79563739b8c86dd2c2cb8ed26c1f075e09a5.mp3",
+          "options": [
+            "/audio/66/66772fa47f784f71f169ff7ea56c568fe50535fedbdb3c8ce49b2306cb765b67.mp3",
+            "/audio/8d/8d8a2b55416586696033dbb70df71ad930a66fb002a04431208810badd0e0865.mp3",
+            "/audio/af/afbb7b05e56cb4a3f4a26a3499cd78786d8567e6f497433842d5fe206ded074c.mp3",
+            "/audio/51/511a4f6a57b1123aaff4429bcea10f3249ff2782fabf1fc754afbacb086816f1.mp3"
+          ]
+        }
+      }
+    ]
+  },
+  "knowledge_summary": [
+    {
+      "point": "美丽的校园",
+      "core_concept": "记录校园先观察主要建筑的位置，再画平面图，图上要标方向标和名称。",
+      "key_formula": "画平面图：按实际方位画，标方向标",
+      "tips": "先读清题目条件，再列式计算，最后检查结果是否合理。",
+      "common_mistakes": [
+        "没有读清题目条件就列式。",
+        "计算后忘记检查或写单位。"
+      ],
+      "audio": {
+        "point": "/audio/a0/a070db20cfb62360fc7ea88a3f32f71feebdcc4648fad6860fc6fa83b9e8872b.mp3",
+        "core_concept": "/audio/b0/b04bbe8f29f45b6b1b1fa170394557826d79bd8fffd03139faed6cf286f94bd7.mp3",
+        "key_formula": "/audio/b4/b4dfba0f956c5a374115fc7dfd3ea7a56ee02ab11b3ce7bad40db323dfcedaa5.mp3",
+        "tips": "/audio/09/094cd5ce3b680de52e3e7ba1b327e42c57b59bdfca15438377eeb07fbaf28c03.mp3",
+        "common_mistakes": [
+          "/audio/bb/bb18f26de0af9cf4cadfeb96184b167db6e3c7de6a872141fd52fdb578db2a13.mp3",
+          "/audio/8c/8c3635bd689d9ff4a7ba8b57c07c344d1c4c1376c64d78bc5d0379e05c02eed0.mp3"
+        ]
+      }
+    },
+    {
+      "point": "校园里的八个方向",
+      "core_concept": "除了东、南、西、北，还有东北、东南、西南、西北，一共八个方向。",
+      "key_formula": "东和南之间是东南，西和北之间是西北",
+      "tips": "先读清题目条件，再列式计算，最后检查结果是否合理。",
+      "common_mistakes": [
+        "没有读清题目条件就列式。",
+        "计算后忘记检查或写单位。"
+      ],
+      "audio": {
+        "point": "/audio/02/027614059bbce30ef8d5dd27530ce0129f09b2409533612ebedc00579439e9ec.mp3",
+        "core_concept": "/audio/f4/f4cd0aa3e166b816e2ec7e964aca0f364d6b0c0e89bb6944976c48e4ddea9fa1.mp3",
+        "key_formula": "/audio/c2/c2c646c9299e5202fd7089511295bf567c0487dded2fca8c0a1cbabd9ef8e912.mp3",
+        "tips": "/audio/09/094cd5ce3b680de52e3e7ba1b327e42c57b59bdfca15438377eeb07fbaf28c03.mp3",
+        "common_mistakes": [
+          "/audio/bb/bb18f26de0af9cf4cadfeb96184b167db6e3c7de6a872141fd52fdb578db2a13.mp3",
+          "/audio/8c/8c3635bd689d9ff4a7ba8b57c07c344d1c4c1376c64d78bc5d0379e05c02eed0.mp3"
+        ]
+      }
+    },
+    {
+      "point": "有趣的“几点钟方向”",
+      "core_concept": "以自己为中心，正前方是12点钟方向，正后方是6点钟，右手边是3点钟，左手边是9点钟。",
+      "key_formula": "正前12点，正后6点，右3点，左9点",
+      "tips": "先读清题目条件，再列式计算，最后检查结果是否合理。",
+      "common_mistakes": [
+        "没有读清题目条件就列式。",
+        "计算后忘记检查或写单位。"
+      ],
+      "audio": {
+        "point": "/audio/ec/ec19fb6ab220965beab633c9ad619f8dfb07448acf12288265b21ea455d48e39.mp3",
+        "core_concept": "/audio/e9/e9261a14c0e4da08ca86ecde25cddfbfac497c9fa37f66fe7de8085a06843b2c.mp3",
+        "key_formula": "/audio/93/931c948f266f52641d0231e2675a2f84239f22aabd639482b46557f3522dcdc6.mp3",
+        "tips": "/audio/09/094cd5ce3b680de52e3e7ba1b327e42c57b59bdfca15438377eeb07fbaf28c03.mp3",
+        "common_mistakes": [
+          "/audio/bb/bb18f26de0af9cf4cadfeb96184b167db6e3c7de6a872141fd52fdb578db2a13.mp3",
+          "/audio/8c/8c3635bd689d9ff4a7ba8b57c07c344d1c4c1376c64d78bc5d0379e05c02eed0.mp3"
+        ]
+      }
+    },
+    {
+      "point": "介绍美丽的校园",
+      "core_concept": "介绍校园要按路线顺序说，用方向词说清建筑在哪里。",
+      "key_formula": "介绍：按顺序＋方向词",
+      "tips": "先读清题目条件，再列式计算，最后检查结果是否合理。",
+      "common_mistakes": [
+        "没有读清题目条件就列式。",
+        "计算后忘记检查或写单位。"
+      ],
+      "audio": {
+        "point": "/audio/0e/0eaed1714503add7d23e719a4bd81a7ad5b13c1ff61a9541696b386d476d56c2.mp3",
+        "core_concept": "/audio/4d/4d6403650e15af0380ee57968a33cf86dcad6455046f5d4b8028c5d4333f287b.mp3",
+        "key_formula": "/audio/ab/ab295402ec1a88de59c352cf3af35497a40e51d656fc99bd283e11d4d2523185.mp3",
+        "tips": "/audio/09/094cd5ce3b680de52e3e7ba1b327e42c57b59bdfca15438377eeb07fbaf28c03.mp3",
+        "common_mistakes": [
+          "/audio/bb/bb18f26de0af9cf4cadfeb96184b167db6e3c7de6a872141fd52fdb578db2a13.mp3",
+          "/audio/8c/8c3635bd689d9ff4a7ba8b57c07c344d1c4c1376c64d78bc5d0379e05c02eed0.mp3"
+        ]
+      }
+    }
+  ],
+  "exam_knowledge": {
+    "point": "记录我们的校园·单元挑战",
+    "core_concept": "记录校园挑战：八个方向和几点钟方向要分清观察者面向哪里。",
+    "key_formula": "正前12点，右3点，左9点",
+    "tips": "先读清题目条件，再列式计算，最后检查结果是否合理。",
+    "common_mistakes": [
+      "没有读清题目条件就列式。",
+      "计算后忘记检查或写单位。"
+    ],
+    "audio": {
+      "point": "/audio/df/df35e5a0d51cc02ef5364d9fefddc080cda14d6fe0c631c5564518654b66b352.mp3",
+      "core_concept": "/audio/df/df99ead0c9d8e6c42606b0ec5285f543fbe51a7f75f7ccca8671a4144baefb8d.mp3",
+      "key_formula": "/audio/e3/e3d6b1086f717b4a30672c07fe59118c7bd6453f070cec55c4d7382ae11520c2.mp3",
+      "tips": "/audio/09/094cd5ce3b680de52e3e7ba1b327e42c57b59bdfca15438377eeb07fbaf28c03.mp3",
+      "common_mistakes": [
+        "/audio/bb/bb18f26de0af9cf4cadfeb96184b167db6e3c7de6a872141fd52fdb578db2a13.mp3",
+        "/audio/8c/8c3635bd689d9ff4a7ba8b57c07c344d1c4c1376c64d78bc5d0379e05c02eed0.mp3"
+      ]
+    }
+  }
+}

@@ -1,0 +1,681 @@
+{
+  "textbook": "（根据2022年版课程标准修订）义务教育教科书·英语 三年级上册（沪教版·2026秋版）",
+  "unit": "Unit 1 How do we feel?",
+  "unit_number": 1,
+  "unit_test": {
+    "title": "Unit 1 How do we feel?·配套练习",
+    "total_score": 180,
+    "time_minutes": 18,
+    "questions": [
+      {
+        "type": "choice",
+        "question": "Rui opens a gift and smiles from ear to ear. Which Unit 1 word describes how Rui feels?",
+        "options": [
+          "happy",
+          "sad",
+          "angry",
+          "tired"
+        ],
+        "answer": "A",
+        "explanation": "Rui is smiling happily about the gift, so happy fits. Check that the other words mean sad, angry, and tired.",
+        "knowledge_point": "Unit 1 核心词汇",
+        "difficulty": 1,
+        "score": 10,
+        "id": 10001,
+        "hint": "先想想收到喜欢的礼物时，Rui的表情表达了什么感受。",
+        "audio": {
+          "question": "/audio/b8/b8c7e01e356f04983a608a63c2ab2f03446e637691bedead6708032b25da337c.mp3",
+          "explanation": "/audio/a8/a8fb90eff7ba85c75a8896ec1ed1db9972f403d39e29b1c5a8c8447eb29b6fc7.mp3",
+          "options": [
+            "/audio/71/71c5f1ab21a7a9ed912b1e2d68db60d1eeb7fdd4b86412622cd779a7ab43bf77.mp3",
+            "/audio/4b/4b7d8158facb7dd1d83108b17642541782fee4783ad99ce222a67d9b860f52fa.mp3",
+            "/audio/f0/f0328d66fdf083fd3e46b8ba3f94089712aed57fd4be5a0d7c38216c1511d15d.mp3",
+            "/audio/3c/3c23043eaf9d3c3272303f56b1e301596b25268c9ae6206add045668368d7992.mp3"
+          ]
+        }
+      },
+      {
+        "type": "fill_blank_text",
+        "question": "Write one Unit 1 feeling word to complete the sentence: After a long hike, Omar can hardly keep his eyes open. He is ____.",
+        "options": [],
+        "answer": "tired",
+        "explanation": "After a long hike, Omar can hardly keep his eyes open, so tired fits. Check that the word completes the sentence naturally: He is tired.",
+        "knowledge_point": "Unit 1 核心词汇",
+        "difficulty": 1,
+        "score": 10,
+        "id": 10002,
+        "hint": "先看Omar走了很久之后，身体有什么感觉。",
+        "audio": {
+          "question": "/audio/ff/ff968d67170fde50b94d1bcc136add4cc90b672f60bcbb0f631b5f27a8c67f23.mp3",
+          "explanation": "/audio/72/725916df147371dbea36ec2cf17f58e99a0a25d06cd43907e59d8cb191c4c12e.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "matching",
+        "question": "把前四个英文心情词分别和后四个中文意思配对。",
+        "options": [
+          "happy",
+          "tired",
+          "angry",
+          "sad",
+          "累的",
+          "开心的",
+          "难过的",
+          "生气的"
+        ],
+        "answer": "A-2,B-1,C-4,D-3",
+        "explanation": "happy 是开心的，tired 是累的，angry 是生气的，sad 是难过的。逐个对照英文词义，就能检查四组配对。",
+        "knowledge_point": "Unit 1 核心词汇",
+        "difficulty": 1,
+        "score": 10,
+        "id": 10003,
+        "hint": "先从你最熟悉的英文心情词开始，想一想它对应哪种中文感受。",
+        "audio": {
+          "question": "/audio/54/54ebeb527373069ec25a2f94d833f9fd1f8f8f19292ae7dcaf62adfbd5e2514e.mp3",
+          "explanation": "/audio/be/bee43c0ea5916cb5d67fcc441525a84e80d00bf23b40675097ccb43fe218b6d7.mp3",
+          "options": [
+            "/audio/71/71c5f1ab21a7a9ed912b1e2d68db60d1eeb7fdd4b86412622cd779a7ab43bf77.mp3",
+            "/audio/3c/3c23043eaf9d3c3272303f56b1e301596b25268c9ae6206add045668368d7992.mp3",
+            "/audio/f0/f0328d66fdf083fd3e46b8ba3f94089712aed57fd4be5a0d7c38216c1511d15d.mp3",
+            "/audio/4b/4b7d8158facb7dd1d83108b17642541782fee4783ad99ce222a67d9b860f52fa.mp3",
+            "/audio/99/9949dc24a9d9c1a20ba9e66276a42a87e9edec7949952cd51c1e0df989d29361.mp3",
+            "/audio/04/04a1e9102a2fb07e61f92c578dfc4019ee31f1da16da9947ae553420c25974c8.mp3",
+            "/audio/15/154e6a4ad7d4cefbd4f1f821ff6036c61ed43b40a67b51ea7fa296b43b8238cc.mp3",
+            "/audio/d7/d7572b7ae4f0281c7862dd6961eb0c7dcbf098d26ab874429196a7034114d7ad.mp3"
+          ]
+        }
+      },
+      {
+        "type": "word_order",
+        "question": "Arrange the three words to make a question someone asks a friend about their feelings.",
+        "options": [
+          "you",
+          "How",
+          "are"
+        ],
+        "answer": "How,are,you",
+        "explanation": "问候朋友的感受时说 How are you? 检查时看句首是否是 How，接着是 are 和 you。",
+        "knowledge_point": "Unit 1 核心词汇",
+        "difficulty": 1,
+        "score": 10,
+        "id": 10004,
+        "hint": "先找适合放在问句开头的词。",
+        "audio": {
+          "question": "/audio/95/95565a1fbe74ca96a9ba993fc1c0de8ed6fbea9344f7abba184c8f436f477ddf.mp3",
+          "explanation": "/audio/47/4761ed704babd7c1f3637fdf95118e1d932a0ae4f2c07c5db506a549a8899b6a.mp3",
+          "options": [
+            "/audio/17/17927bdf2d3e175802dfe20c2b6f1e1efdc6b94e90929da1dfba2a2ae77c0aa7.mp3",
+            "/audio/6b/6bd39f2261629ba709c6d4b956f5487c065899669a131d855300c7423c75788b.mp3",
+            "/audio/b5/b531e37d44dc334e775d12492f89e8e5b264cce5df22d1491689f3bba53c4a89.mp3"
+          ]
+        }
+      },
+      {
+        "type": "true_false",
+        "question": "When his drawing is torn, Ben says, “I am angry.” The word angry means happy.",
+        "options": [],
+        "answer": "错",
+        "explanation": "这句话里 angry 表示生气，不是开心，所以陈述错误。检查时可以把 angry 和 happy 的意思分别想一遍。",
+        "knowledge_point": "Unit 1 核心词汇",
+        "difficulty": 1,
+        "score": 10,
+        "id": 10005,
+        "hint": "先想一想 angry 表示哪一种感受。",
+        "audio": {
+          "question": "/audio/d0/d0386eec6cc088a0c1b8950fbc7007d4f4bb07cb985760d066099ab698737f8c.mp3",
+          "explanation": "/audio/47/475d0394f89d88e260c3f96cda9efe2f78974ed494044835bd30c0ae28aebe0e.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "choice",
+        "question": "Asha's balloon floats away. She lowers her head and starts to cry. Which Unit 1 word best describes how she feels?",
+        "options": [
+          "angry",
+          "sad",
+          "happy",
+          "tired"
+        ],
+        "answer": "B",
+        "explanation": "气球飘走后，Asha低下头哭了，sad（难过的）最符合她的感受。检查时区分 sad 和表示生气的 angry。",
+        "knowledge_point": "Unit 1 核心词汇",
+        "difficulty": 1,
+        "score": 10,
+        "id": 10006,
+        "hint": "先留意Asha低下头、哭泣时表现出的感受。",
+        "audio": {
+          "question": "/audio/77/7723dddc48977cd25d878aa5787124a4b78b25958be14529b8295f1917bc7272.mp3",
+          "explanation": "/audio/2f/2f9080b27477ae7c063375c42305ca80256d6a2e70a0d0c434f7941392eba6c8.mp3",
+          "options": [
+            "/audio/f0/f0328d66fdf083fd3e46b8ba3f94089712aed57fd4be5a0d7c38216c1511d15d.mp3",
+            "/audio/4b/4b7d8158facb7dd1d83108b17642541782fee4783ad99ce222a67d9b860f52fa.mp3",
+            "/audio/71/71c5f1ab21a7a9ed912b1e2d68db60d1eeb7fdd4b86412622cd779a7ab43bf77.mp3",
+            "/audio/3c/3c23043eaf9d3c3272303f56b1e301596b25268c9ae6206add045668368d7992.mp3"
+          ]
+        }
+      },
+      {
+        "type": "matching",
+        "question": "把左边四个心情词与右边对应的中文意思配起来。",
+        "options": [
+          "happy",
+          "sad",
+          "angry",
+          "tired",
+          "累",
+          "开心",
+          "生气",
+          "难过"
+        ],
+        "answer": "A-2,B-4,C-3,D-1",
+        "explanation": "happy 是开心，sad 是难过，angry 是生气，tired 是累。逐个核对后，每个英文词都只对应一个中文意思。",
+        "knowledge_point": "Unit 1 重点句型",
+        "difficulty": 1,
+        "score": 10,
+        "id": 10007,
+        "hint": "先认出四个英文心情词各表示什么，再逐项连线。",
+        "audio": {
+          "question": "/audio/cb/cbb168151faed9f5c230943c68310fd958d1d4fa593344e90a070c50ffa5be4c.mp3",
+          "explanation": "/audio/1c/1c2b402e59964da52b108621413dd7e89465edc02c75454764d7fea23b08186e.mp3",
+          "options": [
+            "/audio/71/71c5f1ab21a7a9ed912b1e2d68db60d1eeb7fdd4b86412622cd779a7ab43bf77.mp3",
+            "/audio/4b/4b7d8158facb7dd1d83108b17642541782fee4783ad99ce222a67d9b860f52fa.mp3",
+            "/audio/f0/f0328d66fdf083fd3e46b8ba3f94089712aed57fd4be5a0d7c38216c1511d15d.mp3",
+            "/audio/3c/3c23043eaf9d3c3272303f56b1e301596b25268c9ae6206add045668368d7992.mp3",
+            "/audio/5c/5c8740573328a314301c7ec842e992bcc250c117f0ff144fd9de9aabff5e28ed.mp3",
+            "/audio/19/192139fc49640fbb994b121e4faf3b674007147368d86c15f53a708fa4d45bdc.mp3",
+            "/audio/50/50ca273aea4da92fd4fec4ec3e8de0b64eb9e4ad8a156fd655a4a44aaa85500b.mp3",
+            "/audio/d3/d39abb6df7a14f9d96664eb68ca68c36dd94c0165ddca7eb5637be49e2f41513.mp3"
+          ]
+        }
+      },
+      {
+        "type": "choice",
+        "question": "班级心情对话要由一人询问同伴的感受。选出适合做开场问句的一句。",
+        "options": [
+          "I am tired.",
+          "I am happy.",
+          "I am sad.",
+          "How are you?"
+        ],
+        "answer": "D",
+        "explanation": "How are you? 是询问对方心情的问句；其余选项都是表达自己心情的陈述句。",
+        "knowledge_point": "Unit 1 重点句型",
+        "difficulty": 1,
+        "score": 10,
+        "id": 10008,
+        "hint": "先判断这句话要完成对话的哪一部分：提问还是回答。",
+        "audio": {
+          "question": "/audio/3b/3b53cd2de7736daa5777e3649428e8a324c9d9305670677b396a57f883f2493e.mp3",
+          "explanation": "/audio/a9/a990b4846d19117184b8075661275a08234028557a564d4950ccf3a30360884b.mp3",
+          "options": [
+            "/audio/1b/1bcbcb84d51f90d113598cdf279a40f7849cc72bc2a48fc4ac80eecf547302d1.mp3",
+            "/audio/a4/a4728f7518ac66d1a28319828f5d24edd084c4630f7916739f9fc74cd29fd876.mp3",
+            "/audio/14/14e5f5137de16f8f8bc922a93bac23bbb339392650417362d39a0e186ff405cb.mp3",
+            "/audio/a1/a106db13cc1574ccabdda460b34d38265bec017030f30132ffc15b4194146dda.mp3"
+          ]
+        }
+      },
+      {
+        "type": "word_order",
+        "question": "把词块排成一句表示“我很开心”的完整回答，主语放在最前，表示心情的词放在最后，并保留句末标点。",
+        "options": [
+          "happy.",
+          "am",
+          "I"
+        ],
+        "answer": "I,am,happy.",
+        "explanation": "英语回答先说主语，再接 am，最后说心情词。排好后检查句首大写、句末有句号。",
+        "knowledge_point": "Unit 1 重点句型",
+        "difficulty": 1,
+        "score": 10,
+        "id": 10009,
+        "hint": "先找出句子的主语，再确定表示心情的词应该放在哪里。",
+        "audio": {
+          "question": "/audio/b9/b9ba96b6ac73626a2feddeebedb83da472550ed53630f374396768b327be381e.mp3",
+          "explanation": "/audio/7e/7ed3a1d95953a555b545604e7833e5eed10c868425c2f60a78e836708294a151.mp3",
+          "options": [
+            "/audio/7a/7a311cb31045342a1423ed223e8c39008de7bfce35aad4e825f2c8bda9c14680.mp3",
+            "/audio/2f/2f7770013452611f8dc4489588fde5a6e9bca8b9ea86b498372ce5d2b5543141.mp3",
+            "/audio/7f/7f7e65e71f31f277c8e05fd5ff36b260943f50c89e95e7fe019c851ebf453a03.mp3"
+          ]
+        }
+      },
+      {
+        "type": "true_false",
+        "question": "“I am sad.”表示“我很开心。”",
+        "options": [],
+        "answer": "错",
+        "explanation": "sad 表示难过，不是开心。这句话表示“我很难过”，所以题目中的对应意思不正确。",
+        "knowledge_point": "Unit 1 重点句型",
+        "difficulty": 1,
+        "score": 10,
+        "id": 10010,
+        "hint": "核对 sad 和 happy 各自表示的心情，再比较句意。",
+        "audio": {
+          "question": "/audio/8b/8bd9bbb66be0eba5f194800729a31380706517d1ca15f7aa00da219d70a8e6d8.mp3",
+          "explanation": "/audio/17/17ffff683fb44d9124c5ec85c2f935b556f02bfc4ceb656cd27b82c71cc304b8.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "fill_blank_text",
+        "question": "从词库 happy、sad、angry、tired 中选一个词填空。小美觉得难过，她在心情记录里写：I am ___.",
+        "options": [],
+        "answer": "sad",
+        "explanation": "难过对应 sad，所以句子应写 I am sad. 填好后检查这个词是否与小美的心情一致。",
+        "knowledge_point": "Unit 1 重点句型",
+        "difficulty": 1,
+        "score": 10,
+        "id": 10011,
+        "hint": "先从词库里找出和“难过”意思相同的心情词。",
+        "audio": {
+          "question": "/audio/c2/c22256b7b5bd78c567a5d1255938cf8fd6b1809f917f78aa91420e98cc800328.mp3",
+          "explanation": "/audio/4d/4dc7ad01fe203fa8dbe806b89bb958119b0c7cdf2a98d32173cd32fab30ed56b.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "choice",
+        "question": "心情对话卡上有一问一答。选出问句和回答都写正确的一张。",
+        "options": [
+          "How are you? — I am tired.",
+          "How are you? — I are tired.",
+          "How you are? — I am tired.",
+          "How are you? — I tired."
+        ],
+        "answer": "A",
+        "explanation": "How are you? 是正确的问句，回答时可以说 I am tired. 其他选项的问句或回答语序、搭配有误。",
+        "knowledge_point": "Unit 1 重点句型",
+        "difficulty": 1,
+        "score": 10,
+        "id": 10012,
+        "hint": "先检查问句的语序，再看回答里的 I、am 和心情词是否搭配正确。",
+        "audio": {
+          "question": "/audio/fc/fcb69a4befb75793bb3de863844c4e05a019c2841c1d22e87bb6e0234088f276.mp3",
+          "explanation": "/audio/ec/ec1ffd3dd94b819e9913ae0ec70113c93824a8e4fd66de6335b8caa1a2f6c2de.mp3",
+          "options": [
+            "/audio/3a/3addc6a1b0b6a8257f22e4f57dba84ede0e522fd5a5410ee5d73fe5a59a0fea2.mp3",
+            "/audio/3a/3a36cff9dc9474363768611146b3e684bb86641ac64d2ce570b5517927263521.mp3",
+            "/audio/03/031e6c002728c5e258c59417b73f88573c580273b56387b4733157eabd9a2657.mp3",
+            "/audio/28/286c668cb790af8fc93904e47988d95e9a4948190ab4aedcfba63c061d52501a.mp3"
+          ]
+        }
+      },
+      {
+        "type": "matching",
+        "question": "读四个小情境，把每个英文心情词和最符合的情境配起来。",
+        "options": [
+          "happy",
+          "sad",
+          "angry",
+          "tired",
+          "修好纸飞机后，高兴地拍手",
+          "搬完一箱书，坐下喘气",
+          "心爱的风筝断线，低头落泪",
+          "排队时被插队，皱眉握拳"
+        ],
+        "answer": "A-1,B-3,C-4,D-2",
+        "explanation": "拍手庆祝表示开心，风筝断线后落泪表示难过，被插队后皱眉表示生气，搬完一箱书想休息表示累。",
+        "knowledge_point": "Unit 1 主题阅读",
+        "difficulty": 1,
+        "score": 10,
+        "id": 10013,
+        "hint": "留意每个情境中的动作和事情，再判断心情。",
+        "audio": {
+          "question": "/audio/3d/3d764a7a797166aaad43df85bb9e57c665b660d67a3d39b8a10b16d88764a6c1.mp3",
+          "explanation": "/audio/a7/a779785a11cf8b34f228b4cff5b1d95c113b99021f004213902b4d87387faefa.mp3",
+          "options": [
+            "/audio/71/71c5f1ab21a7a9ed912b1e2d68db60d1eeb7fdd4b86412622cd779a7ab43bf77.mp3",
+            "/audio/4b/4b7d8158facb7dd1d83108b17642541782fee4783ad99ce222a67d9b860f52fa.mp3",
+            "/audio/f0/f0328d66fdf083fd3e46b8ba3f94089712aed57fd4be5a0d7c38216c1511d15d.mp3",
+            "/audio/3c/3c23043eaf9d3c3272303f56b1e301596b25268c9ae6206add045668368d7992.mp3",
+            "/audio/30/300d163a67e504e646f6d7e0eee91a3fa60b4f9251e3e788bac5ba2b78182f75.mp3",
+            "/audio/e1/e1925f0eb1f1dee01b6f0701e15cd68e8dc39951e78a21520c3542c63d028c72.mp3",
+            "/audio/d8/d8a7e3cddd93f0b1d3929c4ffa55bea187d48b6e6ece809cd62121615628c152.mp3",
+            "/audio/31/31dbf8cf5aacad34c49f5b6b8acc105211b4f4f071c0be6940c75c4f58b44fb0.mp3"
+          ]
+        }
+      },
+      {
+        "type": "word_order",
+        "question": "运动会结束，乐乐拿到接力赛奖牌，想用英语说说心情。按“主语、am、心情词”的顺序把词块排成一句完整的英语。",
+        "options": [
+          "happy.",
+          "am",
+          "I"
+        ],
+        "answer": "I,am,happy.",
+        "explanation": "表达“我很开心”时，先说 I，再说 am，最后说心情词 happy。",
+        "knowledge_point": "Unit 1 主题阅读",
+        "difficulty": 1,
+        "score": 10,
+        "id": 10014,
+        "hint": "先找出句子的主语，再按句型安排其他词块。",
+        "audio": {
+          "question": "/audio/e9/e9c9686cd8bc6abc038c8576bf1c1de5b0eab8a82b5079b8c4b02993ed5b86c7.mp3",
+          "explanation": "/audio/43/433e586f10910e90e7357a5bde4b933761d6f963712b08ec0645bf23485874b5.mp3",
+          "options": [
+            "/audio/7a/7a311cb31045342a1423ed223e8c39008de7bfce35aad4e825f2c8bda9c14680.mp3",
+            "/audio/2f/2f7770013452611f8dc4489588fde5a6e9bca8b9ea86b498372ce5d2b5543141.mp3",
+            "/audio/7f/7f7e65e71f31f277c8e05fd5ff36b260943f50c89e95e7fe019c851ebf453a03.mp3"
+          ]
+        }
+      },
+      {
+        "type": "fill_blank_text",
+        "question": "同桌问安安：“How are you?” 安安没睡好，连打几个哈欠。用 happy、sad、angry 或 tired 补全她的回答：“I am ___.”",
+        "options": [],
+        "answer": "tired",
+        "explanation": "安安没睡好并且一直打哈欠，说明她很累，所以填 tired。",
+        "knowledge_point": "Unit 1 主题阅读",
+        "difficulty": 1,
+        "score": 10,
+        "id": 10015,
+        "hint": "先根据安安的状态判断她的心情，再选相应的英语词。",
+        "audio": {
+          "question": "/audio/50/50fb84d7c3b07a238a4c457d09e3353c49c4603be52698a5bb3586ed297a375f.mp3",
+          "explanation": "/audio/84/8417a42db0d699ef390bf6f48c522f5bfab9a4400c562699de7aa38197aa3d62.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "true_false",
+        "question": "小羽的拼图被人踩坏了。她皱着眉写下：I am angry. 判断：小羽现在很难过。",
+        "options": [],
+        "answer": "错",
+        "explanation": "小羽写的是 angry，表示生气；题目说她很难过，因此判断为错。",
+        "knowledge_point": "Unit 1 主题阅读",
+        "difficulty": 1,
+        "score": 10,
+        "id": 10016,
+        "hint": "先看小羽写出的心情词，再核对陈述里的中文意思。",
+        "audio": {
+          "question": "/audio/fd/fdb3a7eb5d195283286a785036fac4f082400bc5bbe3fc408acc073f54d1638a.mp3",
+          "explanation": "/audio/7e/7e51bec846d464ef888746e130809bb8eeadfde6e58c5d2e23f55fd6c93c45f9.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "choice",
+        "question": "读对话：Mia: How are you? Sam: I am happy. Mia 的问题想了解什么？",
+        "options": [
+          "Sam 在哪里",
+          "Sam 会做什么",
+          "Sam 的心情怎么样"
+        ],
+        "answer": "C",
+        "explanation": "在这段对话中，Mia 用 How are you? 询问 Sam 的心情。",
+        "knowledge_point": "Unit 1 主题阅读",
+        "difficulty": 1,
+        "score": 10,
+        "id": 10017,
+        "hint": "结合 Sam 的回答，想想 Mia 问的是哪方面。",
+        "audio": {
+          "question": "/audio/c4/c4e776427863ba795b796f2a900060568165f5635f626d415d9e72b9ef1c12ef.mp3",
+          "explanation": "/audio/c7/c736ee82886e3ec22e2c1afa19eb6eb52aaaebe7fc9a742a2a396be79389ddcc.mp3",
+          "options": [
+            "/audio/eb/ebb273500c894b0ffb799ade1f0ce037e73b40193b0447b9042bc83b597d9612.mp3",
+            "/audio/75/7564e8270fa480dbee68e4e91dbc5eb09b1e07d47c2485198ced9410be27eb19.mp3",
+            "/audio/c4/c49e9d5d918ad1b465b2822cda8c99bb62cc2879691020df0e7fbc6f7db8a0ca.mp3"
+          ]
+        }
+      },
+      {
+        "type": "choice",
+        "question": "纸艺活动中，宁宁做的小船第一次就平稳漂过水槽，她笑着向伙伴表达此刻的心情。她最可能说哪句英语？",
+        "options": [
+          "I am happy.",
+          "I am tired.",
+          "I am sad."
+        ],
+        "answer": "A",
+        "explanation": "小船成功漂过水槽，宁宁笑着表达喜悦，I am happy. 符合她此刻的心情。",
+        "knowledge_point": "Unit 1 主题阅读",
+        "difficulty": 1,
+        "score": 10,
+        "id": 10018,
+        "hint": "先从小船成功和宁宁的表情判断她的心情。",
+        "audio": {
+          "question": "/audio/db/db88467a4d96cd81e4d050524721ea83406693b00419fe5cdf615024e8be2bd1.mp3",
+          "explanation": "/audio/2e/2e36362bf6ee653eb952ae61ea855111d88c4ff31e98ba177cfa8403063989ac.mp3",
+          "options": [
+            "/audio/a4/a4728f7518ac66d1a28319828f5d24edd084c4630f7916739f9fc74cd29fd876.mp3",
+            "/audio/1b/1bcbcb84d51f90d113598cdf279a40f7849cc72bc2a48fc4ac80eecf547302d1.mp3",
+            "/audio/14/14e5f5137de16f8f8bc922a93bac23bbb339392650417362d39a0e186ff405cb.mp3"
+          ]
+        }
+      }
+    ]
+  },
+  "exam": {
+    "title": "Unit 1 How do we feel?·单元挑战",
+    "total_score": 60,
+    "time_minutes": 10,
+    "questions": [
+      {
+        "type": "choice",
+        "question": "Rui’s toy tower falls. He frowns, stamps his foot, and clenches his fists. Which word best describes Rui’s feeling?",
+        "options": [
+          "happy",
+          "angry",
+          "sad",
+          "tired"
+        ],
+        "answer": "B",
+        "explanation": "Rui 的表情和动作显示他在生气，所以选 angry。",
+        "knowledge_point": "Unit 1 核心词汇",
+        "difficulty": 2,
+        "score": 10,
+        "id": 10900,
+        "hint": "先观察 Rui 的表情和动作，再判断他的感受。",
+        "audio": {
+          "question": "/audio/82/823de6508c38edf35e6e0fc5545ca97c25f1be87a71fae3b32f578e88fc07d05.mp3",
+          "explanation": "/audio/cd/cd94a4239565886efb8ed06c93e3919ab42d2508f91844f7c9fdb2a30a1d4121.mp3",
+          "options": [
+            "/audio/71/71c5f1ab21a7a9ed912b1e2d68db60d1eeb7fdd4b86412622cd779a7ab43bf77.mp3",
+            "/audio/f0/f0328d66fdf083fd3e46b8ba3f94089712aed57fd4be5a0d7c38216c1511d15d.mp3",
+            "/audio/4b/4b7d8158facb7dd1d83108b17642541782fee4783ad99ce222a67d9b860f52fa.mp3",
+            "/audio/3c/3c23043eaf9d3c3272303f56b1e301596b25268c9ae6206add045668368d7992.mp3"
+          ]
+        }
+      },
+      {
+        "type": "word_order",
+        "question": "把词块排成一句询问对方感受的英语问句，句首必须是 How。",
+        "options": [
+          "you?",
+          "How",
+          "are"
+        ],
+        "answer": "How,are,you?",
+        "explanation": "英语问句 How are you? 的语序是 How、are、you。可以检查句首是否为 How，以及问号是否在句末。",
+        "knowledge_point": "Unit 1 核心词汇",
+        "difficulty": 2,
+        "score": 10,
+        "id": 10901,
+        "hint": "先找到问句开头的词，再按英语问句的语序接上其余词块。",
+        "audio": {
+          "question": "/audio/2a/2a7f9700c5cceec5157edff50384b95b55e126799625ed9c384906c601063657.mp3",
+          "explanation": "/audio/df/df3e64732b3cee8333c48b01e719c28822a7fe13001d63e3e80aefd657a42395.mp3",
+          "options": [
+            "/audio/ce/ce62e98cfcf13eb5a9b5bb28e50e3f6d1784c9fa0b685c8f92d436f8cfdd6c23.mp3",
+            "/audio/6b/6bd39f2261629ba709c6d4b956f5487c065899669a131d855300c7423c75788b.mp3",
+            "/audio/b5/b531e37d44dc334e775d12492f89e8e5b264cce5df22d1491689f3bba53c4a89.mp3"
+          ]
+        }
+      },
+      {
+        "type": "true_false",
+        "question": "After a long hike, Mei says, “I am tired.” The word tired tells us Mei feels angry.",
+        "options": [],
+        "answer": "错",
+        "explanation": "tired 表示累，angry 表示生气；两者不是同一种感受，所以这句话不对。",
+        "knowledge_point": "Unit 1 重点句型",
+        "difficulty": 2,
+        "score": 10,
+        "id": 10902,
+        "hint": "先想一想 tired 表示什么感受，再和句尾的 angry 比较。",
+        "audio": {
+          "question": "/audio/a0/a058cc208000f8f694483a551f27f4774a7773de1411945509aa8305fc638cd0.mp3",
+          "explanation": "/audio/9c/9c0880a505a4c11c4c317897d843b7bff7790337e2e61e00b2665bd1622172db.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "matching",
+        "question": "把前四个英文词块与后四个中文词块按意思配对。",
+        "options": [
+          "happy",
+          "sad",
+          "angry",
+          "tired",
+          "累的",
+          "开心的",
+          "难过的",
+          "生气的"
+        ],
+        "answer": "A-2,B-3,C-4,D-1",
+        "explanation": "happy 是开心的，sad 是难过的，angry 是生气的，tired 是累的。每个词都能找到唯一对应的意思。",
+        "knowledge_point": "Unit 1 重点句型",
+        "difficulty": 2,
+        "score": 10,
+        "id": 10903,
+        "hint": "先给每个英文词找一个你认识的中文意思，再检查每项是否只用一次。",
+        "audio": {
+          "question": "/audio/f7/f71c296ba525533b02b0de215c956e450fb8dc3a66d52dc63ed5147be2677e5b.mp3",
+          "explanation": "/audio/92/929b3a20baec5c970937c95087fe9ddc9be0a4d8ed6f6ed7e4cdaaae72555e3b.mp3",
+          "options": [
+            "/audio/71/71c5f1ab21a7a9ed912b1e2d68db60d1eeb7fdd4b86412622cd779a7ab43bf77.mp3",
+            "/audio/4b/4b7d8158facb7dd1d83108b17642541782fee4783ad99ce222a67d9b860f52fa.mp3",
+            "/audio/f0/f0328d66fdf083fd3e46b8ba3f94089712aed57fd4be5a0d7c38216c1511d15d.mp3",
+            "/audio/3c/3c23043eaf9d3c3272303f56b1e301596b25268c9ae6206add045668368d7992.mp3",
+            "/audio/99/9949dc24a9d9c1a20ba9e66276a42a87e9edec7949952cd51c1e0df989d29361.mp3",
+            "/audio/04/04a1e9102a2fb07e61f92c578dfc4019ee31f1da16da9947ae553420c25974c8.mp3",
+            "/audio/15/154e6a4ad7d4cefbd4f1f821ff6036c61ed43b40a67b51ea7fa296b43b8238cc.mp3",
+            "/audio/d7/d7572b7ae4f0281c7862dd6961eb0c7dcbf098d26ab874429196a7034114d7ad.mp3"
+          ]
+        }
+      },
+      {
+        "type": "fill_blank_text",
+        "question": "A puppy finds its lost ball and wags its tail. Complete the sentence with one word from the box: happy, sad, angry, tired. “I am ____.”",
+        "options": [],
+        "answer": "happy",
+        "explanation": "小狗找到丢失的球后摇尾巴，表现出开心的心情。在给出的词中，happy 符合句意。",
+        "knowledge_point": "Unit 1 主题阅读",
+        "difficulty": 2,
+        "score": 10,
+        "id": 10904,
+        "hint": "先观察小狗找到球后的动作，再判断它的心情。",
+        "audio": {
+          "question": "/audio/62/6282942e22c40c0853e35f5131188c99a64ce1df4035eecbf154ea976d367ad2.mp3",
+          "explanation": "/audio/28/2828783893b2e8f808facca6198cbba1aac51b774ce5a78b6be2080355811765.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "choice",
+        "question": "Ava’s friend is moving to another town. Ava waves goodbye with tears in her eyes. Which word best describes Ava’s feeling?",
+        "options": [
+          "sad",
+          "happy",
+          "angry",
+          "tired"
+        ],
+        "answer": "A",
+        "explanation": "朋友要搬去别的城镇，Ava 眼含泪水挥手告别，说明她感到难过，选 sad。",
+        "knowledge_point": "Unit 1 主题阅读",
+        "difficulty": 2,
+        "score": 10,
+        "id": 10905,
+        "hint": "想想朋友离开时，Ava 的眼泪说明了什么。",
+        "audio": {
+          "question": "/audio/4d/4db723fe35e67066eb57e202db42c0aa61e3106f9f611fce51e690cf7ae380fd.mp3",
+          "explanation": "/audio/4e/4e93f988bf36ca0ab321d8ee8956e9911d8f4c189eff260e199ab5f564de90e3.mp3",
+          "options": [
+            "/audio/4b/4b7d8158facb7dd1d83108b17642541782fee4783ad99ce222a67d9b860f52fa.mp3",
+            "/audio/71/71c5f1ab21a7a9ed912b1e2d68db60d1eeb7fdd4b86412622cd779a7ab43bf77.mp3",
+            "/audio/f0/f0328d66fdf083fd3e46b8ba3f94089712aed57fd4be5a0d7c38216c1511d15d.mp3",
+            "/audio/3c/3c23043eaf9d3c3272303f56b1e301596b25268c9ae6206add045668368d7992.mp3"
+          ]
+        }
+      }
+    ]
+  },
+  "knowledge_summary": [
+    {
+      "point": "Unit 1 核心词汇",
+      "core_concept": "核心词汇：happy, sad, angry, tired",
+      "key_formula": "How are you? — I am happy.",
+      "tips": "心情词别混：happy 开心、sad 难过、angry 生气、tired 累。",
+      "common_mistakes": [
+        "把 happy 和 sad 记反。"
+      ],
+      "audio": {
+        "point": "/audio/e2/e2a51194e4061faa225f1a5e5d53b2a51cf78bf8628aaa60d5b720cdd635f2e0.mp3",
+        "core_concept": "/audio/17/1741994df8f99b09ab9f1b3777790e520dfd51fa78b95a98933027c15ad10745.mp3",
+        "key_formula": "/audio/93/9350d9f5ee73ada897c332af28dd09dacb2b0a379a9df1eff2b1b44d8a6b2250.mp3",
+        "tips": "/audio/ab/ab6fb5cac7130c0a6a23b0afbdba67f60219f4fa77bc79ae6e92ffbc3e9cbea3.mp3",
+        "common_mistakes": [
+          "/audio/6a/6a7c2b29f64c7dcb6666137e1e85ef87b6ea8bdcda56d32b5d71e27a44832f2a.mp3"
+        ]
+      }
+    },
+    {
+      "point": "Unit 1 重点句型",
+      "core_concept": "重点句型：How are you? I am happy.",
+      "key_formula": "How are you? — I am happy.",
+      "tips": "心情词别混：happy 开心、sad 难过、angry 生气、tired 累。",
+      "common_mistakes": [
+        "把 happy 和 sad 记反。"
+      ],
+      "audio": {
+        "point": "/audio/e6/e6d5a6a358550eb45eca1c7ff4cde4f78fba20280cf1c610c83348d41f80bc10.mp3",
+        "core_concept": "/audio/0f/0fb596b7d2997175bdf1875c70b21eece4fb02f0de659e61869b78b215d5e7b2.mp3",
+        "key_formula": "/audio/93/9350d9f5ee73ada897c332af28dd09dacb2b0a379a9df1eff2b1b44d8a6b2250.mp3",
+        "tips": "/audio/ab/ab6fb5cac7130c0a6a23b0afbdba67f60219f4fa77bc79ae6e92ffbc3e9cbea3.mp3",
+        "common_mistakes": [
+          "/audio/6a/6a7c2b29f64c7dcb6666137e1e85ef87b6ea8bdcda56d32b5d71e27a44832f2a.mp3"
+        ]
+      }
+    },
+    {
+      "point": "Unit 1 主题阅读",
+      "core_concept": "阅读：《How are you?》",
+      "key_formula": "How are you? — I am happy.",
+      "tips": "心情词别混：happy 开心、sad 难过、angry 生气、tired 累。",
+      "common_mistakes": [
+        "把 happy 和 sad 记反。"
+      ],
+      "audio": {
+        "point": "/audio/55/55367dd919b06cb7dcd29376567488c17f2f27700362ec3bee1caf0d8eb44c88.mp3",
+        "core_concept": "/audio/fe/fe55e77bfa3c44cad823906347810b7220e4ba76d89243d8f156883191cf8952.mp3",
+        "key_formula": "/audio/93/9350d9f5ee73ada897c332af28dd09dacb2b0a379a9df1eff2b1b44d8a6b2250.mp3",
+        "tips": "/audio/ab/ab6fb5cac7130c0a6a23b0afbdba67f60219f4fa77bc79ae6e92ffbc3e9cbea3.mp3",
+        "common_mistakes": [
+          "/audio/6a/6a7c2b29f64c7dcb6666137e1e85ef87b6ea8bdcda56d32b5d71e27a44832f2a.mp3"
+        ]
+      }
+    }
+  ],
+  "exam_knowledge": {
+    "point": "第 1 单元挑战",
+    "core_concept": "核心词汇：happy, sad, angry, tired",
+    "key_formula": "How are you? — I am happy.",
+    "tips": "心情词别混：happy 开心、sad 难过、angry 生气、tired 累。",
+    "common_mistakes": [
+      "把 happy 和 sad 记反。"
+    ],
+    "audio": {
+      "point": "/audio/3d/3d91d92d74d8ce260c553af341b04659d9d21f2e8302303d6a803dead6b1de51.mp3",
+      "core_concept": "/audio/17/1741994df8f99b09ab9f1b3777790e520dfd51fa78b95a98933027c15ad10745.mp3",
+      "key_formula": "/audio/93/9350d9f5ee73ada897c332af28dd09dacb2b0a379a9df1eff2b1b44d8a6b2250.mp3",
+      "tips": "/audio/ab/ab6fb5cac7130c0a6a23b0afbdba67f60219f4fa77bc79ae6e92ffbc3e9cbea3.mp3",
+      "common_mistakes": [
+        "/audio/6a/6a7c2b29f64c7dcb6666137e1e85ef87b6ea8bdcda56d32b5d71e27a44832f2a.mp3"
+      ]
+    }
+  }
+}

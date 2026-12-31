@@ -1,0 +1,288 @@
+{
+  "bookId": "g3up-beishida-2026",
+  "edition": "beishida-2026",
+  "publisherLabel": "北师大版",
+  "editionLabel": "北师大版·2026秋版",
+  "sourceId": "66e175c4-e1a7-4d09-b9d3-36865b91ff39",
+  "sourceUrl": "https://www.jiaocaixiazai.com/book/66e175c4-e1a7-4d09-b9d3-36865b91ff39.html",
+  "sourceTitle": "（根据2022年版课程标准修订）义务教育教科书•数学三年级上册",
+  "sourceEdition": "2022课标修订版 · 北京师范大学出版社",
+  "pageCount": 104,
+  "note": "8个单元、2个综合实践和1个数学好玩板块，与人教版并列。2026秋版为应用选书标识。目录和知识提纲参考 jasonz77 的贡献。配套练习与故事由 Luna High 辅助编写，待教师复核。",
+  "units": [
+    {
+      "number": 1,
+      "title": "混合运算",
+      "lessons": [
+        {
+          "title": "小熊购物",
+          "start": 6,
+          "end": 8
+        },
+        {
+          "title": "买文具",
+          "start": 9,
+          "end": 11
+        },
+        {
+          "title": "过河",
+          "start": 12,
+          "end": 16
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "测量（二）",
+      "lessons": [
+        {
+          "title": "铅笔有多长",
+          "start": 17,
+          "end": 19
+        },
+        {
+          "title": "1千米有多长",
+          "start": 20,
+          "end": 22
+        },
+        {
+          "title": "旗杆有多高",
+          "start": 23,
+          "end": 27
+        }
+      ]
+    },
+    {
+      "number": 101,
+      "title": "记录我们的校园",
+      "label": "综合实践",
+      "lessons": [
+        {
+          "title": "美丽的校园",
+          "start": 28,
+          "end": 28
+        },
+        {
+          "title": "校园里的八个方向",
+          "start": 29,
+          "end": 29
+        },
+        {
+          "title": "有趣的“几点钟方向”",
+          "start": 30,
+          "end": 30
+        },
+        {
+          "title": "介绍美丽的校园",
+          "start": 31,
+          "end": 31
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "大数加与减（二）",
+      "lessons": [
+        {
+          "title": "捐书",
+          "start": 32,
+          "end": 33
+        },
+        {
+          "title": "小小养殖场",
+          "start": 34,
+          "end": 35
+        },
+        {
+          "title": "节余多少钱",
+          "start": 36,
+          "end": 38
+        },
+        {
+          "title": "身高的增长",
+          "start": 39,
+          "end": 40
+        },
+        {
+          "title": "里程表",
+          "start": 41,
+          "end": 44
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "我们生活的空间（一）",
+      "lessons": [
+        {
+          "title": "看一看（一）",
+          "start": 45,
+          "end": 46
+        },
+        {
+          "title": "看一看（二）",
+          "start": 47,
+          "end": 48
+        },
+        {
+          "title": "看一看（三）",
+          "start": 49,
+          "end": 50
+        },
+        {
+          "title": "看一看（四）",
+          "start": 51,
+          "end": 52
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "认识图形",
+      "lessons": [
+        {
+          "title": "认识角",
+          "start": 53,
+          "end": 54
+        },
+        {
+          "title": "比一比",
+          "start": 55,
+          "end": 56
+        },
+        {
+          "title": "认识直角",
+          "start": 57,
+          "end": 58
+        },
+        {
+          "title": "长方形与正方形",
+          "start": 59,
+          "end": 60
+        },
+        {
+          "title": "欣赏与设计",
+          "start": 61,
+          "end": 65
+        }
+      ]
+    },
+    {
+      "number": 102,
+      "title": "搭配中的学问",
+      "label": "数学好玩",
+      "lessons": [
+        {
+          "title": "搭配中的学问",
+          "start": 66,
+          "end": 67
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "乘除法的应用（二）",
+      "lessons": [
+        {
+          "title": "包饺子",
+          "start": 68,
+          "end": 69
+        },
+        {
+          "title": "需要多少钱",
+          "start": 70,
+          "end": 71
+        },
+        {
+          "title": "丰收了",
+          "start": 72,
+          "end": 73
+        },
+        {
+          "title": "植树",
+          "start": 74,
+          "end": 78
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "title": "认识小数",
+      "lessons": [
+        {
+          "title": "水果店",
+          "start": 79,
+          "end": 80
+        },
+        {
+          "title": "量身高",
+          "start": 81,
+          "end": 82
+        },
+        {
+          "title": "货比三家",
+          "start": 83,
+          "end": 84
+        },
+        {
+          "title": "存零用钱",
+          "start": 85,
+          "end": 86
+        },
+        {
+          "title": "竹子的生长",
+          "start": 87,
+          "end": 88
+        },
+        {
+          "title": "生活中的小数",
+          "start": 89,
+          "end": 93
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "title": "调查与记录",
+      "lessons": [
+        {
+          "title": "评选吉祥物",
+          "start": 94,
+          "end": 95
+        },
+        {
+          "title": "购买水果",
+          "start": 96,
+          "end": 98
+        }
+      ]
+    },
+    {
+      "number": 103,
+      "title": "探索年月日的秘密",
+      "label": "综合实践",
+      "lessons": [
+        {
+          "title": "走进年月日",
+          "start": 99,
+          "end": 99
+        },
+        {
+          "title": "年月日知多少",
+          "start": 100,
+          "end": 100
+        },
+        {
+          "title": "一天有多长",
+          "start": 101,
+          "end": 101
+        },
+        {
+          "title": "畅谈年月日",
+          "start": 102,
+          "end": 104
+        }
+      ]
+    }
+  ]
+}

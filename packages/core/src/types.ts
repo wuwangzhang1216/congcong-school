@@ -58,6 +58,7 @@ export interface QuizFile {
   unit_number: number;
   unit_test: { title: string; total_score: number; time_minutes: number; questions: Question[] };
   exam: { title: string; total_score: number; time_minutes: number; questions: Question[] };
+  exam_knowledge?: KnowledgeSummary;
   knowledge_summary: KnowledgeSummary[];
 }
 
@@ -211,12 +212,13 @@ export interface BookPassages {
 
 export interface StoryQuestion {
   id: number;
-  type: "true_false" | "choice" | "fill_blank_text";
+  type: Exclude<QuestionType, "word_problem" | "calculation">;
   question: string;
   options: string[];
   answer: string;
   explanation: string;
-  skill?: "retrieval" | "vocabulary" | "inference" | "structure" | "expression" | "evaluation";
+  skill?: "retrieval" | "vocabulary" | "inference" | "structure" | "expression" | "evaluation"
+    | "detail" | "meaning" | "evidence" | "transfer" | "comparison" | "cause" | "reasoning" | "calculation";
   /** One-based sentence numbers; revealed only after answering. */
   evidence_sentence_indices?: number[];
   audio?: {
@@ -232,6 +234,10 @@ export interface Story {
   unitNumber: number;
   unitTitle: string;
   storyIndex: number;
+  unitLabel?: string;
+  lessonId?: string;
+  focus?: string;
+  readingLength?: number;
   title: string;
   language: "Chinese" | "English";
   sentences: PassageSentence[];

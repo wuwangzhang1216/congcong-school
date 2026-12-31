@@ -14,6 +14,8 @@ ROOT = Path(__file__).resolve().parents[2]
 spec = importlib.util.spec_from_file_location('installer', ROOT / 'scripts/install-release.py')
 installer = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(installer)
+assert installer.web_tag({'tag_name': 'v1.9.6-ios-resources'}) == installer.DEFAULT_TAG
+assert installer.web_tag({'tag_name': 'v2.0.0'}) == 'v2.0.0'
 assert installer.resource_base({}, 'fixture') == installer.RELEASE_ROOT + '/fixture'
 assert installer.resource_base({'resource_tag': 'v1.7.0-web-resources'}, 'v1.7.0') == installer.RELEASE_ROOT + '/v1.7.0-web-resources'
 for unsafe in ['../other', 'https://example.com', 'tag/file', '', 'tag?token=x']:

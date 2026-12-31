@@ -47,6 +47,7 @@ enum Backup {
         var xp: Int = 0
         var streak: Int = 0
         var lastActiveDate: String = ""
+        var pandaActivity: PandaActivity?
         var streakFreezes: Int = Economy.initialFreezes
         var gems: Int = 0
         var lifetimeGems: Int = 0
@@ -173,6 +174,7 @@ enum Backup {
         data.xp = max(0, p.xp)
         data.streak = max(0, p.streak)
         data.lastActiveDate = p.lastActiveDate
+        data.pandaActivity = p.pandaActivity
         data.streakFreezes = max(0, p.streakFreezes ?? Economy.initialFreezes)
         data.gems = max(0, p.gems ?? 0)
         data.lifetimeGems = max(0, p.lifetimeGems ?? (p.gems ?? 0))
@@ -303,6 +305,7 @@ enum Backup {
             xp: max(0, d.xp),
             streak: max(0, d.streak),
             lastActiveDate: d.lastActiveDate,
+            pandaActivity: d.pandaActivity,
             completedLessons: [:],
             mistakesBank: []
         )
@@ -431,6 +434,7 @@ extension Backup.DataPayload: Decodable {
         if let v = int("xp"), v >= 0 { xp = v }
         if let v = int("streak"), v >= 0 { streak = v }
         if let v = string("lastActiveDate") { lastActiveDate = v }
+        pandaActivity = try? c.decode(PandaActivity.self, forKey: AnyKey("pandaActivity"))
         if let v = int("streakFreezes"), v >= 0 { streakFreezes = v }
         if let v = int("gems"), v >= 0 { gems = v }
         if let v = int("lifetimeGems"), v >= 0 { lifetimeGems = v }

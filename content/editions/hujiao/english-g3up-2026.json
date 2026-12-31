@@ -1,0 +1,137 @@
+{
+  "bookId": "english-g3up-hujiao-2026",
+  "edition": "hujiao-2026",
+  "publisherLabel": "沪教版",
+  "editionLabel": "沪教版·2026秋版",
+  "sourceUrl": "https://www.yeyulingfeng.com/wendang/91730001.html",
+  "sourceTitle": "义务教育教科书·英语 三年级上册（上海教育出版社，主编张春柏、施嘉平）",
+  "sourceEdition": "2022课标修订版 · 上海教育出版社",
+  "pageCount": 102,
+  "note": "三年级起点，8个单元，与人教版PEP并列。2026秋版为应用选书标识。目录和知识提纲参考 jasonz77 的贡献。配套练习与故事由 Luna High 辅助编写，待教师复核。",
+  "units": [
+    {
+      "number": 1,
+      "title": "Unit 1 How do we feel?",
+      "start": 5,
+      "words": [
+        "happy",
+        "sad",
+        "angry",
+        "tired"
+      ],
+      "grammar": "How are you? I am happy.",
+      "reading": "How are you?"
+    },
+    {
+      "number": 2,
+      "title": "Unit 2 What's interesting about families?",
+      "start": 15,
+      "words": [
+        "grandfather",
+        "grandmother",
+        "father",
+        "mother",
+        "sister",
+        "brother"
+      ],
+      "grammar": "Who is he? He is my father.",
+      "reading": "Families"
+    },
+    {
+      "number": 3,
+      "title": "Unit 3 What do we look like?",
+      "start": 25,
+      "words": [
+        "head",
+        "hair",
+        "eye",
+        "ear",
+        "nose",
+        "mouth",
+        "face"
+      ],
+      "grammar": "I have a small nose. I have long hair.",
+      "reading": "Minmin's haircut"
+    },
+    {
+      "number": 4,
+      "title": "Unit 4 How do we have fun?",
+      "start": 35,
+      "words": [
+        "skip",
+        "run",
+        "fly a kite",
+        "skateboard",
+        "ride a bike"
+      ],
+      "grammar": "I can run. She can skip.",
+      "reading": "In the park"
+    },
+    {
+      "number": 5,
+      "title": "Unit 5 What do we eat?",
+      "start": 45,
+      "words": [
+        "milk",
+        "juice",
+        "apple",
+        "banana",
+        "grape",
+        "tomato",
+        "carrot",
+        "fish",
+        "meat"
+      ],
+      "grammar": "What do you like? I like apples.",
+      "reading": "A funny food face"
+    },
+    {
+      "number": 6,
+      "title": "Unit 6 What do we like about small animals?",
+      "start": 55,
+      "words": [
+        "squirrel",
+        "rabbit",
+        "cat",
+        "mouse",
+        "dog",
+        "frog"
+      ],
+      "grammar": "What is it? It is a cat.",
+      "reading": "Coco's day in the park"
+    },
+    {
+      "number": 7,
+      "title": "Unit 7 What do we know about weather?",
+      "start": 65,
+      "words": [
+        "sunny",
+        "sun",
+        "cloudy",
+        "cloud",
+        "rainy",
+        "rain",
+        "windy",
+        "wind"
+      ],
+      "grammar": "How is the weather? It is sunny.",
+      "reading": "We like different weather"
+    },
+    {
+      "number": 8,
+      "title": "Unit 8 Why do we like birthdays?",
+      "start": 75,
+      "words": [
+        "cake",
+        "candle",
+        "gift",
+        "toy plane",
+        "doll",
+        "card",
+        "noodles"
+      ],
+      "grammar": "Happy birthday! This is a gift for you.",
+      "reading": "Taotao's birthday"
+    }
+  ]
+}

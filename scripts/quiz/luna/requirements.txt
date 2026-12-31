@@ -1,0 +1,6 @@
+openai>=2,<3
+tiktoken>=0.11,<1
+jsonschema>=4.20,<5
+python-dotenv>=1,<2
+edge-tts>=7,<8
+mutagen>=1.47,<2

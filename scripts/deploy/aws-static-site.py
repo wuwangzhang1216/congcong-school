@@ -8,9 +8,10 @@ from pathlib import Path
 from media_types import inspect_overrides, load_media_overrides, s3_client
 
 ROOT = Path(__file__).resolve().parents[2]
+GUARD_EXPORT = 'china-textbook-ios-guard-arn'
 
 
-def template():
+def template(ios_guard=False):
     function = '''function handler(event) {
       var request = event.request;
       var uri = request.uri;
@@ -18,6 +19,10 @@ def template():
       else if (!uri.split('/').pop().includes('.')) { request.uri += '/index.html'; }
       return request;
     }'''
+    function_config={'Comment':'Resolve static Next.js directory routes','Runtime':'cloudfront-js-2.0'}
+    if ios_guard:
+        function = Path(__file__).with_name('ios_guard').joinpath('edge.js').read_text()
+        function_config['KeyValueStoreAssociations']=[{'KeyValueStoreARN':{'Fn::ImportValue': GUARD_EXPORT}}]
     return {
       'AWSTemplateFormatVersion':'2010-09-09',
       'Description':'ChinaTextbookStudyFree static Web: private Tokyo S3 + CloudFront, no VM or domain.',
@@ -38,7 +43,7 @@ def template():
           'OriginAccessControlOriginType':'s3','SigningBehavior':'always','SigningProtocol':'sigv4'}}},
         'DirectoryIndex':{'Type':'AWS::CloudFront::Function','Properties':{
           'Name':{'Fn::Sub':'${AWS::StackName}-directory-index'},'AutoPublish':True,
-          'FunctionConfig':{'Comment':'Resolve static Next.js directory routes','Runtime':'cloudfront-js-2.0'},
+          'FunctionConfig':function_config,
           'FunctionCode':function}},
         # Public static origin only. Each deploy invalidates /* after uploading.
         'CachePolicy':{'Type':'AWS::CloudFront::CachePolicy','Properties':{'CachePolicyConfig':{
@@ -116,6 +121,11 @@ def main():
         if capture:return json.loads(subprocess.check_output(base+command,text=True))
         subprocess.run(base+command,check=True)
     if not args.upload_only:
+        # Preserve the optional, separately provisioned budget guard on future site deploys.
+        if args.stack=='china-textbook-web':
+            exports=aws(['cloudformation','list-exports','--output','json'],True)
+            if any(item['Name']==GUARD_EXPORT for item in exports.get('Exports',[])):
+                template_path.write_text(json.dumps(template(ios_guard=True),indent=2)+'\n')
         aws(['cloudformation','deploy','--stack-name',args.stack,'--template-file',str(template_path),
              '--tags','Project=ChinaTextbookStudyFree','--no-fail-on-empty-changeset'])
     stack=aws(['cloudformation','describe-stacks','--stack-name',args.stack,'--output','json'],True)['Stacks'][0]

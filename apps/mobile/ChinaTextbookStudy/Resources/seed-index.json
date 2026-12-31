@@ -12,7 +12,8 @@
       "fullName": "人教版小学数学一年级上册（旧版）",
       "unitsCount": 9,
       "lessonsCount": 35,
-      "supersededBy": "g1up-2026"
+      "supersededBy": "g1up-2026",
+      "hasStories": true
     },
     {
       "id": "g1up-2026",
@@ -28,7 +29,8 @@
       "supersedes": "g1up",
       "unitsCount": 5,
       "activitiesCount": 2,
-      "lessonsCount": 38
+      "lessonsCount": 38,
+      "hasStories": true
     },
     {
       "id": "g1up-54-qingdao",
@@ -47,7 +49,8 @@
       "editionLabel": "五四制·青岛版",
       "unitsCount": 8,
       "activitiesCount": 2,
-      "lessonsCount": 84
+      "lessonsCount": 84,
+      "hasStories": true
     },
     {
       "id": "g2up",
@@ -61,7 +64,8 @@
       "fullName": "人教版小学数学二年级上册（旧版）",
       "unitsCount": 9,
       "lessonsCount": 31,
-      "supersededBy": "g2up-2026"
+      "supersededBy": "g2up-2026",
+      "hasStories": true
     },
     {
       "id": "g2up-2026",
@@ -77,7 +81,8 @@
       "supersedes": "g2up",
       "unitsCount": 6,
       "activitiesCount": 2,
-      "lessonsCount": 28
+      "lessonsCount": 28,
+      "hasStories": true
     },
     {
       "id": "g2up-54-qingdao",
@@ -96,7 +101,8 @@
       "editionLabel": "五四制·青岛版",
       "unitsCount": 10,
       "activitiesCount": 2,
-      "lessonsCount": 94
+      "lessonsCount": 94,
+      "hasStories": true
     },
     {
       "id": "g3up",
@@ -110,7 +116,8 @@
       "fullName": "人教版小学数学三年级上册（旧版）",
       "unitsCount": 10,
       "lessonsCount": 32,
-      "supersededBy": "g3up-2026"
+      "supersededBy": "g3up-2026",
+      "hasStories": true
     },
     {
       "id": "g3up-2026",
@@ -126,7 +133,26 @@
       "supersedes": "g3up",
       "unitsCount": 7,
       "activitiesCount": 2,
-      "lessonsCount": 29
+      "lessonsCount": 29,
+      "hasStories": true
+    },
+    {
+      "id": "g3up-beishida-2026",
+      "grade": 3,
+      "semester": "up",
+      "subject": "math",
+      "gradeName": "三年级",
+      "semesterName": "上册",
+      "subjectName": "数学",
+      "textbookName": "三年级上册",
+      "fullName": "北师大版数学 · 三年级上册",
+      "publisherLabel": "北师大版",
+      "sourceEdition": "北京师范大学出版社",
+      "editionLabel": "北师大版",
+      "unitsCount": 8,
+      "activitiesCount": 3,
+      "lessonsCount": 41,
+      "hasStories": true
     },
     {
       "id": "g3up-54-qingdao",
@@ -145,7 +171,8 @@
       "editionLabel": "五四制·青岛版",
       "unitsCount": 11,
       "activitiesCount": 2,
-      "lessonsCount": 125
+      "lessonsCount": 125,
+      "hasStories": true
     },
     {
       "id": "g4up",
@@ -159,7 +186,8 @@
       "fullName": "人教版小学数学四年级上册（旧版）",
       "unitsCount": 9,
       "lessonsCount": 30,
-      "supersededBy": "g4up-2026"
+      "supersededBy": "g4up-2026",
+      "hasStories": true
     },
     {
       "id": "g4up-2026",
@@ -175,7 +203,8 @@
       "supersedes": "g4up",
       "unitsCount": 7,
       "activitiesCount": 2,
-      "lessonsCount": 37
+      "lessonsCount": 37,
+      "hasStories": true
     },
     {
       "id": "g4up-54-qingdao",
@@ -194,7 +223,8 @@
       "editionLabel": "五四制·青岛版",
       "unitsCount": 10,
       "activitiesCount": 2,
-      "lessonsCount": 123
+      "lessonsCount": 123,
+      "hasStories": true
     },
     {
       "id": "g5up",
@@ -208,7 +238,8 @@
       "fullName": "人教版小学数学五年级上册（旧版）",
       "unitsCount": 8,
       "lessonsCount": 31,
-      "supersededBy": "g5up-2026"
+      "supersededBy": "g5up-2026",
+      "hasStories": true
     },
     {
       "id": "g5up-2026",
@@ -224,7 +255,8 @@
       "supersedes": "g5up",
       "unitsCount": 8,
       "activitiesCount": 1,
-      "lessonsCount": 51
+      "lessonsCount": 51,
+      "hasStories": true
     },
     {
       "id": "g5up-54-qingdao",
@@ -243,7 +275,8 @@
       "editionLabel": "五四制·青岛版",
       "unitsCount": 9,
       "activitiesCount": 2,
-      "lessonsCount": 106
+      "lessonsCount": 106,
+      "hasStories": true
     },
     {
       "id": "g6up",
@@ -257,7 +290,8 @@
       "fullName": "人教版小学数学六年级上册（旧版）",
       "unitsCount": 9,
       "lessonsCount": 29,
-      "supersededBy": "g6up-2026"
+      "supersededBy": "g6up-2026",
+      "hasStories": true
     },
     {
       "id": "g6up-2026",
@@ -273,7 +307,8 @@
       "supersedes": "g6up",
       "unitsCount": 6,
       "activitiesCount": 3,
-      "lessonsCount": 47
+      "lessonsCount": 47,
+      "hasStories": true
     },
     {
       "id": "g1down",
@@ -287,7 +322,8 @@
       "fullName": "人教版小学数学一年级下册（旧版）",
       "unitsCount": 8,
       "lessonsCount": 24,
-      "supersededBy": "g1down-2026"
+      "supersededBy": "g1down-2026",
+      "hasStories": true
     },
     {
       "id": "g1down-2026",
@@ -303,7 +339,8 @@
       "supersedes": "g1down",
       "unitsCount": 6,
       "activitiesCount": 2,
-      "lessonsCount": 38
+      "lessonsCount": 38,
+      "hasStories": true
     },
     {
       "id": "g1down-54-qingdao",
@@ -322,7 +359,8 @@
       "editionLabel": "五四制·青岛版",
       "unitsCount": 10,
       "activitiesCount": 2,
-      "lessonsCount": 89
+      "lessonsCount": 89,
+      "hasStories": true
     },
     {
       "id": "g2down",
@@ -336,7 +374,8 @@
       "fullName": "人教版小学数学二年级下册（旧版）",
       "unitsCount": 10,
       "lessonsCount": 37,
-      "supersededBy": "g2down-2026"
+      "supersededBy": "g2down-2026",
+      "hasStories": true
     },
     {
       "id": "g2down-2026",
@@ -352,7 +391,8 @@
       "supersedes": "g2down",
       "unitsCount": 4,
       "activitiesCount": 3,
-      "lessonsCount": 41
+      "lessonsCount": 41,
+      "hasStories": true
     },
     {
       "id": "g2down-54-qingdao",
@@ -371,7 +411,8 @@
       "editionLabel": "五四制·青岛版",
       "unitsCount": 10,
       "activitiesCount": 2,
-      "lessonsCount": 111
+      "lessonsCount": 111,
+      "hasStories": true
     },
     {
       "id": "g3down",
@@ -385,7 +426,8 @@
       "fullName": "人教版小学数学三年级下册（旧版）",
       "unitsCount": 9,
       "lessonsCount": 32,
-      "supersededBy": "g3down-2026"
+      "supersededBy": "g3down-2026",
+      "hasStories": true
     },
     {
       "id": "g3down-2026",
@@ -401,7 +443,8 @@
       "supersedes": "g3down",
       "unitsCount": 7,
       "activitiesCount": 1,
-      "lessonsCount": 38
+      "lessonsCount": 38,
+      "hasStories": true
     },
     {
       "id": "g3down-54-qingdao",
@@ -420,7 +463,8 @@
       "editionLabel": "五四制·青岛版",
       "unitsCount": 11,
       "activitiesCount": 2,
-      "lessonsCount": 128
+      "lessonsCount": 128,
+      "hasStories": true
     },
     {
       "id": "g4down",
@@ -433,7 +477,8 @@
       "textbookName": "四年级下册",
       "fullName": "人教版小学数学四年级下册",
       "unitsCount": 10,
-      "lessonsCount": 40
+      "lessonsCount": 40,
+      "hasStories": true
     },
     {
       "id": "g4down-54-qingdao",
@@ -452,7 +497,8 @@
       "editionLabel": "五四制·青岛版",
       "unitsCount": 8,
       "activitiesCount": 2,
-      "lessonsCount": 105
+      "lessonsCount": 105,
+      "hasStories": true
     },
     {
       "id": "g5down",
@@ -465,7 +511,8 @@
       "textbookName": "五年级下册",
       "fullName": "人教版小学数学五年级下册",
       "unitsCount": 9,
-      "lessonsCount": 36
+      "lessonsCount": 36,
+      "hasStories": true
     },
     {
       "id": "g5down-54-qingdao",
@@ -484,7 +531,8 @@
       "editionLabel": "五四制·青岛版",
       "unitsCount": 7,
       "activitiesCount": 2,
-      "lessonsCount": 107
+      "lessonsCount": 107,
+      "hasStories": true
     },
     {
       "id": "g6down",
@@ -497,7 +545,8 @@
       "textbookName": "六年级下册",
       "fullName": "人教版小学数学六年级下册",
       "unitsCount": 6,
-      "lessonsCount": 23
+      "lessonsCount": 23,
+      "hasStories": true
     },
     {
       "id": "chinese-g1up",
@@ -544,7 +593,8 @@
       "supersedes": "chinese-g2up",
       "unitsCount": 8,
       "lessonsCount": 36,
-      "hasPassages": true
+      "hasPassages": true,
+      "hasStories": true
     },
     {
       "id": "chinese-g3up",
@@ -576,7 +626,8 @@
       "supersedes": "chinese-g3up",
       "unitsCount": 8,
       "lessonsCount": 35,
-      "hasPassages": true
+      "hasPassages": true,
+      "hasStories": true
     },
     {
       "id": "chinese-g4up",
@@ -623,7 +674,8 @@
       "supersedes": "chinese-g5up",
       "unitsCount": 8,
       "lessonsCount": 36,
-      "hasPassages": true
+      "hasPassages": true,
+      "hasStories": true
     },
     {
       "id": "chinese-g6up",
@@ -760,6 +812,25 @@
       "supersedes": "english-g3up",
       "unitsCount": 7,
       "lessonsCount": 26,
+      "hasPassages": true,
+      "hasStories": true
+    },
+    {
+      "id": "english-g3up-hujiao-2026",
+      "grade": 3,
+      "semester": "up",
+      "subject": "english",
+      "gradeName": "三年级",
+      "semesterName": "上册",
+      "subjectName": "英语",
+      "textbookName": "三年级上册",
+      "fullName": "沪教版英语 · 三年级上册",
+      "publisherLabel": "沪教版",
+      "sourceEdition": "上海教育出版社",
+      "editionLabel": "沪教版",
+      "unitsCount": 8,
+      "lessonsCount": 24,
+      "hasStories": true,
       "hasPassages": true
     },
     {
@@ -779,7 +850,8 @@
       "editionLabel": "五四制·鲁科版",
       "unitsCount": 8,
       "lessonsCount": 34,
-      "hasPassages": true
+      "hasPassages": true,
+      "hasStories": true
     },
     {
       "id": "english-g4up",
@@ -813,7 +885,8 @@
       "editionLabel": "五四制·鲁科版",
       "unitsCount": 8,
       "lessonsCount": 41,
-      "hasPassages": true
+      "hasPassages": true,
+      "hasStories": true
     },
     {
       "id": "english-g5up",
@@ -846,7 +919,9 @@
       "unitsCount": 6,
       "activitiesCount": 2,
       "lessonsCount": 32,
-      "hasPassages": true
+      "hasPassages": true,
+      "textbookPdf": "/textbook-pages/english-g5up-jingtong-2026/book.pdf",
+      "hasStories": true
     },
     {
       "id": "english-g5up-54-luke",
@@ -865,7 +940,8 @@
       "editionLabel": "五四制·鲁科版",
       "unitsCount": 8,
       "lessonsCount": 42,
-      "hasPassages": true
+      "hasPassages": true,
+      "hasStories": true
     },
     {
       "id": "english-g6up",
@@ -914,7 +990,8 @@
       "editionLabel": "五四制·鲁科版",
       "unitsCount": 7,
       "lessonsCount": 30,
-      "hasPassages": true
+      "hasPassages": true,
+      "hasStories": true
     },
     {
       "id": "english-g4down",
@@ -948,7 +1025,8 @@
       "editionLabel": "五四制·鲁科版",
       "unitsCount": 7,
       "lessonsCount": 36,
-      "hasPassages": true
+      "hasPassages": true,
+      "hasStories": true
     },
     {
       "id": "english-g5down",
@@ -982,7 +1060,8 @@
       "editionLabel": "五四制·鲁科版",
       "unitsCount": 7,
       "lessonsCount": 37,
-      "hasPassages": true
+      "hasPassages": true,
+      "hasStories": true
     },
     {
       "id": "english-g6down",
@@ -1010,7 +1089,8 @@
       "textbookName": "一年级上册",
       "fullName": "教科版小学科学一年级上册",
       "unitsCount": 3,
-      "lessonsCount": 34
+      "lessonsCount": 34,
+      "hasStories": true
     },
     {
       "id": "science-g1up-54-qingdao",
@@ -1028,7 +1108,8 @@
       "sourcePrinting": "2021年6月第11次印刷",
       "editionLabel": "五四制·青岛版",
       "unitsCount": 5,
-      "lessonsCount": 20
+      "lessonsCount": 20,
+      "hasStories": true
     },
     {
       "id": "science-g2up",
@@ -1041,7 +1122,8 @@
       "textbookName": "二年级上册",
       "fullName": "教科版小学科学二年级上册",
       "unitsCount": 2,
-      "lessonsCount": 14
+      "lessonsCount": 14,
+      "hasStories": true
     },
     {
       "id": "science-g2up-54-qingdao",
@@ -1059,7 +1141,8 @@
       "sourcePrinting": "2021年7月第9次印刷",
       "editionLabel": "五四制·青岛版",
       "unitsCount": 5,
-      "lessonsCount": 20
+      "lessonsCount": 20,
+      "hasStories": true
     },
     {
       "id": "science-g3up",
@@ -1073,7 +1156,8 @@
       "fullName": "教科版小学科学三年级上册（旧版）",
       "unitsCount": 3,
       "lessonsCount": 38,
-      "supersededBy": "science-g3up-2026"
+      "supersededBy": "science-g3up-2026",
+      "hasStories": true
     },
     {
       "id": "science-g3up-2026",
@@ -1088,7 +1172,8 @@
       "editionLabel": "2026秋版",
       "supersedes": "science-g3up",
       "unitsCount": 3,
-      "lessonsCount": 24
+      "lessonsCount": 24,
+      "hasStories": true
     },
     {
       "id": "science-g3up-54-qingdao",
@@ -1106,7 +1191,8 @@
       "sourcePrinting": "2021年7月第10次印刷",
       "editionLabel": "五四制·青岛版",
       "unitsCount": 7,
-      "lessonsCount": 35
+      "lessonsCount": 35,
+      "hasStories": true
     },
     {
       "id": "science-g4up",
@@ -1119,7 +1205,8 @@
       "textbookName": "四年级上册",
       "fullName": "教科版小学科学四年级上册",
       "unitsCount": 3,
-      "lessonsCount": 63
+      "lessonsCount": 63,
+      "hasStories": true
     },
     {
       "id": "science-g4up-54-qingdao",
@@ -1137,7 +1224,8 @@
       "sourcePrinting": "2021年7月第4次印刷",
       "editionLabel": "五四制·青岛版",
       "unitsCount": 7,
-      "lessonsCount": 37
+      "lessonsCount": 37,
+      "hasStories": true
     },
     {
       "id": "science-g5up",
@@ -1150,7 +1238,8 @@
       "textbookName": "五年级上册",
       "fullName": "教科版小学科学五年级上册",
       "unitsCount": 4,
-      "lessonsCount": 57
+      "lessonsCount": 57,
+      "hasStories": true
     },
     {
       "id": "science-g5up-54-qingdao",
@@ -1168,7 +1257,8 @@
       "sourcePrinting": "2021年7月第1次印刷",
       "editionLabel": "五四制·青岛版",
       "unitsCount": 8,
-      "lessonsCount": 37
+      "lessonsCount": 37,
+      "hasStories": true
     },
     {
       "id": "science-g6up",
@@ -1181,7 +1271,8 @@
       "textbookName": "六年级上册",
       "fullName": "教科版小学科学六年级上册",
       "unitsCount": 4,
-      "lessonsCount": 46
+      "lessonsCount": 46,
+      "hasStories": true
     },
     {
       "id": "science-g1down",
@@ -1194,7 +1285,8 @@
       "textbookName": "一年级下册",
       "fullName": "教科版小学科学一年级下册",
       "unitsCount": 2,
-      "lessonsCount": 32
+      "lessonsCount": 32,
+      "hasStories": true
     },
     {
       "id": "science-g1down-54-qingdao",
@@ -1212,7 +1304,8 @@
       "sourcePrinting": "2022年1月第9次印刷",
       "editionLabel": "五四制·青岛版",
       "unitsCount": 5,
-      "lessonsCount": 20
+      "lessonsCount": 20,
+      "hasStories": true
     },
     {
       "id": "science-g2down",
@@ -1225,7 +1318,8 @@
       "textbookName": "二年级下册",
       "fullName": "教科版小学科学二年级下册",
       "unitsCount": 2,
-      "lessonsCount": 12
+      "lessonsCount": 12,
+      "hasStories": true
     },
     {
       "id": "science-g2down-54-qingdao",
@@ -1243,7 +1337,8 @@
       "sourcePrinting": "2022年1月第10次印刷",
       "editionLabel": "五四制·青岛版",
       "unitsCount": 5,
-      "lessonsCount": 20
+      "lessonsCount": 20,
+      "hasStories": true
     },
     {
       "id": "science-g3down",
@@ -1256,7 +1351,8 @@
       "textbookName": "三年级下册",
       "fullName": "教科版小学科学三年级下册",
       "unitsCount": 3,
-      "lessonsCount": 37
+      "lessonsCount": 37,
+      "hasStories": true
     },
     {
       "id": "science-g3down-54-qingdao",
@@ -1274,7 +1370,8 @@
       "sourcePrinting": "2022年1月第11次印刷",
       "editionLabel": "五四制·青岛版",
       "unitsCount": 7,
-      "lessonsCount": 34
+      "lessonsCount": 34,
+      "hasStories": true
     },
     {
       "id": "science-g4down",
@@ -1287,7 +1384,8 @@
       "textbookName": "四年级下册",
       "fullName": "教科版小学科学四年级下册",
       "unitsCount": 3,
-      "lessonsCount": 54
+      "lessonsCount": 54,
+      "hasStories": true
     },
     {
       "id": "science-g4down-54-qingdao",
@@ -1305,7 +1403,8 @@
       "sourcePrinting": "2022年1月第4次印刷",
       "editionLabel": "五四制·青岛版",
       "unitsCount": 7,
-      "lessonsCount": 33
+      "lessonsCount": 33,
+      "hasStories": true
     },
     {
       "id": "science-g5down",
@@ -1318,7 +1417,8 @@
       "textbookName": "五年级下册",
       "fullName": "教科版小学科学五年级下册",
       "unitsCount": 4,
-      "lessonsCount": 81
+      "lessonsCount": 81,
+      "hasStories": true
     },
     {
       "id": "science-g5down-54-qingdao",
@@ -1336,7 +1436,8 @@
       "sourcePrinting": "2022年1月第1次印刷",
       "editionLabel": "五四制·青岛版",
       "unitsCount": 8,
-      "lessonsCount": 37
+      "lessonsCount": 37,
+      "hasStories": true
     },
     {
       "id": "science-g6down",
@@ -1349,10 +1450,211 @@
       "textbookName": "六年级下册",
       "fullName": "教科版小学科学六年级下册",
       "unitsCount": 4,
-      "lessonsCount": 36
+      "lessonsCount": 36,
+      "hasStories": true
+    },
+    {
+      "subject": "chinese",
+      "subjectName": "语文",
+      "gradeName": "一年级",
+      "semesterName": "上册",
+      "grade": 1,
+      "semester": "up",
+      "id": "chinese-g1up-54-practice",
+      "fullName": "语文一年级上册（五四制·专题练习）",
+      "textbookName": "一年级上册（五四制·专题练习）",
+      "schoolSystem": "5-4",
+      "publisherLabel": "统编语文",
+      "sourceEdition": "附教材原书，练习和听读按单元选编，选文可能与原书有差异",
+      "textbookPdf": "/textbook-pages/chinese-g1up-54-practice/book.pdf",
+      "editionLabel": "五四制·专题练习",
+      "unitsCount": 8,
+      "hasPassages": true,
+      "lessonsCount": 34,
+      "hasStories": true
+    },
+    {
+      "subject": "chinese",
+      "subjectName": "语文",
+      "gradeName": "一年级",
+      "semesterName": "下册",
+      "grade": 1,
+      "semester": "down",
+      "id": "chinese-g1down-54-practice",
+      "fullName": "语文一年级下册（五四制·专题练习）",
+      "textbookName": "一年级下册（五四制·专题练习）",
+      "schoolSystem": "5-4",
+      "publisherLabel": "统编语文",
+      "sourceEdition": "附教材原书，练习和听读按单元选编，选文可能与原书有差异",
+      "textbookPdf": "/textbook-pages/chinese-g1down-54-practice/book.pdf",
+      "editionLabel": "五四制·专题练习",
+      "unitsCount": 8,
+      "hasPassages": true,
+      "lessonsCount": 65,
+      "hasStories": true
+    },
+    {
+      "subject": "chinese",
+      "subjectName": "语文",
+      "gradeName": "二年级",
+      "semesterName": "上册",
+      "grade": 2,
+      "semester": "up",
+      "id": "chinese-g2up-54-practice",
+      "fullName": "语文二年级上册（五四制·专题练习）",
+      "textbookName": "二年级上册（五四制·专题练习）",
+      "schoolSystem": "5-4",
+      "publisherLabel": "统编语文",
+      "sourceEdition": "附教材原书，练习和听读按单元选编，选文可能与原书有差异",
+      "textbookPdf": "/textbook-pages/chinese-g2up-54-practice/book.pdf",
+      "editionLabel": "五四制·专题练习",
+      "unitsCount": 8,
+      "hasPassages": true,
+      "lessonsCount": 36,
+      "hasStories": true
+    },
+    {
+      "subject": "chinese",
+      "subjectName": "语文",
+      "gradeName": "二年级",
+      "semesterName": "下册",
+      "grade": 2,
+      "semester": "down",
+      "id": "chinese-g2down-54-practice",
+      "fullName": "语文二年级下册（五四制·专题练习）",
+      "textbookName": "二年级下册（五四制·专题练习）",
+      "schoolSystem": "5-4",
+      "publisherLabel": "统编语文",
+      "sourceEdition": "附教材原书，练习和听读按单元选编，选文可能与原书有差异",
+      "textbookPdf": "/textbook-pages/chinese-g2down-54-practice/book.pdf",
+      "editionLabel": "五四制·专题练习",
+      "unitsCount": 8,
+      "hasPassages": true,
+      "lessonsCount": 82,
+      "hasStories": true
+    },
+    {
+      "subject": "chinese",
+      "subjectName": "语文",
+      "gradeName": "三年级",
+      "semesterName": "上册",
+      "grade": 3,
+      "semester": "up",
+      "id": "chinese-g3up-54-practice",
+      "fullName": "语文三年级上册（五四制·专题练习）",
+      "textbookName": "三年级上册（五四制·专题练习）",
+      "schoolSystem": "5-4",
+      "publisherLabel": "统编语文",
+      "sourceEdition": "附教材原书，练习和听读按单元选编，选文可能与原书有差异",
+      "textbookPdf": "/textbook-pages/chinese-g3up-54-practice/book.pdf",
+      "editionLabel": "五四制·专题练习",
+      "unitsCount": 8,
+      "hasPassages": true,
+      "lessonsCount": 35,
+      "hasStories": true
+    },
+    {
+      "subject": "chinese",
+      "subjectName": "语文",
+      "gradeName": "三年级",
+      "semesterName": "下册",
+      "grade": 3,
+      "semester": "down",
+      "id": "chinese-g3down-54-practice",
+      "fullName": "语文三年级下册（五四制·专题练习）",
+      "textbookName": "三年级下册（五四制·专题练习）",
+      "schoolSystem": "5-4",
+      "publisherLabel": "统编语文",
+      "sourceEdition": "附教材原书，练习和听读按单元选编，选文可能与原书有差异",
+      "textbookPdf": "/textbook-pages/chinese-g3down-54-practice/book.pdf",
+      "editionLabel": "五四制·专题练习",
+      "unitsCount": 8,
+      "hasPassages": true,
+      "lessonsCount": 106,
+      "hasStories": true
+    },
+    {
+      "subject": "chinese",
+      "subjectName": "语文",
+      "gradeName": "四年级",
+      "semesterName": "上册",
+      "grade": 4,
+      "semester": "up",
+      "id": "chinese-g4up-54-practice",
+      "fullName": "语文四年级上册（五四制·专题练习）",
+      "textbookName": "四年级上册（五四制·专题练习）",
+      "schoolSystem": "5-4",
+      "publisherLabel": "统编语文",
+      "sourceEdition": "附教材原书，练习和听读按单元选编，选文可能与原书有差异",
+      "textbookPdf": "/textbook-pages/chinese-g4up-54-practice/book.pdf",
+      "editionLabel": "五四制·专题练习",
+      "unitsCount": 8,
+      "hasPassages": true,
+      "lessonsCount": 55,
+      "hasStories": true
+    },
+    {
+      "subject": "chinese",
+      "subjectName": "语文",
+      "gradeName": "四年级",
+      "semesterName": "下册",
+      "grade": 4,
+      "semester": "down",
+      "id": "chinese-g4down-54-practice",
+      "fullName": "语文四年级下册（五四制·专题练习）",
+      "textbookName": "四年级下册（五四制·专题练习）",
+      "schoolSystem": "5-4",
+      "publisherLabel": "统编语文",
+      "sourceEdition": "附教材原书，练习和听读按单元选编，选文可能与原书有差异",
+      "textbookPdf": "/textbook-pages/chinese-g4down-54-practice/book.pdf",
+      "editionLabel": "五四制·专题练习",
+      "unitsCount": 8,
+      "hasPassages": true,
+      "lessonsCount": 133,
+      "hasStories": true
+    },
+    {
+      "subject": "chinese",
+      "subjectName": "语文",
+      "gradeName": "五年级",
+      "semesterName": "上册",
+      "grade": 5,
+      "semester": "up",
+      "id": "chinese-g5up-54-practice",
+      "fullName": "语文五年级上册（五四制·专题练习）",
+      "textbookName": "五年级上册（五四制·专题练习）",
+      "schoolSystem": "5-4",
+      "publisherLabel": "统编语文",
+      "sourceEdition": "附教材原书，练习和听读按单元选编，选文可能与原书有差异",
+      "textbookPdf": "/textbook-pages/chinese-g5up-54-practice/book.pdf",
+      "editionLabel": "五四制·专题练习",
+      "unitsCount": 8,
+      "hasPassages": true,
+      "lessonsCount": 51,
+      "hasStories": true
+    },
+    {
+      "subject": "chinese",
+      "subjectName": "语文",
+      "gradeName": "五年级",
+      "semesterName": "下册",
+      "grade": 5,
+      "semester": "down",
+      "id": "chinese-g5down-54-practice",
+      "fullName": "语文五年级下册（五四制·专题练习）",
+      "textbookName": "五年级下册（五四制·专题练习）",
+      "schoolSystem": "5-4",
+      "publisherLabel": "统编语文",
+      "sourceEdition": "附教材原书，练习和听读按单元选编，选文可能与原书有差异",
+      "textbookPdf": "/textbook-pages/chinese-g5down-54-practice/book.pdf",
+      "editionLabel": "五四制·专题练习",
+      "unitsCount": 8,
+      "hasPassages": true,
+      "lessonsCount": 81,
+      "hasStories": true
     }
   ],
-  "generatedAt": "2026-11-02T03:48:09.899Z",
-  "totalLessons": 4480,
-  "totalQuestions": 27885
+  "generatedAt": "2026-12-29T00:17:07.146118+00:00",
+  "totalLessons": 5223,
+  "totalQuestions": 32498
 }

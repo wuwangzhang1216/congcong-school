@@ -1,3 +1,4 @@
+import { checkSingleChoice } from './choice-key';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
@@ -13,11 +14,15 @@ const read = (name: string) => JSON.parse(readFileSync(name, 'utf8'));
 const catalog = read('content/editions/2026/catalog.json');
 const index: {books: Book[]} = read(`${root}/data/index.json`);
 const current = index.books.filter(b => !b.supersededBy && b.schoolSystem !== '5-4');
-const jingtong = existsSync('content/editions/jingtong/english-g5up-2026.json') ? 1 : 0;
+const editions: string[] = read('content/editions/parallel.json');
+for (const id of editions) assert.ok(current.some(b => b.id === id && !b.supersedes), id);
+const standard = current.filter(b => !editions.includes(b.id));
 const parallelFile = 'content/editions/five-four/catalog.json';
 const parallel = existsSync(parallelFile) ? read(parallelFile).books.length : 0;
-assert.equal(current.length, 44 + jingtong);
-assert.equal(index.books.length, 45 + catalog.books.length + parallel + jingtong, '44 current six-three + retained legacy editions + parallel five-four');
+assert.equal(standard.length, 44);
+const local = index.books.filter(b => b.id.endsWith('-54-practice')).length;
+assert.ok(local === 0 || local === 10);
+assert.equal(index.books.length, 45 + catalog.books.length + parallel + editions.length + local, '44 current six-three + retained legacy editions + parallel five-four');
 let lessons = 0, questions = 0, readings = 0;
 const asset = (url: string) => assert.ok(existsSync(path.join(root, url.split('?')[0])), `Missing asset ${url}`);
 function checkLesson(lesson: Lesson, knowledgeRequired = true) {
@@ -33,10 +38,7 @@ function checkLesson(lesson: Lesson, knowledgeRequired = true) {
     questions++;
     assert.equal(gradeAnswer(q, ''), false);
     if (q.type === 'choice') {
-      assert.equal(q.options.length, 4);
-      const results = q.options.map((_, i) => gradeAnswer(q, String.fromCharCode(65+i)));
-      assert.equal(results.filter(Boolean).length, 1, q.question);
-      assert.equal(q.options[results.findIndex(Boolean)], q.answer, q.question);
+      checkSingleChoice(q);
     } else {
       assert.equal(gradeAnswer(q, q.answer), true, q.question);
       if (q.type === 'true_false') assert.equal(gradeAnswer(q, q.answer === '对' ? '错' : '对'), false);
@@ -52,7 +54,7 @@ for (const plan of catalog.books) {
   assert.ok(book && old, plan.id);
   assert.equal(book.supersedes, old.id); assert.equal(old.supersededBy, book.id);
   assert.equal(book.editionLabel, plan.editionLabel);
-  assert.equal(current.filter(b => b.grade === plan.grade && b.semester === (plan.semester ?? 'up') && b.subject === plan.subject).length, 1);
+  assert.equal(standard.filter(b => b.grade === plan.grade && b.semester === (plan.semester ?? 'up') && b.subject === plan.subject).length, 1);
   const outline: Outline & {lessons: PathLessonMeta[]} = read(`${root}/data/books/${book.id}/outline.json`);
   const legacy: Outline & {lessons: PathLessonMeta[]} = read(`${root}/data/books/${old.id}/outline.json`);
   assert.deepEqual(outline.units.map(u => [u.unit_number, u.title]), plan.units.map((u: any) => [u.unit_number, u.title]));
@@ -69,7 +71,7 @@ for (const plan of catalog.books) {
       const lesson: Lesson = read(`${root}/data/books/${book.id}/lessons/${meta.id}.json`);
       assert.equal(lesson.bookId, book.id); assert.equal(lesson.unitLabel, unit.label);
       assert.equal(lesson.questions.length, 6); assert.equal(lesson.knowledge?.point, meta.title);
-      lesson.questions.filter(q => q.type === 'choice').forEach(q => answerPositions[q.options.indexOf(q.answer)]++);
+      lesson.questions.filter(q => q.type === 'choice').forEach(q => answerPositions[checkSingleChoice(q)]++);
       checkLesson(lesson);
     }
     assert.ok(unit.examLessonId);

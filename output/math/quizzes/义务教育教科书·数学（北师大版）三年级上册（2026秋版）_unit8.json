@@ -1,0 +1,499 @@
+{
+  "textbook": "（根据2022年版课程标准修订）义务教育教科书·数学三年级上册（北师大版·2026秋版）",
+  "unit": "调查与记录",
+  "unit_number": 8,
+  "unit_test": {
+    "title": "调查与记录·配套练习",
+    "total_score": 120,
+    "time_minutes": 12,
+    "questions": [
+      {
+        "type": "matching",
+        "question": "把每种正字记录和对应的票数配起来。一个正字表示5票。",
+        "options": [
+          "1个正字加1画",
+          "2个正字加3画",
+          "3个正字",
+          "4个正字",
+          "20票",
+          "6票",
+          "13票",
+          "15票"
+        ],
+        "answer": "A-2,B-3,C-4,D-1",
+        "explanation": "一个正字有5画，表示5票。分别把完整正字和剩余画数换成票数，就能找到对应项。",
+        "knowledge_point": "评选吉祥物",
+        "difficulty": 1,
+        "score": 10,
+        "id": 80001,
+        "hint": "先把完整的正字换成票数，再数剩余的画。",
+        "audio": {
+          "question": "/audio/dc/dca69bed41362e594ebdb26b3a4c4beb501142cadc00f63bdf7760eb20f66f4b.mp3",
+          "explanation": "/audio/ce/cecde4dcf9e39fadc9ef3ddb53720dceb930c03afa8b921298903c31d662f0fc.mp3",
+          "options": [
+            "/audio/b3/b31aecb01f92b1a82582b7b355d1dca51d936c2d59c11d50af2b18a3754c860f.mp3",
+            "/audio/81/81935f204488f354fa700dada32b81f06a79452b403d27a23453d9782c393dc3.mp3",
+            "/audio/23/230b34aceebb9704f4655cf9dd7e3701c745721dd6452e0f9a49578f92520d71.mp3",
+            "/audio/14/148b41dbe45c76b65ff47b727f7dc22f0df79b90543114ef58a68c13122f00ea.mp3",
+            "/audio/92/924974761f3e6f856a39d46aa4cef990c6dadb85eb80ddf999b654014f789f0f.mp3",
+            "/audio/2e/2e166cf442da8fed09ca5fcf59fbfcd44027e2b7bee187f84d8d10608f6b3d24.mp3",
+            "/audio/ea/ea13938ec9d260ff3e270bcc08a4e59e4a1efb26a420516855224d55d59819e6.mp3",
+            "/audio/4f/4fb0e1614c07ba852df617f080dea70e64ef679abfbd96510209fad16f1cce39.mp3"
+          ]
+        }
+      },
+      {
+        "type": "calculation",
+        "question": "班级阅读调查记录中，选择漫画的有2个完整正字和4画，选择科普的有1个完整正字和3画。选择漫画的比选择科普的多几票？",
+        "options": [],
+        "answer": "6",
+        "explanation": "漫画有14票，科普有8票，14减8等于6。可以再把两种票数分别数一遍，核对差值。",
+        "knowledge_point": "评选吉祥物",
+        "difficulty": 1,
+        "score": 10,
+        "id": 80002,
+        "hint": "先分别算出两种选择的票数，再求相差多少。",
+        "audio": {
+          "question": "/audio/10/108fca2226f13f7d01f3052304e056f32cf3fa75c5040d2ef3b2bcb8741d2aa3.mp3",
+          "explanation": "/audio/9c/9cb5e7d4694a1e8f40a9509ba727f5cd96bc28ba55f3aef128acf66c3a6a8380.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "fill_blank",
+        "question": "30名同学各选一种课间活动，跳绳有12票，踢毽子有9票，其余同学选拍球。拍球有多少票？",
+        "options": [],
+        "answer": "9",
+        "explanation": "先用30减去跳绳的12票，再减去踢毽子的9票，拍球有9票。三种活动的票数相加是30，符合参加调查的人数。",
+        "knowledge_point": "评选吉祥物",
+        "difficulty": 1,
+        "score": 10,
+        "id": 80003,
+        "hint": "从参加调查的总人数中，减去已经知道的两项票数。",
+        "audio": {
+          "question": "/audio/28/2819e4c3fb7b8a5f5b8a22e621388beac063743d86bfd6c44a512a393f84cde5.mp3",
+          "explanation": "/audio/f1/f1899267436c64e1c70f7c411beaa226a3b5ce5baa7c208b72d6ee0b95955942.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "word_order",
+        "question": "整理班级兴趣调查的步骤：先确定调查问题；记录每人的选择要早于汇总票数；汇总票数要早于比较各项票数；比较放在最后。请排列选项。",
+        "options": [
+          "记录每人选择",
+          "汇总各项票数",
+          "比较调查结果",
+          "确定调查问题"
+        ],
+        "answer": "确定调查问题,记录每人选择,汇总各项票数,比较调查结果",
+        "explanation": "先明确要调查什么，再记录每人的选择，之后汇总票数，最后比较结果。逐条检查题目给出的先后条件，顺序符合要求。",
+        "knowledge_point": "评选吉祥物",
+        "difficulty": 1,
+        "score": 10,
+        "id": 80004,
+        "hint": "先找出必须放在最前和最后的步骤，再安排中间两步。",
+        "audio": {
+          "question": "/audio/4f/4f854b8e1d03998f4cc7bc8c13f88dda1b8473dde466d4b21051d32bb8306b9b.mp3",
+          "explanation": "/audio/4f/4fb0139115995dfb52cb27bd09837aa24ab11704c728ed184e49cd2ffdf5c525.mp3",
+          "options": [
+            "/audio/03/03a34480273380d500dcffc2aa0227453f500b498f7830d9b6dcd2e03eb31a25.mp3",
+            "/audio/66/665f11b137950fcd13e853a0b637b512ce83e6930d450d7d2d03cb72ba07f5b8.mp3",
+            "/audio/8a/8ac08e740853eb0660afa5ec4574877d18939c0ff3bcbe78b64049e5ff061e3b.mp3",
+            "/audio/98/98ad5ef3a974ee0e02485b84ab1a4680a41cb6b91459e58a23afa10688384604.mp3"
+          ]
+        }
+      },
+      {
+        "type": "true_false",
+        "question": "一项每人只能选一种的调查中，各选项的票数相加，应等于参加调查的人数。",
+        "options": [],
+        "answer": "对",
+        "explanation": "每位参加调查的同学只给一个选项贡献一票，所以把所有选项的票数相加，正好是参加调查的人数。",
+        "knowledge_point": "评选吉祥物",
+        "difficulty": 1,
+        "score": 10,
+        "id": 80005,
+        "hint": "想一想每位参加者会给几个选项各记一票。",
+        "audio": {
+          "question": "/audio/35/35b087860c38e2841062ca2b6f1d9eefe40bc348fc496e0e6136d9e17b3e2a0e.mp3",
+          "explanation": "/audio/8c/8c463ed4637d94cfceddd400c2cff22a3bd5250f38bc80ba6def5055ee21e6de.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "choice",
+        "question": "22人参加了一项每人选一种的活动调查，三项记录分别是10票、7票和5票。选哪种方法可以检查记录是否合计正确？",
+        "options": [
+          "用22减去10，就当作总票数",
+          "把三项票数相加，并与22人核对",
+          "只比较票数最多和最少的项目",
+          "把三项票数相乘，并与22比较"
+        ],
+        "answer": "B",
+        "explanation": "把10、7和5相加，得到22，和参加调查的人数相同，记录合计正确。检查时要把每个选项的票数都算进去。",
+        "knowledge_point": "评选吉祥物",
+        "difficulty": 1,
+        "score": 10,
+        "id": 80006,
+        "hint": "想一想怎样把所有选项的记录与参加人数对照。",
+        "audio": {
+          "question": "/audio/e1/e114f4c6dfdfb96bed82493e58770cfe5092ff38b6be4399633b27c538af29c6.mp3",
+          "explanation": "/audio/af/afdbeb5086f9cf3111dbc5f41e9136986a1cbd8c43bdd104016f5681007604eb.mp3",
+          "options": [
+            "/audio/5e/5e684be5b79a84293953ce5d60f2d5e4d5389eae980436fa6e39e0301e06f5d4.mp3",
+            "/audio/84/8482bdc8901d06ba9f519c57198f43974589efdbc2ee9ece7f6fbdca3db6ccb4.mp3",
+            "/audio/fb/fb534a7387c93ebf15240d5b9df67dff62f380b376f0809e169f91165384303a.mp3",
+            "/audio/57/571efea871693198f3e9b58ec4b7a92614ea6cd7d20c016c26951c1e5c0a2da3.mp3"
+          ]
+        }
+      },
+      {
+        "type": "choice",
+        "question": "班级秋游调查中，想吃桃子的有17人，苹果有13人，梨子有8人。摊位只采购最受欢迎的两种水果，应该选哪两种？",
+        "options": [
+          "桃子和梨子",
+          "桃子和苹果",
+          "苹果和梨子"
+        ],
+        "answer": "B",
+        "explanation": "17人和13人是人数最多的两项，所以应采购桃子和苹果。检查时可把三种水果的人数从多到少排一排。",
+        "knowledge_point": "购买水果",
+        "difficulty": 1,
+        "score": 10,
+        "id": 80101,
+        "hint": "先比较三种水果的调查人数，再找出人数最多的两项。",
+        "audio": {
+          "question": "/audio/74/7403ef966c4ac8f285da20d7dff7cdd7e520286b67c52f3948d500fe91a1c01f.mp3",
+          "explanation": "/audio/19/196479fad025f13982277ed920baf667a954d229ba1044f570911fd509d53900.mp3",
+          "options": [
+            "/audio/d8/d8f44081a019612d8369dbd994a97ad5efc70a9a996609ce965f19be89aead2d.mp3",
+            "/audio/56/5676bc885ce5209819bbe9a80dff6a61fe7d43a3c461c91bcf52d246bb61d76d.mp3",
+            "/audio/4c/4cff8ee8b1566b8a957e8276ce314a69dd1f136d3a2ea937c446d687380ffebd.mp3"
+          ]
+        }
+      },
+      {
+        "type": "calculation",
+        "question": "校庆水果摊按调查人数估算需求。选西瓜的有12人，选葡萄的人数比选西瓜多5人。葡萄的调查人数是多少人？",
+        "options": [],
+        "answer": "17",
+        "explanation": "葡萄人数比西瓜多5人，用12加5得17人。检查：17比12多5。",
+        "knowledge_point": "购买水果",
+        "difficulty": 1,
+        "score": 10,
+        "id": 80102,
+        "hint": "从西瓜的调查人数开始，想想怎样表示“多5人”。",
+        "audio": {
+          "question": "/audio/df/dfb04a5096bbb253299707fbfd67291ef46a7e0e86f6128e07d8c09857c9b39d.mp3",
+          "explanation": "/audio/f4/f492e90ca88bfb1252990fe116161ec479333f98cdfc6838a837b36b777ab8e1.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "matching",
+        "question": "调查记录是草莓11人、香蕉6人、橙子14人、西瓜9人。请配对水果和对应人数；前四项是水果，后四项是人数。",
+        "options": [
+          "草莓",
+          "香蕉",
+          "橙子",
+          "西瓜",
+          "9人",
+          "14人",
+          "6人",
+          "11人"
+        ],
+        "answer": "A-4,B-3,C-2,D-1",
+        "explanation": "对照调查记录，草莓对应11人、香蕉对应6人、橙子对应14人、西瓜对应9人。检查时逐项核对，确保每种水果和人数都配对且只用一次。",
+        "knowledge_point": "购买水果",
+        "difficulty": 1,
+        "score": 10,
+        "id": 80103,
+        "hint": "先从调查记录中找出每种水果后面的数字，再在后四项中寻找相同人数。",
+        "audio": {
+          "question": "/audio/87/87416f24251e0f9d195b70ceebf429ec4e494a79b6fd4135d215de5cbd0f7207.mp3",
+          "explanation": "/audio/0b/0b8147e719f684fb731fb834f6aa069de3d1b6425dc6f4ff61bcb25b03b723f1.mp3",
+          "options": [
+            "/audio/27/27e8c193f1508d83aa7f35f630481ab6d44c775eb11b09e8241dcdd86ed47023.mp3",
+            "/audio/d5/d555decd7fa72774462769ae3066f79eaec5c6237cc62fcf49666f488d168fa7.mp3",
+            "/audio/d0/d0007c51101f0b86817f64a472cd59613b1cccad92645588855b082fa7f0eec3.mp3",
+            "/audio/87/87965b2ba21c5a3f37f68a4a4ffc2f2f6c4963845832f7a91a5e6cc4f0adc64b.mp3",
+            "/audio/79/791869bff0c7e6fbb95d4396582af6dd5d975ea786495ee13b9d949807a66c40.mp3",
+            "/audio/b1/b1c252b8d9766ad34dc2642918743ada7d2237e8335a3165f346374572f03426.mp3",
+            "/audio/9d/9d88aa7d6370d2a97ab4ea40c1a971c68641b53921df5180a2cd06249a6f6972.mp3",
+            "/audio/40/40fd0008b086d3f68a04b5704d2d2ad68cc9493c659531bf29a3704fb84ecf4d.mp3"
+          ]
+        }
+      },
+      {
+        "type": "fill_blank",
+        "question": "野餐调查中有18名同学选了苹果，购物袋里已经准备了14份。按每人一份，还要添多少份苹果？",
+        "options": [],
+        "answer": "4",
+        "explanation": "还要添的份数等于需要的18份减去已经准备的14份，结果是4份。检查：14份加4份正好是18份。",
+        "knowledge_point": "购买水果",
+        "difficulty": 1,
+        "score": 10,
+        "id": 80104,
+        "hint": "先从需要的份数里减去已经准备好的份数。",
+        "audio": {
+          "question": "/audio/65/6574c462abc816c3b4366d48064d48f3e36f50b07e00134ca8cd69eaa2ffb380.mp3",
+          "explanation": "/audio/8d/8d755f3fb2d62ca29b8ac7af0e359b387672039b820bdf86c0301be62a1d5ad3.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "true_false",
+        "question": "调查中，柚子有16票，苹果有12票，梨子有9票。有人说：“梨子票数最少，所以这次应该买最多的梨子。”这条建议符合按喜爱人数安排采购的原则。",
+        "options": [],
+        "answer": "错",
+        "explanation": "梨子的票数最少，按调查结果应少买一些，而不是买最多。检查这类建议时，要看采购多少是否和受欢迎程度相符。",
+        "knowledge_point": "购买水果",
+        "difficulty": 1,
+        "score": 10,
+        "id": 80105,
+        "hint": "比较三种水果的票数，再看建议是否照顾了票数最多的水果。",
+        "audio": {
+          "question": "/audio/c0/c0e9455ebb3122bfb71f32e00432f35bef824d0ac747643a98b920f7c7eb280e.mp3",
+          "explanation": "/audio/57/575dafe166391ea773b5fe875abe177e8b31a7887826e1d1aab1ddac056cef31.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "word_order",
+        "question": "小店按一人一份准备水果。调查中苹果有11票，葡萄比苹果多4票。请按“店家—动作—份数—水果”的顺序排列词块，写出采购记录。",
+        "options": [
+          "准备采购",
+          "15份",
+          "葡萄",
+          "小店"
+        ],
+        "answer": "小店,准备采购,15份,葡萄",
+        "explanation": "葡萄比苹果多4票，11加4得15，所以需要准备15份葡萄。再按店家、动作、份数、水果的顺序排列所有词块即可。",
+        "knowledge_point": "购买水果",
+        "difficulty": 1,
+        "score": 10,
+        "id": 80106,
+        "hint": "先根据苹果的票数和相差人数核对份数，再按题目给出的顺序排列。",
+        "audio": {
+          "question": "/audio/f6/f6c109806cda4c5eb4b5120b8e0475cf051306a9508aad2dc163160ae55b3e66.mp3",
+          "explanation": "/audio/44/444244bec4bbe0e9f32af299bba27ec54e9ce318b40215644d778ad6af659ae0.mp3",
+          "options": [
+            "/audio/de/de692b9d8d966b7d7b8ade9d856d3d30a8397d11b0b5ef35cded59a55109d946.mp3",
+            "/audio/14/1464639bb2ee2aa877ceaa3d61458f3ce8d9592d8669af8efcb65f01c0e41942.mp3",
+            "/audio/5a/5afda18c3fd280f176d4bafed0b179fe08b64438aa823a0d9990d10c7198d244.mp3",
+            "/audio/32/329c9836fc229ce92b3311a870013362fab669d8c691d73e2e1e803844925d43.mp3"
+          ]
+        }
+      }
+    ]
+  },
+  "exam": {
+    "title": "调查与记录·单元挑战",
+    "total_score": 60,
+    "time_minutes": 15,
+    "questions": [
+      {
+        "type": "choice",
+        "question": "学校社团开放日要安排体验桌，投票记录为：机器人2个“正”字和1画，纸艺13票，植物观察3个“正”字。哪项票数最多？",
+        "options": [
+          "机器人体验",
+          "纸艺体验",
+          "三项票数一样多",
+          "植物观察"
+        ],
+        "answer": "D",
+        "explanation": "一个“正”字记5票。机器人有5×2+1=11票，植物观察有5×3=15票；15票最多，所以选植物观察。",
+        "knowledge_point": "评选吉祥物",
+        "difficulty": 2,
+        "score": 10,
+        "id": 89001,
+        "hint": "先把每项的“正”字记录换算成票数。",
+        "audio": {
+          "question": "/audio/0b/0b80e4ef92e6c6a61a06bc82f1a1bcdd07196895e0f432cb5a7c8d8e6a2cb5e3.mp3",
+          "explanation": "/audio/76/768d6db9665400a1512e693a29459ea198b74b278a32d49763f8037c69b5ff6e.mp3",
+          "options": [
+            "/audio/31/31a79574fb138e74d66359ecadeccea8802056fc0b9405fd62a06735c4808f4c.mp3",
+            "/audio/ec/ec326839d160979efff4cd617c16ce1726efc9fb99cd5b8c6d27d668dc7e2a66.mp3",
+            "/audio/fe/febadd86071133eaace706be46aeed92ab4691148e3793c9f55e188df11deda3.mp3",
+            "/audio/a9/a926abb02a1d25aa72863391e5797e7a9ddc0aee7e739708c48d1b9fca29274d.mp3"
+          ]
+        }
+      },
+      {
+        "type": "calculation",
+        "question": "班级调查了34名同学，每人只选一种故事书：11人选科普书，9人选历史书，其余选冒险书。选冒险书的有多少人？",
+        "options": [],
+        "answer": "14",
+        "explanation": "先求选科普书和历史书的人数：11+9=20。再用总人数减去20，34-20=14。检查：11+9+14=34。",
+        "knowledge_point": "购买水果",
+        "difficulty": 2,
+        "score": 10,
+        "id": 89002,
+        "hint": "先合并已经知道人数的两类，再从总人数中减去。",
+        "audio": {
+          "question": "/audio/9b/9ba64ac81c8bc6307876da8011e4b0912e221e2e330285e3fc2a50d11f5f7237.mp3",
+          "explanation": "/audio/0e/0eaff152da492cf403640e0e84978ba547720e746e470c8025bbb01b2826cbf0.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "matching",
+        "question": "把前四个正字记录分别和后四个票数配成一对。",
+        "options": [
+          "1个“正”字",
+          "2个“正”字",
+          "1个“正”字和2画",
+          "3个“正”字",
+          "15票",
+          "7票",
+          "10票",
+          "5票"
+        ],
+        "answer": "A-4,B-3,C-2,D-1",
+        "explanation": "一个“正”字有5画，分别表示5票、10票、7票和15票。逐项按每个完整“正”字5票，再加上剩余画数，就能核对配对。",
+        "knowledge_point": "评选吉祥物",
+        "difficulty": 2,
+        "score": 10,
+        "id": 89003,
+        "hint": "先把每个完整的“正”字看作5票。",
+        "audio": {
+          "question": "/audio/78/78a49bef1a77e2e7dd8c49f230294ba7279cafcc23a5977877188398f0a2dc35.mp3",
+          "explanation": "/audio/fb/fb94879dce49b74f2c31354d26530e1187677a661ac36dd0bd32c1fcb827ae6a.mp3",
+          "options": [
+            "/audio/1e/1e108b51a75f83004f7867a404b88c5da9a71c6c40efd5866847aee2ac55353a.mp3",
+            "/audio/c9/c9eee6de9d301e6f194c58f1772d5280dfaf61d6aab944a302c3c77c4993cae7.mp3",
+            "/audio/ec/ecc998128283965f5c27853498cfc7414a760442ea9f1edbb8bb549c0a836a5e.mp3",
+            "/audio/ae/aeb11ea8aeab93784669277746140320a9f8a7d6acc3328509aed736c017efab.mp3",
+            "/audio/4f/4fb0e1614c07ba852df617f080dea70e64ef679abfbd96510209fad16f1cce39.mp3",
+            "/audio/f8/f8931b57476f77ff61e9ad52fdd6ffc9103a5f7a66225a91ad5099fa49e6498e.mp3",
+            "/audio/a8/a881151ca2fbff79afd4b876542d8a5a47e2fc9e62868111d3fc34e448ef4ca0.mp3",
+            "/audio/cd/cdf21d5964927028ac78cf409edd3af0cb9ea334dd45f534ca5d8141dc336478.mp3"
+          ]
+        }
+      },
+      {
+        "type": "fill_blank",
+        "question": "校内活动投票记录是：棋类1个“正”字和2画，阅读2个“正”字，手工1个“正”字和4画。三项一共多少票？",
+        "options": [],
+        "answer": "26",
+        "explanation": "棋类有7票，阅读有10票，手工有9票。合起来是7+10+9=26票。检查：三项票数相加就是调查总票数。",
+        "knowledge_point": "购买水果",
+        "difficulty": 2,
+        "score": 10,
+        "id": 89004,
+        "hint": "先把每项的正字记录换成票数，再相加。",
+        "audio": {
+          "question": "/audio/60/60a06decdcb73baf8cf059b61d83535a144637ad75c864db03c08125ab894db1.mp3",
+          "explanation": "/audio/8a/8a240b902af956ad71d7f7220a2b518a794c5675b0696f15652b44d9fa9d3c92.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "word_order",
+        "question": "从同学开始投票到比较结果，把调查步骤按先后排好。",
+        "options": [
+          "比较各项票数",
+          "同学投票",
+          "汇总每项票数",
+          "用正字逐票记录"
+        ],
+        "answer": "同学投票,用正字逐票记录,汇总每项票数,比较各项票数",
+        "explanation": "先有同学投票，才能逐票记录；记录完成后汇总每项票数，最后比较结果。",
+        "knowledge_point": "评选吉祥物",
+        "difficulty": 2,
+        "score": 10,
+        "id": 89005,
+        "hint": "先找出调查中最先发生的动作。",
+        "audio": {
+          "question": "/audio/d2/d215fc0c3376c7df6245377bada6703d8f49ac98a80b95880ced52452a78ece0.mp3",
+          "explanation": "/audio/8d/8d3e5797dcdca325ca6c01258cc6f99b20036c258dac6b4e73f8f60d7497952e.mp3",
+          "options": [
+            "/audio/55/555ee9fb375dda6567b6e8c69aeb8f0e8554d64532b9243860e1c0f3ab36c91a.mp3",
+            "/audio/d8/d8e242e7261600c8b21036956d30609f79c5b6b5916a09fa6effa1dd28642aa2.mp3",
+            "/audio/1a/1a41759e1fa044368de3f69bea231ebb1124c8cef04344ed4091aa1faa9fb70c.mp3",
+            "/audio/c3/c3fb3eb6d9e088241416c8bbb834ba66e5218b3aa6f191dd8ae2c069315f541a.mp3"
+          ]
+        }
+      },
+      {
+        "type": "true_false",
+        "question": "记录员写道：2个完整的“正”字和3画合起来是14票。",
+        "options": [],
+        "answer": "错",
+        "explanation": "2个完整的“正”字是10票，再加3画，共13票，不是14票。",
+        "knowledge_point": "购买水果",
+        "difficulty": 2,
+        "score": 10,
+        "id": 89006,
+        "hint": "先把完整的“正”字换成票数，再加剩下的画数。",
+        "audio": {
+          "question": "/audio/5a/5a037bf57d96d506dc35fa92e5a8c5d831430b2dbb4ac7da13f5fb2b63cc9133.mp3",
+          "explanation": "/audio/76/767e2d93a9d323d23ba55953b7bbcc2df4961688c84cbae35babfa16d2ffe3c7.mp3",
+          "options": []
+        }
+      }
+    ]
+  },
+  "knowledge_summary": [
+    {
+      "point": "评选吉祥物",
+      "core_concept": "调查时先记录每个人的选择，可以用画“正”字的方法，一个“正”字表示5票。",
+      "key_formula": "一个“正”字＝5票",
+      "tips": "先读清题目条件，再列式计算，最后检查结果是否合理。",
+      "common_mistakes": [
+        "没有读清题目条件就列式。",
+        "计算后忘记检查或写单位。"
+      ],
+      "audio": {
+        "point": "/audio/a3/a3b32457f9d40730e9e06acb1980e02ab5a7c05e253adc214d1bef2776e0aa35.mp3",
+        "core_concept": "/audio/26/269a5a5b3b176a8e2044ebff8421b42c64f55d2445de7f1e3ab1a7c3c1e99435.mp3",
+        "key_formula": "/audio/b6/b637890de69b2250cb9c7aeb60bc1c68fdc2eb4cb8f519abcec290db6fffb27a.mp3",
+        "tips": "/audio/09/094cd5ce3b680de52e3e7ba1b327e42c57b59bdfca15438377eeb07fbaf28c03.mp3",
+        "common_mistakes": [
+          "/audio/bb/bb18f26de0af9cf4cadfeb96184b167db6e3c7de6a872141fd52fdb578db2a13.mp3",
+          "/audio/8c/8c3635bd689d9ff4a7ba8b57c07c344d1c4c1376c64d78bc5d0379e05c02eed0.mp3"
+        ]
+      }
+    },
+    {
+      "point": "购买水果",
+      "core_concept": "根据调查结果做决定：喜欢的人多的多买，喜欢的人少的少买。",
+      "key_formula": "看调查结果再决定买多少",
+      "tips": "先读清题目条件，再列式计算，最后检查结果是否合理。",
+      "common_mistakes": [
+        "没有读清题目条件就列式。",
+        "计算后忘记检查或写单位。"
+      ],
+      "audio": {
+        "point": "/audio/c3/c3fb5b08c611df597731976b8408547dce77214980e6cc8d93f6ae1b24de02cf.mp3",
+        "core_concept": "/audio/1a/1a5a3ad3a67da8ad3aca3d0819dc79b5678995eb3ab2c25b227d5d3e1e110450.mp3",
+        "key_formula": "/audio/8a/8aa51e49a6261085fb7b4b8d773ee3ae4b8622f7b277e60c5ad24a0642f1c001.mp3",
+        "tips": "/audio/09/094cd5ce3b680de52e3e7ba1b327e42c57b59bdfca15438377eeb07fbaf28c03.mp3",
+        "common_mistakes": [
+          "/audio/bb/bb18f26de0af9cf4cadfeb96184b167db6e3c7de6a872141fd52fdb578db2a13.mp3",
+          "/audio/8c/8c3635bd689d9ff4a7ba8b57c07c344d1c4c1376c64d78bc5d0379e05c02eed0.mp3"
+        ]
+      }
+    }
+  ],
+  "exam_knowledge": {
+    "point": "调查与记录·单元挑战",
+    "core_concept": "调查记录挑战：画“正”字记录，一个“正”字5票，看结果做决定。",
+    "key_formula": "一个“正”字＝5票",
+    "tips": "先读清题目条件，再列式计算，最后检查结果是否合理。",
+    "common_mistakes": [
+      "没有读清题目条件就列式。",
+      "计算后忘记检查或写单位。"
+    ],
+    "audio": {
+      "point": "/audio/e4/e48749451bb7212ac680752d9ad1fcb5712c04f6dbae9bdd76d80be7a9093aed.mp3",
+      "core_concept": "/audio/0f/0fdc6e2abbbcd1c4ce5e62a0246368c6b547b4f8b00a594508a00fdd1cefc6d2.mp3",
+      "key_formula": "/audio/b6/b637890de69b2250cb9c7aeb60bc1c68fdc2eb4cb8f519abcec290db6fffb27a.mp3",
+      "tips": "/audio/09/094cd5ce3b680de52e3e7ba1b327e42c57b59bdfca15438377eeb07fbaf28c03.mp3",
+      "common_mistakes": [
+        "/audio/bb/bb18f26de0af9cf4cadfeb96184b167db6e3c7de6a872141fd52fdb578db2a13.mp3",
+        "/audio/8c/8c3635bd689d9ff4a7ba8b57c07c344d1c4c1376c64d78bc5d0379e05c02eed0.mp3"
+      ]
+    }
+  }
+}

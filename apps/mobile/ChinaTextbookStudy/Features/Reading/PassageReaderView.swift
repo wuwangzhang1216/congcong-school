@@ -17,6 +17,7 @@ extension PassageKind {
         case .story:              return "故事"
         case .song:               return "儿歌"
         case .dialogue:           return "对话"
+        case .chant:              return "韵律儿歌"
         }
     }
     var symbol: String {
@@ -26,6 +27,7 @@ extension PassageKind {
         case .story:              return "book.fill"
         case .song:               return "music.note"
         case .dialogue:           return "bubble.left.and.bubble.right.fill"
+        case .chant:              return "music.note.list"
         }
     }
 }
@@ -33,7 +35,7 @@ extension PassageKind {
 /// Both libraries keep the same filters, search semantics and tablet grid.
 struct ReadingLibrary<Item: Identifiable, Card: View>: View {
     let items: [Item]
-    let title: String
+    let reward: String
     let matches: (Item, String) -> Bool
     let completed: (Item) -> Bool
     @ViewBuilder var card: (Item, Bool) -> Card
@@ -48,21 +50,22 @@ struct ReadingLibrary<Item: Identifiable, Card: View>: View {
             filter.includes(done: done.contains($0.id)) && (query.isEmpty || matches($0, query))
         }
         VStack(alignment: .leading, spacing: Space.l) {
-            HStack(spacing: Space.m) {
-                VStack(alignment: .leading, spacing: Space.s) {
-                    Text(title).duoFont(.heading).foregroundStyle(DuoColors.ink)
-                        .accessibilityAddTraits(.isHeader)
+            VStack(spacing: Space.s) {
+                let layout = typeSize.isAccessibilitySize
+                    ? AnyLayout(VStackLayout(alignment: .leading, spacing: 6))
+                    : AnyLayout(HStackLayout(spacing: Space.m))
+                layout {
                     Text("已读 \(done.count) / \(items.count) 篇")
-                        .duoFont(.caption).foregroundStyle(DuoColors.inkMuted)
-                    StyledProgressBar(progress: Double(done.count) / Double(max(1, items.count)), height: 10)
-                        .accessibilityLabel("阅读进度")
+                        .duoFont(.body, weight: .bold).foregroundStyle(DuoColors.ink)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                    if done.count < items.count {
+                        Text(reward).duoFont(.body, weight: .bold).foregroundStyle(DuoColors.linkInk)
+                    }
                 }
-                if !typeSize.isAccessibilitySize {
-                    MascotView(mood: done.count == items.count ? .proud : .wave, size: 84, narrates: true)
-                        .accessibilityHidden(true)
-                }
+                StyledProgressBar(progress: Double(done.count) / Double(max(1, items.count)), height: 10)
+                    .accessibilityHidden(true)
             }
-            Picker("阅读状态", selection: $filter) {
+            Picker("阅读状态", selection: $filter.withStudyFeedback) {
                 ForEach(ReadingCollectionFilter.allCases) { Text($0.rawValue).tag($0) }
             }
             .pickerStyle(.segmented)
@@ -96,7 +99,7 @@ struct ReadingLibrary<Item: Identifiable, Card: View>: View {
     }
 }
 
-/// Per-book passage list — illustrated cards with completion crowns.
+/// Per-book passage list with a single reward summary above the filters.
 struct PassageListView: View {
     let bookId: String
     @Binding var path: [AppRoute]
@@ -108,23 +111,23 @@ struct PassageListView: View {
     var body: some View {
         ScrollView {
             if !passages.isEmpty {
-                ReadingLibrary(items: passages, title: "听课文，练跟读", matches: { passage, term in
+                ReadingLibrary(items: passages, reward: "首次听读 +\(Economy.ReadingXP.listen) XP", matches: { passage, term in
                     passage.title.localizedStandardContains(term)
                         || passage.sentences.contains { $0.text.localizedStandardContains(term) }
                 }, completed: { passage in
                     progressStore.isReadingCompleted(Reading.id(.listen, passage.id))
                 }) { p, done in
+                    let cover = ReadingMotif.match(p.title) ?? ReadingMotif(p.kind.symbol, DuoColors.whale)
                     Button { path.append(.passageReader(bookId: bookId, passageId: p.id)) } label: {
                         ReadingCard(
                             title: p.title,
                             subtitle: [p.curriculumRoleLabel, p.kind.displayName, "\(p.sentences.count) 句"].compactMap { $0 }.joined(separator: " · "),
-                            symbol: p.kind.symbol,
-                            tint: DuoColors.secondary,
-                            done: done,
-                            rewardXP: Economy.ReadingXP.listen
+                            symbol: cover.symbol,
+                            tint: cover.tint,
+                            done: done
                         )
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(StudyPressStyle())
                     .accessibilityIdentifier("passage-\(p.id)")
                 }
             } else {
@@ -155,7 +158,6 @@ struct PassageListView: View {
 }
 
 /// Shared illustrated card for passages & stories.
-/// `rewardXP` keeps the「+N」chip honest per activity type (content-5);
 /// `imageURL` swaps the icon block for a real illustration banner (content-8).
 struct ReadingCard: View {
     let title: String
@@ -163,9 +165,7 @@ struct ReadingCard: View {
     let symbol: String
     let tint: Color
     let done: Bool
-    var rewardXP: Int = Economy.ReadingXP.listen
     var imageURL: URL? = nil
-    var variableReward = false
     @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
@@ -180,28 +180,19 @@ struct ReadingCard: View {
             }
             HStack(spacing: 14) {
                 if !typeSize.isAccessibilitySize {
-                    Image(systemName: symbol).font(.system(size: 24, weight: .bold))
-                        .foregroundStyle(tint)
-                        .frame(width: 52, height: 52)
-                        .background(tint.opacity(0.13), in: .rect(cornerRadius: Radius.control))
+                    ReadingStamp(symbol: symbol, tint: tint)
                 }
                 VStack(alignment: .leading, spacing: 4) {
                     Text(title).duoFont(.subhead).foregroundStyle(DuoColors.ink).multilineTextAlignment(.leading)
-                    VStack(alignment: .leading, spacing: 6) {
-                        Text(subtitle).duoFont(.caption).foregroundStyle(DuoColors.inkMuted)
-                        if done {
-                            Text("已读").duoFont(.caption, weight: .bold).foregroundStyle(DuoColors.successInk)
-                        } else {
-                            Label(variableReward ? "最高 \(rewardXP) XP" : "+\(rewardXP) XP", systemImage: "bolt.fill")
-                                .duoFont(.caption, weight: .bold).foregroundStyle(DuoColors.linkInk)
-                        }
-                    }
+                    Text(subtitle).duoFont(.body).foregroundStyle(DuoColors.inkMuted)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 if done {
-                    Image(systemName: "crown.fill").font(.system(size: 22)).foregroundStyle(DuoColors.bee)
+                    Image(systemName: "checkmark.circle.fill").font(.system(size: 24)).foregroundStyle(DuoColors.successInk)
+                        .accessibilityLabel("已读")
                 } else {
                     Image(systemName: "chevron.right").font(.system(size: 15, weight: .heavy)).foregroundStyle(DuoColors.inkSofter)
+                        .accessibilityHidden(true)
                 }
             }
             .padding(14)
@@ -210,7 +201,9 @@ struct ReadingCard: View {
         .accessibilityElement(children: .combine)
         .background(DuoColors.surface, in: .rect(cornerRadius: Radius.card))
         .clipShape(.rect(cornerRadius: Radius.card))
-        .overlay { RoundedRectangle(cornerRadius: Radius.card).strokeBorder(done ? DuoColors.bee.opacity(0.5) : DuoColors.border, lineWidth: 2) }
+        .overlay { RoundedRectangle(cornerRadius: Radius.card).strokeBorder(done ? DuoColors.correctBorder : DuoColors.border, lineWidth: 2) }
+        .background(RoundedRectangle(cornerRadius: Radius.card).fill(done ? DuoColors.correctBorder : DuoColors.border).offset(y: 3))
+        .padding(.bottom, 3)
     }
 }
 
@@ -219,6 +212,7 @@ struct ReadingCard: View {
 struct PassageReaderView: View {
     let bookId: String
     let passageId: String
+    @Environment(\.dismiss) private var dismiss
     @State private var passage: Passage?
     @State private var readerError: String?
     @ObservedObject private var audioPlayer = AudioPlayer.shared
@@ -279,23 +273,28 @@ struct PassageReaderView: View {
     private var followupRewardId: String { Reading.id(.followup, passageId) }
 
     private func reader(_ passage: Passage) -> some View {
-        ScrollViewReader { proxy in
+        let hasAudio = audioPlayer.hasAnyResolvable(passage.sentences.map(\.audio))
+        let hint = hasAudio ? ReadingSentenceRow.playHint : "按顺序读一遍，也可以录下自己的声音。"
+        return ScrollViewReader { proxy in
             ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
-                    LearningSectionTitle(title: passage.kind.displayName, detail: "\(passage.sentences.count) 句 · 听原文，也可以用自己的声音跟读")
+                    LearningSectionTitle(title: passage.kind.displayName, detail: followup.isActive ? nil : hint)
                     if let author = passage.author, !author.isEmpty {
                         Text("—— \(author)").duoFont(.caption).foregroundStyle(DuoColors.inkMuted)
                     }
 
-                    LazyVStack(alignment: .leading, spacing: 4) {
+                    LazyVStack(alignment: .leading, spacing: 10) {
                         ForEach(Array(passage.sentences.enumerated()), id: \.offset) { idx, s in
-                            sentenceRow(s, index: idx)
+                            ReadingSentenceRow(sentence: s, index: idx, active: highlightedIndex() == idx,
+                                               recording: followup.stage == .recording(idx),
+                                               locked: followup.isActive, dialogue: passage.kind == .dialogue)
                                 .id(idx)
                         }
                     }
 
                     if followup.stage == .finished && !followup.recordings.isEmpty {
                         FollowupCompareList(sentences: passage.sentences, followup: followup)
+                            .id("recording-comparison")
                     }
 
                 }
@@ -320,10 +319,12 @@ struct PassageReaderView: View {
                                           onCompleted: { listenedWholeThing = true })
                             HStack(spacing: Space.s) {
                                 followupButton(passage)
-                                SlowModeBadge()
+                                if hasAudio { SlowModeBadge() }
                             }
                         }
                     }
+                    ReadingPosition(index: highlightedIndex(), total: passage.sentences.count,
+                                    finished: listenedWholeThing || followup.stage == .finished)
                     if followup.isActive || followup.needsAttention {
                         followupStatusCard(passage)
                     }
@@ -333,6 +334,10 @@ struct PassageReaderView: View {
                 if !followup.isActive {
                     LearningActionDock { completionButton(passage) }
                 }
+            }
+            .onChange(of: followup.stage) { _, stage in
+                guard stage == .finished, !followup.recordings.isEmpty else { return }
+                withAnimation(reduceMotion ? nil : Motion.reveal) { proxy.scrollTo("recording-comparison", anchor: .top) }
             }
             .onChange(of: highlightedIndex()) { _, idx in
                 guard let idx, passage.sentences.indices.contains(idx) else { return }
@@ -348,34 +353,6 @@ struct PassageReaderView: View {
         // view. AudioPlayer indexes a single-file queue from zero.
         if followup.comparisonRunID == audioPlayer.currentRunId { return nil }
         return audioPlayer.nowPlayingIndex
-    }
-
-    private func sentenceRow(_ s: PassageSentence, index: Int) -> some View {
-        let active = highlightedIndex() == index
-        let recording = followup.stage == .recording(index)
-        return HStack(alignment: .top, spacing: 10) {
-            Text(s.text)
-                .duoFont(.heading, weight: active ? .heavy : .regular)
-                .foregroundStyle(active ? (recording ? DuoColors.ink : DuoColors.successInk) : DuoColors.ink)
-                .lineSpacing(6)
-                .frame(maxWidth: .infinity, alignment: .leading)
-            if recording {
-                Image(systemName: "mic.fill")
-                    .font(.system(size: 16, weight: .bold))
-                    .foregroundStyle(DuoColors.danger)
-                    .symbolEffect(.pulse, options: .repeating, isActive: !reduceMotion)
-            } else {
-                SlowTTSButton(path: s.audio, size: 16, highlightIndex: index)
-                    .disabled(followup.isActive)
-            }
-        }
-        .padding(.horizontal, Space.s)
-        .padding(.vertical, Space.s)
-        .background(
-            active ? (recording ? DuoColors.fox.opacity(0.12) : DuoColors.primary.opacity(0.10)) : Color.clear,
-            in: .rect(cornerRadius: Radius.control)
-        )
-        .accessibilityIdentifier("reading-sentence-\(index)")
     }
 
     // MARK: - 跟读（content-3）
@@ -434,12 +411,12 @@ struct PassageReaderView: View {
         HStack(spacing: 10) {
             switch followup.stage {
             case .playingOriginal(let i):
-                Image(systemName: "speaker.wave.2.fill").font(.system(size: 16, weight: .bold)).foregroundStyle(DuoColors.primary)
-                Text("听第 \(i + 1)/\(passage.sentences.count) 句，等下轮到你读").duoFont(.caption).foregroundStyle(DuoColors.ink)
+                Text("先听第 \(i + 1) 句，随后跟着读").duoFont(.caption).foregroundStyle(DuoColors.ink)
                 Spacer(minLength: 0)
             case .recording(let i):
                 Image(systemName: "mic.fill").font(.system(size: 16, weight: .bold)).foregroundStyle(DuoColors.danger)
-                Text("到你啦！大声读出第 \(i + 1) 句").duoFont(.caption).foregroundStyle(DuoColors.ink)
+                Text("录音中 · 第 \(i + 1) 句 · 剩 \(followup.secondsLeft) 秒")
+                    .duoNumeral(.caption).foregroundStyle(DuoColors.errorInk)
                 Spacer(minLength: 0)
                 Button("读完了") { followup.finishCurrentRecordingEarly() }
                     .buttonStyle(ChunkySmallButtonStyle(background: DuoColors.primary, shadowColor: DuoColors.primaryDark))
@@ -474,27 +451,28 @@ struct PassageReaderView: View {
         let followupDone = followup.stage == .finished || progressStore.isReadingCompleted(followupRewardId)
         // 音频包没落地时「听完整篇」这条门槛是解不开的死结(iosretention-6),
         // 给一条不依赖音频的出路:自己读一遍课文也算读完。
-        let audioReady = AudioPlayer.shared.hasAnyResolvable(passage.sentences.map(\.audio))
+        let audioReady = AudioPlayer.shared.hasAllResolvable(passage.sentences.map(\.audio))
         let eligible = done || listenedWholeThing || followupDone || !audioReady
         VStack(spacing: 8) {
             Button {
-                guard !done, eligible else { return }
+                if done { dismiss(); return }
+                guard eligible else { return }
                 // 课文听读 XP —— 统一口径 Economy.ReadingXP.listen（无宝石）。
                 progressStore.completeReading(id: listenRewardId, xp: Economy.ReadingXP.listen)
                 HapticEngine.shared.success(); SFXEngine.shared.play(.complete)
             } label: {
-                Text(done ? "已读完 ✓" : "读完了  +\(Economy.ReadingXP.listen) XP")
+                Text(done ? "返回课文列表" : "读完了  +\(Economy.ReadingXP.listen) XP")
             }
-            .buttonStyle(ChunkyButtonStyle(done || !eligible ? .disabled : .primary))
-            .disabled(done || !eligible)
+            .buttonStyle(ChunkyButtonStyle(!eligible ? .disabled : .primary))
+            .disabled(!eligible)
 
             if !done && !eligible {
-                Text("先听完整篇课文，或跟读一遍，就能领奖励啦")
-                    .duoFont(.micro).foregroundStyle(DuoColors.inkMuted)
+                Text("听完全文或跟读一遍即可完成")
+                    .duoFont(.caption).foregroundStyle(DuoColors.inkMuted)
                     .frame(maxWidth: .infinity)
             } else if !done && !audioReady {
-                Text("音频还没下载完，去「课本」页补下载就能听啦；先自己读一遍，也能领奖励～")
-                    .duoFont(.micro).foregroundStyle(DuoColors.inkMuted)
+                Text("录音不完整，可以自己读。稍后可在课本页补音频。")
+                    .duoFont(.caption).foregroundStyle(DuoColors.inkMuted)
                     .multilineTextAlignment(.center)
                     .frame(maxWidth: .infinity)
             }
@@ -519,34 +497,6 @@ struct ReaderControlBar<Content: View>: View {
     }
 }
 
-/// A deliberate tap on a speaker must give feedback even when muted.
-/// Never change the global sound setting without an explicit choice.
-struct ReaderPlayButton<Label: View>: View {
-    let action: () -> Void
-    @ViewBuilder var label: Label
-    @ObservedObject private var settings = SettingsStore.shared
-    @State private var confirmSound = false
-
-    var body: some View {
-        Button {
-            if settings.isMuted {
-                confirmSound = true
-            } else {
-                action()
-            }
-        } label: { label }
-        .alert("语音朗读已关闭", isPresented: $confirmSound) {
-            Button("开启朗读并播放") {
-                settings.isMuted = false
-                action()
-            }
-            Button("取消", role: .cancel) {}
-        } message: {
-            Text("开启后即可听到朗读。音效设置保持不变。")
-        }
-    }
-}
-
 /// "Read the whole thing" button — queues every sentence's audio.
 /// `onCompleted` fires only when the queue drains naturally (content-5).
 ///
@@ -558,6 +508,7 @@ struct ReadAllButton: View {
     var onCompleted: (() -> Void)? = nil
 
     @ObservedObject private var player = AudioPlayer.shared
+    @ObservedObject private var settings = SettingsStore.shared
     @State private var runActive = false
     @State private var completionCountAtStart = 0
     @State private var runId = 0
@@ -565,6 +516,15 @@ struct ReadAllButton: View {
     /// 这篇课文/故事本地有没有任何一句音频能播。
     private var hasAudio: Bool {
         AudioPlayer.shared.hasAnyResolvable(sentences.map(\.audio))
+    }
+
+    private var needsSound: Bool { hasAudio && !isPlaying && settings.isMuted }
+    private var title: String {
+        guard hasAudio else { return "待下载" }
+        if isPlaying { return "停止" }
+        if runId != 0 && player.failedSpeechRun == runId { return "重试朗读" }
+        if !player.hasAllResolvable(sentences.map(\.audio)) { return "朗读已有片段" }
+        return needsSound ? "开启朗读" : "朗读全文"
     }
 
     var body: some View {
@@ -586,15 +546,16 @@ struct ReadAllButton: View {
             HStack(spacing: 8) {
                 Image(systemName: hasAudio ? (isPlaying ? "stop.fill" : "play.fill") : "arrow.down.circle")
                     .font(.system(size: 15, weight: .heavy))
-                Text(hasAudio ? (isPlaying ? "停止" : "朗读全文") : "待下载")
+                Text(title)
             }
         }
         .buttonStyle(ChunkySmallButtonStyle(
-            background: hasAudio ? (isPlaying ? DuoColors.danger : DuoColors.primary) : DuoColors.inkSofter,
-            shadowColor: hasAudio ? (isPlaying ? DuoColors.dangerDark : DuoColors.primaryDark) : DuoColors.inkMuted
+            background: needsSound ? DuoColors.secondary : hasAudio ? (isPlaying ? DuoColors.danger : DuoColors.primary) : DuoColors.inkSofter,
+            shadowColor: needsSound ? DuoColors.secondaryDark : hasAudio ? (isPlaying ? DuoColors.dangerDark : DuoColors.primaryDark) : DuoColors.inkMuted
         ))
         .disabled(!hasAudio)
-        .accessibilityLabel(hasAudio ? (isPlaying ? "停止朗读" : "朗读全文") : "音频尚未下载")
+        .accessibilityLabel(hasAudio ? (isPlaying ? "停止朗读" : title) : "音频尚未下载")
+        .accessibilityHint(needsSound ? "确认开启语音后播放全文" : "")
         .accessibilityIdentifier("read-all")
         .onChange(of: player.isPlaying) { _, playing in
             // By the time this fires, a natural drain has already bumped
@@ -616,62 +577,6 @@ struct ReadAllButton: View {
 // ============================================================
 // 乌龟慢速（content-11）
 // ============================================================
-
-/// TTS speaker button with a long-press slow-mode toggle.
-/// Tap = play this line; long-press = toggle 0.65× turtle speed globally.
-/// Renders nothing when the audio file is missing (mirrors `TTSButton`).
-/// `highlightIndex` pads the queue so `nowPlayingIndex` publishes the row's
-/// real sentence index (content-12) — readers highlight the correct line even
-/// for single-line playback of duplicate sentences.
-struct SlowTTSButton: View {
-    let path: String?
-    var size: CGFloat = 20
-    var highlightIndex: Int? = nil
-
-    @ObservedObject private var player = AudioPlayer.shared
-    @ObservedObject private var settings = SettingsStore.shared
-
-    private var resolvedExists: Bool {
-        guard let path else { return false }
-        return AudioPlayer.shared.resolve(path) != nil
-    }
-
-    var body: some View {
-        if let path, resolvedExists {
-            let speaking = player.isPlaying && player.nowPlayingPath == player.resolve(path)?.lastPathComponent
-                && (highlightIndex == nil || player.nowPlayingIndex == highlightIndex)
-            ReaderPlayButton {
-                if let highlightIndex, highlightIndex > 0 {
-                    player.play(paths: [String?](repeating: nil, count: highlightIndex) + [path], settings: settings)
-                } else {
-                    player.play(path: path, settings: settings)
-                }
-            } label: {
-                Image(systemName: settings.isMuted ? "speaker.slash.fill" : speaking ? "waveform" : "speaker.wave.2.fill")
-                    .font(.system(size: size, weight: .semibold))
-                    .foregroundStyle(.tint)
-                    .padding(8)
-                    .background(Color.accentColor.opacity(0.12), in: .circle)
-                    .overlay(alignment: .bottomTrailing) {
-                        if player.isSlowMode {
-                            Text("🐢").font(.system(size: size * 0.6)).offset(x: 3, y: 3)
-                        }
-                    }
-                    .frame(minWidth: 44, minHeight: 44)
-                    .contentShape(Rectangle())
-            }
-            .simultaneousGesture(LongPressGesture(minimumDuration: 0.45).onEnded { _ in
-                player.isSlowMode.toggle()
-                HapticEngine.shared.tap()
-            })
-            .accessibilityLabel((highlightIndex.map { "朗读第 \($0 + 1) 句" } ?? "朗读") + (player.isSlowMode ? "（慢速）" : ""))
-            .accessibilityValue(speaking ? "正在朗读" : "")
-            .accessibilityIdentifier("tts-play")
-        } else {
-            EmptyView()
-        }
-    }
-}
 
 /// Turtle chip: shows/toggles the global slow-mode state (content-11 状态提示).
 struct SlowModeBadge: View {
@@ -699,7 +604,7 @@ struct SlowModeBadge: View {
             .frame(minHeight: 44)
             .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(StudyPressStyle())
         .accessibilityLabel(player.isSlowMode ? "关闭慢速朗读" : "开启慢速朗读")
         .accessibilityAddTraits(player.isSlowMode ? .isSelected : [])
         .accessibilityHint("下次播放时生效")
@@ -730,12 +635,16 @@ final class FollowupSession: ObservableObject {
     }
 
     @Published private(set) var stage: Stage = .idle
+    @Published private(set) var secondsLeft = 0
     /// Sentence index → local recording file for the compare list.
     @Published private(set) var recordings: [Int: URL] = [:]
 
     private var task: Task<Void, Never>?
     private var recorder: AVAudioRecorder?
     private var playbackPlayer: AVAudioPlayer?
+    @Published private(set) var recordingIndex: Int?
+    @Published private(set) var comparisonIndex: Int?
+    private var playbackTask: Task<Void, Never>?
     private var stopCurrentRecording = false
     @Published private(set) var comparisonRunID: Int?
     /// Bumped when a run is cancelled, including during a permission request.
@@ -766,7 +675,8 @@ final class FollowupSession: ObservableObject {
     }
 
     private var scratchDir: URL {
-        FileManager.default.temporaryDirectory.appendingPathComponent("cstf-followup", isDirectory: true)
+        (StudyAutomation.directory ?? FileManager.default.temporaryDirectory)
+            .appendingPathComponent("cstf-followup", isDirectory: true)
     }
 
     /// Start the follow-up loop over all sentences. `onFinished` fires only
@@ -775,6 +685,10 @@ final class FollowupSession: ObservableObject {
         abort()
         stopPlayback()
         deleteRecordings()
+        guard !StudyAutomation.active else {
+            stage = .recordFailed
+            return
+        }
         let gen = runGeneration
         task = Task { [weak self] in
             guard let self, gen == self.runGeneration, !Task.isCancelled else { return }
@@ -788,7 +702,9 @@ final class FollowupSession: ObservableObject {
             // 播原音时 AudioPlayer 的 `beginSpokenAudio()` 会主动让路,不再把
             // 类别切成 .playback / .ambient —— 那正是 record() 静默失败的根因
             // (iosretention-1)。切不过去就直接落错误态,别装作在录音。
-            guard AudioSessionCoordinator.shared.beginRecording() else {
+            let ready = await AudioSessionCoordinator.shared.beginRecording()
+            guard gen == self.runGeneration, !Task.isCancelled else { return }
+            guard ready else {
                 self.stage = .recordFailed
                 return
             }
@@ -808,6 +724,8 @@ final class FollowupSession: ObservableObject {
                 if Task.isCancelled { break }
 
                 // 2) 录音：时长按句长 3–8 秒，可提前点「读完了」
+                let seconds = min(max(3.0, Double(s.text.count) * 0.28), 8.0)
+                self.secondsLeft = Int(ceil(seconds))
                 self.stage = .recording(i)
                 self.stopCurrentRecording = false
                 guard let url = self.beginRecording(index: i) else {
@@ -819,9 +737,10 @@ final class FollowupSession: ObservableObject {
                     self.stage = .recordFailed
                     return
                 }
-                let seconds = min(max(3.0, Double(s.text.count) * 0.28), 8.0)
                 let deadline = Date().addingTimeInterval(seconds)
                 while Date() < deadline && !self.stopCurrentRecording && !Task.isCancelled {
+                    let remaining = max(1, Int(ceil(deadline.timeIntervalSinceNow)))
+                    if remaining != self.secondsLeft { self.secondsLeft = remaining }
                     try? await Task.sleep(nanoseconds: 100_000_000)
                 }
                 // A cancelled task may resume after the user has already
@@ -847,6 +766,8 @@ final class FollowupSession: ObservableObject {
 
     /// User tapped「读完了」on the current sentence — stop recording early.
     func finishCurrentRecordingEarly() {
+        // Finish before the button emits its click, not at the next timer tick.
+        stopRecorder()
         stopCurrentRecording = true
     }
 
@@ -874,13 +795,17 @@ final class FollowupSession: ObservableObject {
     }
 
     func stopPlayback() {
+        playbackTask?.cancel()
+        playbackTask = nil
+        recordingIndex = nil
         playbackPlayer?.stop()
         playbackPlayer = nil
     }
 
-    func playOriginal(_ path: String) {
+    func playOriginal(_ path: String, index: Int? = nil) {
         stopPlayback()
         AudioPlayer.shared.play(path: path)
+        comparisonIndex = index
         comparisonRunID = AudioPlayer.shared.currentRunId
     }
 
@@ -888,8 +813,19 @@ final class FollowupSession: ObservableObject {
     func playMyRecording(_ index: Int) {
         guard let url = recordings[index] else { return }
         AudioPlayer.shared.stop()
-        playbackPlayer = try? AVAudioPlayer(contentsOf: url)
-        playbackPlayer?.play()
+        let stopping = recordingIndex == index
+        stopPlayback()
+        guard !stopping, let player = try? AVAudioPlayer(contentsOf: url), player.play() else { return }
+        playbackPlayer = player
+        recordingIndex = index
+        playbackTask = Task { [weak self] in
+            while player.isPlaying {
+                do { try await Task.sleep(for: .milliseconds(120)) } catch { return }
+            }
+            guard !Task.isCancelled, self?.playbackPlayer === player else { return }
+            self?.recordingIndex = nil
+            self?.playbackPlayer = nil
+        }
     }
 
     // MARK: - Internals
@@ -900,10 +836,7 @@ final class FollowupSession: ObservableObject {
     /// `setCategory` 而循环里播原音又把类别切走,`record()` 于是返回 false、
     /// 文件根本不生成,返回值还没人检查(iosretention-1 / -2)。
     private func beginRecording(index: Int) -> URL? {
-        guard AudioSessionCoordinator.shared.beginRecording() else {
-            print("[FollowupSession] record session unavailable")
-            return nil
-        }
+        // The whole run owns the recording session until finish or abort.
         try? FileManager.default.createDirectory(at: scratchDir, withIntermediateDirectories: true)
         let url = scratchDir.appendingPathComponent("sentence-\(index).m4a")
         try? FileManager.default.removeItem(at: url)
@@ -943,47 +876,233 @@ final class FollowupSession: ObservableObject {
 struct FollowupCompareList: View {
     let sentences: [PassageSentence]
     @ObservedObject var followup: FollowupSession
+    @ObservedObject private var audio = AudioPlayer.shared
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack {
                 Text("我的朗读").duoFont(.subhead).foregroundStyle(DuoColors.ink)
                 Spacer()
-                Text("🎉 跟读完成").duoFont(.micro).foregroundStyle(DuoColors.primary)
+                Label("跟读完成", systemImage: "checkmark.circle.fill").duoFont(.caption).foregroundStyle(DuoColors.successInk)
             }
+            Text("离开课文后，临时录音会自动删除。").duoFont(.caption).foregroundStyle(DuoColors.inkMuted)
             ForEach(Array(sentences.enumerated()), id: \.offset) { i, s in
-                HStack(spacing: 8) {
-                    Text("\(i + 1).").duoNumeral(.caption).foregroundStyle(DuoColors.inkSofter)
-                    Text(s.text).duoFont(.caption).foregroundStyle(DuoColors.ink)
+                VStack(alignment: .leading, spacing: 6) {
+                    Text("\(i + 1). \(s.text)").duoFont(.body).foregroundStyle(DuoColors.ink)
                         .frame(maxWidth: .infinity, alignment: .leading)
-                    if let audio = s.audio, AudioPlayer.shared.resolve(audio) != nil {
-                        ReaderPlayButton {
-                            followup.playOriginal(audio)
-                        } label: {
-                            Text("原音")
-                                .duoFont(.caption)
-                                .foregroundStyle(DuoColors.successInk)
-                                .frame(minWidth: 52, minHeight: 44)
-                                .background(DuoColors.correctFill, in: .capsule)
+                    HStack(spacing: 10) {
+                        if let path = s.audio, audio.canPlay(path) {
+                            let playing = followup.comparisonRunID == audio.currentRunId && followup.comparisonIndex == i && audio.isPlaying
+                            ReaderPlayButton {
+                                if playing { audio.stop() } else { followup.playOriginal(path, index: i) }
+                            } label: {
+                                Label(playing ? "停止" : "原音", systemImage: playing ? "stop.fill" : "play.fill")
+                                    .duoFont(.caption, weight: .bold)
+                                    .foregroundStyle(DuoColors.successInk)
+                                    .frame(minWidth: 88, minHeight: 44)
+                                    .background(DuoColors.correctFill, in: .capsule)
+                                    .contentShape(Rectangle())
+                            }
+                            .buttonStyle(StudyPressStyle())
+                            .accessibilityLabel(playing ? "停止原音" : "第 \(i + 1) 句原音")
+                        }
+                        let playingMine = followup.recordingIndex == i
+                        ReaderPlayButton { followup.playMyRecording(i) } label: {
+                            Label(playingMine ? "停止" : "我的", systemImage: playingMine ? "stop.fill" : "waveform")
+                                .duoFont(.caption, weight: .bold)
+                                .foregroundStyle(followup.recordings[i] != nil ? DuoColors.linkInk : DuoColors.inkMuted)
+                                .frame(minWidth: 88, minHeight: 44)
+                                .background(DuoColors.selectedFill, in: .capsule)
                                 .contentShape(Rectangle())
                         }
-                        .accessibilityLabel("第 \(i + 1) 句原音")
+                        .buttonStyle(StudyPressStyle())
+                        .accessibilityLabel(playingMine ? "停止播放" : "第 \(i + 1) 句我的朗读")
+                        .disabled(followup.recordings[i] == nil)
                     }
-                    ReaderPlayButton { followup.playMyRecording(i) } label: {
-                        Text("我的")
-                            .duoFont(.caption)
-                            .foregroundStyle(followup.recordings[i] != nil ? DuoColors.linkInk : DuoColors.inkMuted)
-                            .frame(minWidth: 52, minHeight: 44)
-                            .background(DuoColors.selectedFill, in: .capsule)
-                            .contentShape(Rectangle())
-                    }
-                    .accessibilityLabel("第 \(i + 1) 句我的朗读")
-                    .disabled(followup.recordings[i] == nil)
                 }
             }
         }
         .padding(14)
         .background(DuoColors.surface, in: .rect(cornerRadius: Radius.card))
         .overlay { RoundedRectangle(cornerRadius: Radius.card).strokeBorder(DuoColors.border, lineWidth: 2) }
+    }
+}
+
+/// Prefer downloaded illustrations. When a cover is unavailable, identify a
+/// concrete subject in the title, keeping the same shape in light and dark.
+struct ReadingMotif {
+    let symbol: String
+    let tint: Color
+
+    init(_ symbol: String, _ tint: Color) {
+        self.symbol = symbol
+        self.tint = tint
+    }
+
+    private static let themes: [([String], ReadingMotif)] = [
+        (["帐篷", "营地"], .init("tent.fill", DuoColors.fox)),
+        (["绿客人", "花盆", "薄荷"], .init("tree.fill", DuoColors.treeFrog)),
+        (["豆苗", "蒜苗", "根牌", "种子"], .init("leaf.circle.fill", DuoColors.whale)),
+        (["邮局", "写信"], .init("envelope.fill", DuoColors.macaw)),
+        (["寻花", "月季", "花苞", "花坛", "白花", "纸花", "花园", "flowers"], .init("camera.macro", DuoColors.cardinal)),
+        (["落叶", "红叶", "秋天", "autumn"], .init("leaf.fill", DuoColors.fox)),
+        (["新叶", "叶卡", "嫩叶", "绿叶", "草", "春天", "spring"], .init("leaf.fill", DuoColors.treeFrog)),
+        (["树叶", "枝", "树", "果园", "森林"], .init("tree.fill", DuoColors.treeFrog)),
+        (["兔", "羊", "玩偶", "狗", "猫", "动物", "animals"], .init("pawprint.fill", DuoColors.fox)),
+        (["鸟", "翅膀", "birds"], .init("bird.fill", DuoColors.macaw)),
+        (["空气", "吹", "风车", "躲风"], .init("wind", DuoColors.whale)),
+        (["月亮", "月光", "月夜", "夜晚", "moon"], .init("moon.stars.fill", DuoColors.beetle)),
+        (["月历", "日期", "calendar"], .init("calendar", DuoColors.cardinal)),
+        (["细胞", "镜片", "纤维", "访客"], .init("microbe.fill", DuoColors.treeFrog)),
+        (["光源", "光点", "太阳", "影子", "日光"], .init("sun.max.fill", DuoColors.fox)),
+        (["地球", "昼夜", "火星", "地貌", "earth"], .init("globe.asia.australia.fill", DuoColors.whale)),
+        (["冰", "雪", "冬", "winter"], .init("snowflake", DuoColors.macaw)),
+        (["雾", "气温", "℃", "一百度"], .init("thermometer.medium", DuoColors.cardinal)),
+        (["水珠", "水", "泡泡", "雨", "潮湿"], .init("drop.fill", DuoColors.macaw)),
+        (["海", "贝壳", "小河"], .init("water.waves", DuoColors.whale)),
+        (["呼吸", "肺活量"], .init("lungs.fill", DuoColors.cardinal)),
+        (["声音", "琴", "音", "话筒", "广播", "滴答", "嗡"], .init("waveform", DuoColors.beetle)),
+        (["桌", "凳", "长椅"], .init("chair.fill", DuoColors.fox)),
+        (["旗"], .init("flag.fill", DuoColors.cardinal)),
+        (["篮", "集市"], .init("basket.fill", DuoColors.fox)),
+        (["积木", "圆柱", "木块", "包裹"], .init("cube.fill", DuoColors.whale)),
+        (["卡片", "纸片", "牌", "卡"], .init("rectangle.stack.fill", DuoColors.treeFrog)),
+        (["杯子", "蓝杯", "杯口"], .init("cup.and.saucer.fill", DuoColors.macaw)),
+        (["小球", "足球", "运动", "sport"], .init("soccerball", DuoColors.treeFrog)),
+        (["图书", "书店", "books"], .init("books.vertical.fill", DuoColors.fox)),
+        (["朋友", "friend", "family", "hello"], .init("person.2.fill", DuoColors.beetle)),
+        (["星星", "星光", "纸星"], .init("star.fill", DuoColors.fox))
+    ]
+
+    static func match(_ title: String) -> ReadingMotif? {
+        themes.first { entry in entry.0.contains { title.localizedStandardContains($0) } }?.1
+    }
+}
+
+struct ReadingStamp: View {
+    let symbol: String
+    let tint: Color
+    var body: some View {
+        ZStack {
+            RoundedRectangle(cornerRadius: 17).fill(tint.opacity(0.18))
+            Image(systemName: UIImage(systemName: symbol) == nil ? "book.fill" : symbol)
+                .font(.system(size: 30, weight: .bold))
+                .symbolRenderingMode(.hierarchical)
+                .foregroundStyle(tint)
+                .shadow(color: tint.opacity(0.25), radius: 0, y: 2)
+        }
+        .frame(width: 58, height: 58)
+        .accessibilityHidden(true)
+    }
+}
+
+/// Stable line height keeps the reader's place through playback and recording.
+struct ReadingSentenceRow: View {
+    let sentence: PassageSentence
+    let index: Int
+    let active: Bool
+    var recording = false
+    var locked = false
+    var dialogue = false
+    var evidence = false
+    @Environment(\.accessibilityReduceMotion) private var reduced
+    @Environment(\.dynamicTypeSize) private var size
+
+    @ObservedObject private var player = AudioPlayer.shared
+
+    static let playHint = "轻点听读，长按切换慢速。"
+
+    private var accent: Color {
+        recording ? DuoColors.errorInk : evidence || active ? DuoColors.successInk : DuoColors.inkMuted
+    }
+
+    private var reply: Bool { dialogue && !index.isMultiple(of: 2) }
+    private var speaking: Bool { active && player.isPlaying }
+
+    var body: some View {
+        Group {
+            if !locked, let path = sentence.audio, !path.isEmpty, player.canPlay(path) {
+                ReaderPlayButton {
+                    HapticEngine.shared.tap()
+                    if speaking { player.stop(); return }
+                    // Preserve the index even when several sentences use the same recording.
+                    player.play(paths: [path], startingAt: index)
+                } label: { line }
+                .buttonStyle(StudyPressStyle())
+                .highPriorityGesture(LongPressGesture(minimumDuration: 0.45).onEnded { _ in toggleSpeed() })
+                .accessibilityValue(speaking ? "正在朗读" : player.isSlowMode ? "慢速" : "")
+                .accessibilityHint(speaking ? "点一下停止" : "点一下朗读，长按切换慢速")
+                .accessibilityAction(named: "切换慢速") { toggleSpeed() }
+                .accessibilityIdentifier("tts-play")
+            } else {
+                line.accessibilityValue(recording ? "正在录音" : speaking ? "正在朗读" : "")
+            }
+        }
+        .padding(.leading, reply && !size.isAccessibilitySize ? 20 : 0)
+        .padding(.trailing, dialogue && !reply && !size.isAccessibilitySize ? 20 : 0)
+        .animation(reduced ? nil : Motion.press, value: active)
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("reading-sentence-\(index)")
+    }
+
+    private func toggleSpeed() {
+        player.isSlowMode.toggle()
+        HapticEngine.shared.tap()
+    }
+
+    private var line: some View {
+        let color = recording ? DuoColors.wrongFill :
+            active || evidence ? DuoColors.correctFill : reply ? DuoColors.selectedFill : DuoColors.bgSoft
+        return HStack(alignment: .top, spacing: 8) {
+            Text("\(index + 1)")
+                .duoNumeral(.caption)
+                .opacity(recording || speaking ? 0 : 1)
+                .frame(minWidth: 24, minHeight: 44)
+                .overlay {
+                    if recording {
+                        Image(systemName: "mic.fill")
+                            .symbolEffect(.pulse, options: .repeating, isActive: !reduced)
+                    } else if speaking {
+                        Image(systemName: "waveform")
+                            .symbolEffect(.variableColor.iterative, isActive: !reduced)
+                    }
+                }
+                .foregroundStyle(accent)
+                .accessibilityHidden(true)
+            Text(sentence.text)
+                .duoFont(.heading, weight: .medium)
+                .foregroundStyle(active ? accent : DuoColors.ink)
+                .lineSpacing(6).fixedSize(horizontal: false, vertical: true)
+                .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+        }
+        .padding(.horizontal, 10).padding(.vertical, 8)
+        .background(color, in: .rect(cornerRadius: Radius.card))
+        .overlay {
+            RoundedRectangle(cornerRadius: Radius.card)
+                .strokeBorder(recording ? DuoColors.wrongBorder : DuoColors.correctBorder,
+                              lineWidth: active || evidence ? 2 : 0)
+                .allowsHitTesting(false)
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("第 \(index + 1) 句，\(sentence.text)")
+        .accessibilityAddTraits(active ? .isSelected : [])
+    }
+}
+
+struct ReadingPosition: View {
+    let index: Int?
+    let total: Int
+    let finished: Bool
+
+    var body: some View {
+        let count = index.map { $0 + 1 } ?? (finished ? total : 0)
+        HStack(spacing: 10) {
+            StyledProgressBar(progress: Double(count) / Double(max(1, total)), height: 8)
+                .accessibilityHidden(true)
+            Text(count > 0 ? "\(count) / \(total) 句" : "共 \(total) 句")
+                .duoNumeral(.caption).foregroundStyle(DuoColors.inkMuted)
+                .fixedSize()
+        }
+        .accessibilityElement(children: .combine)
     }
 }

@@ -1,312 +1,212 @@
 import SwiftUI
 
-/// 课前知识讲解（content-2）—— web IntroCard 的 SwiftUI 移植。
-///
-/// 多邻国 Tips 风格的分步讲解：每屏只讲一件事
-/// （core_concept / key_formula / common_mistakes / tips），
-/// 聪聪 + 气泡 + TTS 音频 + 进度点 + 最后一页「开始做题」CTA。
-/// 缺字段的页自动跳过；知识点全空时直接进题目。
+/// One concrete action before practice. Longer explanations are optional;
+/// the unit guide keeps the complete original text, mistakes and recordings.
 struct IntroCardView: View {
     let lesson: Lesson
     let knowledge: KnowledgeSummary
     let onStart: () -> Void
     let onExit: () -> Void
 
-    private enum Tone { case concept, rule, mistake, tip }
-
-    private struct Page: Identifiable {
-        let id: Int
-        let tone: Tone
-        let title: String
-        let icon: StudyIcon.Kind
-        let accent: Color
-        let mood: MascotMood
-        /// 本页按顺序自动播的 TTS 音频段。
-        let audioPaths: [String?]
-        /// 标题旁 TTSButton 的代表音频（多段页留空避免重复）。
-        let titleAudio: String?
-    }
-
-    private var pages: [Page] {
-        var result: [Page] = []
-        if !knowledge.coreConcept.isEmpty {
-            result.append(Page(
-                id: result.count, tone: .concept, title: "先来认识一下",
-                icon: .book, accent: DuoColors.secondary,
-                mood: .think,
-                audioPaths: [knowledge.audio?.coreConcept],
-                titleAudio: knowledge.audio?.coreConcept
-            ))
-        }
-        if !knowledge.keyFormula.isEmpty {
-            result.append(Page(
-                id: result.count, tone: .rule, title: "记住这个规律",
-                icon: .star, accent: DuoColors.primary,
-                mood: .wave,
-                audioPaths: [knowledge.audio?.keyFormula],
-                titleAudio: knowledge.audio?.keyFormula
-            ))
-        }
-        if !knowledge.commonMistakes.isEmpty {
-            result.append(Page(
-                id: result.count, tone: .mistake, title: "容易出错的地方",
-                icon: .shield, accent: DuoColors.danger,
-                mood: .think,
-                audioPaths: knowledge.audio?.commonMistakes ?? [],
-                titleAudio: nil
-            ))
-        }
-        if !knowledge.tips.isEmpty {
-            result.append(Page(
-                id: result.count, tone: .tip, title: "学习小妙招",
-                icon: .bolt, accent: DuoColors.bee,
-                mood: .happy,
-                audioPaths: [knowledge.audio?.tips],
-                titleAudio: knowledge.audio?.tips
-            ))
-        }
-        return result
-    }
-
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @AccessibilityFocusState private var focusTitle: Bool
-    @State private var pageIdx = 0
-    @State private var forward = true
-
     @ObservedObject private var settings = SettingsStore.shared
-    @ObservedObject private var audioPlayer = AudioPlayer.shared
+    @ObservedObject private var player = AudioPlayer.shared
+    @Environment(\.dynamicTypeSize) private var typeSize
+    @Environment(\.accessibilityVoiceOverEnabled) private var voiceOver
+    @AccessibilityFocusState private var focusTitle: Bool
+    @Environment(\.accessibilityReduceMotion) private var reduced
+    @State private var heroReady = false
+    @State private var showDetails = false
+    @State private var leaving = false
+    @State private var promptRunID: Int?
 
-    private var isLast: Bool { pageIdx >= pages.count - 1 }
+    private var hint: LessonPreview.Hint {
+        LessonPreview.hint(for: lesson, knowledge: knowledge)
+    }
+
+    private var details: [LessonPreview.Hint] {
+        let prompt = hint.text
+        return [
+            LessonPreview.Hint(knowledge.coreConcept, audio: knowledge.audio?.coreConcept),
+            LessonPreview.Hint(knowledge.keyFormula, audio: knowledge.audio?.keyFormula),
+            LessonPreview.Hint(knowledge.tips, audio: knowledge.audio?.tips)
+        ].filter {
+            let text = $0.text.trimmingCharacters(in: .whitespacesAndNewlines)
+            return !text.isEmpty && text != prompt && LessonPreview.isLearnerFacing(text)
+        }
+    }
 
     var body: some View {
-        let all = pages
-        Group {
-            if all.isEmpty {
-                // 异常保护：知识点全空就直接开始做题。
-                Color.clear.onAppear { onStart() }
-            } else {
-                content(pages: all, current: all[min(pageIdx, all.count - 1)])
+        let prompt = hint
+        let extra = details
+        VStack(spacing: 0) {
+            header
+                .frame(maxWidth: LearningLayout.contentWidth)
+            LearningCelebrationBody {
+                VStack(spacing: 20) {
+                    introduction
+                    Text(LessonPreview.title(lessonId: lesson.id, fallback: lesson.title))
+                        .duoFont(.title, weight: .heavy)
+                        .foregroundStyle(DuoColors.ink)
+                        .accessibilityAddTraits(.isHeader)
+                        .accessibilityFocused($focusTitle)
+                    Text(MathText.render(prompt.text))
+                        .duoFont(.subhead, weight: .medium)
+                        .foregroundStyle(DuoColors.ink)
+                        .lineSpacing(6)
+                        .frame(maxWidth: 360)
+                    narration(prompt)
+                    if let promptRunID, player.failedSpeechRun == promptRunID {
+                        Text("暂时读不出提示，可以再点一次“听提示”。")
+                            .duoFont(.caption).foregroundStyle(DuoColors.inkMuted)
+                    }
+                    if !extra.isEmpty { explanations(extra) }
+                }
+                .fixedSize(horizontal: false, vertical: true)
+                .multilineTextAlignment(.center)
+            }
+            LearningActionDock {
+                Button("开始做题") { leave(start: true) }
+                    .buttonStyle(ChunkyButtonStyle(.primary))
+                    .accessibilityIdentifier("intro-start")
             }
         }
         .background(DuoColors.bg.ignoresSafeArea())
-        .onAppear { enterPage(all.first) }
-        .onDisappear { audioPlayer.stop() }
-    }
-
-    @ViewBuilder
-    private func content(pages all: [Page], current: Page) -> some View {
-        VStack(spacing: 0) {
-            header(pages: all)
-                .frame(maxWidth: LearningLayout.contentWidth)
-
-            LearningCelebrationBody {
-                VStack(alignment: .leading, spacing: 22) {
-                    HStack(spacing: 12) {
-                        MascotView(mood: current.mood, size: 88, narrates: true)
-                            .accessibilityHidden(true)
-                        VStack(alignment: .leading, spacing: 6) {
-                            Text("第 \(lesson.unitNumber) 单元 · \(lesson.unitTitle)")
-                                .duoFont(.caption)
-                                .foregroundStyle(DuoColors.inkMuted)
-                            Text(lesson.title)
-                                .duoFont(.heading, weight: .heavy)
-                                .foregroundStyle(DuoColors.ink)
-                        }
-                    }
-                    VStack(alignment: .leading, spacing: 16) {
-                        HStack(spacing: 12) {
-                            StudyIcon(current.icon, size: 42)
-                            Text(current.title)
-                                .duoFont(.subhead, weight: .heavy)
-                                .foregroundStyle(DuoColors.ink)
-                                .frame(maxWidth: .infinity, alignment: .leading)
-                                .accessibilityAddTraits(.isHeader)
-                                .accessibilityFocused($focusTitle)
-                            TTSButton(path: current.titleAudio)
-                        }
-                        pageBody(current)
-                            .fixedSize(horizontal: false, vertical: true)
-                    }
-                    .learningCard()
-                    .onAppear { focusTitle = true }
-                }
+        .onAppear {
+            heroReady = true
+            focusTitle = true
+            guard settings.autoNarrate, !settings.isMuted, !voiceOver else { return }
+            read(prompt)
+        }
+        .onDisappear {
+            // The next question may already be speaking during the cross-fade.
+            if !leaving && promptRunID == player.currentRunId && player.isPlaying {
+                player.stop()
             }
-            .id(current.id)
-            .transition(reduceMotion ? .identity : .asymmetric(
-                insertion: .offset(x: forward ? 32 : -32).combined(with: .opacity),
-                removal: .opacity))
-
-            footer(pages: all)
         }
     }
 
-    // MARK: - 顶栏：关闭 + 进度点
+    private var introduction: some View {
+        let small = typeSize.isAccessibilitySize
+        let ready = reduced || heroReady
+        return HStack(alignment: .bottom, spacing: -14) {
+            MascotView(mood: .wave, size: small ? 84 : 154, narrates: true)
+                .scaleEffect(ready ? 1 : 0.89, anchor: .bottom)
+                .rotationEffect(.degrees(ready ? 0 : -5), anchor: .bottom)
+                .animation(reduced ? nil : Motion.reveal, value: ready)
+            if let first = lesson.questions.first, CampusScene(question: first) == .desks {
+                DeskDrawing(marked: false)
+                    .frame(width: small ? 72 : 112, height: small ? 56 : 87)
+                    .padding(.bottom, 3)
+                    .offset(x: ready ? 0 : 13)
+                    .animation(reduced ? nil : Motion.reveal.delay(0.06), value: ready)
+            }
+        }
+        .overlay(alignment: .topTrailing) {
+            Image(systemName: "sparkles")
+                .font(.system(size: small ? 18 : 26, weight: .bold))
+                .foregroundStyle(DuoColors.bee)
+                .offset(x: -4, y: 5)
+                .scaleEffect(ready ? 1 : 0.2)
+                .animation(reduced ? nil : Motion.bounce.delay(0.16), value: ready)
+        }
+        .accessibilityHidden(true)
+    }
 
-    private func header(pages all: [Page]) -> some View {
+    private var header: some View {
         HStack(spacing: 12) {
-            Button {
-                HapticEngine.shared.tap()
-                onExit()
-            } label: {
+            Button { leave(start: false) } label: {
                 Image(systemName: "xmark")
                     .font(.system(size: 20, weight: .black))
                     .foregroundStyle(DuoColors.inkMuted)
                     .frame(width: 44, height: 44)
             }
+            .buttonStyle(StudyPressStyle())
             .accessibilityLabel("退出课程")
-
-            HStack(spacing: 6) {
-                ForEach(all) { p in
-                    Capsule()
-                        .fill(p.id <= pageIdx ? p.accent : DuoColors.surfaceAlt)
-                        .frame(maxWidth: .infinity).frame(height: 10)
-                        .animation(reduceMotion ? nil : Motion.bounce, value: pageIdx)
-                }
-            }
-            .frame(maxWidth: .infinity)
-            .accessibilityHidden(true)
-
-            Text("\(pageIdx + 1)/\(all.count)")
-                .duoNumeral(.caption)
-                .foregroundStyle(DuoColors.inkMuted)
-                .fixedSize()
-
-            if !isLast {
-                Button("直接练习") { audioPlayer.stop(); onStart() }
-                    .duoFont(.caption, weight: .bold)
-                    .foregroundStyle(DuoColors.linkInk)
-                    .frame(minHeight: 44)
-                    .accessibilityIdentifier("intro-skip")
-            }
-        }
-        .padding(.horizontal, 18)
-        .padding(.top, 6)
-        .padding(.bottom, 8)
-        .overlay(alignment: .bottom) {
-            Rectangle().fill(DuoColors.border).frame(height: 1)
-        }
-    }
-
-    // MARK: - 每页内容
-
-    @ViewBuilder
-    private func pageBody(_ page: Page) -> some View {
-        switch page.tone {
-        case .concept:
-            Text(MathText.render(knowledge.coreConcept))
-                .duoFont(.subhead, weight: .medium)
+            .accessibilityIdentifier("intro-exit")
+            Text(LessonPreview.unitName(number: lesson.unitNumber, label: lesson.unitLabel, title: lesson.unitTitle))
+                .duoFont(.body, weight: .bold)
                 .foregroundStyle(DuoColors.ink)
-                .lineSpacing(6)
-                .multilineTextAlignment(.leading)
-        case .rule:
-            Text(MathText.render(knowledge.keyFormula))
-                .duoFont(.heading)
-                .foregroundStyle(DuoColors.ink)
-                .lineSpacing(6)
                 .multilineTextAlignment(.center)
                 .frame(maxWidth: .infinity)
-                .padding(.vertical, 20)
-                .padding(.horizontal, 16)
-                .background(DuoColors.surfaceAlt, in: .rect(cornerRadius: Radius.card))
-                .overlay {
-                    RoundedRectangle(cornerRadius: Radius.card)
-                        .strokeBorder(DuoColors.border, lineWidth: 2)
-                }
-        case .mistake:
-            VStack(spacing: 10) {
-                ForEach(Array(knowledge.commonMistakes.enumerated()), id: \.offset) { i, mistake in
-                    HStack(alignment: .top, spacing: 10) {
-                        Image(systemName: "xmark.circle.fill")
-                            .font(.system(size: 18, weight: .heavy))
-                            .foregroundStyle(DuoColors.danger)
-                            .padding(.top, 2)
-                        Text(MathText.render(mistake))
-                            .duoFont(.body)
-                            .foregroundStyle(DuoColors.ink)
-                            .lineSpacing(4)
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                        TTSButton(path: mistakeAudio(at: i), size: 15)
-                    }
-                    .padding(12)
-                    .background(DuoColors.danger.opacity(0.07), in: .rect(cornerRadius: Radius.card))
-                    .overlay {
-                        RoundedRectangle(cornerRadius: Radius.card)
-                            .strokeBorder(DuoColors.danger.opacity(0.25), lineWidth: 2)
-                    }
-                }
-            }
-        case .tip:
-            Text(MathText.render(knowledge.tips))
-                .duoFont(.subhead, weight: .medium)
-                .foregroundStyle(DuoColors.ink)
-                .lineSpacing(6)
-                .multilineTextAlignment(.leading)
+            MuteToggle()
         }
+        .padding(.horizontal, 16)
+        .padding(.vertical, 6)
     }
 
-    private func mistakeAudio(at index: Int) -> String? {
-        guard let list = knowledge.audio?.commonMistakes, index < list.count else { return nil }
-        return list[index]
+    private func read(_ prompt: LessonPreview.Hint) {
+        player.narrate(text: prompt.text, path: prompt.audio)
+        promptRunID = player.currentRunId
     }
 
-    // MARK: - 底部：上一步 + 主按钮
+    private func narration(_ prompt: LessonPreview.Hint) -> some View {
+        let playing = promptRunID == player.currentRunId && player.isPlaying
+        return ReaderPlayButton {
+            if playing { player.stop() }
+            else { read(prompt) }
+        } label: {
+            Label(playing ? "停止朗读" : "听提示", systemImage: playing ? "stop.fill" : "play.fill")
+                .duoFont(.button)
+                .foregroundStyle(DuoColors.linkInk)
+                .padding(.horizontal, 20)
+                .frame(minHeight: 48)
+                .background(DuoColors.selectedFill, in: Capsule())
+        }
+        .buttonStyle(StudyPressStyle())
+        .accessibilityIdentifier("intro-narrate")
+    }
 
-    private func footer(pages all: [Page]) -> some View {
-        LearningActionDock {
-          HStack(spacing: 12) {
-            if pageIdx > 0 {
+    private func explanations(_ entries: [LessonPreview.Hint]) -> some View {
+        let actions = typeSize >= .xxLarge
+            ? AnyLayout(VStackLayout(spacing: 4))
+            : AnyLayout(HStackLayout(spacing: 24))
+        return VStack(spacing: 12) {
+            actions {
                 Button {
-                    HapticEngine.shared.tap()
-                    forward = false
-                    withAnimation(reduceMotion ? nil : Motion.reveal) { pageIdx -= 1 }
-                    enterPage(all[pageIdx])
+                    withAnimation(reduced ? nil : Motion.reveal) { showDetails.toggle() }
                 } label: {
-                    Image(systemName: "chevron.left")
-                        .font(.system(size: 18, weight: .black))
-                        .foregroundStyle(DuoColors.inkMuted)
-                        .frame(width: 56, height: 50)
-                        .background(DuoColors.surface, in: .rect(cornerRadius: Radius.card))
-                        .overlay {
-                            RoundedRectangle(cornerRadius: Radius.card)
-                                .strokeBorder(DuoColors.border, lineWidth: 2)
-                        }
+                    HStack(spacing: 8) {
+                        Text(showDetails ? "收起讲解" : "查看讲解")
+                        Image(systemName: "chevron.down")
+                            .rotationEffect(.degrees(showDetails ? 180 : 0))
+                    }
+                    .duoFont(.body, weight: .bold)
+                    .foregroundStyle(DuoColors.linkInk)
+                    .frame(minHeight: 44)
+                    .contentShape(Rectangle())
                 }
-                .buttonStyle(ChunkyChipStyle(isCapsule: false))
-                .fixedSize(horizontal: true, vertical: true)
-                .accessibilityLabel("上一步")
-            }
-
-            Button {
-                if isLast {
-                    // 从「学」过渡到「练」：多层反馈。
-                    SFXEngine.shared.play(.unlock)
-                    HapticEngine.shared.success()
-                    audioPlayer.stop()
-                    onStart()
-                } else {
-                    HapticEngine.shared.tap()
-                    forward = true
-                    withAnimation(reduceMotion ? nil : Motion.reveal) { pageIdx += 1 }
-                    enterPage(all[pageIdx])
+                .buttonStyle(StudyPressStyle())
+                .accessibilityIdentifier("intro-details")
+                if showDetails {
+                    SectionNarrationMenu(title: "听讲解", id: "intro-details-audio",
+                        clips: entries.enumerated().map { index, entry in
+                            NarrationClip(label: "第 \(index + 1) 段", path: entry.audio)
+                        })
                 }
-            } label: {
-                Text(isLast ? "开始做题" : "下一步")
             }
-            .buttonStyle(ChunkyButtonStyle(.primary))
-            .accessibilityIdentifier(isLast ? "intro-start" : "intro-next")
-        }
+            if showDetails {
+                ForEach(entries.indices, id: \.self) { i in
+                    Text(MathText.render(entries[i].text))
+                        .duoFont(.body).foregroundStyle(DuoColors.ink)
+                        .multilineTextAlignment(.leading)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .lineSpacing(4)
+                }
+            }
         }
     }
 
-    // MARK: - 翻页副作用（吉祥物反应 + 自动朗读该页音频）
-
-    private func enterPage(_ page: Page?) {
-        guard let page else { return }
-        audioPlayer.stop()
-        SFXEngine.shared.play(.progressTick)
-        guard settings.autoNarrate, !settings.isMuted else { return }
-        let paths = page.audioPaths.compactMap { $0 }
-        guard !paths.isEmpty else { return }
-        audioPlayer.play(paths: paths, settings: settings)
+    private func leave(start: Bool) {
+        guard !leaving else { return }
+        leaving = true
+        player.stop()
+        if start {
+            HapticEngine.shared.success()
+            SFXEngine.shared.play(.unlock)
+            onStart()
+        } else {
+            HapticEngine.shared.tap()
+            onExit()
+        }
     }
 }

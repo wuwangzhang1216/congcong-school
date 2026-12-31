@@ -290,6 +290,12 @@ def extract(path, destination, expected=None):
         raise ValueError(f'Missing archive members: {path.name}')
 
 
+def web_tag(release):
+    # The repository also publishes standalone iOS releases, without a Web manifest.
+    tag = safe_name(release['tag_name'])
+    return DEFAULT_TAG if tag.endswith('-ios-resources') else tag
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--tag', default=DEFAULT_TAG)
@@ -311,7 +317,7 @@ def main():
     safe_name(args.tag)
     if args.tag == 'latest':
         with urllib.request.urlopen('https://api.github.com/repos/wuwangzhang1216/congcong-school/releases/latest', timeout=60) as response:
-            args.tag = safe_name(json.load(response)['tag_name'])
+            args.tag = web_tag(json.load(response))
     if args.with_source and args.mode != 'source':
         parser.error('--with-source requires --mode source')
     if args.verify_only and (args.full_download or args.dry_run):

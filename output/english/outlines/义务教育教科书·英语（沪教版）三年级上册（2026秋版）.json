@@ -1,0 +1,344 @@
+{
+  "textbook": "（根据2022年版课程标准修订）义务教育教科书·英语 三年级上册（沪教版·2026秋版）",
+  "publisherLabel": "沪教版",
+  "sourceEdition": "2022课标修订版 · 上海教育出版社",
+  "edition": "hujiao-2026",
+  "editionLabel": "沪教版·2026秋版",
+  "units": [
+    {
+      "unit_number": 1,
+      "title": "Unit 1 How do we feel?",
+      "knowledge_points": [
+        {
+          "name": "Unit 1 核心词汇",
+          "description": "核心词汇：happy, sad, angry, tired",
+          "difficulty": 1,
+          "question_types": [
+            "choice",
+            "fill_blank_text",
+            "matching",
+            "true_false",
+            "word_order"
+          ]
+        },
+        {
+          "name": "Unit 1 重点句型",
+          "description": "重点句型：How are you? I am happy.",
+          "difficulty": 1,
+          "question_types": [
+            "choice",
+            "fill_blank_text",
+            "matching",
+            "true_false",
+            "word_order"
+          ]
+        },
+        {
+          "name": "Unit 1 主题阅读",
+          "description": "阅读：《How are you?》",
+          "difficulty": 1,
+          "question_types": [
+            "choice",
+            "fill_blank_text",
+            "matching",
+            "true_false",
+            "word_order"
+          ]
+        }
+      ]
+    },
+    {
+      "unit_number": 2,
+      "title": "Unit 2 What's interesting about families?",
+      "knowledge_points": [
+        {
+          "name": "Unit 2 核心词汇",
+          "description": "核心词汇：grandfather, grandmother, father, mother, sister, brother",
+          "difficulty": 1,
+          "question_types": [
+            "choice",
+            "fill_blank_text",
+            "matching",
+            "true_false",
+            "word_order"
+          ]
+        },
+        {
+          "name": "Unit 2 重点句型",
+          "description": "重点句型：Who is he? He is my father.",
+          "difficulty": 1,
+          "question_types": [
+            "choice",
+            "fill_blank_text",
+            "matching",
+            "true_false",
+            "word_order"
+          ]
+        },
+        {
+          "name": "Unit 2 主题阅读",
+          "description": "阅读：《Families》",
+          "difficulty": 1,
+          "question_types": [
+            "choice",
+            "fill_blank_text",
+            "matching",
+            "true_false",
+            "word_order"
+          ]
+        }
+      ]
+    },
+    {
+      "unit_number": 3,
+      "title": "Unit 3 What do we look like?",
+      "knowledge_points": [
+        {
+          "name": "Unit 3 核心词汇",
+          "description": "核心词汇：head, hair, eye, ear, nose, mouth, face",
+          "difficulty": 1,
+          "question_types": [
+            "choice",
+            "fill_blank_text",
+            "matching",
+            "true_false",
+            "word_order"
+          ]
+        },
+        {
+          "name": "Unit 3 重点句型",
+          "description": "重点句型：I have a small nose. I have long hair.",
+          "difficulty": 1,
+          "question_types": [
+            "choice",
+            "fill_blank_text",
+            "matching",
+            "true_false",
+            "word_order"
+          ]
+        },
+        {
+          "name": "Unit 3 主题阅读",
+          "description": "阅读：《Minmin's haircut》",
+          "difficulty": 1,
+          "question_types": [
+            "choice",
+            "fill_blank_text",
+            "matching",
+            "true_false",
+            "word_order"
+          ]
+        }
+      ]
+    },
+    {
+      "unit_number": 4,
+      "title": "Unit 4 How do we have fun?",
+      "knowledge_points": [
+        {
+          "name": "Unit 4 核心词汇",
+          "description": "核心词汇：skip, run, fly a kite, skateboard, ride a bike",
+          "difficulty": 1,
+          "question_types": [
+            "choice",
+            "fill_blank_text",
+            "matching",
+            "true_false",
+            "word_order"
+          ]
+        },
+        {
+          "name": "Unit 4 重点句型",
+          "description": "重点句型：I can run. She can skip.",
+          "difficulty": 1,
+          "question_types": [
+            "choice",
+            "fill_blank_text",
+            "matching",
+            "true_false",
+            "word_order"
+          ]
+        },
+        {
+          "name": "Unit 4 主题阅读",
+          "description": "阅读：《In the park》",
+          "difficulty": 1,
+          "question_types": [
+            "choice",
+            "fill_blank_text",
+            "matching",
+            "true_false",
+            "word_order"
+          ]
+        }
+      ]
+    },
+    {
+      "unit_number": 5,
+      "title": "Unit 5 What do we eat?",
+      "knowledge_points": [
+        {
+          "name": "Unit 5 核心词汇",
+          "description": "核心词汇：milk, juice, apple, banana, grape, tomato, carrot, fish, meat",
+          "difficulty": 1,
+          "question_types": [
+            "choice",
+            "fill_blank_text",
+            "matching",
+            "true_false",
+            "word_order"
+          ]
+        },
+        {
+          "name": "Unit 5 重点句型",
+          "description": "重点句型：What do you like? I like apples.",
+          "difficulty": 1,
+          "question_types": [
+            "choice",
+            "fill_blank_text",
+            "matching",
+            "true_false",
+            "word_order"
+          ]
+        },
+        {
+          "name": "Unit 5 主题阅读",
+          "description": "阅读：《A funny food face》",
+          "difficulty": 1,
+          "question_types": [
+            "choice",
+            "fill_blank_text",
+            "matching",
+            "true_false",
+            "word_order"
+          ]
+        }
+      ]
+    },
+    {
+      "unit_number": 6,
+      "title": "Unit 6 What do we like about small animals?",
+      "knowledge_points": [
+        {
+          "name": "Unit 6 核心词汇",
+          "description": "核心词汇：squirrel, rabbit, cat, mouse, dog, frog",
+          "difficulty": 1,
+          "question_types": [
+            "choice",
+            "fill_blank_text",
+            "matching",
+            "true_false",
+            "word_order"
+          ]
+        },
+        {
+          "name": "Unit 6 重点句型",
+          "description": "重点句型：What is it? It is a cat.",
+          "difficulty": 1,
+          "question_types": [
+            "choice",
+            "fill_blank_text",
+            "matching",
+            "true_false",
+            "word_order"
+          ]
+        },
+        {
+          "name": "Unit 6 主题阅读",
+          "description": "阅读：《Coco's day in the park》",
+          "difficulty": 1,
+          "question_types": [
+            "choice",
+            "fill_blank_text",
+            "matching",
+            "true_false",
+            "word_order"
+          ]
+        }
+      ]
+    },
+    {
+      "unit_number": 7,
+      "title": "Unit 7 What do we know about weather?",
+      "knowledge_points": [
+        {
+          "name": "Unit 7 核心词汇",
+          "description": "核心词汇：sunny, sun, cloudy, cloud, rainy, rain, windy, wind",
+          "difficulty": 1,
+          "question_types": [
+            "choice",
+            "fill_blank_text",
+            "matching",
+            "true_false",
+            "word_order"
+          ]
+        },
+        {
+          "name": "Unit 7 重点句型",
+          "description": "重点句型：How is the weather? It is sunny.",
+          "difficulty": 1,
+          "question_types": [
+            "choice",
+            "fill_blank_text",
+            "matching",
+            "true_false",
+            "word_order"
+          ]
+        },
+        {
+          "name": "Unit 7 主题阅读",
+          "description": "阅读：《We like different weather》",
+          "difficulty": 1,
+          "question_types": [
+            "choice",
+            "fill_blank_text",
+            "matching",
+            "true_false",
+            "word_order"
+          ]
+        }
+      ]
+    },
+    {
+      "unit_number": 8,
+      "title": "Unit 8 Why do we like birthdays?",
+      "knowledge_points": [
+        {
+          "name": "Unit 8 核心词汇",
+          "description": "核心词汇：cake, candle, gift, toy plane, doll, card, noodles",
+          "difficulty": 1,
+          "question_types": [
+            "choice",
+            "fill_blank_text",
+            "matching",
+            "true_false",
+            "word_order"
+          ]
+        },
+        {
+          "name": "Unit 8 重点句型",
+          "description": "重点句型：Happy birthday! This is a gift for you.",
+          "difficulty": 1,
+          "question_types": [
+            "choice",
+            "fill_blank_text",
+            "matching",
+            "true_false",
+            "word_order"
+          ]
+        },
+        {
+          "name": "Unit 8 主题阅读",
+          "description": "阅读：《Taotao's birthday》",
+          "difficulty": 1,
+          "question_types": [
+            "choice",
+            "fill_blank_text",
+            "matching",
+            "word_order"
+          ]
+        }
+      ]
+    }
+  ]
+}

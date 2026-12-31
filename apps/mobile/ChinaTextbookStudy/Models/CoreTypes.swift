@@ -21,6 +21,36 @@ struct QuestionAudio: Codable, Hashable {
     var explanation: String?
 }
 
+/// Same optional payload as the web number-sense lessons. Do not infer a
+/// missing picture from the answer: that would give the answer away.
+struct NumberTask: Codable, Hashable {
+    let stage: String
+    let hints: [String]
+    let visual: Picture
+
+    struct Picture: Codable, Hashable {
+        let kind: String
+        let count: Int?
+        let emoji, label, layout: String?
+        let left, right, learners, resources: Int?
+        let leftLabel, rightLabel, learnerLabel, resourceLabel: String?
+        let leftEmoji, rightEmoji, learnerEmoji, resourceEmoji: String?
+
+        var firstCount: Int { (kind == "count" ? count : kind == "share" ? learners : left) ?? 0 }
+        var secondCount: Int { (kind == "share" ? resources : right) ?? 0 }
+        var firstIcon: String { emoji ?? learnerEmoji ?? leftEmoji ?? "" }
+        var secondIcon: String { resourceEmoji ?? rightEmoji ?? "" }
+        var firstName: String { label ?? learnerLabel ?? leftLabel ?? "" }
+        var secondName: String { resourceLabel ?? rightLabel ?? "" }
+        var usable: Bool {
+            guard (1...10).contains(firstCount), !firstIcon.isEmpty, !firstName.isEmpty else { return false }
+            if kind == "count" { return true }
+            return ["compare", "share"].contains(kind) && (1...10).contains(secondCount)
+                && !secondIcon.isEmpty && !secondName.isEmpty
+        }
+    }
+}
+
 struct Question: Codable, Hashable, Identifiable {
     var id: Int
     var type: QuestionType
@@ -32,11 +62,13 @@ struct Question: Codable, Hashable, Identifiable {
     var answer: String
     var explanation: String
     var audio: QuestionAudio?
+    var numberTask: NumberTask? = nil
+    var hint: String? = nil
 
     enum CodingKeys: String, CodingKey {
         case id, type, score, difficulty
         case knowledgePoint = "knowledge_point"
-        case question, options, answer, explanation, audio
+        case question, options, answer, explanation, audio, numberTask, hint
     }
 }
 
@@ -186,6 +218,8 @@ struct Book: Codable, Hashable, Identifiable {
     var publisherLabel: String? = nil
     var sourceEdition: String? = nil
     var sourcePrinting: String? = nil
+    var storySourceId: String? = nil
+    var textbookPdf: String? = nil
     var unitsCount: Int
     var lessonsCount: Int
     var hasPassages: Bool?
@@ -203,7 +237,7 @@ struct Book: Codable, Hashable, Identifiable {
 enum PassageKind: String, Codable, Hashable {
     case poem
     case ancientPoem = "ancient_poem"
-    case prose, story, song, dialogue
+    case prose, story, song, chant, dialogue
 }
 
 struct PassageSentence: Codable, Hashable {
@@ -215,7 +249,8 @@ struct Passage: Codable, Hashable, Identifiable {
     var id: String              // e.g. "chinese-g1up-p3"
     var bookId: String
     var unitNumber: Int?
-    var lessonNumber: Int
+    // Supplementary readings can be unnumbered (e.g. 语文园地).
+    var lessonNumber: Int?
     var title: String
     var kind: PassageKind
     var author: String?
@@ -251,12 +286,26 @@ struct BookPassages: Codable, Hashable {
 
 struct StoryQuestion: Codable, Hashable, Identifiable {
     var id: Int
-    var type: String            // "true_false" | "choice" | "fill_blank_text"
+    var type: String
     var question: String
     var options: [String]
     var answer: String
     var explanation: String
     var audio: QuestionAudio?
+    var skill: String?
+    var evidenceSentenceIndices: [Int]?
+
+    enum CodingKeys: String, CodingKey {
+        case id, type, question, options, answer, explanation, audio, skill
+        case evidenceSentenceIndices = "evidence_sentence_indices"
+    }
+
+    var practiceQuestion: Question {
+        Question(id: id, type: QuestionType(rawValue: type) ?? .fillBlankText,
+                 score: 1, difficulty: 1, knowledgePoint: "",
+                 question: question, options: options, answer: answer,
+                 explanation: explanation, audio: audio)
+    }
 }
 
 struct Story: Codable, Hashable, Identifiable {
@@ -270,6 +319,9 @@ struct Story: Codable, Hashable, Identifiable {
     var sentences: [PassageSentence]
     var questions: [StoryQuestion]
     var image: String?
+    var subject: SubjectId?
+    var focus: String?
+    var lessonId: String?
 }
 
 struct BookStories: Codable, Hashable {
@@ -326,9 +378,9 @@ struct ActiveLessonSession: Codable, Hashable {
     var lessonId: String
     /// 还未答对、等待作答的题目 id 队列（队首 = 当前题）。
     var queueIds: [Int]
-    /// 已（首答）答对的题目 id。
+    /// 本课已完成的题目，包含订正成功的题目。
     var solvedIds: [Int]
-    /// 首答答错过的题目 id（用于结算正确率 = solved - missed）。
+    /// 首答答错过的题目，订正后仍保留，用于计算首答正确率。
     var missedIds: [Int]
     var combo: Int
     var maxCombo: Int
@@ -394,10 +446,21 @@ struct QuestionReport: Codable, Hashable, Identifiable {
     var id: String { "\(lessonId)#\(questionId)#\(kind.rawValue)#\(createdAt)" }
 }
 
+struct SkillSample: Codable, Hashable {
+    var seen = 0
+    var right = 0
+}
+
 struct UserProgress: Codable, Hashable {
+    /// Rolling first attempts only. No text of answers, drawings or recordings.
+    var skillHistory: [String:[String:SkillSample]]? = nil
+    var planDay: String? = nil
+    var planQuests: [String]? = nil
     var xp: Int
     var streak: Int
     var lastActiveDate: String  // YYYY-MM-DD
+    var pandaActivity: PandaActivity?
+    var studyActivity: PandaActivity { pandaActivity ?? PandaActivity(day: lastActiveDate) }
     var completedLessons: [String: LessonResult]
     var mistakesBank: [MistakeEntry]
 
@@ -439,8 +502,10 @@ struct UserProgress: Codable, Hashable {
     var freezesMigrated: Bool?          // one-time max(current, 2) shield migration done
 
     // Wave D (all optional for backward compat)
-    /// 未完成课程会话（parity-13）；nil = 没有挂起的课。
+    /// 最近一次作答的进度。保留原字段以兼容旧存档。
     var activeLesson: ActiveLessonSession?
+    /// 换课后仍能接着做，按与 completedLessons 相同的课程 ID 索引。
+    var pausedLessons: [String: ActiveLessonSession]?
     /// 已手动领取奖励的成就 id（ios-retention-10）：解锁进 unlockedAchievements
     /// 账本，领取才发宝石。迁移：老档已解锁未领取视为已领取（不补发）。
     var claimedAchievements: [String]?

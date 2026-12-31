@@ -27,7 +27,7 @@ struct ChestModalView: View {
 
     var body: some View {
         ZStack {
-            LearningDialog(preferredHeight: 420, onDismiss: { if showResult { onDismiss() } }) {
+            LearningDialog(preferredHeight: showResult ? 420 : 352, onDismiss: { if !opened || showResult { onDismiss() } }) {
             VStack(spacing: 20) {
                 // 宝箱始终是同一个视图，openAmount 从 0 → 1 时盖子真的翻开。
                 ZStack {
@@ -61,39 +61,39 @@ struct ChestModalView: View {
                     }
                 }
 
-                if !opened {
-                    Text("点击打开宝箱！")
-                        .duoFont(.heading)
-                        .foregroundStyle(DuoColors.ink)
+                if showResult {
+                    VStack(spacing: 8) {
+                        if let badge = tierBadgeText {
+                            Text(badge)
+                                .duoFont(.subhead)
+                                .foregroundStyle(DuoColors.ink)
+                                .padding(.horizontal, 14)
+                                .padding(.vertical, 5)
+                                .background(tierColor.opacity(0.14), in: .capsule)
+                                .transition(.scale.combined(with: .opacity))
+                        }
 
-                } else {
-                    if showResult {
-                        VStack(spacing: 8) {
-                            if let badge = tierBadgeText {
-                                Text(badge)
-                                    .duoFont(.subhead)
-                                    .foregroundStyle(tierColor)
-                                    .padding(.horizontal, 14)
-                                    .padding(.vertical, 5)
-                                    .background(tierColor.opacity(0.14), in: .capsule)
-                                    .transition(.scale.combined(with: .opacity))
-                            }
-
-                            HStack(spacing: 8) {
-                                Image(systemName: "diamond.fill")
-                                    .font(.system(size: 30))
-                                    .foregroundStyle(DuoColors.beetle)
-                                Text("+\(gemAmount) 宝石")
-                                    .duoNumeral(.title)
-                                    .foregroundStyle(DuoColors.beetle)
-                            }
+                        HStack(spacing: 8) {
+                            StudyIcon(.gem, size: 32)
+                            Text("+\(gemAmount) 宝石")
+                                .duoNumeral(.title)
+                                .foregroundStyle(DuoColors.linkInk)
                         }
                     }
                 }
             }
             } actions: {
                 if !opened {
-                    Button("打开") { openChest() }.buttonStyle(ChunkyButtonStyle(.primary)).accessibilityIdentifier("chest-open")
+                    VStack(spacing: 4) {
+                        Button("打开宝箱") { openChest() }
+                            .buttonStyle(ChunkyButtonStyle(.primary))
+                            .accessibilityIdentifier("chest-open")
+                        Button("稍后再开", action: onDismiss)
+                            .buttonStyle(StudyPressStyle())
+                            .duoFont(.body, weight: .bold).foregroundStyle(DuoColors.linkInk)
+                            .frame(minHeight: 44)
+                            .accessibilityIdentifier("chest-later")
+                    }
                 } else if showResult {
                     Button("收下", action: onDismiss).buttonStyle(ChunkyButtonStyle(.primary)).accessibilityIdentifier("chest-claim")
                 } else {
@@ -160,7 +160,7 @@ struct ChestModalView: View {
 
         SFXEngine.shared.play(.chestOpen)
         HapticEngine.shared.success()
-        if reward.tier == .epic {
+        if reward.tier == .epic, SettingsStore.shared.hapticEnabled {
             // 史诗级：加一记重触感，身体也知道「这次不一样」。
             UIImpactFeedbackGenerator(style: .heavy).impactOccurred()
         }
@@ -290,15 +290,16 @@ private struct GemBurstView: View {
         ZStack {
             ForEach(0..<count, id: \.self) { i in
                 GemParticle(
-                    angle: Double(i) / Double(max(count, 1)) * 2 * .pi + Double.random(in: -0.2...0.2),
-                    distance: CGFloat.random(in: 46...86),
-                    size: CGFloat.random(in: 8...15),
-                    delay: Double.random(in: 0...0.08),
-                    color: Bool.random() ? color : DuoColors.bee
+                    angle: Double(i) / Double(max(count, 1)) * 2 * .pi,
+                    distance: CGFloat(50 + (i * 19) % 36),
+                    size: CGFloat(9 + (i * 3) % 7),
+                    delay: Double(i % 4) * 0.023,
+                    color: i.isMultiple(of: 2) ? color : DuoColors.bee
                 )
             }
         }
         .allowsHitTesting(false)
+        .accessibilityHidden(true)
     }
 }
 
@@ -316,7 +317,7 @@ private struct GemParticle: View {
             .font(.system(size: size))
             .foregroundStyle(color)
             .opacity(flown ? 0 : 1)
-            .rotationEffect(.degrees(flown ? Double.random(in: 90...240) : 0))
+            .rotationEffect(.degrees(flown ? 90 + angle * 24 : 0))
             .offset(
                 x: flown ? cos(angle) * distance : 0,
                 // 起点在箱口略偏上，向外抛时整体带一点向上的冲劲。

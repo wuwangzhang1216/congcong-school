@@ -1,0 +1,843 @@
+{
+  "textbook": "（根据2022年版课程标准修订）义务教育教科书·数学三年级上册（北师大版·2026秋版）",
+  "unit": "我们生活的空间（一）",
+  "unit_number": 4,
+  "unit_test": {
+    "title": "我们生活的空间（一）·配套练习",
+    "total_score": 240,
+    "time_minutes": 24,
+    "questions": [
+      {
+        "type": "choice",
+        "question": "照片中能看到长方体收纳盒的左面和上面。摄影者至少应站在盒子的哪个方向？",
+        "options": [
+          "右侧上方",
+          "右侧下方",
+          "左侧上方",
+          "左侧下方"
+        ],
+        "answer": "C",
+        "explanation": "看到左面，摄影者应在盒子左侧；看到上面，摄影者应在盒子上方。因此应在左侧上方。",
+        "knowledge_point": "看一看（一）",
+        "difficulty": 1,
+        "score": 10,
+        "id": 40001,
+        "hint": "先分别判断摄影者相对盒子的左右和高低。",
+        "audio": {
+          "question": "/audio/89/89c56c589682b986f01fb9ee983d1911806ef5137bf72796f8daa42fb7a091bc.mp3",
+          "explanation": "/audio/ee/ee3a8e77c2d666ebf46b1cfb2f6af89d9ac88280833145806f52c3aa2736359d.mp3",
+          "options": [
+            "/audio/cf/cf831c4c3fffa12dbc28c88496f1caa9fc3f0e10ca416bbf43b30ce822cb7299.mp3",
+            "/audio/7b/7bfd04d3664d1ae45d193c8efe4a736e36c7f46703c5c233c1f1bcd5eb5f4a83.mp3",
+            "/audio/6f/6f69358fcf02a19dd890bc254eef2f976ea38fe5e4599076dac4d0162ace1c6c.mp3",
+            "/audio/94/942a3e766c9f20c38dda866f1b69f5d843da9dbe0249818eaf8bef45919ffd79.mp3"
+          ]
+        }
+      },
+      {
+        "type": "matching",
+        "question": "把观察者所在的位置与他可能看到的三个面配起来。盒子保持正放，观察者在盒子外侧对着相应的角观察。",
+        "options": [
+          "盒子前右上方",
+          "盒子后左下方",
+          "盒子前左上方",
+          "盒子后右下方",
+          "后面、右面、下面",
+          "前面、右面、上面",
+          "后面、左面、下面",
+          "前面、左面、上面"
+        ],
+        "answer": "A-2,B-3,C-4,D-1",
+        "explanation": "从盒子的前右上方观察，能看到前面、右面和上面；其他位置也对应着朝向观察者的三个相邻面。",
+        "knowledge_point": "看一看（一）",
+        "difficulty": 1,
+        "score": 10,
+        "id": 40002,
+        "hint": "先根据位置判断观察者在盒子的哪一侧、上方还是下方。",
+        "audio": {
+          "question": "/audio/9c/9c79cc64b1e8d058eccd41b93336b55d9965f43a960f686969b3e620a9b5fbda.mp3",
+          "explanation": "/audio/ee/eec79dfcce67979b7c41977f4394a0ef263de35ecb88e09a5e5f9b761fc46fba.mp3",
+          "options": [
+            "/audio/57/576f6a0a80d86ac97091a110893f15403dacedace49056229ad01958a7d9492d.mp3",
+            "/audio/41/41940d2449ea8dc9fb03634e0e5b91a62436c41bd483585008c61d5174a855ce.mp3",
+            "/audio/10/10f6f8301b2d6c03dc4b69cc9147919cc0267f460b793b94ddf849b17e1ee7b2.mp3",
+            "/audio/67/6757a301236f5cf4cd3129b6a3b87536aec25dea4d494d8ce3d99ab05162d658.mp3",
+            "/audio/78/788ca549505ad0bc6a6f8c6638e515c148f3e075c63e2cf034ba80aa1e5f8982.mp3",
+            "/audio/9f/9f67cd81013a2d97389075764fdb86668861270f3d9a5d7057932aa401ba9ef1.mp3",
+            "/audio/17/178e21ba4d5a4c7c6199e099657b760a1d1236f2eda211c490bc716aee072ce9.mp3",
+            "/audio/bb/bb9e19abf305b5d880bcccb0849d8b49bfe0d7509b123ee9a91f6b12cdac894f.mp3"
+          ]
+        }
+      },
+      {
+        "type": "true_false",
+        "question": "相机位置固定，把长方体礼盒转一转，镜头里看到的盒面可能会改变。",
+        "options": [],
+        "answer": "对",
+        "explanation": "礼盒转动后，朝向相机的面可能改变，所以镜头里看到的面也可能改变。",
+        "knowledge_point": "看一看（一）",
+        "difficulty": 1,
+        "score": 10,
+        "id": 40003,
+        "hint": "想想转动礼盒后，朝向相机的面是否保持不变。",
+        "audio": {
+          "question": "/audio/ec/ec840f6f1788c77c5b7241d658a76b6b69fd70382d2922b07e7f2d93320b0a17.mp3",
+          "explanation": "/audio/b9/b97f5cba18e56eea70d8d8ad7f5aaf59603559f1d2c0751169433ee8fd292674.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "fill_blank_text",
+        "question": "词库：相邻、相对、平行。照片里同时看见长方体盒子的前面和上面。按词库填一个词：这两个面是____的。",
+        "options": [],
+        "answer": "相邻",
+        "explanation": "盒子的前面和上面相接于一条边，所以这两个面是相邻的。",
+        "knowledge_point": "看一看（一）",
+        "difficulty": 1,
+        "score": 10,
+        "id": 40004,
+        "hint": "想想盒子的前面和上面是否在同一条边上相接。",
+        "audio": {
+          "question": "/audio/d7/d77256422b545a8916828d12468b0df1a9f0025f13fdc2b0f9d5494fe9690156.mp3",
+          "explanation": "/audio/e7/e74da6062e0191924470c44d2a6a3aad6c637d9a8240ddb5c279513c245169ca.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "choice",
+        "question": "小林站在长方体纸盒外的一个位置拍照。哪组面不可能同时出现在同一张照片里？",
+        "options": [
+          "前面、右面、上面",
+          "后面、左面、下面",
+          "左面、前面",
+          "上面、下面"
+        ],
+        "answer": "D",
+        "explanation": "上面和下面是相对的两个面。从盒子外的一个位置观察，不能同时看到这两个相对的面。",
+        "knowledge_point": "看一看（一）",
+        "difficulty": 1,
+        "score": 10,
+        "id": 40005,
+        "hint": "检查每组面中有没有一对相对的面。",
+        "audio": {
+          "question": "/audio/bb/bb6327e2392320b3f1b7b39294a06f6cd16f3568536d31d5b77c5a9a602ba98f.mp3",
+          "explanation": "/audio/e8/e889f05984d498887db10f39cd6a53d2cd156f9bdaf416a876374c6956a1e45b.mp3",
+          "options": [
+            "/audio/9f/9f67cd81013a2d97389075764fdb86668861270f3d9a5d7057932aa401ba9ef1.mp3",
+            "/audio/17/178e21ba4d5a4c7c6199e099657b760a1d1236f2eda211c490bc716aee072ce9.mp3",
+            "/audio/ba/ba84561379f30a97eaee1f86c60484ff821161d5e0d76938bcea95d98bb7ad63.mp3",
+            "/audio/da/da4bfc0cff4b7867e522f43c9845c5e072905c0af50c9ce3214b25257253f69c.mp3"
+          ]
+        }
+      },
+      {
+        "type": "word_order",
+        "question": "用这四个词块组成一句通顺的话：句首放“同一个盒子”，接着放“观察者换了位置”，再放“看到的面”，最后放“可能会不同”。",
+        "options": [
+          "看到的面",
+          "同一个盒子",
+          "可能会不同",
+          "观察者换了位置"
+        ],
+        "answer": "同一个盒子,观察者换了位置,看到的面,可能会不同",
+        "explanation": "把词块依提示排列，表达观察位置改变时，同一个盒子呈现的可见面可能不同。",
+        "knowledge_point": "看一看（一）",
+        "difficulty": 1,
+        "score": 10,
+        "id": 40006,
+        "hint": "先找句子要说的对象，再按观察位置和观察结果的顺序排列。",
+        "audio": {
+          "question": "/audio/a9/a941f6a8e99cb507dbea383528cc9858be2983f52e00a6d1bea8f99ee052159a.mp3",
+          "explanation": "/audio/27/27ce69e15c6d82f25877750047ff778f73bbadbedee52b3684f1699ebd774a5a.mp3",
+          "options": [
+            "/audio/01/010df2bcdb842b837a264d8ae6843127b3970af651bcf9fa4a1c79fb3f5a1fef.mp3",
+            "/audio/24/2437dae8ee3bf546cce06871e1473b7a8a7767fd27ac84f051712276f172a813.mp3",
+            "/audio/7a/7a42306fc0618c4452a5d0f55b2c4db00c2d83a2a0663303277e6d749ed4e69e.mp3",
+            "/audio/b3/b3152f62238608a4122865d14e8e59c3f4a02bee92db73d6f47321985d82f75b.mp3"
+          ]
+        }
+      },
+      {
+        "type": "choice",
+        "question": "收纳盒的正面贴着太阳图案，背面贴着月亮图案。记录时，太阳图案正对面的标记是什么？",
+        "options": [
+          "星星图案",
+          "太阳图案",
+          "云朵图案",
+          "月亮图案"
+        ],
+        "answer": "D",
+        "explanation": "正面和背面相对，所以太阳图案正对面的标记是月亮图案。",
+        "knowledge_point": "看一看（二）",
+        "difficulty": 1,
+        "score": 10,
+        "id": 40101,
+        "hint": "先找出太阳图案贴在哪一面，再确定它相对的一面。",
+        "audio": {
+          "question": "/audio/3e/3e6cfe43de658bb6a1db9ccf0da5bba41090caa6c61798bf13412b977b659b77.mp3",
+          "explanation": "/audio/6a/6a262e70da833b2b05f6c9923100479f9bf18ba41c099b809d94c2e07d526c37.mp3",
+          "options": [
+            "/audio/f7/f72b7d98cb9beef19ae401aebaf00dddb1190c3ea1e005202e3f849333c9dfe1.mp3",
+            "/audio/35/35a553cbc0abb68c71115c17904c3450af015b42df0778a6673e688a875e47bd.mp3",
+            "/audio/e5/e5d73d4c7fe1646f9f09811d31bd7363980c9600f216a54f2b379c7c24dccfb4.mp3",
+            "/audio/6f/6fe58b11bf7a6a45ba6cef7b67b067097f499e2ca3a162ef4acc47982d5374a6.mp3"
+          ]
+        }
+      },
+      {
+        "type": "true_false",
+        "question": "长方体纸盒的正面只有一个与它相对的面。",
+        "options": [],
+        "answer": "对",
+        "explanation": "一个面只有一个正对面的面。长方体纸盒的正面与背面相对。",
+        "knowledge_point": "看一看（二）",
+        "difficulty": 1,
+        "score": 10,
+        "id": 40102,
+        "hint": "先想一想，一个面正对着盒子的哪一个面。",
+        "audio": {
+          "question": "/audio/96/96850af1dca75b9af817f5baceefa01e0c653b8d66ee48beba3aa3be7198c85c.mp3",
+          "explanation": "/audio/a7/a7246ad2fefe7f576e083035cddf06c3e5f57309a661d3b9d336f5eb10b1dadd.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "matching",
+        "question": "把盒子的正面、左面、上面、背面，分别与它们相对的面配对。",
+        "options": [
+          "正面",
+          "左面",
+          "上面",
+          "背面",
+          "正面的对面",
+          "上面的对面",
+          "背面的对面",
+          "左面的对面"
+        ],
+        "answer": "A-1,B-4,C-2,D-3",
+        "explanation": "正面与背面相对，左面与右面相对，上面与下面相对。按每个面寻找它正对的面即可检查配对。",
+        "knowledge_point": "看一看（二）",
+        "difficulty": 1,
+        "score": 10,
+        "id": 40103,
+        "hint": "先找出正面和背面这一对，再判断其余各面。",
+        "audio": {
+          "question": "/audio/5d/5d2e6d838f7b6152f58c7af2b4a65d24bdd03a86206ca419ae2596411b339789.mp3",
+          "explanation": "/audio/f6/f6c25d4024d54052ffabe677db1c2e516b08ea272181f793e44eb47a5bb05e52.mp3",
+          "options": [
+            "/audio/7b/7b19395b9b60d69e1554d0df5a459003c90cd2d95734fc9a1b414e4d96c42dc1.mp3",
+            "/audio/5a/5a834740f3a703dc0809d820e184edfd56eb51fd4b703371a720e76d9554357b.mp3",
+            "/audio/1d/1da32a81fd1d0384885c8e14b08c22bce7a05ebe593176e6c3a7f74416ff9afd.mp3",
+            "/audio/b2/b2e6bd7e4850d07ca005bfa700038c359e4b37fcc70c6251f6fd8954deb003fd.mp3",
+            "/audio/45/45f58129634a2f3acd5ab593c92f13aac6d503c8886d9deceab8e59a2f2a58c6.mp3",
+            "/audio/75/7568d1ef7e0cf31dead1e268b139a846650471603454dc6ea6e4b21e974429f1.mp3",
+            "/audio/bd/bd58a42a582b214a0226e4b4a5bf80111676f2fb6e3f4a3b35d7125e5448eb44.mp3",
+            "/audio/ca/ca3add125c806484279fed305cb4a2442d8508cc9f370e773b3100c0253c1c32.mp3"
+          ]
+        }
+      },
+      {
+        "type": "fill_blank_text",
+        "question": "只填一个两字词，说明这对面的关系：长方体纸盒的正面和背面互相____。",
+        "options": [],
+        "answer": "相对",
+        "explanation": "长方体纸盒的正面和背面在相对的两侧，所以它们互相相对。",
+        "knowledge_point": "看一看（二）",
+        "difficulty": 1,
+        "score": 10,
+        "id": 40104,
+        "hint": "想一想，这两个面是挨在一起，还是面对着彼此。",
+        "audio": {
+          "question": "/audio/84/844c1d317e9782f4a70597c4123da4641d9631d50831567e783879a6636bbc95.mp3",
+          "explanation": "/audio/40/40e177ba47bf75f07519ba6cae1c81e93309fffac6825c598eae395636811fb2.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "word_order",
+        "question": "把词块排成观察记录，顺序按“人物—起点—移动—看到的面”。",
+        "options": [
+          "背面",
+          "小芸",
+          "从正面",
+          "走到对面",
+          "看到"
+        ],
+        "answer": "小芸,从正面,走到对面,看到,背面",
+        "explanation": "按人物、起点、移动、看到的面依次排列，记录为“小芸从正面走到对面，看到背面”。正面和背面相对，可以据此检查记录。",
+        "knowledge_point": "看一看（二）",
+        "difficulty": 1,
+        "score": 10,
+        "id": 40105,
+        "hint": "先找出人物词块，再确定观察的起点。",
+        "audio": {
+          "question": "/audio/e5/e5eeb02340741f586e635a5aa782b329f0fba5ddcd5a1d31b4d55e334b2b4e3b.mp3",
+          "explanation": "/audio/d0/d0d87102d8f0db99fe075fab66594a73e4f080996100e91524ff69f1893059b2.mp3",
+          "options": [
+            "/audio/b2/b2e6bd7e4850d07ca005bfa700038c359e4b37fcc70c6251f6fd8954deb003fd.mp3",
+            "/audio/9f/9f15c2169e16df70970fe655cd191f0b2773b59c845cc6289bef53cab92f5e34.mp3",
+            "/audio/96/968ea1bc863ce11ec6f3d5bcd55c920591c18f4b12613e3740572e0b4f5db640.mp3",
+            "/audio/ff/ff7c39c2e194e385965c48b8f2902879cd444378639f5736ba38175714b5b21f.mp3",
+            "/audio/ae/aebca3a0bf4e3390ebc071c6b1793d1954efad4572a9a8cdab679d696051672c.mp3"
+          ]
+        }
+      },
+      {
+        "type": "choice",
+        "question": "纸盒右面贴了一枚蓝点。要把红点贴在它正对着的另一面，应该贴在哪一面？",
+        "options": [
+          "正面",
+          "左面",
+          "上面",
+          "背面"
+        ],
+        "answer": "B",
+        "explanation": "盒子的左面和右面相对，所以红点应贴在左面。",
+        "knowledge_point": "看一看（二）",
+        "difficulty": 1,
+        "score": 10,
+        "id": 40106,
+        "hint": "先确定右面的对面是哪一面。",
+        "audio": {
+          "question": "/audio/2a/2a61f6e0175de9571b9d7a8e4cfab0337903b91b75eb235d75dba25450ecfd24.mp3",
+          "explanation": "/audio/98/981d17febc1414b60508eff3acfd82fe720ab3eb3eaf968a784e7f6ebd6fd1a0.mp3",
+          "options": [
+            "/audio/7b/7b19395b9b60d69e1554d0df5a459003c90cd2d95734fc9a1b414e4d96c42dc1.mp3",
+            "/audio/5a/5a834740f3a703dc0809d820e184edfd56eb51fd4b703371a720e76d9554357b.mp3",
+            "/audio/1d/1da32a81fd1d0384885c8e14b08c22bce7a05ebe593176e6c3a7f74416ff9afd.mp3",
+            "/audio/b2/b2e6bd7e4850d07ca005bfa700038c359e4b37fcc70c6251f6fd8954deb003fd.mp3"
+          ]
+        }
+      },
+      {
+        "type": "matching",
+        "question": "给运输纸箱的四个面名配对，找出各自正对面的面。",
+        "options": [
+          "A 左面",
+          "B 右面",
+          "C 上面",
+          "D 下面",
+          "1 下面",
+          "2 右面",
+          "3 上面",
+          "4 左面"
+        ],
+        "answer": "A-2,B-4,C-1,D-3",
+        "explanation": "盒子的左面和右面相对，上面和下面相对。逐组核对，配对时不能把相邻的面当成正对面。",
+        "knowledge_point": "看一看（三）",
+        "difficulty": 1,
+        "score": 10,
+        "id": 40201,
+        "hint": "先想一想，正对面的两个面之间隔着盒子的什么位置。",
+        "audio": {
+          "question": "/audio/1a/1ac1c373d49965681823d0ba2b418eaee394e01b36b9c61bcb3f4a7a27676cd0.mp3",
+          "explanation": "/audio/c0/c070139c293cff4fbc8eb7a92577effa377addfd9f8e6664c0509d6ec1db6b07.mp3",
+          "options": [
+            "/audio/4c/4cef37325d7d6a3624ab6ae75c3802d99ebc523e9c0132ebde2231c7a66d702a.mp3",
+            "/audio/71/71c85882ce61d32b113ce3dc7e186ea93835ad862846d832c4ad0adeee6a979a.mp3",
+            "/audio/79/795049f535603484a3d7f5d42018f7ddcf6e0bed9efe6c6158ef894a3387ee60.mp3",
+            "/audio/8c/8cd48be3cf5160f0581f06e312dfc640b74f2f299f54e0db117190a31f28dee1.mp3",
+            "/audio/60/60087fa2206774cfa28e7d9df1a0dcf6084f309e48aa46c63141d15b1955cbe7.mp3",
+            "/audio/31/31ecacaec2d61fdda3d1296f63dce3a1caf05439eb7b0280a975b35425598811.mp3",
+            "/audio/a0/a001119052fbd15fb2dea0fe52a930ab07418bc459c4164e71410bcc85225b36.mp3",
+            "/audio/3e/3e807e81055185998dbba9e965bfa3364430cacd0f9f457237b4b856f196159b.mp3"
+          ]
+        }
+      },
+      {
+        "type": "fill_blank",
+        "question": "从长方体礼盒的一个外角斜上方观察，最多能同时看见几个面？填一个整数。",
+        "options": [],
+        "answer": "3",
+        "explanation": "盒子的一个角由三个面相交组成，从角的外侧斜上方观察，最多能同时看见这三个面。",
+        "knowledge_point": "看一看（三）",
+        "difficulty": 1,
+        "score": 10,
+        "id": 40202,
+        "hint": "想想一个盒子的角周围有几个面。",
+        "audio": {
+          "question": "/audio/e4/e455aa9bd2bcb3dc679f103eca833d2b6f976789c359ca4409f1ebca803ed247.mp3",
+          "explanation": "/audio/9e/9e07a0d262c009a3ff78fa15deb582fbf3cd98919a0baa09bb2d2774d32fcd82.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "true_false",
+        "question": "小刚让长方体盒子在桌面上水平转半圈，原先背对他的那一面会转到朝向他的一侧。",
+        "options": [],
+        "answer": "对",
+        "explanation": "盒子水平转半圈后，原先背向观察者的一面会转到前方，因此有机会被看见。",
+        "knowledge_point": "看一看（三）",
+        "difficulty": 1,
+        "score": 10,
+        "id": 40203,
+        "hint": "先想一想盒子转半圈后，前后两侧会怎样变化。",
+        "audio": {
+          "question": "/audio/39/398ed79e915adfa75300ea5d4c011fc40e5c434ece4dfd94e33e5a34b40e747c.mp3",
+          "explanation": "/audio/f5/f526db0a5eeb3d636b6eb940b740c900a4245a5be03e8df01e46ff50979c80a9.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "choice",
+        "question": "一只贴有星星贴纸的长方体盒子平放在不透明桌面上。小安站在桌旁平视，能直接看到底面的贴纸吗？",
+        "options": [
+          "能，底面朝着桌旁",
+          "能，站在盒子的正前方就能看到",
+          "能，盒子侧面会露出底面",
+          "不能，桌面挡住了底面"
+        ],
+        "answer": "D",
+        "explanation": "盒子的底面贴着桌面，桌面挡住了它，所以站在桌旁平视看不到底面的贴纸。",
+        "knowledge_point": "看一看（三）",
+        "difficulty": 1,
+        "score": 10,
+        "id": 40204,
+        "hint": "先判断盒子的底面被什么挡住了。",
+        "audio": {
+          "question": "/audio/f0/f0d68379bbf1b89c4eb02f7b95a45daaf67e8cd3b46b57bb4d5b4fe865a50e2e.mp3",
+          "explanation": "/audio/cf/cf8929a9c7cb6467937639d5799493f240769c48446f3265654c23118f26a67a.mp3",
+          "options": [
+            "/audio/94/9434cbdb9d8d3b3e0c4077c543a8b5b709aa177baf1e611dfba146966c578a69.mp3",
+            "/audio/05/057eb0d0186edbd2817fa8fbec12aa526a83dbaa7457f7fce66ac17f17016408.mp3",
+            "/audio/5a/5a682aa72f6257c58a4891e42fa3bf86b61de3d1410a23ba57ce0ae3d853a706.mp3",
+            "/audio/cd/cdbaee49f5837fb6e0714d199be44cca79b257db8edbc7e94b4d59e29264ce5e.mp3"
+          ]
+        }
+      },
+      {
+        "type": "word_order",
+        "question": "观察者从盒子正前方出发，贴着盒子外沿向右绕行一周。把经过的观察位置按先后顺序排列。",
+        "options": [
+          "正后方",
+          "左侧",
+          "正前方",
+          "右侧"
+        ],
+        "answer": "正前方,右侧,正后方,左侧",
+        "explanation": "从正前方出发向右绕行，会先经过盒子右侧，再到正后方，接着经过左侧，最后回到出发处。",
+        "knowledge_point": "看一看（三）",
+        "difficulty": 1,
+        "score": 10,
+        "id": 40205,
+        "hint": "先确定出发位置，再沿着盒子外沿向右想一圈。",
+        "audio": {
+          "question": "/audio/9e/9e033fd8bfbde13df5054da01af5775a1290d261f26c8f3cbec9ee37a3a90ead.mp3",
+          "explanation": "/audio/35/3549218c1ed4a5b85487011f1589e5393f966f69e8d73ed02f1c5bdd900e9c0b.mp3",
+          "options": [
+            "/audio/ae/ae504790ae6ec0915e57423340a59e5f94d8e55d7672c8f1bd5a792919de3ace.mp3",
+            "/audio/d6/d637e392466e145214b5f6348c9b6964670748fc4e0f8fb9b28cfd7f33af7ba6.mp3",
+            "/audio/98/98aa929b88d361ad41a95ebd15894a5a32d44182658cc845e97f5e0f2bcd44ed.mp3",
+            "/audio/15/15fd1d4eeb4ce451fb2b4f135a3b91eb5caca4e4dd1583a80ee50f1976a1fb03.mp3"
+          ]
+        }
+      },
+      {
+        "type": "fill_blank_text",
+        "question": "盒子的正面朝向小乐，小乐站在正前方看着盒子。盒子的左面在小乐的____。（从词库“左边、右边”中选一个词填空。）",
+        "options": [],
+        "answer": "右边",
+        "explanation": "小乐正对盒子的正面时，盒子的左面在他的对面方向一侧，也就是小乐的右边。可用手分别指出自己和盒子的左右来检查。",
+        "knowledge_point": "看一看（三）",
+        "difficulty": 1,
+        "score": 10,
+        "id": 40206,
+        "hint": "先面向盒子的正面，再想想盒子的左侧落在你身体的哪一边。",
+        "audio": {
+          "question": "/audio/b4/b40a8272f2a353e8e7e663db68c1096d74538fe854f851f99f8d6691eae72fd1.mp3",
+          "explanation": "/audio/b3/b3ae9258e2a61b998eeb6d9f249a9c344e43ff4ec7c639e30e52c95d5146428a.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "choice",
+        "question": "纸艺课上，记录员要让同伴知道自己从哪一侧观察。下面哪条记录最清楚？",
+        "options": [
+          "我看到了一个面",
+          "收纳盒在桌上",
+          "从收纳盒左侧看，看到左面",
+          "我离收纳盒很近"
+        ],
+        "answer": "C",
+        "explanation": "第二条既写了观察位置，也写了看到的面。检查记录是否清楚，可以看它有没有交代从哪个方向观察。",
+        "knowledge_point": "看一看（四）",
+        "difficulty": 1,
+        "score": 10,
+        "id": 40301,
+        "hint": "留意哪条记录同时说明了观察位置和看到的面。",
+        "audio": {
+          "question": "/audio/72/722adc78641fd12afd7f4a3f15821b7c20ed21a7594d30806504cad1e2765536.mp3",
+          "explanation": "/audio/ea/ea7b0efb6fd66875daea6c64dcef069edbdd0d636bcbc0e1b6bf5c19e223a28d.mp3",
+          "options": [
+            "/audio/8a/8a8fe7befdb882028c02595168d63e65d3ea5d9e07abfa68b3e2882e1ce6337d.mp3",
+            "/audio/35/351a496962784a0eb4c21165a9c110c4634fc84e92af514fd83356f4119f32ca.mp3",
+            "/audio/b5/b5bceaa7a40849c7b39bd8a2aa58f111995526ecd772cc198d0a6dfca8d094f9.mp3",
+            "/audio/54/5400d036a77947be30d4ce4c13f5380dc252923fffd26e83f36c0145baf92c96.mp3"
+          ]
+        }
+      },
+      {
+        "type": "matching",
+        "question": "将每个观察位置与最直接看到的盒子面配对。",
+        "options": [
+          "正对盒子前方观察",
+          "站在盒子右侧观察",
+          "从盒子上方向下观察",
+          "站在盒子后方观察",
+          "看到上面",
+          "看到背面",
+          "看到右面",
+          "看到正面"
+        ],
+        "answer": "A-4,B-3,C-1,D-2",
+        "explanation": "观察者站在盒子哪一侧，就能直接看到对应一侧的面。逐项核对位置与面的名称是否相符。",
+        "knowledge_point": "看一看（四）",
+        "difficulty": 1,
+        "score": 10,
+        "id": 40302,
+        "hint": "先把每个观察位置和它所面对的盒子一侧联系起来。",
+        "audio": {
+          "question": "/audio/cd/cdbff1eb6917b858e314a80cfca2172203376d5cb8328e8c1e4d077794e55fa1.mp3",
+          "explanation": "/audio/22/2278056190041d2c7f7f63ba73e6e9ee4f9e0fb02056cd68faed105e31160711.mp3",
+          "options": [
+            "/audio/4d/4dbbad955475327b965aaf1f9b29f8c7130eebfb8b0a96d8761961ca97c955b1.mp3",
+            "/audio/0e/0e19328428955478cb41f32064089a1aed7ecea8a8f175bd627f22680a17c3a9.mp3",
+            "/audio/ac/ac0e1253e81071e228f9ab3dd7232d1f933de5a61c9b91ec9f0d28e8d048dce3.mp3",
+            "/audio/fc/fc95768a169629d5e17ffbdbcb3e679a8e0aa64f6728761f09dee657b9aac7e1.mp3",
+            "/audio/31/3121bc6d23258b7276e3f412a341e987089192b99d38983946e58d4de0877a3e.mp3",
+            "/audio/68/68198390532081ece0e0273d222a855ffe53420ead357ac01882a5e2f5ea2f12.mp3",
+            "/audio/6b/6b41f54822226d63d4c98f33589e86b23d64ab89106f2149a8562ba907177358.mp3",
+            "/audio/88/887348579affa7e0da74d76eb5b7de2e30514c28633b0003aaba373b1d655395.mp3"
+          ]
+        }
+      },
+      {
+        "type": "true_false",
+        "question": "用相机从不透明盒子的上方朝下拍摄一张普通照片，照片能同时拍到盒子的上面和下面。",
+        "options": [],
+        "answer": "错",
+        "explanation": "上面和下面是相对的面。不透明盒子挡住了下面，从上方直接拍摄不能同时看到这两个面。可以检查这两个面是否相对。",
+        "knowledge_point": "看一看（四）",
+        "difficulty": 1,
+        "score": 10,
+        "id": 40303,
+        "hint": "先判断盒子的上面和下面是不是相对的面。",
+        "audio": {
+          "question": "/audio/2c/2c3dfffb50e686e61fcde70ac9bebbad3aaa184abeede719e27ed77ccd7c7e34.mp3",
+          "explanation": "/audio/7c/7c63c71bf419c97ffbc6366643319e46fa14acb4958e71da602fbe1b64c24ec8.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "fill_blank_text",
+        "question": "商店把不透明的长方体箱子放在地上，小安站在箱子正上方往下看。只从“上、下”中选一个，他看到箱子的____面。",
+        "options": [],
+        "answer": "上",
+        "explanation": "小安从箱子上方向下观察，看到的是上面。检查时看观察者的位置，再判断视线正对哪个面。",
+        "knowledge_point": "看一看（四）",
+        "difficulty": 1,
+        "score": 10,
+        "id": 40304,
+        "hint": "先判断观察者是从箱子的哪一侧向下看。",
+        "audio": {
+          "question": "/audio/9e/9ece344fbed57031b674531768aed03a8ee9f20c0a185d3dfc68b2d808c4e418.mp3",
+          "explanation": "/audio/0d/0dd0193a558d302260df866832bd4539753cffacbef51e5d31810baa4c5eca98.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "choice",
+        "question": "相机先与盒子正面等高、正对正面拍摄，再升到盒子上方斜向下拍，拍摄方向仍在盒子正前方。第二张照片可能比第一张多看到哪个面？",
+        "options": [
+          "右面",
+          "下面",
+          "背面",
+          "上面"
+        ],
+        "answer": "D",
+        "explanation": "相机升到盒子上方后，视线可以落到盒子的上表面，因此第二张照片可能多出上面。检查时比较两次拍摄位置的高度变化。",
+        "knowledge_point": "看一看（四）",
+        "difficulty": 1,
+        "score": 10,
+        "id": 40305,
+        "hint": "比较相机升高前后，视线分别朝向盒子的哪些面。",
+        "audio": {
+          "question": "/audio/27/27579a87885a78b7c3d2b0477add07302f1ad9e5fd646a3b509bf9be1334c4ae.mp3",
+          "explanation": "/audio/0a/0a3d82e9ca9ae05c9317c767bc80bbaf97d4f888ce711e2dd3462f500b3b2ff7.mp3",
+          "options": [
+            "/audio/9a/9afac37ec68658ae2bfc61cf9fcfc05326651de6f8766413cd9f0bf7a239dd46.mp3",
+            "/audio/6c/6cdb24f4a1f4a4fd4571549626de0398dcc3cab91d00e415d2b86b62bd90cfa2.mp3",
+            "/audio/b2/b2e6bd7e4850d07ca005bfa700038c359e4b37fcc70c6251f6fd8954deb003fd.mp3",
+            "/audio/1d/1da32a81fd1d0384885c8e14b08c22bce7a05ebe593176e6c3a7f74416ff9afd.mp3"
+          ]
+        }
+      },
+      {
+        "type": "word_order",
+        "question": "按观察记录的顺序排好词块：先说观察方向，再说“看”，随后说“能看见”，最后说看到的面。",
+        "options": [
+          "看",
+          "能看见",
+          "盒子的背面",
+          "从盒子后方"
+        ],
+        "answer": "从盒子后方,看,能看见,盒子的背面",
+        "explanation": "观察记录先说明从哪里看，再写看到什么。按这个顺序连起来，意思是从盒子后方观察，看到背面。",
+        "knowledge_point": "看一看（四）",
+        "difficulty": 1,
+        "score": 10,
+        "id": 40306,
+        "hint": "先找表示观察方向的词块，再按题目给出的顺序排列其余词块。",
+        "audio": {
+          "question": "/audio/bc/bcba1b641b58d5d09d5c4d03f53a0005325ea8d8d0f212e67202c8222ed2f230.mp3",
+          "explanation": "/audio/d7/d75f9af554d06bfb04cf4eb909d4604471aeafbac2c8be66bcddd744a4370e89.mp3",
+          "options": [
+            "/audio/49/494dd29a7e91fe57e29322f70647422700bdaba5608fee559b302103b00799b9.mp3",
+            "/audio/39/39763882022c5ab5c328725cf3c2897254d60181176925e76e695709dc94a78a.mp3",
+            "/audio/26/265471a9388fe1e22fea4c03971abbfc1c8833f94d07c8b5f25ba82669effa0c.mp3",
+            "/audio/6c/6cc75be19b772246ff691c5c12a6bb81f76a02f55707e5747f5df41f8a3dd60d.mp3"
+          ]
+        }
+      }
+    ]
+  },
+  "exam": {
+    "title": "我们生活的空间（一）·单元挑战",
+    "total_score": 60,
+    "time_minutes": 15,
+    "questions": [
+      {
+        "type": "fill_blank",
+        "question": "把一个正方体积木放在桌面上，镜头正对着它的正上方。照片里能看到几个面？__个",
+        "options": [],
+        "answer": "1",
+        "explanation": "镜头从正上方垂直向下，只能看到积木的顶面。可以检查：侧面朝向旁边，不在镜头正前方。",
+        "knowledge_point": "看一看（一）",
+        "difficulty": 2,
+        "score": 10,
+        "id": 49001,
+        "hint": "先想想镜头正对着积木的哪一个面。",
+        "audio": {
+          "question": "/audio/85/85f609faba80fe9fb96e7ffa5a922a65ba19eb7f02915e2e79496142a8ff78b0.mp3",
+          "explanation": "/audio/52/5289732e79421d8a38cd5473673ff458714f65cff38c4ff24921c9c6b2f0d06d.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "matching",
+        "question": "把观察位置和能同时看到的三个面配对。盒子六面分别叫前、后、左、右、上、下；位置词表示观察者所在的方向。",
+        "options": [
+          "左前上方",
+          "右后上方",
+          "左后上方",
+          "右前上方",
+          "前、右、上面",
+          "后、左、上面",
+          "前、左、上面",
+          "后、右、上面"
+        ],
+        "answer": "A-3,B-4,C-2,D-1",
+        "explanation": "从左前上方看，能看到前面、左面和上面；从右后上方看，能看到后面、右面和上面。左后上方对应后、左、上面，右前上方对应前、右、上面。",
+        "knowledge_point": "看一看（二）",
+        "difficulty": 2,
+        "score": 10,
+        "id": 49002,
+        "hint": "先根据位置词判断能看到哪一侧，再加上上面。",
+        "audio": {
+          "question": "/audio/b9/b92d41ef95304cbc410ac18d568fa39574fa032da8850c41f888377b8a363c41.mp3",
+          "explanation": "/audio/e4/e405c8220f304f46f9e0e01910b66c413330d99035758f57e90c89c1bc1b7d8e.mp3",
+          "options": [
+            "/audio/8c/8c2974d7981a8aa478959567d156ffb1507925c6c979eb1eb7cbec5318da1216.mp3",
+            "/audio/81/811592d9506c62c414e25f19c6b5ffcd8a39cee527922e625727341e4883afec.mp3",
+            "/audio/03/036ad6de566139c1a34277b32b0a9fdc3121d64ca785378116f83c1a2332132f.mp3",
+            "/audio/29/2971768785cf57eacbfda5dea08ddc6d5b01f153cc60269df35d6e1a8f14b2e4.mp3",
+            "/audio/ec/ecaecc6d3a067a2bcdf564759b42b042e23f693cd2295e2b28ce4f1c3309dcb4.mp3",
+            "/audio/ee/ee3c03cbbf0f30902d2ba3ab9716feefe4ee029afef6706a1b32e8107fac530c.mp3",
+            "/audio/e8/e8a349d850e13526125b590ae1ee1287bce6fdbaa6dd0cc6ea0a2548b1665604.mp3",
+            "/audio/30/3096bc6022bad3a7ee410b917b4b8579c89d90d76b361e8fc63d02da05de691d.mp3"
+          ]
+        }
+      },
+      {
+        "type": "calculation",
+        "question": "观察长方体纸箱时，小青从左前上方记录了前面、左面和上面；小军从右后上方记录了右面、后面和上面。两份记录合起来有几个不同的面？__个",
+        "options": [],
+        "answer": "5",
+        "explanation": "两份记录各有三个面，其中上面重复出现一次，所以不同的面有3＋3－1＝5个。检查时把重复的上面只算一次。",
+        "knowledge_point": "看一看（三）",
+        "difficulty": 2,
+        "score": 10,
+        "id": 49003,
+        "hint": "先找出两份记录里重复的面。",
+        "audio": {
+          "question": "/audio/6e/6e12a17fb09efdbd187b7a49e67831185f16bd75d68d7f0746bb5239fd9de999.mp3",
+          "explanation": "/audio/57/57f6dd2463b8451ebadc4e9f25305ab1540cd56305c3f91c2929399dfcaa9fb6.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "true_false",
+        "question": "从长方体的正前方水平观察，视线正对前面，照片能同时拍到前面和右面。",
+        "options": [],
+        "answer": "错",
+        "explanation": "正前方的视线正对前面，右面朝向侧方，不能从这个位置同时看到。可以检查观察位置是否偏向右侧。",
+        "knowledge_point": "看一看（四）",
+        "difficulty": 2,
+        "score": 10,
+        "id": 49004,
+        "hint": "想一想右面朝向哪个方向。",
+        "audio": {
+          "question": "/audio/b2/b2c8b50a263a6f457b93a5071e65c9a54c6c63372c12449f963b0b4377cc98b3.mp3",
+          "explanation": "/audio/9f/9fe6dcfb20a1a3c83e4ce3566fa9b068a65bf872d592bc6bd41be5ab46a7e1f2.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "choice",
+        "question": "小组拍了两张长方体纸箱的照片。第一张能看到前面、左面和上面，第二张能看到前面、右面和上面。哪两个面在两张照片里都出现？",
+        "options": [
+          "前面和上面",
+          "前面和左面",
+          "前面和右面",
+          "左面和右面"
+        ],
+        "answer": "A",
+        "explanation": "对照两张记录，前面和上面都出现了；左面只在第一张里，右面只在第二张里。",
+        "knowledge_point": "看一看（一）",
+        "difficulty": 2,
+        "score": 10,
+        "id": 49005,
+        "hint": "逐个找两份记录中都有的面。",
+        "audio": {
+          "question": "/audio/ea/eab64cfb5d90f9e789b337466586bcb5ac1dd83f6aefa76d92cb9a8f7407449a.mp3",
+          "explanation": "/audio/88/889e2010fd97b81e78db7169549132309237c3f0023d4a14371b7c6a5434371d.mp3",
+          "options": [
+            "/audio/1f/1f4e176473cb8e74319f1fb821b789acc4b356c8f5977882e0e14b60494a92d8.mp3",
+            "/audio/5c/5c0b4d5f754db0937945d48ebcd22c6580673eebdc5d0092b89cba89cc85f87e.mp3",
+            "/audio/bf/bf281c36963314b47bf506487351b0453df2b8226566a1d3dfc434fb23e59bbc.mp3",
+            "/audio/7c/7c422d5b470d7f88350c02998f393e578b3ab607492d1e446d7b253100a3d8f0.mp3"
+          ]
+        }
+      },
+      {
+        "type": "fill_blank",
+        "question": "老师托住一个正方体积木，六个面分别涂了不同颜色。相机先从正上方拍，再从正下方拍。两张照片合起来能看到几种颜色？__种",
+        "options": [],
+        "answer": "2",
+        "explanation": "正上方拍到顶面，正下方拍到底面；它们是两个不同的面，颜色也不同，所以一共看到两种颜色。",
+        "knowledge_point": "看一看（三）",
+        "difficulty": 2,
+        "score": 10,
+        "id": 49006,
+        "hint": "先分别判断两个拍摄方向能拍到哪个面。",
+        "audio": {
+          "question": "/audio/3d/3deb678b98bd27ed84175e46601f70afb40fab09ad4745f0f103515426720e4a.mp3",
+          "explanation": "/audio/cd/cde2481d7662e8cbf4c48722d420be5cae1eb49a651337c6a3541995f6d1300f.mp3",
+          "options": []
+        }
+      }
+    ]
+  },
+  "knowledge_summary": [
+    {
+      "point": "看一看（一）",
+      "core_concept": "站在不同位置看同一个盒子，看到的面可能不一样，最多同时看到3个面。",
+      "key_formula": "最多同时看到3个面",
+      "tips": "先读清题目条件，再列式计算，最后检查结果是否合理。",
+      "common_mistakes": [
+        "没有读清题目条件就列式。",
+        "计算后忘记检查或写单位。"
+      ],
+      "audio": {
+        "point": "/audio/a1/a137208cb240369b2e3ae26ef7c9721e2817a7098b835d5da5240500fd879a21.mp3",
+        "core_concept": "/audio/dd/ddbd0e103ba0ba3cb5236ad69e4c32b27fbeaa56ad1a0686bfdc850368b56122.mp3",
+        "key_formula": "/audio/88/88b33fe8f82bf0148d8abc36178042201d3e0b636b313b202da8b8764fc13fcf.mp3",
+        "tips": "/audio/09/094cd5ce3b680de52e3e7ba1b327e42c57b59bdfca15438377eeb07fbaf28c03.mp3",
+        "common_mistakes": [
+          "/audio/bb/bb18f26de0af9cf4cadfeb96184b167db6e3c7de6a872141fd52fdb578db2a13.mp3",
+          "/audio/8c/8c3635bd689d9ff4a7ba8b57c07c344d1c4c1376c64d78bc5d0379e05c02eed0.mp3"
+        ]
+      }
+    },
+    {
+      "point": "看一看（二）",
+      "core_concept": "盒子的正面和背面相对，站在相对的两边，看到的面正好相反。",
+      "key_formula": "正面和背面相对",
+      "tips": "先读清题目条件，再列式计算，最后检查结果是否合理。",
+      "common_mistakes": [
+        "没有读清题目条件就列式。",
+        "计算后忘记检查或写单位。"
+      ],
+      "audio": {
+        "point": "/audio/87/87408fbf259bc6b0c5815b461d299d962c796ea9b2cf9731610f5667c585830f.mp3",
+        "core_concept": "/audio/5d/5d1cc541b959b204634c4b0d418f3725205c082d4b05ce8502d809364b6504b4.mp3",
+        "key_formula": "/audio/a4/a45971827ee4a8a4c04e073f66442fab04bcc464c5b0099a64c12fbaaef6e0b7.mp3",
+        "tips": "/audio/09/094cd5ce3b680de52e3e7ba1b327e42c57b59bdfca15438377eeb07fbaf28c03.mp3",
+        "common_mistakes": [
+          "/audio/bb/bb18f26de0af9cf4cadfeb96184b167db6e3c7de6a872141fd52fdb578db2a13.mp3",
+          "/audio/8c/8c3635bd689d9ff4a7ba8b57c07c344d1c4c1376c64d78bc5d0379e05c02eed0.mp3"
+        ]
+      }
+    },
+    {
+      "point": "看一看（三）",
+      "core_concept": "盒子的左面和右面相对，站在左前方能看到左面和正面。",
+      "key_formula": "左面和右面相对",
+      "tips": "先读清题目条件，再列式计算，最后检查结果是否合理。",
+      "common_mistakes": [
+        "没有读清题目条件就列式。",
+        "计算后忘记检查或写单位。"
+      ],
+      "audio": {
+        "point": "/audio/2f/2f3089b61e77c273bd4308d1efc7724dc2a9e3a06ef44e2f5c9368ac9cbe2111.mp3",
+        "core_concept": "/audio/57/573e1922688adf729cba749037d06401149f49ecd7758a0ca478a77d280445f5.mp3",
+        "key_formula": "/audio/09/0997d1e50cc36f5556e29b77cf3080fb90f1ef39183e3795b3639be83b0ba982.mp3",
+        "tips": "/audio/09/094cd5ce3b680de52e3e7ba1b327e42c57b59bdfca15438377eeb07fbaf28c03.mp3",
+        "common_mistakes": [
+          "/audio/bb/bb18f26de0af9cf4cadfeb96184b167db6e3c7de6a872141fd52fdb578db2a13.mp3",
+          "/audio/8c/8c3635bd689d9ff4a7ba8b57c07c344d1c4c1376c64d78bc5d0379e05c02eed0.mp3"
+        ]
+      }
+    },
+    {
+      "point": "看一看（四）",
+      "core_concept": "相对的两个面不能同时看到，观察时要说清从哪个方向看。",
+      "key_formula": "相对的面不能同时看到",
+      "tips": "先读清题目条件，再列式计算，最后检查结果是否合理。",
+      "common_mistakes": [
+        "没有读清题目条件就列式。",
+        "计算后忘记检查或写单位。"
+      ],
+      "audio": {
+        "point": "/audio/61/61afd13967f3ba6934acd0c00eb6b1047b53f6356ca6ba343819b893affa792a.mp3",
+        "core_concept": "/audio/c7/c75fff700305dfd30eaaa917007b233df4d12aac8de5606e933c170da09cb4c9.mp3",
+        "key_formula": "/audio/91/91b92c921ec8c5afc61d088d65cf9c6e6b228108799826f735c6e4e5e5eb3ce2.mp3",
+        "tips": "/audio/09/094cd5ce3b680de52e3e7ba1b327e42c57b59bdfca15438377eeb07fbaf28c03.mp3",
+        "common_mistakes": [
+          "/audio/bb/bb18f26de0af9cf4cadfeb96184b167db6e3c7de6a872141fd52fdb578db2a13.mp3",
+          "/audio/8c/8c3635bd689d9ff4a7ba8b57c07c344d1c4c1376c64d78bc5d0379e05c02eed0.mp3"
+        ]
+      }
+    }
+  ],
+  "exam_knowledge": {
+    "point": "我们生活的空间（一）·单元挑战",
+    "core_concept": "观察物体挑战：相对的面不能同时看到，最多同时看到3个面。",
+    "key_formula": "相对的面不能同时看到",
+    "tips": "先读清题目条件，再列式计算，最后检查结果是否合理。",
+    "common_mistakes": [
+      "没有读清题目条件就列式。",
+      "计算后忘记检查或写单位。"
+    ],
+    "audio": {
+      "point": "/audio/87/87da36fb6126e3b8f0ddf4054c9ce573e75c0f1940150bf6345ac87523731817.mp3",
+      "core_concept": "/audio/f2/f2fc3f3a57d8c9c585428c8980dd296abb51a3a3e77614cbc2bde8aa28db8064.mp3",
+      "key_formula": "/audio/91/91b92c921ec8c5afc61d088d65cf9c6e6b228108799826f735c6e4e5e5eb3ce2.mp3",
+      "tips": "/audio/09/094cd5ce3b680de52e3e7ba1b327e42c57b59bdfca15438377eeb07fbaf28c03.mp3",
+      "common_mistakes": [
+        "/audio/bb/bb18f26de0af9cf4cadfeb96184b167db6e3c7de6a872141fd52fdb578db2a13.mp3",
+        "/audio/8c/8c3635bd689d9ff4a7ba8b57c07c344d1c4c1376c64d78bc5d0379e05c02eed0.mp3"
+      ]
+    }
+  }
+}

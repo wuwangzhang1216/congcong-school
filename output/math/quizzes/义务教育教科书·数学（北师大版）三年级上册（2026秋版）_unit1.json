@@ -1,0 +1,669 @@
+{
+  "textbook": "（根据2022年版课程标准修订）义务教育教科书·数学三年级上册（北师大版·2026秋版）",
+  "unit": "混合运算",
+  "unit_number": 1,
+  "unit_test": {
+    "title": "混合运算·配套练习",
+    "total_score": 180,
+    "time_minutes": 18,
+    "questions": [
+      {
+        "type": "choice",
+        "question": "操场上每排摆4个路锥，共摆6排，器材车还放着9个。哪道算式表示全部路锥？",
+        "options": [
+          "4×6＋9",
+          "4＋6×9",
+          "(4＋6)×9",
+          "4×6－9"
+        ],
+        "answer": "A",
+        "explanation": "每排4个，摆6排，用4×6求出排成行的路锥数，再加上器材车里的9个。4×6＋9表示全部路锥。",
+        "knowledge_point": "小熊购物",
+        "difficulty": 1,
+        "score": 10,
+        "id": 10001,
+        "hint": "先找出每排的数量和排数，再看还有几个单独的路锥。",
+        "audio": {
+          "question": "/audio/4b/4b224a840898406a68d9057fa8194f24095ca106891a166677a08bf2edf7d518.mp3",
+          "explanation": "/audio/b7/b7cbb2ef5d011ec733a7574ece16f5074008667d56e0e5cee0a1cd5f6433e79c.mp3",
+          "options": [
+            "/audio/e8/e8af2fa46018e87881ad55e2b24f7b90c535f15a0c6464c2fbb0f5b5b1461b5e.mp3",
+            "/audio/83/83aec84664956a7d104e9f56c21646870e4556b07c4823e82184153e89e44d3d.mp3",
+            "/audio/6e/6ef89dec4382de3510344bdc6ab3c7d87dc1056194c21e92162cb572cce9ff22.mp3",
+            "/audio/2c/2c35c8257fc71149ae24c2e0c8c460c5bc04d267603ee77d74f7e6db2adfbef0.mp3"
+          ]
+        }
+      },
+      {
+        "type": "calculation",
+        "question": "义卖摊每袋放9枚徽章，装了4袋，桌上另有13枚。总共有多少枚？",
+        "options": [],
+        "answer": "49",
+        "explanation": "先算袋里的徽章：9×4＝36枚；再加上桌上的13枚，36＋13＝49枚。",
+        "knowledge_point": "小熊购物",
+        "difficulty": 1,
+        "score": 10,
+        "id": 10002,
+        "hint": "先算4袋一共有多少枚，再加上桌上的徽章。",
+        "audio": {
+          "question": "/audio/2d/2dca4fa1139cbee5f6de56d00928db25b9f88e6e69e20c37eebbf080459d84de.mp3",
+          "explanation": "/audio/2a/2abb4345b03a9f85c078f6321443daf71651e38cb1a91604fdd22337c7b612f0.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "matching",
+        "question": "把每个算式和它的得数配成一对。",
+        "options": [
+          "3×5＋7",
+          "4×6＋9",
+          "2×8＋11",
+          "5×4＋6",
+          "27",
+          "26",
+          "22",
+          "33"
+        ],
+        "answer": "A-3,B-4,C-1,D-2",
+        "explanation": "先算各算式里的乘法，再加上另一个数：3×5＋7＝22，4×6＋9＝33，2×8＋11＝27，5×4＋6＝26。",
+        "knowledge_point": "小熊购物",
+        "difficulty": 1,
+        "score": 10,
+        "id": 10003,
+        "hint": "先分别算每个算式中的乘法，再进行加法。",
+        "audio": {
+          "question": "/audio/f5/f50fdf9973dfbaf09d263e3b249fd12bcb1e326783fab00327d605b0a8add566.mp3",
+          "explanation": "/audio/28/28e04d11a826daa8339fc5494de6bd4e35b603da99dc14122c194c9ad99a7af2.mp3",
+          "options": [
+            "/audio/c5/c58c4f90128debbb32bf66d3404758901a082e117930848c983c3d398da163e5.mp3",
+            "/audio/e8/e8af2fa46018e87881ad55e2b24f7b90c535f15a0c6464c2fbb0f5b5b1461b5e.mp3",
+            "/audio/6c/6c7fc540031bc1eedfd42b4d26f18f6965ff413738ade9a905ddea7e95aa508c.mp3",
+            "/audio/90/902a7d6b955c14bef14de03f139996223a41cefe76eacd5193773d929d6d25c3.mp3",
+            "/audio/92/92e80f975dd5f37c80a11beb47973fb2fc966c598a98aa580967fef5329a807c.mp3",
+            "/audio/91/910d2b2638113f5dcc54360ae3fc5cb80ec7e0214488ba57006cc56deb14e8b2.mp3",
+            "/audio/ef/ef0d861f465bc6570ea2b539e7501c34b0c7fcb622943f318bc031e132cd57c4.mp3",
+            "/audio/80/801b1fa9d3ac5bae97fb635ffa5cbdfe847bb6421cc99598ca9be5065dfaafef.mp3"
+          ]
+        }
+      },
+      {
+        "type": "fill_blank",
+        "question": "菜园运来4筐番茄，每筐7千克，另有一些散装番茄，一共35千克。散装番茄有____千克？",
+        "options": [],
+        "answer": "7",
+        "explanation": "4筐番茄重7×4＝28千克。总质量减去这28千克，35－28＝7千克。",
+        "knowledge_point": "小熊购物",
+        "difficulty": 1,
+        "score": 10,
+        "id": 10004,
+        "hint": "先求4筐番茄的总质量，再从总质量中减去它。",
+        "audio": {
+          "question": "/audio/e2/e2161075116450a9233c127696a119b6a724251892b1b19ca874af0089efca86.mp3",
+          "explanation": "/audio/80/808f2375cf14e9348bbca713ef673e3af04ca6a370acc12fc576732ae42850fd.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "word_order",
+        "question": "每盒装5枚贝壳纽扣，有4盒，另有9枚散装。把词块排成表示纽扣总数的完整算式，先写盒装数量的乘法，再加散装数量，最后写等号和总数。",
+        "options": [
+          "+9",
+          "=29",
+          "5×4"
+        ],
+        "answer": "5×4,+9,=29",
+        "explanation": "4盒每盒5枚，用5×4求盒装纽扣数，再加散装的9枚，得29枚，所以完整算式是5×4＋9＝29。",
+        "knowledge_point": "小熊购物",
+        "difficulty": 1,
+        "score": 10,
+        "id": 10005,
+        "hint": "先确定盒装纽扣的乘法，再想散装数量要接在算式的哪一部分。",
+        "audio": {
+          "question": "/audio/e0/e0e991f85fd94cacf7a5c9ee3976e0bc2f841c4971747f5b86f323bfd55699b0.mp3",
+          "explanation": "/audio/82/82b5a8a9ececc88149eede7591a9ce306d5d84fda7fa2c1354810167e7c3a3fb.mp3",
+          "options": [
+            "/audio/79/798d999e8bfe2a9aab1df37224bbc941e3cbe33b9d81f9fc38bb10c7effed029.mp3",
+            "/audio/12/12494866824c0dd4c91bb4604e155f5aca1b6e6e2d9d9c45066f3a823a403fb1.mp3",
+            "/audio/e6/e65989d4ac359866ea194babcdd4e28f4326464b31201951a04d1ac861fefc6a.mp3"
+          ]
+        }
+      },
+      {
+        "type": "true_false",
+        "question": "展览区每行摆6把椅子，摆了3行，旁边还放5把椅子；总数可用6＋3×5表示。",
+        "options": [],
+        "answer": "错",
+        "explanation": "三行共有6×3＝18把椅子，再加旁边的5把，总数是23把。6＋3×5＝21，不表示实际总数。",
+        "knowledge_point": "小熊购物",
+        "difficulty": 1,
+        "score": 10,
+        "id": 10006,
+        "hint": "先算每行6把、摆3行共有多少把椅子。",
+        "audio": {
+          "question": "/audio/cf/cf42caf549af2b6053dc026466d57aa0e234628688d71ff4d16e19e760c2f631.mp3",
+          "explanation": "/audio/53/53f4255ed6372a42b232d91a8ef111946f6f94a070b2f41ebf3095f91f3e141d.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "fill_blank",
+        "question": "18支彩笔平均放进3个笔筒，每个笔筒放□支。把空格填上。",
+        "options": [],
+        "answer": "6",
+        "explanation": "把18平均分成3份，算18÷3=6。检查：3个笔筒各放6支，一共18支。",
+        "knowledge_point": "买文具",
+        "difficulty": 1,
+        "score": 10,
+        "id": 10101,
+        "hint": "先用彩笔总数除以笔筒数。",
+        "audio": {
+          "question": "/audio/ae/ae48d3800336de2e8a608e97e10a166ad356977560b95905c7ebbb67ab540d5a.mp3",
+          "explanation": "/audio/79/791a3c5ab24d99b0a7eed4ad45131cf42cc554fa55da6cbd40c208a98699927e.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "word_order",
+        "question": "按先写平均分算式、再加3、最后写得数的顺序，排出完整算式：24枚夹子平均放进6个小盒后，每盒再放3枚，每盒共有几枚？",
+        "options": [
+          "+3",
+          "=",
+          "7",
+          "24÷6"
+        ],
+        "answer": "24÷6,+3,=,7",
+        "explanation": "先算平均分，24÷6=4；再加3，得7。所以完整算式是24÷6+3=7。",
+        "knowledge_point": "买文具",
+        "difficulty": 1,
+        "score": 10,
+        "id": 10102,
+        "hint": "先找表示平均分的算式块。",
+        "audio": {
+          "question": "/audio/eb/ebc61ee07fd42e421b5bf548dd635e56180ef1ee1d8c3538e798d455035fb956.mp3",
+          "explanation": "/audio/61/615ab79f0f0be80e6a42a54255f96be25f63814e9bd4667a3adba55d2884629a.mp3",
+          "options": [
+            "/audio/fa/fa3fc816670b9c4b53df903dcfc074efe6cee422ad9c9885c275cfca2ac363df.mp3",
+            "/audio/94/94fe9ad2812e8257c5355ac580e5fc8d0dc82ff754d71e6539c27ad37b92b05f.mp3",
+            "/audio/3a/3a1925ae6f936f06757a5f764752efe7586f95af457527097ae6da9355dc8342.mp3",
+            "/audio/e7/e75869a8930fb5957a860863cb3af2c900d2335d3d16add61ecb5354e79270f6.mp3"
+          ]
+        }
+      },
+      {
+        "type": "calculation",
+        "question": "美术老师把25张贴纸平均分给5个小组，再给每组3张奖励贴。每组一共得到多少张贴纸？",
+        "options": [],
+        "answer": "8",
+        "explanation": "先算每组分到25÷5=5张，再加上3张奖励贴，5+3=8张。检查时用5组各8张，共40张，等于25张贴纸加上15张奖励贴。",
+        "knowledge_point": "买文具",
+        "difficulty": 1,
+        "score": 10,
+        "id": 10103,
+        "hint": "先算每组平均分到多少张贴纸。",
+        "audio": {
+          "question": "/audio/7e/7e960d07a074fbfe716f108bf9ca206bc0a17728b32afb975311581fcfdf31d8.mp3",
+          "explanation": "/audio/fc/fc26e12cd8a33dbe5e4071127ca0e0b872e9b71e5db807246b107312ae566d8c.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "matching",
+        "question": "前四个算式分别和后四个得数配对。",
+        "options": [
+          "30÷5+1",
+          "32÷8+4",
+          "27÷3+2",
+          "24÷8+3",
+          "11",
+          "6",
+          "7",
+          "8"
+        ],
+        "answer": "A-3,B-4,C-1,D-2",
+        "explanation": "先算每个算式里的除法，再加后面的数：30÷5+1=7，32÷8+4=8，27÷3+2=11，24÷8+3=6。",
+        "knowledge_point": "买文具",
+        "difficulty": 1,
+        "score": 10,
+        "id": 10104,
+        "hint": "每个算式先求出除法的得数。",
+        "audio": {
+          "question": "/audio/44/44a9fa4f54352dd277294d98dfa09b989376ff150f78aabfb19058eb8139447d.mp3",
+          "explanation": "/audio/da/da98b9371f34eff5408bda9bbd844ee0f3cdad3aad5639a131dddf3ba19751fc.mp3",
+          "options": [
+            "/audio/42/422a62b9445f452c677cd3b92f9a404229914226e3cdc3dbb776d77cbe9ce19e.mp3",
+            "/audio/f8/f88b81fc16c56544155ad261ecca5af1508558ee1a8339a79941366fac1932e4.mp3",
+            "/audio/a7/a7b62908d92431ee6ca0a424dd8b568107802b50cd823c1e5a7d1b2bf9524c84.mp3",
+            "/audio/32/32f8898e63b1cd773b2a88dae3241783f1bbc43d4bfe9b09dab643bbf771c17a.mp3",
+            "/audio/41/41a5d65b578bf1e9fc09d15f13d34804eac47afdf5f1c796fcbb3b0f587a15e3.mp3",
+            "/audio/0f/0fcf613eda92945e45f059bed90112dadb1b901b55cca19380eac55ddbcbc9b8.mp3",
+            "/audio/3a/3a1925ae6f936f06757a5f764752efe7586f95af457527097ae6da9355dc8342.mp3",
+            "/audio/88/88018659fefdf42242adf9be0a845436ce6a96886fdbeddbeac45e3ffa4c4694.mp3"
+          ]
+        }
+      },
+      {
+        "type": "choice",
+        "question": "店员把36支铅笔平均放进6个笔筒，每个笔筒又放2块橡皮。每个笔筒里共有几件文具？",
+        "options": [
+          "6件",
+          "8件",
+          "38件",
+          "9件"
+        ],
+        "answer": "B",
+        "explanation": "先算每个笔筒里的铅笔数：36÷6=6支；再加2块橡皮，共6+2=8件。",
+        "knowledge_point": "买文具",
+        "difficulty": 1,
+        "score": 10,
+        "id": 10105,
+        "hint": "先算每个笔筒分到几支铅笔。",
+        "audio": {
+          "question": "/audio/a1/a1a9cf48cb335903b26c0235133ec9da313e521284e76acc91f8d67116940bbc.mp3",
+          "explanation": "/audio/0c/0c870563a664babe95836844c3a09916f989e30511de8a83ab16785bbfc1d165.mp3",
+          "options": [
+            "/audio/3d/3d5211d8292e1b4887e83f9e87105f657defc62466ede3980c30bc46768deeb7.mp3",
+            "/audio/fc/fcde80bd3665d3fc055f1d64692c8f58cbf0f8541f1fae7b5cc79fc4e099cd97.mp3",
+            "/audio/ae/ae8ea6af3af4f85af66d776f0c754f22476956f8b8f2a1b9daa6da753be069cc.mp3",
+            "/audio/34/34d1421890cac119e0c2a5deb58ca0ae2787a6d8cd03b06b991f66c3953ddb64.mp3"
+          ]
+        }
+      },
+      {
+        "type": "true_false",
+        "question": "21枚徽章平均装进3个袋子，每个袋子再放2张说明卡。小宁算出每袋有9件，并用3×9=21+2检查。这个检查式正确。",
+        "options": [],
+        "answer": "错",
+        "explanation": "每袋有21÷3+2=9件，3袋共27件。右边的21+2只算了一张说明卡，应算21+3×2=27；正确检查式是3×9=21+3×2。",
+        "knowledge_point": "买文具",
+        "difficulty": 1,
+        "score": 10,
+        "id": 10106,
+        "hint": "先想想三个袋子一共放了几张说明卡。",
+        "audio": {
+          "question": "/audio/ce/ce6cb0060d8db239f9ca1c7ee6b0b5320ca3780e08d639ecce99878a17f04248.mp3",
+          "explanation": "/audio/98/987955de247961b99c8734b92e22abc39c362c9838410de2df20490119ce401c.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "choice",
+        "question": "科技角原有18块电池，又补来6块，把全部电池平均装进4个盒子。选出表示每盒电池数量的算式。",
+        "options": [
+          "（18+6）÷4",
+          "18+6÷4",
+          "18÷4+6",
+          "（18+4）÷6"
+        ],
+        "answer": "A",
+        "explanation": "先把原有的和补来的电池合起来，再平均分成4份，所以要先算括号里的18+6，再除以4。可以用每盒数量乘4，检查是否等于电池总数。",
+        "knowledge_point": "过河",
+        "difficulty": 1,
+        "score": 10,
+        "id": 10201,
+        "hint": "先把两批电池合起来考虑。",
+        "audio": {
+          "question": "/audio/79/79446e27c072b6fd6526e375d92e7781fa38722773894af060a6896febc7181d.mp3",
+          "explanation": "/audio/f6/f64884c015476c0a51a30a2bdc7bd882daf43e69168ba55b01f0d2abb5e6c252.mp3",
+          "options": [
+            "/audio/b3/b316747993276ef3bb3131fbbcac99a56d049067277f499e63d87a5a6b9d423f.mp3",
+            "/audio/7a/7aa8364a9cd920f1f01460b97369874733011787fb5dc4a112dbb35676dc55f8.mp3",
+            "/audio/a3/a3ea46878c02d243e358c33b10e40ecc548b63d23e1438d6fdeb00f35aa499a6.mp3",
+            "/audio/a4/a43f2ca0f77cd59bfd47903ad7966aba39a45e8e5ebd34da0966421f7cf5b7a8.mp3"
+          ]
+        }
+      },
+      {
+        "type": "calculation",
+        "question": "美术组有23个纸风车，取出5个作展示，余下的平均分到3个展台。每个展台放几个风车？填一个数。",
+        "options": [],
+        "answer": "6",
+        "explanation": "先算余下的风车有23-5=18个，再把18平均分成3份，每份是6个。检查：3个展台各放6个，共18个，再加上取出的5个，正好是23个。",
+        "knowledge_point": "过河",
+        "difficulty": 1,
+        "score": 10,
+        "id": 10202,
+        "hint": "先求分到展台的风车总数。",
+        "audio": {
+          "question": "/audio/5f/5f91a7e4789abb0c42400b1bf7a959e4ff0d9441d118c35a5e1da9cfd9a43674.mp3",
+          "explanation": "/audio/b0/b0624793af4bfa8208bd5e9298aa5370525dccd74f209ccd4313977cbb6274f1.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "true_false",
+        "question": "阅览室把16本故事书和20本科普书合在一起，平均放进6个书篮。算式写成（16+20）÷6，并先算括号内，得数是每篮6本。",
+        "options": [],
+        "answer": "对",
+        "explanation": "先算括号内：16+20=36，再算36÷6=6。检查：6本乘6个书篮等于36本，和书的总数相同。",
+        "knowledge_point": "过河",
+        "difficulty": 1,
+        "score": 10,
+        "id": 10203,
+        "hint": "先求两类书的总数，再看是否平均分成6份。",
+        "audio": {
+          "question": "/audio/48/4873f8fd47b9651a338e9b2132d45cbc406ea5a46296bdc80c3101914e33b3e2.mp3",
+          "explanation": "/audio/6b/6b78c751c64fda2989a8bce730069cd738a143564ddf444d1f8ea12aec67d985.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "matching",
+        "question": "把四张算式卡和对应的得数卡配成四对。",
+        "options": [
+          "（18+6）÷8",
+          "（42-12）÷6",
+          "（30+12）÷6",
+          "（55-15）÷5",
+          "7",
+          "3",
+          "8",
+          "5"
+        ],
+        "answer": "A-2,B-4,C-1,D-3",
+        "explanation": "每张算式卡都要先算括号里的部分，再除以括号外的数。对应得数分别是3、5、7、8；可用得数乘除数，核对是否等于括号内的计算结果。",
+        "knowledge_point": "过河",
+        "difficulty": 1,
+        "score": 10,
+        "id": 10204,
+        "hint": "逐张先算括号里的数，再做除法。",
+        "audio": {
+          "question": "/audio/24/2494e21ee523c36161f2ddcbca1ba73b7d810890439ea5e178ba86be3a423600.mp3",
+          "explanation": "/audio/7f/7ff744eb12ba9e373a53b3f8b1c9782cb0c691e3ed8200b1f6fc0aaaa3c63b3b.mp3",
+          "options": [
+            "/audio/5a/5ad30ac859f1dcb10e6507f5f87ab3ed8c0412f2d5f3176d36c7cb7dd605a590.mp3",
+            "/audio/18/18930ab96e58e73a4c99f380e20324cc2ad3c9fcb969bbade0390eadb3479665.mp3",
+            "/audio/cc/cc8e2ef0d1f23919c708fd5f542e888d730dc98f5e862320eda81b354d09c0d2.mp3",
+            "/audio/8b/8b97106b0382b204b3a569a2b6e11042eefd1c80ec2502dde4c769e586313675.mp3",
+            "/audio/3a/3a1925ae6f936f06757a5f764752efe7586f95af457527097ae6da9355dc8342.mp3",
+            "/audio/92/92c51f55f228cffd2fc3cd27ce903138cc7919d035016b1c68e8cba082142b16.mp3",
+            "/audio/88/88018659fefdf42242adf9be0a845436ce6a96886fdbeddbeac45e3ffa4c4694.mp3",
+            "/audio/ce/cefa0d7e8dd030f754a6281684c60a839ac4a3a0503717f516f70cc003f19587.mp3"
+          ]
+        }
+      },
+      {
+        "type": "fill_blank",
+        "question": "园艺组先把7个花盆挪去修补，剩下的平均分给6个班，每班分到5个。花盆原来有（5×6）+7=___个。",
+        "options": [],
+        "answer": "37",
+        "explanation": "括号里的5×6表示分给6个班的花盆总数，是30个；再加上挪去修补的7个，原来有37个。检查：37个中挪出7个，还剩30个，平均分给6个班，每班正好5个。",
+        "knowledge_point": "过河",
+        "difficulty": 1,
+        "score": 10,
+        "id": 10205,
+        "hint": "先用每班分到的数量和班数求出分出去的花盆数。",
+        "audio": {
+          "question": "/audio/83/83256e7330945f461a16d9141ac6678d00604b2a98c10d59577e3109ba03854f.mp3",
+          "explanation": "/audio/83/83a734f054d1170a2264e5d38c4b92a54b8b0e5cdc85550159b3c6e631d47eb2.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "word_order",
+        "question": "义卖摊把原有面包先分走9个，余下的平均装进5袋，每袋4个。按求原有面包数的先后顺序排列步骤。",
+        "options": [
+          "把分走的9个加回去",
+          "得到原有面包总数",
+          "求5袋一共装了多少个"
+        ],
+        "answer": "求5袋一共装了多少个,把分走的9个加回去,得到原有面包总数",
+        "explanation": "先用每袋4个乘5袋，求出余下的面包数；再加上分走的9个，才是原有总数。检查时从总数中减去9，再平均分进5袋，每袋应有4个。",
+        "knowledge_point": "过河",
+        "difficulty": 1,
+        "score": 10,
+        "id": 10206,
+        "hint": "先求装进5袋的面包总数。",
+        "audio": {
+          "question": "/audio/7f/7f0e137b2ee5917a8f35e81abd58509ac28f4b156dc6da5a5fa4b3e94cdeffb4.mp3",
+          "explanation": "/audio/3a/3abc2182210944547d7ad8ae9340b95b1d7f2dbea627745a78d15f011b8d3746.mp3",
+          "options": [
+            "/audio/f3/f37f6887130a303ee19ff412bfbe3a619bcc66d794bc4d3703041cfb02b47144.mp3",
+            "/audio/2e/2e18f20740a8b2a8378057bfee0db1c0acb25652a6da2fe96eeb67998faeda5d.mp3",
+            "/audio/a9/a9f621ef5c70b8875483a15de48b3a3fdff182caa658b527b04a5c39666f0775.mp3"
+          ]
+        }
+      }
+    ]
+  },
+  "exam": {
+    "title": "混合运算·单元挑战",
+    "total_score": 60,
+    "time_minutes": 15,
+    "questions": [
+      {
+        "type": "choice",
+        "question": "操场边摆了5排运动锥，每排6个，器材箱里还放着8个。哪道算式能表示运动锥总数？",
+        "options": [
+          "5×6+8",
+          "(5+6)×8",
+          "5+6×8"
+        ],
+        "answer": "A",
+        "explanation": "每排6个，5排要用乘法计算，再加上器材箱里的8个，所以用5×6+8表示。",
+        "knowledge_point": "小熊购物",
+        "difficulty": 2,
+        "score": 10,
+        "id": 19001,
+        "hint": "先想怎样计算5排运动锥的数量。",
+        "audio": {
+          "question": "/audio/e4/e47a8c803d110ffba4c28605b34d7c1d57393e6157c790b5add97467d810e771.mp3",
+          "explanation": "/audio/f3/f39897a8f415ad14fc5c25143baa2977aaec99e0f9a28645cbdbe2468a91f169.mp3",
+          "options": [
+            "/audio/ef/efd39690c1ae93fcf303295f7159960914a27fd09ee87473ca39b07d41b9cc69.mp3",
+            "/audio/e7/e7679711e7f434b8229c987d136008e70de622d2b26e767fbe035709f7a9c219.mp3",
+            "/audio/29/29a5673d56a38738c6beca77450fee94b0ef2c8d92feb3dfa041c784cbaf00ee.mp3"
+          ]
+        }
+      },
+      {
+        "type": "true_false",
+        "question": "算式42÷6+5的第一步应该先算6+5。",
+        "options": [],
+        "answer": "错",
+        "explanation": "没有括号时，先算除法再算加法。42÷6先得7，再加5。",
+        "knowledge_point": "买文具",
+        "difficulty": 2,
+        "score": 10,
+        "id": 19002,
+        "hint": "先看算式中哪些运算优先计算。",
+        "audio": {
+          "question": "/audio/39/399188396a2057df729f238a908d64133d47cbe6aa267af6652326ad3cdc6a22.mp3",
+          "explanation": "/audio/7f/7f50813d1816414889c0594febe4f83bba97b709f888cc761b88d9562171cd69.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "fill_blank",
+        "question": "社团有8包贴纸，每包6张，取出6张做展示，剩下的按每组7张发放，能发给多少组？填空：___组。",
+        "options": [],
+        "answer": "6",
+        "explanation": "先算贴纸总数：8×6=48张；取出6张后还剩42张；42÷7=6组。检查：6组每组7张，正好是42张。",
+        "knowledge_point": "过河",
+        "difficulty": 2,
+        "score": 10,
+        "id": 19003,
+        "hint": "先求出贴纸总数，再减去展示用的数量。",
+        "audio": {
+          "question": "/audio/15/153be9da27d2043c7740b79c488e60ea07f479b2c0f7a427859c075a92cd63ed.mp3",
+          "explanation": "/audio/6c/6c84e235f9e76a60fc7bce3c7ecc653200b122567f22638176605aea8ab0e845.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "choice",
+        "question": "纸艺社做贺卡，用掉4叠彩纸，每叠9张，最后还剩13张。要算开始有多少张，选哪个算式？",
+        "options": [
+          "4×9+13",
+          "(4+9)×13",
+          "4+9+13",
+          "4×(9+13)"
+        ],
+        "answer": "A",
+        "explanation": "用掉的彩纸有4×9张，再加上剩下的13张，就能求出原来的数量。",
+        "knowledge_point": "小熊购物",
+        "difficulty": 2,
+        "score": 10,
+        "id": 19004,
+        "hint": "想想怎样把用掉的数量和剩下的数量合起来。",
+        "audio": {
+          "question": "/audio/3b/3b1263727a074e52674fac82843106eebc77bca4ce5bc7b974a20e924f6d4c95.mp3",
+          "explanation": "/audio/a2/a2d5349200e7db56c75d6ed3e125a8bb4c3d645f4626b83d109e973b7f49ed0d.mp3",
+          "options": [
+            "/audio/8d/8d965a09950fc4416433e570ec180bf407764c20d69779ff55fb512d1ec22d6b.mp3",
+            "/audio/81/81d8186b659c964a25c0b65cf380065c27534a2162b0769c07868cb85502c3e8.mp3",
+            "/audio/fe/fe1397d0bcc7466eebd1a018b1cf26ca05be8b1157eae23fd06ca7e58cfc38fb.mp3",
+            "/audio/ea/ea3bcf1d9a7129d13b3a40a49e0895156809e75d0a6e1a874535be1725660d5b.mp3"
+          ]
+        }
+      },
+      {
+        "type": "matching",
+        "question": "把四道算式与结果配对。左边按A、B、C、D顺序，右边按1、2、3、4顺序。",
+        "options": [
+          "A 42÷6+5",
+          "B 8+3×4",
+          "C (27-9)÷3",
+          "D 45÷5-2",
+          "1 7",
+          "2 12",
+          "3 20",
+          "4 6"
+        ],
+        "answer": "A-2,B-3,C-4,D-1",
+        "explanation": "先算乘除或括号里的部分：A得12，B得20，C得6，D得7。这样每个算式都能与对应的结果配成一对。",
+        "knowledge_point": "买文具",
+        "difficulty": 2,
+        "score": 10,
+        "id": 19005,
+        "hint": "先找每个算式里应该优先计算的部分。",
+        "audio": {
+          "question": "/audio/1c/1cffc957df9b1c00c3e458ef5bbf8ef40687f722ec7655129dd075c2215dacfd.mp3",
+          "explanation": "/audio/78/78a0b8975a420dc82cbbbb6e5c2ee5b5b3c7feacf7e592b1c3dfeef137a609b8.mp3",
+          "options": [
+            "/audio/82/82efd7f91fbf932d4055fc7eab9fe8d88a84fcd7bd01dbd04eca6763b061751b.mp3",
+            "/audio/57/57818f28bdc99b7a5a67eb96447e477fe198c34269decdca0052cc2ac05d5fcd.mp3",
+            "/audio/08/08b6fb56e0fda502a0f9a6f2a76dd563caa93bcf405515177a5b74b2974e07c5.mp3",
+            "/audio/30/305194fe663b3fe82243173ada4d4442b27a3ce601cbc479ec6cbacd32722489.mp3",
+            "/audio/7a/7a6c78d8e792bb9950460242872377fffc8d3ac6ea985f1bc0055f60f2c6bb8d.mp3",
+            "/audio/19/1969d9812aaeb0bc6dbf4c4c8c5f953ac0989a51559def36e5b9997c3c8998b4.mp3",
+            "/audio/13/1360ddbc8560163cf65657d92e3e9ac484b1040b1b842811c47cfcf126ec5452.mp3",
+            "/audio/a6/a66900035c94e42cb035ac07fcea5b628d5d50bb3cf98f68f0ec3d16e214522c.mp3"
+          ]
+        }
+      },
+      {
+        "type": "word_order",
+        "question": "用这些数和符号拼出算式：先算54减18，再把差除以6。",
+        "options": [
+          "÷6",
+          "（",
+          "18",
+          "54",
+          "）",
+          "－"
+        ],
+        "answer": "（,54,－,18,）,÷6",
+        "explanation": "题目要求先完成54减18，所以要用括号括起这部分，再接上除以6。检查：（54－18）÷6=36÷6=6。",
+        "knowledge_point": "过河",
+        "difficulty": 2,
+        "score": 10,
+        "id": 19006,
+        "hint": "先把要优先计算的减法用括号括起来。",
+        "audio": {
+          "question": "/audio/ff/ffb02927b5232bd382a702cc9e8bdc1cb25b288ce7e41da71eacdd2c567742e0.mp3",
+          "explanation": "/audio/15/15d35a7d2cb69e9c3b330991cf93f4440593b7d2bde1dcb4181d1ef4760590d9.mp3",
+          "options": [
+            "/audio/26/268a44f101492716c08ea6b70242cbac942facc8c754755888aa66f42f056bab.mp3",
+            "/audio/4f/4ff45e677a591dde7223fe612e1274c96a251a33482b6921175309584f2e7ce5.mp3",
+            "/audio/89/89f3e4e9ba7e7883ba31d25e9e31b8962c33ca1fcc40e17439e5769c3f3e3c07.mp3",
+            "/audio/cf/cf453c6f2b12224fdc53c89c251b444a2edaa7600f7cafd3ff74145f675962f7.mp3",
+            "/audio/3f/3f90c811a71707687ec1c82e67b66ef2ed109ee6a6ad9949006bb38f5455ae26.mp3",
+            "/audio/5c/5c82b9c1d4409db5f526b2c18bf8ed15471e6513140e94669644979ad78e6c12.mp3"
+          ]
+        }
+      }
+    ]
+  },
+  "knowledge_summary": [
+    {
+      "point": "小熊购物",
+      "core_concept": "买几件同样的东西又买另一样时，先用乘法算几件的钱，再加上另一样。",
+      "key_formula": "总钱数＝单价×数量＋另一样的价格",
+      "tips": "先读清题目条件，再列式计算，最后检查结果是否合理。",
+      "common_mistakes": [
+        "没有读清题目条件就列式。",
+        "计算后忘记检查或写单位。"
+      ],
+      "audio": {
+        "point": "/audio/13/13370fd4424a164f6cb9a8495ea9579ff793f28dfe3970f7859a31267b80b4fa.mp3",
+        "core_concept": "/audio/e0/e062881471fa96d334c88db42883f56b6f634a1d13996b2d6c0d0163653bc2c2.mp3",
+        "key_formula": "/audio/12/12f58781fa5357604dfdf4ac89cd98b964fe67b06b220e101840d98bce97936c.mp3",
+        "tips": "/audio/09/094cd5ce3b680de52e3e7ba1b327e42c57b59bdfca15438377eeb07fbaf28c03.mp3",
+        "common_mistakes": [
+          "/audio/bb/bb18f26de0af9cf4cadfeb96184b167db6e3c7de6a872141fd52fdb578db2a13.mp3",
+          "/audio/8c/8c3635bd689d9ff4a7ba8b57c07c344d1c4c1376c64d78bc5d0379e05c02eed0.mp3"
+        ]
+      }
+    },
+    {
+      "point": "买文具",
+      "core_concept": "算式里有除法和加法时，先算除法，再算加法。",
+      "key_formula": "先乘除，后加减",
+      "tips": "先读清题目条件，再列式计算，最后检查结果是否合理。",
+      "common_mistakes": [
+        "没有读清题目条件就列式。",
+        "计算后忘记检查或写单位。"
+      ],
+      "audio": {
+        "point": "/audio/98/987249e1c8447130971c82a62cfc9506ed2eef66cb70c93f79151120bf796b6e.mp3",
+        "core_concept": "/audio/95/95f3d280b313568694109251f49ad25b784c165be5a1f6e0400d3d8bfa2e4cfb.mp3",
+        "key_formula": "/audio/65/65607bad83111367294943fbcc605d094ddb8dec993318ef9ca662162f1ebc8e.mp3",
+        "tips": "/audio/09/094cd5ce3b680de52e3e7ba1b327e42c57b59bdfca15438377eeb07fbaf28c03.mp3",
+        "common_mistakes": [
+          "/audio/bb/bb18f26de0af9cf4cadfeb96184b167db6e3c7de6a872141fd52fdb578db2a13.mp3",
+          "/audio/8c/8c3635bd689d9ff4a7ba8b57c07c344d1c4c1376c64d78bc5d0379e05c02eed0.mp3"
+        ]
+      }
+    },
+    {
+      "point": "过河",
+      "core_concept": "有小括号的算式，先算小括号里面的，再算外面的。",
+      "key_formula": "先算括号里，再算括号外",
+      "tips": "先读清题目条件，再列式计算，最后检查结果是否合理。",
+      "common_mistakes": [
+        "没有读清题目条件就列式。",
+        "计算后忘记检查或写单位。"
+      ],
+      "audio": {
+        "point": "/audio/c9/c9da73866d112946c2548f06d15c97b8d571972c9386a4c267ddf6eb3664d63c.mp3",
+        "core_concept": "/audio/6d/6dc188e88225708fd77b3e315c6c145c0d065b2e002d5d9168038c0f2c8cd9d7.mp3",
+        "key_formula": "/audio/aa/aa2440790cff878a97d8804e30282d4803aa57cc6005a3cd46eeb42bb3564c8a.mp3",
+        "tips": "/audio/09/094cd5ce3b680de52e3e7ba1b327e42c57b59bdfca15438377eeb07fbaf28c03.mp3",
+        "common_mistakes": [
+          "/audio/bb/bb18f26de0af9cf4cadfeb96184b167db6e3c7de6a872141fd52fdb578db2a13.mp3",
+          "/audio/8c/8c3635bd689d9ff4a7ba8b57c07c344d1c4c1376c64d78bc5d0379e05c02eed0.mp3"
+        ]
+      }
+    }
+  ],
+  "exam_knowledge": {
+    "point": "混合运算·单元挑战",
+    "core_concept": "混合运算挑战：先乘除后加减，有括号先算括号里。",
+    "key_formula": "先乘除，后加减；有括号先算括号里",
+    "tips": "先读清题目条件，再列式计算，最后检查结果是否合理。",
+    "common_mistakes": [
+      "没有读清题目条件就列式。",
+      "计算后忘记检查或写单位。"
+    ],
+    "audio": {
+      "point": "/audio/d6/d60e61e6003d4c92f03157d52d6bbfadd32cd2bb50251daf0f011817f0b0f00b.mp3",
+      "core_concept": "/audio/dd/dda822fdec7ab318d1c041e14770aec7dbbd2be2fa5be7e2feda28fbab6a2e19.mp3",
+      "key_formula": "/audio/a9/a9e29fa22708027262d6a5ee32fcb515d23e8b5689554e6109a93bef1d170f10.mp3",
+      "tips": "/audio/09/094cd5ce3b680de52e3e7ba1b327e42c57b59bdfca15438377eeb07fbaf28c03.mp3",
+      "common_mistakes": [
+        "/audio/bb/bb18f26de0af9cf4cadfeb96184b167db6e3c7de6a872141fd52fdb578db2a13.mp3",
+        "/audio/8c/8c3635bd689d9ff4a7ba8b57c07c344d1c4c1376c64d78bc5d0379e05c02eed0.mp3"
+      ]
+    }
+  }
+}

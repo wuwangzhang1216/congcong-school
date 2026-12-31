@@ -29,6 +29,24 @@ final class StoreReadinessUITests: XCTestCase {
     }
 
     @MainActor
+    func testAppUpdate() {
+        let app = launch(["-mockUpdate", "-appUpdate.skipped", "none"])
+        let skip = app.buttons["skip-app-update"]
+        XCTAssertTrue(skip.waitForExistence(timeout: 15))
+        skip.tap()
+        XCTAssertFalse(skip.exists)
+        settings(app)
+        let check = app.buttons["check-app-update"]
+        reveal(check, app: app)
+        check.tap()
+        let update = app.buttons["open-app-update"]
+        reveal(update, app: app)
+        update.tap()
+        XCTAssertTrue(app.textFields["parental-answer"].waitForExistence(timeout: 4))
+        app.buttons["parental-cancel"].tap()
+    }
+
+    @MainActor
     private func capture(_ name: String) {
         let attachment = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
         attachment.name = name
@@ -122,12 +140,13 @@ final class StoreReadinessUITests: XCTestCase {
     }
     @MainActor
     func testMicrophonePermissionWaitsForParentAndCancelKeepsReaderUsable() throws {
-        try skipIfIPad()
         let app = launch(["-uitest-book", "chinese-g1up"])
         guard app.buttons["home-continue"].waitForExistence(timeout: 12) else {
             throw XCTSkip("Requires the official Chinese Release fixture")
         }
-        app.buttons["课文听读"].tap()
+        let reading = app.buttons["课文听读"]
+        XCTAssertTrue(reading.waitForExistence(timeout: 5))
+        reading.tap()
         let passage = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'passage-'")).firstMatch
         XCTAssertTrue(passage.waitForExistence(timeout: 5)); passage.tap()
         XCTAssertTrue(app.buttons["followup-start"].waitForExistence(timeout: 5))
@@ -144,6 +163,33 @@ final class StoreReadinessUITests: XCTestCase {
 /// Run explicitly on a dedicated simulator. The default test plan stays offline.
 final class DownloadJourneyUITests: XCTestCase {
     @MainActor
+    func testUpgradeInstalledBooksAndReopen() throws {
+        let ids = ProcessInfo.processInfo.environment["CONGCONG_UPGRADE_BOOKS"]?
+            .split(separator: ",").map(String.init) ?? []
+        guard !ids.isEmpty else { throw XCTSkip("Set CONGCONG_UPGRADE_BOOKS to test resource upgrades") }
+        continueAfterFailure = false
+        for id in ids {
+            let app = XCUIApplication()
+            app.launchArguments = ["-uitest", "-uitest-book", id, "-cstf.autoNarrate", "NO"]
+            app.launch()
+            let start = app.buttons["home-continue"]
+            let update = app.buttons["book-update"]
+            XCTAssertTrue(start.waitForExistence(timeout: 25), id)
+            if update.waitForExistence(timeout: 3) {
+                let banner = app.descendants(matching: .any)["book-update-banner"]
+                XCTAssertTrue(banner.exists, id)
+                update.tap()
+                XCTAssertTrue(banner.waitForNonExistence(timeout: 150), id)
+            }
+            app.terminate()
+            app.launch()
+            XCTAssertTrue(start.waitForExistence(timeout: 25), id)
+            XCTAssertFalse(update.exists, id)
+            app.terminate()
+        }
+    }
+
+    @MainActor
     func testDownloadAndReopenChineseBook() throws {
         guard ProcessInfo.processInfo.environment["CONGCONG_DOWNLOAD_TEST"] == "1" else {
             throw XCTSkip("Set CONGCONG_DOWNLOAD_TEST=1 to download the first Chinese book")
@@ -153,15 +199,29 @@ final class DownloadJourneyUITests: XCTestCase {
         app.launchArguments = ["-uitest", "-uitest-book", "chinese-g1up", "-cstf.autoNarrate", "NO"]
         app.launch()
         let start = app.buttons["home-continue"]
-        if !start.waitForExistence(timeout: 5) {
-            let download = app.buttons["book-download"]
-            XCTAssertTrue(download.waitForExistence(timeout: 10))
+        let download = app.buttons["book-download"]
+        let update = app.buttons["book-update"]
+        let updating = app.descendants(matching: .any)["book-update-banner"]
+        // An already installed book can appear after seed migration, without
+        // ever presenting a download button. Wait for either real state.
+        let entry = app.buttons.matching(NSPredicate(format: "identifier IN %@", ["home-continue", "book-download"])).firstMatch
+        XCTAssertTrue(entry.waitForExistence(timeout: 25))
+        if update.exists {
+            // An offline lesson is usable even with a stale receipt. Opening
+            // it alone would silently exercise yesterday's question bank.
+            XCTAssertTrue(updating.exists)
+            update.tap()
+            XCTAssertTrue(updating.waitForNonExistence(timeout: 150))
+            XCTAssertTrue(start.waitForExistence(timeout: 15))
+        } else if !start.exists {
+            XCTAssertTrue(download.exists)
             download.tap()
             XCTAssertTrue(start.waitForExistence(timeout: 150))
         }
         app.terminate()
         app.launch()
         XCTAssertTrue(start.waitForExistence(timeout: 15))
+        XCTAssertFalse(update.exists)
         app.buttons["课文听读"].tap()
         let passage = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'passage-'")).firstMatch
         XCTAssertTrue(passage.waitForExistence(timeout: 6))
@@ -184,7 +244,7 @@ final class ResourceCenterTests: XCTestCase {
         let center = app.buttons["resource-center"]
         XCTAssertTrue(center.waitForExistence(timeout: 5))
         center.tap()
-        let first = app.buttons["download-g1up"]
+        let first = app.staticTexts["内置"].firstMatch
         XCTAssertTrue(first.waitForExistence(timeout: 6))
         let shot = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
         shot.name = "downloads"
@@ -203,6 +263,42 @@ final class ResourceCenterTests: XCTestCase {
     }
 
     @MainActor
+    func testPauseAndResumeFromTasks() throws {
+        guard ProcessInfo.processInfo.environment["CONGCONG_DOWNLOAD_TEST"] == "1" else { throw XCTSkip("Network test") }
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launchArguments = ["-uitest", "-cstf.muted", "YES", "-uitest-book", "g1up-2026"]
+        app.launch()
+        let picker = app.buttons["home-book-picker"]
+        XCTAssertTrue(picker.waitForExistence(timeout: 12))
+        picker.tap()
+        app.buttons["resource-center"].tap()
+        let book = app.buttons["download-g1down-2026"]
+        let pause = app.buttons["cancel-g1down-2026"]
+        for _ in 0..<4 where !book.waitForExistence(timeout: 2) { app.swipeUp() }
+        try XCTSkipUnless(book.exists, "Requires an uninstalled 2026 second semester")
+        book.tap()
+        XCTAssertTrue(pause.waitForExistence(timeout: 5))
+        XCTAssertEqual(pause.label, "暂停")
+        pause.tap()
+        XCTAssertTrue(app.buttons["discard-g1down-2026"].waitForExistence(timeout: 8))
+        app.buttons["downloads-done"].tap()
+        app.buttons["resource-center"].tap()
+        let tasks = app.segmentedControls.buttons.matching(NSPredicate(format: "label BEGINSWITH '任务'")).firstMatch
+        XCTAssertTrue(tasks.waitForExistence(timeout: 5))
+        tasks.tap()
+        XCTAssertTrue(book.waitForExistence(timeout: 5))
+        XCTAssertEqual(book.label, "续传")
+        let image = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        image.name = "paused-download"
+        image.lifetime = .keepAlways
+        add(image)
+        book.tap()
+        app.segmentedControls.buttons["全部"].firstMatch.tap()
+        XCTAssertTrue(app.buttons["remove-g1down-2026"].waitForExistence(timeout: 100))
+    }
+
+    @MainActor
     func testDownloadWhileBrowsingAndReopen() throws {
         guard ProcessInfo.processInfo.environment["CONGCONG_DOWNLOAD_TEST"] == "1" else { throw XCTSkip("Network test") }
         continueAfterFailure = false
@@ -215,18 +311,22 @@ final class ResourceCenterTests: XCTestCase {
         let center = app.buttons["resource-center"]
         XCTAssertTrue(center.waitForExistence(timeout: 6))
         center.tap()
-        let book = app.buttons["download-g1up-2026"]
-        try XCTSkipUnless(book.waitForExistence(timeout: 6), "Requires the starter edition without its optional audio pack")
+        let book = app.buttons["download-g1down"]
+        let list = app.scrollViews.containing(.button, identifier: "download-g1down-2026").firstMatch
+        for _ in 0..<4 where !book.waitForExistence(timeout: 1) {
+            if list.exists { list.swipeUp() } else { app.swipeUp() }
+        }
+        try XCTSkipUnless(book.exists, "Requires an undownloaded second semester")
         book.tap()
-        let second = app.buttons["download-g1up"]
+        let second = app.buttons["download-g1down-2026"]
         second.tap()
-        let cancel = app.buttons["cancel-g1up"]
+        let cancel = app.buttons["cancel-g1down-2026"]
         XCTAssertTrue(cancel.waitForExistence(timeout: 4))
         cancel.tap()
         XCTAssertTrue(second.waitForExistence(timeout: 4))
         app.buttons["downloads-done"].tap()
         center.tap()
-        XCTAssertTrue(app.staticTexts["内置"].firstMatch.waitForExistence(timeout: 100))
+        XCTAssertTrue(app.buttons["remove-g1down"].waitForExistence(timeout: 100))
         XCTAssertFalse(book.exists)
     }
 }

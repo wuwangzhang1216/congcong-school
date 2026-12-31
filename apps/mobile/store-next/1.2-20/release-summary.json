@@ -1,0 +1,29 @@
+{
+  "app": "聪聪学堂",
+  "appId": "6826962612",
+  "version": "1.2",
+  "build": "20",
+  "state": "WAITING_FOR_REVIEW",
+  "releaseType": "AFTER_APPROVAL",
+  "submissionId": "1e83d089-ecfb-4512-b86e-2866a0603135",
+  "submittedDate": "2026-12-29T16:05:46.539Z",
+  "screenshots": {
+    "APP_IPHONE_67": 10,
+    "APP_IPHONE_61": 10,
+    "APP_IPAD_PRO_3GEN_129": 10
+  },
+  "previews": {
+    "IPHONE_67": [
+      "COMPLETE",
+      "PROCESSING",
+      "00:00:10:20"
+    ],
+    "IPAD_PRO_3GEN_129": [
+      "COMPLETE",
+      "PROCESSING",
+      "00:00:10:03"
+    ]
+  },
+  "receipt": "https://appstoreconnect.apple.com/apps/6826962612/distribution/reviewsubmissions/details/1e83d089-ecfb-4512-b86e-2866a0603135",
+  "ipaSHA256": "2b63da96e15024a2266df7eeb00ed1f7aedafe3cb2168044c5c7236ae775e335"
+}

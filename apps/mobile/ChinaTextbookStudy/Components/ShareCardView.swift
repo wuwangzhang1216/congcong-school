@@ -26,7 +26,7 @@ enum ShareCard {
 
     /// 成就 / 三星卡数据。
     struct BadgeData {
-        let icon: String        // SF Symbol
+        let icon: StudyIcon.Kind
         let tint: Color
         let headline: String    // e.g. "三星通关！" / "成就解锁！"
         let title: String       // 课程名 / 成就名
@@ -174,52 +174,45 @@ struct BadgeShareCardView: View {
     let data: ShareCard.BadgeData
 
     var body: some View {
-        ZStack {
-            DuoColors.snow
-
-            VStack(spacing: 16) {
-                MascotView(mood: .proud, size: 84)
-                    .padding(.top, 26)
-
-                ZStack {
-                    Circle()
-                        .fill(data.tint.opacity(0.14))
-                        .frame(width: 116, height: 116)
-                    Circle()
-                        .strokeBorder(data.tint, lineWidth: 2)
-                        .frame(width: 116, height: 116)
-                    Image(systemName: data.icon)
-                        .font(.system(size: 52, weight: .heavy))
-                        .foregroundStyle(data.tint)
-                }
-
-                Text(data.headline)
-                    .font(.system(size: 26, weight: .bold, design: .rounded))
-                    .foregroundStyle(DuoColors.eel)
-
-                Text(data.title)
-                    .font(.system(size: 18, weight: .bold, design: .rounded))
-                    .foregroundStyle(data.tint)
-                    .multilineTextAlignment(.center)
-                    .lineLimit(2)
-                    .padding(.horizontal, 28)
-
-                Text(data.subtitle)
-                    .font(.system(size: 14, weight: .bold, design: .rounded))
-                    .foregroundStyle(DuoColors.wolf)
-                    .multilineTextAlignment(.center)
-                    .lineLimit(2)
-                    .padding(.horizontal, 28)
-
-                Spacer()
-
-                Text(ShareCard.slogan)
-                    .font(.system(size: 14, weight: .bold, design: .rounded))
-                    .foregroundStyle(DuoColors.wolf)
-                    .padding(.bottom, 22)
+        VStack(spacing: 10) {
+            ZStack(alignment: .bottom) {
+                LinearGradient(colors: [data.tint.opacity(0.22), data.tint.opacity(0.05)],
+                               startPoint: .topLeading, endPoint: .bottomTrailing)
+                Circle().fill(.white.opacity(0.72)).frame(width: 200, height: 200).offset(y: -10)
+                StudyIcon(.star, size: 34).rotationEffect(.degrees(-20)).offset(x: -115, y: -135)
+                StudyIcon(.star, size: 23).rotationEffect(.degrees(16)).offset(x: 99, y: -175)
+                StudyIcon(.star, size: 16).rotationEffect(.degrees(12)).offset(x: -97, y: -170)
+                MascotView(mood: .proud, size: 166).offset(x: -12, y: -24)
+                StudyMedal(color: data.tint, size: 78, icon: data.icon).rotationEffect(.degrees(12))
+                    .offset(x: 71, y: -11)
             }
-            .padding(.horizontal, 24)
+            .frame(height: 224)
+            .clipShape(.rect(cornerRadius: 25))
+            .padding(.horizontal, 16).padding(.top, 16)
+            Text(data.headline)
+                .font(.system(size: 16, weight: .heavy, design: .rounded))
+                .foregroundStyle(DuoColors.underWhite(data.tint, minimum: 4.6))
+                .padding(.horizontal, 16).padding(.vertical, 5)
+                .background(data.tint.opacity(0.11), in: Capsule())
+            Text(data.title)
+                .font(.system(size: 25, weight: .black, design: .rounded))
+                .foregroundStyle(DuoColors.ink)
+                .lineLimit(2).minimumScaleFactor(0.68)
+                .padding(.horizontal, 22)
+            Text(data.subtitle)
+                .font(.system(size: 16, weight: .semibold, design: .rounded))
+                .foregroundStyle(DuoColors.inkMuted).lineLimit(2)
+                .padding(.horizontal, 22)
+            Spacer(minLength: 0)
+            HStack(spacing: 6) {
+                StudyIcon(.book, size: 23)
+                Text(ShareCard.slogan).font(.system(size: 14, weight: .bold, design: .rounded))
+                    .foregroundStyle(DuoColors.inkMuted)
+            }.padding(.bottom, 22)
         }
+        .multilineTextAlignment(.center)
         .frame(width: ShareCard.size.width, height: ShareCard.size.height)
+        .background(Color.white)
+        .environment(\.colorScheme, .light)
     }
 }

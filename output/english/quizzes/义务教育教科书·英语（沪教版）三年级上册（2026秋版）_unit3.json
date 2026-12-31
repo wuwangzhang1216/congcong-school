@@ -1,0 +1,699 @@
+{
+  "textbook": "（根据2022年版课程标准修订）义务教育教科书·英语 三年级上册（沪教版·2026秋版）",
+  "unit": "Unit 3 What do we look like?",
+  "unit_number": 3,
+  "unit_test": {
+    "title": "Unit 3 What do we look like?·配套练习",
+    "total_score": 180,
+    "time_minutes": 18,
+    "questions": [
+      {
+        "type": "choice",
+        "question": "乐乐洗完澡后用梳子整理头上长出的东西。它的英语单词是哪一个？",
+        "options": [
+          "face",
+          "eye",
+          "mouth",
+          "hair"
+        ],
+        "answer": "D",
+        "explanation": "头上长出的东西是头发，英语是 hair。",
+        "knowledge_point": "Unit 3 核心词汇",
+        "difficulty": 1,
+        "score": 10,
+        "id": 30001,
+        "hint": "想想梳子通常用来整理什么。",
+        "audio": {
+          "question": "/audio/d9/d9a3e634a96a6a1d3a8de82fae3c4cab78154a81b2cdf3248da03be0460409e7.mp3",
+          "explanation": "/audio/a3/a37f3cccb96fd1b4025bb6d320c70408a70b31091fc59fccd74d632e7ad33949.mp3",
+          "options": [
+            "/audio/88/8817880cab369ad8693908c3ddb1784594352b7d5ef5d0daf768fd2dd0bf9005.mp3",
+            "/audio/8e/8eb481f68adfc33d66a7b308ad46c6326edcd3ee2195774c83155931338993f5.mp3",
+            "/audio/b5/b55bda97e80c3120dd9346199bff5c28fa6c27342b35a32f3c6120bf855a2efb.mp3",
+            "/audio/47/47134ac3191006dbfabae55e4c506f63aa2057578e54e795fb368d9a2ee2c28a.mp3"
+          ]
+        }
+      },
+      {
+        "type": "matching",
+        "question": "把每个英语身体部位词和对应的中文意思连起来。",
+        "options": [
+          "head",
+          "eye",
+          "ear",
+          "mouth",
+          "耳朵",
+          "头",
+          "嘴",
+          "眼睛"
+        ],
+        "answer": "A-2,B-4,C-1,D-3",
+        "explanation": "head 是头，eye 是眼睛，ear 是耳朵，mouth 是嘴。",
+        "knowledge_point": "Unit 3 核心词汇",
+        "difficulty": 1,
+        "score": 10,
+        "id": 30002,
+        "hint": "先从你熟悉的身体部位开始配对。",
+        "audio": {
+          "question": "/audio/96/9679e4ac9e82c07508984a3e78a2133bd66f3a80b7c052f7591e58369f058124.mp3",
+          "explanation": "/audio/3c/3c9c00ecc76a07ae4855f2d79955a0aff59e93a872ab4896a4cceba8a381748b.mp3",
+          "options": [
+            "/audio/79/79d3b946c930be13aefb25dcf9ce24fcd844ffef81c14e4a640f491d4cd704ab.mp3",
+            "/audio/8e/8eb481f68adfc33d66a7b308ad46c6326edcd3ee2195774c83155931338993f5.mp3",
+            "/audio/fb/fbe7599a886b4eef56316347a2e5a7bbc449173c3e9e8d174217f581fee7bb2b.mp3",
+            "/audio/b5/b55bda97e80c3120dd9346199bff5c28fa6c27342b35a32f3c6120bf855a2efb.mp3",
+            "/audio/4e/4e7d44d130f3d16b9a7808eae5c9bc0e21aae1df6a021d64e9e6793ce61d33bc.mp3",
+            "/audio/38/38faf961d671578404e6c36e9e7a1bd4c1a7512b0a5e672ddf85e84c4fcf323c.mp3",
+            "/audio/32/32a9b10f5d2f09f37884ba460550d5dbdc95953572d6fce4429805f244337832.mp3",
+            "/audio/77/775f438658ca92f37a300a23db57aa3605abac12d30225e89da83b3849291ad2.mp3"
+          ]
+        }
+      },
+      {
+        "type": "fill_blank_text",
+        "question": "填入一个英语身体部位词：I can smell warm bread with my ____。",
+        "options": [],
+        "answer": "nose",
+        "explanation": "闻面包要用鼻子，鼻子的英语是 nose。",
+        "knowledge_point": "Unit 3 核心词汇",
+        "difficulty": 1,
+        "score": 10,
+        "id": 30003,
+        "hint": "先想想我们用身体的哪个部位闻气味。",
+        "audio": {
+          "question": "/audio/42/42d784236cc3ecb8f4f2eb71d182cfa5168c70062cfcee7110a50ffd58ae3c48.mp3",
+          "explanation": "/audio/a7/a7e8ca84d7f045e559f8718a71b4c637fc44cc9477193bdc98ed8d478b9f8c16.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "word_order",
+        "question": "把词块排成一个以 I 开头、说自己有长头发的句子。",
+        "options": [
+          "long",
+          "hair.",
+          "have",
+          "I"
+        ],
+        "answer": "I,have,long,hair.",
+        "explanation": "按英语语序先说 I have，再说 long hair，组成 I have long hair.",
+        "knowledge_point": "Unit 3 核心词汇",
+        "difficulty": 1,
+        "score": 10,
+        "id": 30004,
+        "hint": "先找句子的开头，再想想 have 后面可以接什么。",
+        "audio": {
+          "question": "/audio/bb/bbcb11abd79d5f24278ee086623e0ee5912850b7b5946cc7aa8d840d0fa1a508.mp3",
+          "explanation": "/audio/a2/a24d3ec96866cc6419fd4b9bc7907ee502aa8619303b8b900c9db251743a03c3.mp3",
+          "options": [
+            "/audio/03/037f3be42c9e0fb8643bcf4c8462866d981a17729890709b8fe4c4141848f06e.mp3",
+            "/audio/00/0089e69012f551fe8c97e78cdea5fba4a2caca2892fa136e3c457e595da0c46b.mp3",
+            "/audio/03/035e35f0d25a36885ae28afe5806a229440527fa93c3eff4f1b9f3682ff0eaa4.mp3",
+            "/audio/7f/7f7e65e71f31f277c8e05fd5ff36b260943f50c89e95e7fe019c851ebf453a03.mp3"
+          ]
+        }
+      },
+      {
+        "type": "choice",
+        "question": "画家在一个椭圆里画上两只眼睛、一个鼻子和一张嘴。英语里哪个词表示这个整体部位？",
+        "options": [
+          "head",
+          "face",
+          "hair",
+          "ear"
+        ],
+        "answer": "B",
+        "explanation": "眼睛、鼻子和嘴都在脸上，这个整体部位叫 face。",
+        "knowledge_point": "Unit 3 核心词汇",
+        "difficulty": 1,
+        "score": 10,
+        "id": 30005,
+        "hint": "想想眼睛、鼻子和嘴都长在身体的哪个部位。",
+        "audio": {
+          "question": "/audio/54/54cfdb7be54a5a5af5221b6fc4b73fae50bab2e1daab460e82f3199fc0792bef.mp3",
+          "explanation": "/audio/fc/fc1653e72a30f82476224e43e1fe67696652847a5b828ef6a10f8b20965ac315.mp3",
+          "options": [
+            "/audio/79/79d3b946c930be13aefb25dcf9ce24fcd844ffef81c14e4a640f491d4cd704ab.mp3",
+            "/audio/88/8817880cab369ad8693908c3ddb1784594352b7d5ef5d0daf768fd2dd0bf9005.mp3",
+            "/audio/47/47134ac3191006dbfabae55e4c506f63aa2057578e54e795fb368d9a2ee2c28a.mp3",
+            "/audio/fb/fbe7599a886b4eef56316347a2e5a7bbc449173c3e9e8d174217f581fee7bb2b.mp3"
+          ]
+        }
+      },
+      {
+        "type": "true_false",
+        "question": "An ear helps us hear a bell.",
+        "options": [],
+        "answer": "对",
+        "explanation": "耳朵帮助我们听声音，ear 的意思是耳朵。",
+        "knowledge_point": "Unit 3 核心词汇",
+        "difficulty": 1,
+        "score": 10,
+        "id": 30006,
+        "hint": "想想我们用哪个部位听到铃声。",
+        "audio": {
+          "question": "/audio/de/defaff7e5247f94abbdfc328e08412329f6598734ec77ccd830c7f77202bc950.mp3",
+          "explanation": "/audio/0e/0e3dc419e94c98b50bbecf2d456c4e9dc9504f8f88cd6bc6d654d37b744ba2ba.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "choice",
+        "question": "Mei要在自画像下写一句介绍自己的话。她的头发很长，哪句英语适合她？",
+        "options": [
+          "I have long hair.",
+          "I have small ears.",
+          "I have big eyes.",
+          "I have a small nose."
+        ],
+        "answer": "A",
+        "explanation": "Mei要用第一人称介绍自己；long hair 表示长头发，所以选“I have long hair.”",
+        "knowledge_point": "Unit 3 重点句型",
+        "difficulty": 1,
+        "score": 10,
+        "id": 30007,
+        "hint": "先找出描述头发长的英语词组。",
+        "audio": {
+          "question": "/audio/27/279ea66b6e040021edd3e7520876ad9c3ea145ebd8de8cd592f25a71b9d26ad9.mp3",
+          "explanation": "/audio/d5/d591c330c1eb3bf8015441bb25988a47a09a029ddb83c1a73486aa586df15c4e.mp3",
+          "options": [
+            "/audio/66/66036b218059fe157e38d1d6d6dc3221b4a0bcf73815fc5925920461a0fc4f3a.mp3",
+            "/audio/d5/d5eeec55d1cf77e6fca6f8a89c972a0b4a6437285d911943fa287ab48c6de37b.mp3",
+            "/audio/e1/e1adebd1c9e1c1e831a2052d73af7c189529640b67cd5bdff02496caf94b4605.mp3",
+            "/audio/33/3393bae31c89d07eec0bcdc5700af03cbb4c9d7263ccb5a589245c2a7025550e.mp3"
+          ]
+        }
+      },
+      {
+        "type": "matching",
+        "question": "把自画像展上的英语句子和意思相同的中文配起来。",
+        "options": [
+          "I have a small nose.",
+          "I have long hair.",
+          "I have big eyes.",
+          "I have small ears.",
+          "我有长头发。",
+          "我有小耳朵。",
+          "我有大眼睛。",
+          "我有一个小鼻子。"
+        ],
+        "answer": "A-4,B-1,C-3,D-2",
+        "explanation": "small nose 是小鼻子，long hair 是长头发，big eyes 是大眼睛，small ears 是小耳朵。",
+        "knowledge_point": "Unit 3 重点句型",
+        "difficulty": 1,
+        "score": 10,
+        "id": 30008,
+        "hint": "先辨认每句英语里提到的身体部位和特点。",
+        "audio": {
+          "question": "/audio/d1/d160ce2df63b7ad627c2b0d7dc8e73e58ab7f720ccc637bfbd389d2b28c24b1f.mp3",
+          "explanation": "/audio/09/094bb59df4d336021793e02db585de42457bd97033f2ce1833f0aff51bd198d9.mp3",
+          "options": [
+            "/audio/33/3393bae31c89d07eec0bcdc5700af03cbb4c9d7263ccb5a589245c2a7025550e.mp3",
+            "/audio/66/66036b218059fe157e38d1d6d6dc3221b4a0bcf73815fc5925920461a0fc4f3a.mp3",
+            "/audio/e1/e1adebd1c9e1c1e831a2052d73af7c189529640b67cd5bdff02496caf94b4605.mp3",
+            "/audio/d5/d5eeec55d1cf77e6fca6f8a89c972a0b4a6437285d911943fa287ab48c6de37b.mp3",
+            "/audio/c4/c41c2d66a36d37b4238c48ebc57d929226b1e6e9715ebd2ff3e98bf61795ecce.mp3",
+            "/audio/2e/2e50e98ab22301d32e19c77598763dcfc4a6b2a252104e2b15164d012fcd2986.mp3",
+            "/audio/b0/b0351a0ed84d02355de6fecb83d8480cf60e59e6589d676568122037b4e7165d.mp3",
+            "/audio/db/db0321250e16d3735b408c65c58a58b16ac910f7ba09d9dc69f3c27f5b405921.mp3"
+          ]
+        }
+      },
+      {
+        "type": "fill_blank_text",
+        "question": "Use exactly one word from the box (hair, nose) to complete the sentence: I brush it with a comb before school. I have long ____.",
+        "options": [],
+        "answer": "hair",
+        "explanation": "梳子用来梳头发；hair 表示头发，所以句子是“I have long hair.”",
+        "knowledge_point": "Unit 3 重点句型",
+        "difficulty": 1,
+        "score": 10,
+        "id": 30009,
+        "hint": "想想上学前会用梳子整理哪个部位。",
+        "audio": {
+          "question": "/audio/fb/fb8a9071d1a84488ac2e39b8d7deed83178fe3e4cc48e82a2d601dc11dfa31b7.mp3",
+          "explanation": "/audio/38/38b9eb162b641c58a05cf3f42b1230aab3336356121e2ff6111bf635e55523bd.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "word_order",
+        "question": "把词块排成一句描述耳朵小的完整英语句子，并以 I 开头。",
+        "options": [
+          "ears",
+          "I",
+          "small",
+          "have"
+        ],
+        "answer": "I,have,small,ears",
+        "explanation": "句子按“I + have + 特点 + 身体部位”的顺序排列，small ears 表示小耳朵。",
+        "knowledge_point": "Unit 3 重点句型",
+        "difficulty": 1,
+        "score": 10,
+        "id": 30010,
+        "hint": "先找句首的 I，再按“有、特点、部位”的顺序排列。",
+        "audio": {
+          "question": "/audio/d3/d331af9d267a2dc9a92f65dfb32b69daa6023faa0d4751c5edb3770f656b75c9.mp3",
+          "explanation": "/audio/81/816dd2ee4a077233bf14f0ea8518d976fd6f632d464220e328a2eacab84f87da.mp3",
+          "options": [
+            "/audio/8e/8e1d2ef24f4f7b7d5b0018c866591cfd0a53bf2f3d23e63a6463c40d52f6d1db.mp3",
+            "/audio/7f/7f7e65e71f31f277c8e05fd5ff36b260943f50c89e95e7fe019c851ebf453a03.mp3",
+            "/audio/a3/a381f2c2770974ed62697e367e55e4e3b806b844b6fcf65b8babf8ed65260a68.mp3",
+            "/audio/03/035e35f0d25a36885ae28afe5806a229440527fa93c3eff4f1b9f3682ff0eaa4.mp3"
+          ]
+        }
+      },
+      {
+        "type": "true_false",
+        "question": "判断这句话是否正确：描述一个小鼻子，可以说 “I have a small nose.”",
+        "options": [],
+        "answer": "对",
+        "explanation": "nose 是单数可数名词，前面要用 a；small nose 表示小鼻子。",
+        "knowledge_point": "Unit 3 重点句型",
+        "difficulty": 1,
+        "score": 10,
+        "id": 30011,
+        "hint": "留意 nose 是单数还是复数。",
+        "audio": {
+          "question": "/audio/f6/f69f513d9b48b2beed543d83164725b62e3943c50e6c5d7adfacf348910da89f.mp3",
+          "explanation": "/audio/57/57a4f233eb7f4894f52582a3f2a924ad7b684a1eace2180916e6777616f9596c.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "choice",
+        "question": "Ben要给自画像配一句英语，描述自己有一双大眼睛。哪句写得正确？",
+        "options": [
+          "I have big eye.",
+          "I have a big eyes.",
+          "I has big eyes.",
+          "I have big eyes."
+        ],
+        "answer": "D",
+        "explanation": "eyes 是复数，前面不用 a；主语 I 后面用 have，所以正确句子是“I have big eyes.”",
+        "knowledge_point": "Unit 3 重点句型",
+        "difficulty": 1,
+        "score": 10,
+        "id": 30012,
+        "hint": "检查眼睛是一个还是一双，再检查 I 后面的动词。",
+        "audio": {
+          "question": "/audio/d7/d7ff2d67272a7e1d3d36189ed50129a488aed83473316e6e8996e43e29c95ab5.mp3",
+          "explanation": "/audio/02/029cac7a6d570e4a0895fdeea1f88436e2687362db826fc55eb881ed45e1f3d5.mp3",
+          "options": [
+            "/audio/bd/bd3ab56549c086484e7f1742a8566320ec437f10928f1b4e6bd2f27561fa53f1.mp3",
+            "/audio/ce/cee35dde856d2c32d16d254ab8c177bc22e07a752659426886540b152c2976aa.mp3",
+            "/audio/9c/9c36089a2c7379eab302f4dcf7ad6815c72bd288fd6852921f2b6d1649883d71.mp3",
+            "/audio/e1/e1adebd1c9e1c1e831a2052d73af7c189529640b67cd5bdff02496caf94b4605.mp3"
+          ]
+        }
+      },
+      {
+        "type": "choice",
+        "question": "Read: “Minmin has long hair. She gets a haircut. Now her hair is short.” What is her hair like now?",
+        "options": [
+          "a small nose",
+          "long hair",
+          "short hair",
+          "big eyes"
+        ],
+        "answer": "C",
+        "explanation": "短文说理发后她的头发是 short，所以答案是 short hair。",
+        "knowledge_point": "Unit 3 主题阅读",
+        "difficulty": 1,
+        "score": 10,
+        "id": 30013,
+        "hint": "找一找短文里 haircut 之后对头发的描述。",
+        "audio": {
+          "question": "/audio/31/31b6570f34ed3004e3daf484f33e67b1fa82a4beb6c97f26e24e24194b3a1ab8.mp3",
+          "explanation": "/audio/a4/a45304bc41ea3041bebb9334bc81f9a24a9a60db3072c3da1ea43066b6a4a7c5.mp3",
+          "options": [
+            "/audio/4b/4be4eb97b987f5ccd31576aeb53f1d0d678105ec4630003883a4e74179112522.mp3",
+            "/audio/63/63fa785a3eef72574df1d6d650f5b106dd64e2835947792e3a0428a86ef9d97c.mp3",
+            "/audio/d7/d72ed4ebf98f22d44caca9eb7b534b07626010dd25f23d5c8928bc282efff726.mp3",
+            "/audio/48/48780604de5b695c28ca878e57c9d20f8cc0d0aa472e416f33181d671ff82c13.mp3"
+          ]
+        }
+      },
+      {
+        "type": "matching",
+        "question": "把脸部英文词和对应的中文意思配对。",
+        "options": [
+          "eye",
+          "ear",
+          "nose",
+          "mouth",
+          "嘴",
+          "耳朵",
+          "眼睛",
+          "鼻子"
+        ],
+        "answer": "A-3,B-2,C-4,D-1",
+        "explanation": "eye 是眼睛，ear 是耳朵，nose 是鼻子，mouth 是嘴。逐项核对后，四组意思各不相同。",
+        "knowledge_point": "Unit 3 主题阅读",
+        "difficulty": 1,
+        "score": 10,
+        "id": 30014,
+        "hint": "先辨认 eye 和 ear 的意思，再配对其他脸部词。",
+        "audio": {
+          "question": "/audio/6b/6b9347b6fffe2e38b2fa518e8ad40a1dd33a649c0e96abe4c6569eb517a9cc29.mp3",
+          "explanation": "/audio/2d/2d70cb1cc76c14402496c96344018a7f865bcecb7ec94b44c7182d145b3ab7f1.mp3",
+          "options": [
+            "/audio/8e/8eb481f68adfc33d66a7b308ad46c6326edcd3ee2195774c83155931338993f5.mp3",
+            "/audio/fb/fbe7599a886b4eef56316347a2e5a7bbc449173c3e9e8d174217f581fee7bb2b.mp3",
+            "/audio/16/16ea088ac0e740262e29848fe41a84dd2064d945831f81eabfb58be143dfe695.mp3",
+            "/audio/b5/b55bda97e80c3120dd9346199bff5c28fa6c27342b35a32f3c6120bf855a2efb.mp3",
+            "/audio/32/32a9b10f5d2f09f37884ba460550d5dbdc95953572d6fce4429805f244337832.mp3",
+            "/audio/4e/4e7d44d130f3d16b9a7808eae5c9bc0e21aae1df6a021d64e9e6793ce61d33bc.mp3",
+            "/audio/77/775f438658ca92f37a300a23db57aa3605abac12d30225e89da83b3849291ad2.mp3",
+            "/audio/a3/a3e22132e25dff71c02c528831b679013955a91823740bb014a260003fef23af.mp3"
+          ]
+        }
+      },
+      {
+        "type": "fill_blank_text",
+        "question": "Minmin's hair reaches below her shoulders. Complete with one word from this unit: She has ___ hair.",
+        "options": [],
+        "answer": "long",
+        "explanation": "头发垂到肩膀以下，说明头发不短；long 表示长，句子完整地说她有长头发。",
+        "knowledge_point": "Unit 3 主题阅读",
+        "difficulty": 1,
+        "score": 10,
+        "id": 30015,
+        "hint": "根据头发垂到哪里，想一想本单元表示头发长度的词。",
+        "audio": {
+          "question": "/audio/e7/e70967db4742ef6f47807da58ee89857c0556ae2ab14d2c0064fed394fb389f4.mp3",
+          "explanation": "/audio/05/059623a9e897d77da31e81027a7ad414be70e1a8ca81ba53ee480b5f437ebffe.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "word_order",
+        "question": "Arrange the word blocks into one sentence. Put I first and nose. last.",
+        "options": [
+          "a",
+          "nose.",
+          "I",
+          "small",
+          "have"
+        ],
+        "answer": "I,have,a,small,nose.",
+        "explanation": "I 作主语，后面接 have；a small 修饰 nose。把每个词块用一次后，句子是“I have a small nose.”",
+        "knowledge_point": "Unit 3 主题阅读",
+        "difficulty": 1,
+        "score": 10,
+        "id": 30016,
+        "hint": "先找表示人物和脸部部位的词块，再排好中间的词。",
+        "audio": {
+          "question": "/audio/5b/5b64b92c40c298b43cb08a7ac8253d0e7f4318e6742a973bb8c3e907cc12e7d1.mp3",
+          "explanation": "/audio/dc/dcafce2402c81bd69919c5a9d41aaf9c1def62bc0e316c36993ef72341760ef7.mp3",
+          "options": [
+            "/audio/45/45347bcb800c5d0a303b3b646a9cca41ac7b3d195566f5244bdf58c084f55d51.mp3",
+            "/audio/9f/9f93169335af672905075d92fdf44a8e41046b7102d11d093a0ae89cd8a76912.mp3",
+            "/audio/7f/7f7e65e71f31f277c8e05fd5ff36b260943f50c89e95e7fe019c851ebf453a03.mp3",
+            "/audio/a3/a381f2c2770974ed62697e367e55e4e3b806b844b6fcf65b8babf8ed65260a68.mp3",
+            "/audio/03/035e35f0d25a36885ae28afe5806a229440527fa93c3eff4f1b9f3682ff0eaa4.mp3"
+          ]
+        }
+      },
+      {
+        "type": "true_false",
+        "question": "In “I have long hair,” the word long tells us about the hair.",
+        "options": [],
+        "answer": "对",
+        "explanation": "long 表示长，在这句话里描述 hair，说明头发的长度。",
+        "knowledge_point": "Unit 3 主题阅读",
+        "difficulty": 1,
+        "score": 10,
+        "id": 30017,
+        "hint": "先找到句子里表示头发的词，再看 long 和它的关系。",
+        "audio": {
+          "question": "/audio/78/7872709199a930832b1615a882a565b187ef349889b9b64e1a13db59f319f338.mp3",
+          "explanation": "/audio/b2/b2621b0d23f43c2c2da8047b6d6489b9769bc4d554da05c06ed5a15ddfc3a994.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "word_order",
+        "question": "A class reporter asks about appearance. Arrange the word blocks into a question. Put What first and like? last.",
+        "options": [
+          "look",
+          "we",
+          "What",
+          "like?",
+          "do"
+        ],
+        "answer": "What,do,we,look,like?",
+        "explanation": "问外貌时，这些词按“What do we look like?”排列。检查后，所有词块都恰好用了一次。",
+        "knowledge_point": "Unit 3 主题阅读",
+        "difficulty": 1,
+        "score": 10,
+        "id": 30018,
+        "hint": "确定疑问词和句尾词块后，再排好中间部分。",
+        "audio": {
+          "question": "/audio/5c/5c9f4441944fb0fc8cd6cce5df940be236db4052a838c716d76517f2c2d03ab2.mp3",
+          "explanation": "/audio/e7/e75ee0b5eca14ba982838e6eff9c5b86c287ff62fb8bd85f7d92772100b472ac.mp3",
+          "options": [
+            "/audio/18/1850ed7e7f015425d0fa38dd2d4ea314c17b3af765b65c6607de76b735314268.mp3",
+            "/audio/41/416dc3d1cd097bb011d06e91c8cd9739fbeba81ccdb7186be13c6ae28cd2e58a.mp3",
+            "/audio/d3/d3d628df19e9beaa506bb7f68d99716765918263dcbfd01971f462b948990550.mp3",
+            "/audio/0c/0cb425d6fcdd55be2e165cc9a63ebac34256889c031d0f1aa46c6d1aba4f07f6.mp3",
+            "/audio/b7/b7f9607fcac325f9f377bf04eac46827407246626cd6f13fb5f3e122f174fb15.mp3"
+          ]
+        }
+      }
+    ]
+  },
+  "exam": {
+    "title": "Unit 3 What do we look like?·单元挑战",
+    "total_score": 60,
+    "time_minutes": 10,
+    "questions": [
+      {
+        "type": "matching",
+        "question": "把前四个英文词块与后四个中文意思配对。",
+        "options": [
+          "head",
+          "hair",
+          "eye",
+          "ear",
+          "头发",
+          "耳朵",
+          "头",
+          "眼睛"
+        ],
+        "answer": "A-3,B-1,C-4,D-2",
+        "explanation": "head 是头，hair 是头发，eye 是眼睛，ear 是耳朵。",
+        "knowledge_point": "Unit 3 核心词汇",
+        "difficulty": 2,
+        "score": 10,
+        "id": 30900,
+        "hint": "先逐个认一认英文词，再核对中文意思。",
+        "audio": {
+          "question": "/audio/3a/3a9508abc78f72398e5b96e6e14ad8acbe14fcc85d661966d74a41580f8a6884.mp3",
+          "explanation": "/audio/f0/f008a06104274a4986bbd933b282704086e4600989c868d443494577398eb40b.mp3",
+          "options": [
+            "/audio/79/79d3b946c930be13aefb25dcf9ce24fcd844ffef81c14e4a640f491d4cd704ab.mp3",
+            "/audio/47/47134ac3191006dbfabae55e4c506f63aa2057578e54e795fb368d9a2ee2c28a.mp3",
+            "/audio/8e/8eb481f68adfc33d66a7b308ad46c6326edcd3ee2195774c83155931338993f5.mp3",
+            "/audio/fb/fbe7599a886b4eef56316347a2e5a7bbc449173c3e9e8d174217f581fee7bb2b.mp3",
+            "/audio/f5/f587f98e804018091e5d39fe60a28750948b826365b0f20fa3e29d2e50a1f078.mp3",
+            "/audio/4e/4e7d44d130f3d16b9a7808eae5c9bc0e21aae1df6a021d64e9e6793ce61d33bc.mp3",
+            "/audio/38/38faf961d671578404e6c36e9e7a1bd4c1a7512b0a5e672ddf85e84c4fcf323c.mp3",
+            "/audio/77/775f438658ca92f37a300a23db57aa3605abac12d30225e89da83b3849291ad2.mp3"
+          ]
+        }
+      },
+      {
+        "type": "word_order",
+        "question": "把词块排成一句描述自己头发的英语句子，句首用 I。",
+        "options": [
+          "hair.",
+          "I",
+          "long",
+          "have"
+        ],
+        "answer": "I,have,long,hair.",
+        "explanation": "英语中用 I have 表示“我有”，long hair 表示长头发，所以句子是 I have long hair.",
+        "knowledge_point": "Unit 3 核心词汇",
+        "difficulty": 2,
+        "score": 10,
+        "id": 30901,
+        "hint": "先找主语，再想想表示“有”的词放在哪里。",
+        "audio": {
+          "question": "/audio/fb/fb9777f6eb1ac55765fec827e810ef49bdb486c8302eba3a42517796464aa8cf.mp3",
+          "explanation": "/audio/bb/bbca93fb803973c504c3291585bc0f7ab63fc612b73dd8ce1646e98656285fe5.mp3",
+          "options": [
+            "/audio/00/0089e69012f551fe8c97e78cdea5fba4a2caca2892fa136e3c457e595da0c46b.mp3",
+            "/audio/7f/7f7e65e71f31f277c8e05fd5ff36b260943f50c89e95e7fe019c851ebf453a03.mp3",
+            "/audio/03/037f3be42c9e0fb8643bcf4c8462866d981a17729890709b8fe4c4141848f06e.mp3",
+            "/audio/03/035e35f0d25a36885ae28afe5806a229440527fa93c3eff4f1b9f3682ff0eaa4.mp3"
+          ]
+        }
+      },
+      {
+        "type": "fill_blank_text",
+        "question": "从词库 eye, ear, nose, mouth 中选一个词填空：I smell with my ____.",
+        "options": [],
+        "answer": "nose",
+        "explanation": "smell 表示闻气味，鼻子用来闻，所以填 nose。",
+        "knowledge_point": "Unit 3 重点句型",
+        "difficulty": 2,
+        "score": 10,
+        "id": 30902,
+        "hint": "想一想，闻气味时会用到哪个脸部部位。",
+        "audio": {
+          "question": "/audio/ea/ea0973e24ce9cb3a9565de1b8ec92167a42a792964ada0403c617458500c84fe.mp3",
+          "explanation": "/audio/6b/6b5e2b7879ab8a2723404d09a9d3086c221fcfc5301cef2eeb16268f3d694b41.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "choice",
+        "question": "Read Mia's card: “I have a small face. I have long hair.” What does Mia say about her face?",
+        "options": [
+          "long hair",
+          "a small face",
+          "a big face",
+          "a small mouth"
+        ],
+        "answer": "B",
+        "explanation": "卡片写着 I have a small face，所以 Mia 说自己的脸小。",
+        "knowledge_point": "Unit 3 重点句型",
+        "difficulty": 2,
+        "score": 10,
+        "id": 30903,
+        "hint": "先找到卡片里提到 face 的句子，再核对描述它的词。",
+        "audio": {
+          "question": "/audio/62/62a7d0e701344a7505ead7bb2b63d443058fa53b6e557a5316a7e3a148c1c0e0.mp3",
+          "explanation": "/audio/91/910db12ecb568bfed7006777a17bd8f1880f44ec7c41e691f85a729ea8934a53.mp3",
+          "options": [
+            "/audio/63/63fa785a3eef72574df1d6d650f5b106dd64e2835947792e3a0428a86ef9d97c.mp3",
+            "/audio/f1/f19ffe3ef502defb80264533605c7590b8a9971703ce80a9ea4e8906be09ab42.mp3",
+            "/audio/57/57047364518d302be24124c4c490db8f033be1b6141e6ee3e62ddb80cfb34c33.mp3",
+            "/audio/01/0187a86d4d70da92bd807d0bdacf9f2725e08fcd2bfe5cfc2d4899d8461f63a9.mp3"
+          ]
+        }
+      },
+      {
+        "type": "fill_blank_text",
+        "question": "从词库 have, has, am 中选一个词填空：I ____ a big face.",
+        "options": [],
+        "answer": "have",
+        "explanation": "句子的主语是 I，描述“我有”时用 have，因此填 have。",
+        "knowledge_point": "Unit 3 主题阅读",
+        "difficulty": 2,
+        "score": 10,
+        "id": 30904,
+        "hint": "先看句子的主语，再考虑它后面搭配哪个词。",
+        "audio": {
+          "question": "/audio/f3/f3173c0a15d02afcd7c706b08bc1284f3b8a979c583159703ddcc69b6610f133.mp3",
+          "explanation": "/audio/8f/8f6c21ac62793df807c2ac296c39625afe25c4f28feb09d0b45dbc03b11de05f.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "word_order",
+        "question": "把词块排成一个询问别人外貌的英语问句。",
+        "options": [
+          "you",
+          "look",
+          "What",
+          "do",
+          "like?"
+        ],
+        "answer": "What,do,you,look,like?",
+        "explanation": "询问外貌时可以说 What do you look like?，疑问词放在句首，问号放在句尾。",
+        "knowledge_point": "Unit 3 主题阅读",
+        "difficulty": 2,
+        "score": 10,
+        "id": 30905,
+        "hint": "先找疑问词，再按英语问句的语序排列其他词。",
+        "audio": {
+          "question": "/audio/07/0734deae0a03aec92b3e4293eef8bcf9a49a63c430c44a1b7c1b30da1b5cd6e6.mp3",
+          "explanation": "/audio/f5/f5516f00a9e61fe10aa92afa175143bdddfd7e1c2b6b95ac7f2af6b259e7968e.mp3",
+          "options": [
+            "/audio/17/17927bdf2d3e175802dfe20c2b6f1e1efdc6b94e90929da1dfba2a2ae77c0aa7.mp3",
+            "/audio/18/1850ed7e7f015425d0fa38dd2d4ea314c17b3af765b65c6607de76b735314268.mp3",
+            "/audio/d3/d3d628df19e9beaa506bb7f68d99716765918263dcbfd01971f462b948990550.mp3",
+            "/audio/b7/b7f9607fcac325f9f377bf04eac46827407246626cd6f13fb5f3e122f174fb15.mp3",
+            "/audio/0c/0cb425d6fcdd55be2e165cc9a63ebac34256889c031d0f1aa46c6d1aba4f07f6.mp3"
+          ]
+        }
+      }
+    ]
+  },
+  "knowledge_summary": [
+    {
+      "point": "Unit 3 核心词汇",
+      "core_concept": "核心词汇：head, hair, eye, ear, nose, mouth, face",
+      "key_formula": "I have a small nose. I have long hair.",
+      "tips": "脸的部位：eye 眼睛、ear 耳朵、nose 鼻子、mouth 嘴、face 脸。",
+      "common_mistakes": [
+        "eye 和 ear 记混。"
+      ],
+      "audio": {
+        "point": "/audio/1f/1fd0b0ba90a4a5286f9c8610178afbd6545273db13daba294a05b128b04e6a91.mp3",
+        "core_concept": "/audio/b3/b3b51e2544db51d8f26ccff21d99f10293a4c9a4152699b640f4e98bd819adcf.mp3",
+        "key_formula": "/audio/ee/eef73795192f989fc02b399df1cdf154b99232245e34196d5010a98202566ae8.mp3",
+        "tips": "/audio/4d/4d7304d0dd6578522664a292ca242cd0b929ce4a567296c3ab21c806fcebb896.mp3",
+        "common_mistakes": [
+          "/audio/d5/d5b25e152aac661593e8412762c4454b070beaf736fe1d9a97ed35938f9372aa.mp3"
+        ]
+      }
+    },
+    {
+      "point": "Unit 3 重点句型",
+      "core_concept": "重点句型：I have a small nose. I have long hair.",
+      "key_formula": "I have a small nose. I have long hair.",
+      "tips": "脸的部位：eye 眼睛、ear 耳朵、nose 鼻子、mouth 嘴、face 脸。",
+      "common_mistakes": [
+        "eye 和 ear 记混。"
+      ],
+      "audio": {
+        "point": "/audio/6c/6c384961f35239a72299134660fa52517867642d616be099b37e3083edf975e7.mp3",
+        "core_concept": "/audio/fe/feadefde7a8d90ab1a997db8c8cec4e36f2d525bea6dad9612b0d7d8bbafcfb2.mp3",
+        "key_formula": "/audio/ee/eef73795192f989fc02b399df1cdf154b99232245e34196d5010a98202566ae8.mp3",
+        "tips": "/audio/4d/4d7304d0dd6578522664a292ca242cd0b929ce4a567296c3ab21c806fcebb896.mp3",
+        "common_mistakes": [
+          "/audio/d5/d5b25e152aac661593e8412762c4454b070beaf736fe1d9a97ed35938f9372aa.mp3"
+        ]
+      }
+    },
+    {
+      "point": "Unit 3 主题阅读",
+      "core_concept": "阅读：《Minmin's haircut》",
+      "key_formula": "I have a small nose. I have long hair.",
+      "tips": "脸的部位：eye 眼睛、ear 耳朵、nose 鼻子、mouth 嘴、face 脸。",
+      "common_mistakes": [
+        "eye 和 ear 记混。"
+      ],
+      "audio": {
+        "point": "/audio/78/78f1ddd1c1c47617a63274a00f079414226f90c23860f4b5a0366a57bc166a1c.mp3",
+        "core_concept": "/audio/67/672ed984feaef70e82eefcaab2b67239ffd0707e9d43033ccbbdbb21cfcc4375.mp3",
+        "key_formula": "/audio/ee/eef73795192f989fc02b399df1cdf154b99232245e34196d5010a98202566ae8.mp3",
+        "tips": "/audio/4d/4d7304d0dd6578522664a292ca242cd0b929ce4a567296c3ab21c806fcebb896.mp3",
+        "common_mistakes": [
+          "/audio/d5/d5b25e152aac661593e8412762c4454b070beaf736fe1d9a97ed35938f9372aa.mp3"
+        ]
+      }
+    }
+  ],
+  "exam_knowledge": {
+    "point": "第 3 单元挑战",
+    "core_concept": "核心词汇：head, hair, eye, ear, nose, mouth, face",
+    "key_formula": "I have a small nose. I have long hair.",
+    "tips": "脸的部位：eye 眼睛、ear 耳朵、nose 鼻子、mouth 嘴、face 脸。",
+    "common_mistakes": [
+      "eye 和 ear 记混。"
+    ],
+    "audio": {
+      "point": "/audio/bb/bb6c590f2f89458e3f68792b1cc132311bc7bc9845cee068c47697027305785a.mp3",
+      "core_concept": "/audio/b3/b3b51e2544db51d8f26ccff21d99f10293a4c9a4152699b640f4e98bd819adcf.mp3",
+      "key_formula": "/audio/ee/eef73795192f989fc02b399df1cdf154b99232245e34196d5010a98202566ae8.mp3",
+      "tips": "/audio/4d/4d7304d0dd6578522664a292ca242cd0b929ce4a567296c3ab21c806fcebb896.mp3",
+      "common_mistakes": [
+        "/audio/d5/d5b25e152aac661593e8412762c4454b070beaf736fe1d9a97ed35938f9372aa.mp3"
+      ]
+    }
+  }
+}

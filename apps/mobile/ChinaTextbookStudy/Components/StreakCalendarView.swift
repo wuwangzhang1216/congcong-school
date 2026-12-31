@@ -42,7 +42,7 @@ struct StreakCalendarView: View {
             }
         }
         .frame(height: 66)
-        .accessibilityElement(children: .combine)
+        .accessibilityElement(children: .contain)
         .accessibilityLabel("本周学习日历")
         .accessibilityIdentifier("streak-calendar")
     }
@@ -56,7 +56,7 @@ struct StreakCalendarView: View {
         VStack(spacing: 6) {
             Text(isToday ? "今" : weekdayLabel(for: entry.dateKey))
                 .font(.system(size: 12, weight: .heavy))
-                .foregroundStyle(isToday ? DuoColors.fox : DuoColors.darkInkMuted)
+                .foregroundStyle(isToday ? DuoColors.ink : DuoColors.inkMuted)
 
             ZStack {
                 Circle()
@@ -65,7 +65,7 @@ struct StreakCalendarView: View {
                 if lit {
                     Image(systemName: "flame.fill")
                         .font(.system(size: 15, weight: .heavy))
-                        .foregroundStyle(.white)
+                        .foregroundStyle(DuoColors.navy)
                 } else {
                     Circle()
                         .fill(DuoColors.darkInkSofter.opacity(0.35))
@@ -82,5 +82,8 @@ struct StreakCalendarView: View {
             .frame(width: diameter, height: diameter)
         }
         .frame(maxWidth: .infinity)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(isToday ? "今天" : "周\(weekdayLabel(for: entry.dateKey))")
+        .accessibilityValue(lit ? "已学习" : index > todayIndex && todayIndex >= 0 ? "未到" : "未学习")
     }
 }

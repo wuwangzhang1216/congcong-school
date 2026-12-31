@@ -1,0 +1,13 @@
+{
+  "tag": "v1.9.6-ios-resources",
+  "files": {
+    "SchoolVoices-manifest.json": "beb682d9117bda3dc0de29a351ce60a88fdfa5bda3609970f4afb7aa7f491b11",
+    "edition-corrections.zip": "5ecdbf170e751242a4415d81fcb5c8c92c858aeaf01d930ae9a23879c4a4f68d",
+    "edition-voices.zip": "0c6a25b1fffc55997a43dc73f6cb5c314ae0578fe32e5089821c886c644df8c4",
+    "grade-three.zip": "9bff5c014000b05b362a311eb411a396d1ad28e6ae05fd564dbb752efa9498dc",
+    "ios-manifest.json": "50b3daf9a5deb4d0c58991c460f7b00d3cad27fca44f76202fbacdf9f6a3ef80",
+    "number-workshop.json": "012fc9cd31a0117198c41c6f0ab9dfa5263a5556f9887b9baea4ec3156b57035",
+    "seed-data.zip": "aac578d592c0ee6df66fa99fc78ce0170d8d02b4ce54c123949d5fe68fb0fe24",
+    "seed-index.json": "07ccf415b89fab5597fd05b4e0a1d11768fa0e33bd357516670f3d59d0aabcd0"
+  }
+}

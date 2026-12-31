@@ -10,25 +10,28 @@ import SwiftUI
 /// - **Bottom**: green chunky "检查" button → colored feedback panel with mascot
 ///
 /// The progress bar advances **only on correct answers**, and wrong questions are
-/// re-queued to the end so the bar always completes and mistakes get re-practiced.
+/// revisited after two intervening questions, or at the end of an exam.
 struct LessonRunnerView: View {
     let bookId: String
     let lessonId: String
     @ObservedObject var progressStore: ProgressStore
     @Binding var path: [AppRoute]
+    var resumesDirectly = false
 
     @State private var lesson: Lesson?
     @State private var loadError: String?
 
     // Runner state — `queue` grows when a wrong answer is re-queued.
     @State private var queue: [Question] = []
+    @State private var eliminationIDs = Set<Int>()
     @State private var index: Int = 0
     @State private var phase: QuestionPhase = .answering
     @State private var currentAnswer: String = ""
     @State private var isCorrect: Bool? = nil
     @State private var solvedIDs: Set<Int> = []
     @State private var missedIDs: Set<Int> = []
-    @State private var combo: Int = 0
+    @State private var feedback = AnswerReaction()
+    private var combo: Int { feedback.combo }
     @State private var maxCombo: Int = 0
 
     // Session persistence (ios-lesson-3 / parity-13)
@@ -38,20 +41,26 @@ struct LessonRunnerView: View {
     @State private var sessionStartedAt = ISO8601DateFormatter().string(from: Date())
     /// 检测到可恢复的挂起会话时弹「继续上次 / 重新开始」。
     @State private var pendingResume: ActiveLessonSession?
+    @State private var sessionKey: String?
+    @State private var saveFailed = false
+    @State private var completedResult: LessonRunResult?
+
+    private var displayTitle: String {
+        LessonPreview.title(lessonId: lessonId, fallback: lesson?.title ?? "课堂练习")
+    }
 
     // Feedback presentation
     @State private var mascotMood: MascotMood = .happy
+    @State private var guidedHint: String?
     @State private var feedbackBubble: String = ""
-    @State private var feedbackTitleText: String = ""
-    @State private var showCombo = false
-    @State private var comboDisplayValue = 0
-    @State private var xpFloaters: [XPFloatItem] = []
+    @State private var heartHint: String?
+    @State private var lastAward = 0
 
     // Gates & effects
     @State private var showQuitConfirm = false
     @State private var showOutOfHearts = false
     @State private var showLessonSettings = false
-    /// 课前知识讲解（content-2）：该课未完成且没看过讲解时先进分步讲解。
+    /// 首次进课时展示单页提示。
     @State private var showIntro = false
     /// 题目报错小旗子（Wave E2）：反馈面板 → 三选弹层。
     @State private var showReportSheet = false
@@ -59,10 +68,11 @@ struct LessonRunnerView: View {
     @State private var reportedKind: QuestionReport.Kind?
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.colorScheme) private var scheme
+    @Environment(\.colorSchemeContrast) private var contrast
     @ObservedObject private var settings = SettingsStore.shared
     @ObservedObject private var audioPlayer = AudioPlayer.shared
 
-    private struct XPFloatItem: Identifiable { let id = UUID(); let amount: Int }
     enum QuestionPhase { case answering, checked }
 
     private var originalTotal: Int { max(1, lesson?.questions.count ?? 1) }
@@ -87,7 +97,6 @@ struct LessonRunnerView: View {
     var body: some View {
         Group {
             if showIntro, let lesson, let knowledge = lesson.knowledge {
-                // 课前知识讲解（content-2）：先学一步步的小讲解，再进题目。
                 IntroCardView(
                     lesson: lesson,
                     knowledge: knowledge,
@@ -97,6 +106,8 @@ struct LessonRunnerView: View {
                     },
                     onExit: { path.removeLast() }
                 )
+            } else if pendingResume != nil {
+                lessonBackground.ignoresSafeArea().overlay { resumePromptOverlay }
             } else if lesson != nil, index < queue.count {
                 runner(question: queue[index])
             } else if let loadError {
@@ -114,31 +125,43 @@ struct LessonRunnerView: View {
             }
         }
         .navigationBarHidden(true)
-        .task { load() }
-        .onDisappear { audioPlayer.stop() }
+        .task { if lesson == nil { load() } }
+        .onDisappear {
+            // Continue already released this turn. Leave its brief fade and
+            // any new playback owned by the destination alone.
+            if let completedResult, path.last == .lessonResult(completedResult) { return }
+            audioPlayer.stop()
+        }
     }
 
     @ViewBuilder
     private func runner(question q: Question) -> some View {
+        // Capture the outgoing hint. Clearing it on Continue must not briefly
+        // draw the solution underneath a child who is about to try again.
+        let hint = guidedHint
+        let repeated = index > 0 && queue[index - 1].id == q.id
         VStack(spacing: 0) {
             header.frame(maxWidth: LearningLayout.contentWidth)
-            content(q: q)
-        }
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(lessonBackground.ignoresSafeArea())
-        .safeAreaInset(edge: .bottom, spacing: 0) {
-            if phase == .checked, let ok = isCorrect {
-                feedbackPanel(ok: ok, question: q)
-            } else {
+            PracticeTurn(id: index, verdict: isCorrect, samePrompt: repeated) {
+                content(q: q)
+            } feedback: { ok in
+                if let hint {
+                    GuidedRetry(text: hint, reveal: { guidedHint = nil },
+                                retry: { proceed(question: q) })
+                } else {
+                    feedbackPanel(ok: ok, question: q)
+                }
+            } check: {
                 checkFooter(question: q)
             }
         }
-        .answerMascotPlacement(turn: index, checked: phase == .checked)
-        .overlay { floaters }
-        .overlay { comboOverlay }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(lessonBackground.ignoresSafeArea())
+        .answerMascotPlacement(turn: index, checked: phase == .checked, feedback: feedback)
+        .accessibilityHidden(showOutOfHearts || showQuitConfirm)
+        .allowsHitTesting(!showOutOfHearts && !showQuitConfirm)
         .overlay { if showOutOfHearts { outOfHeartsGate } }
         .overlay { if showQuitConfirm { quitConfirmOverlay } }
-        .overlay { if pendingResume != nil { resumePromptOverlay } }
         .sheet(isPresented: $showLessonSettings) { lessonSettingsSheet }
         .sheet(isPresented: $showReportSheet, onDismiss: { reportedKind = nil }) {
             reportSheet(question: q)
@@ -147,27 +170,40 @@ struct LessonRunnerView: View {
 
     // MARK: - Header: [X] [progress] [❤️]
 
+    private var headerIconInk: Color {
+        if contrast == .increased { return DuoColors.ink }
+        return scheme == .light ? DuoColors.inkSofter : DuoColors.inkMuted
+    }
+
     private var header: some View {
-        HStack(spacing: 9) {
+        HStack(spacing: 0) {
             Button {
                 // 零进度（一道题都没答过）直接退出不弹挽留 —— 对齐 web。
-                if phase == .checked || !solvedIDs.isEmpty || !missedIDs.isEmpty {
+                if let completedResult {
+                    audioPlayer.stop()
+                    openResult(completedResult)
+                } else if phase == .checked || !solvedIDs.isEmpty || !missedIDs.isEmpty {
+                    saveFailed = false
+                    audioPlayer.stop()
                     HapticEngine.shared.tap()
-                    withAnimation(.easeOut(duration: 0.2)) { showQuitConfirm = true }
+                    withAnimation(reduceMotion ? nil : .easeOut(duration: 0.2)) { showQuitConfirm = true }
                 } else {
                     path.removeLast()
                 }
             } label: {
                 Image(systemName: "xmark")
-                    .font(.system(size: 20, weight: .black))
-                    .foregroundStyle(DuoColors.inkMuted)
+                    .font(.system(size: 24, weight: .bold, design: .rounded))
+                    .foregroundStyle(headerIconInk)
                     .frame(width: 44, height: 44)
+                    .contentShape(Rectangle())
             }
+            .buttonStyle(StudyPressStyle())
             .accessibilityLabel("关闭")
 
-            StyledProgressBar(progress: progress, height: 16, sweepTrigger: solvedIDs.count, comboLevel: combo)
-                .accessibilityLabel("本课进度")
-                .accessibilityValue("已掌握 \(solvedIDs.count) 题，共 \(originalTotal) 题")
+            AnswerProgressTrack(progress: progress, position: "已完成 \(solvedIDs.count) 题，共 \(originalTotal) 题",
+                                label: "本课进度", sweep: solvedIDs.count, xp: lastAward)
+                .padding(.leading, 14)
+                .padding(.trailing, 6)
 
             if isExamLesson || Economy.isWeekend() {
                 let multiplier = (isExamLesson ? Economy.examXpMultiplier : 1)
@@ -180,18 +216,28 @@ struct LessonRunnerView: View {
                 .padding(.trailing, 8).padding(.leading, 3).padding(.vertical, 3)
                 .background(DuoColors.bee.opacity(0.18), in: Capsule())
                 .fixedSize()
+                .padding(.trailing, 6)
                 .accessibilityElement(children: .ignore)
                 .accessibilityLabel("\(isExamLesson ? "单元挑战" : "周末")，经验值乘 \(multiplier)")
                 .accessibilityIdentifier(isExamLesson ? "exam-badge" : "weekend-badge")
             }
 
-            HStack(spacing: 3) {
-                StudyIcon(.heart, size: 26)
+            HStack(spacing: 4) {
+                StudyIcon(.heart, size: 24)
+                    .keyframeAnimator(initialValue: CGFloat(1), trigger: progressStore.hearts) { [reduceMotion] heart, scale in
+                        heart.scaleEffect(reduceMotion ? 1 : scale)
+                    } keyframes: { _ in
+                        LinearKeyframe(CGFloat(0.84), duration: 0.08)
+                        CubicKeyframe(CGFloat(1.1), duration: 0.13)
+                        CubicKeyframe(CGFloat(1), duration: 0.12)
+                    }
                     .saturation(progressStore.hearts > 0 ? 1 : 0)
                 Text("\(progressStore.hearts)")
                     .duoNumeral(.body)
                     .foregroundStyle(progressStore.hearts > 0 ? DuoColors.errorInk : DuoColors.inkMuted)
                     .contentTransition(.numericText())
+                    .frame(minWidth: 12)
+                    .fixedSize()
                     .animation(reduceMotion ? nil : Motion.bounce, value: progressStore.hearts)
             }
             .accessibilityElement(children: .ignore)
@@ -201,19 +247,24 @@ struct LessonRunnerView: View {
             // 课内快捷设置：音效 / 触感 / 自动朗读（ios-lesson-14）。
             Button {
                 HapticEngine.shared.tap()
+                audioPlayer.stop()
                 showLessonSettings = true
             } label: {
-                Image(systemName: "gearshape.fill")
-                    .font(.system(size: 17, weight: .heavy))
-                    .foregroundStyle(DuoColors.inkMuted)
+                Image(systemName: "gearshape")
+                    .font(.system(size: 21, weight: .bold))
+                    .foregroundStyle(headerIconInk)
                     .frame(width: 44, height: 44)
+                    .contentShape(Rectangle())
             }
+            .buttonStyle(StudyPressStyle())
             .accessibilityLabel("课堂设置")
             .accessibilityIdentifier("lesson-settings")
         }
-        .padding(.horizontal, 12)
-        .padding(.top, 6)
-        .padding(.bottom, 10)
+        // Keep the header height fixed so the prompt and the scroll viewport
+        // stay put as rewards appear above the track.
+        .padding(.leading, 6)
+        .padding(.trailing, 2)
+        .padding(.top, 15)
     }
 
     // MARK: - In-lesson settings sheet (ios-lesson-14)
@@ -226,37 +277,13 @@ struct LessonRunnerView: View {
                     .foregroundStyle(DuoColors.ink)
                     .padding(.top, 18)
 
-                settingToggle(
-                    icon: "speaker.wave.2.fill",
-                    title: "音效",
-                    subtitle: "答题反馈与庆祝的声音",
-                    isOn: $settings.effectsEnabled
-                )
-                settingToggle(
-                    icon: "waveform",
-                    title: "语音朗读",
-                    subtitle: "题干、选项和解析的声音",
-                    isOn: Binding(get: { !settings.isMuted }, set: { settings.isMuted = !$0 })
-                )
-                settingToggle(
-                    icon: "iphone.radiowaves.left.and.right",
-                    title: "触感振动",
-                    subtitle: "答对答错时的轻微振动",
-                    isOn: $settings.hapticEnabled
-                )
-                settingToggle(
-                    icon: "text.bubble.fill",
-                    title: "自动朗读",
-                    subtitle: "进入新题目时自动朗读题干",
-                    isOn: $settings.autoNarrate
-                )
-
+                SoundSettingsGroup(settings: settings)
             }
             .learningContent()
         }
         .safeAreaInset(edge: .bottom, spacing: 0) {
             LearningActionDock {
-                Button("好了") { showLessonSettings = false }
+                Button("完成") { showLessonSettings = false }
                     .buttonStyle(ChunkyButtonStyle(.primary))
                     .accessibilityIdentifier("lesson-settings-done")
             }
@@ -266,63 +293,34 @@ struct LessonRunnerView: View {
         .presentationDragIndicator(.visible)
     }
 
-    private func settingToggle(icon: String, title: String, subtitle: String, isOn: Binding<Bool>) -> some View {
-        HStack(spacing: 12) {
-            Image(systemName: icon)
-                .font(.system(size: 20, weight: .heavy))
-                .foregroundStyle(DuoColors.secondary)
-                .frame(width: 30)
-            VStack(alignment: .leading, spacing: 2) {
-                Text(title).duoFont(.subhead).foregroundStyle(DuoColors.ink)
-                Text(subtitle).duoFont(.micro).foregroundStyle(DuoColors.inkMuted)
-            }
-            Spacer()
-            Toggle("", isOn: isOn)
-                .labelsHidden()
-                .accessibilityLabel(title)
-                .tint(DuoColors.primary)
-        }
-        .padding(12)
-        .background(DuoColors.surface, in: .rect(cornerRadius: Radius.card))
-        .overlay {
-            RoundedRectangle(cornerRadius: Radius.card)
-                .strokeBorder(DuoColors.border, lineWidth: 2)
-        }
-    }
-
     // MARK: - Question content
 
     private func content(q: Question) -> some View {
-        let retry = missedIDs.contains(q.id) && phase == .answering
+        let retry = missedIDs.contains(q.id) && (phase == .answering || isCorrect == true)
+        let turn = index
         return PracticeQuestionView(
             question: q,
-            context: retry ? "再练一次 · \(lesson?.title ?? "课堂练习")" : lesson?.title ?? "课堂练习",
-            progressText: "已掌握 \(solvedIDs.count) / \(originalTotal)",
-            retry: retry,
-            answer: currentAnswer, phase: phase, isCorrect: isCorrect,
-            onChange: { currentAnswer = $0 }
+            context: retry ? "再练一次" : nil,
+            retry: retry, eliminating: eliminationIDs.contains(q.id), showTools: !isExamLesson, mathDesk: bookId.hasPrefix("g"),
+            guidance: guidedHint, heartHint: heartHint, answer: currentAnswer,
+            phase: guidedHint == nil ? phase : .answering, isCorrect: guidedHint == nil ? isCorrect : nil,
+            onCompletePairs: { pairs in
+                // A stale board must never award a second turn. A regular
+                // lesson can skip confirmation only for a full, valid match.
+                guard turn == index, !isExamLesson, !showQuitConfirm,
+                      phase == .answering, queue.indices.contains(turn), queue[turn].id == q.id,
+                      q.isCompletePairing(pairs) else { return false }
+                check(question: q, completedPairs: pairs)
+                return true
+            },
+            onChange: { response in
+                guard turn == index, phase == .answering else { return }
+                currentAnswer = response
+            }
         )
-        .id(index)
-        .task(id: pendingResume != nil) {
-            guard pendingResume == nil else { return }
+        .task {
+            guard turn == index, phase == .answering else { return }
             autoNarrate(q)
-        }
-    }
-
-    // MARK: - Overlays
-
-    @ViewBuilder private var floaters: some View {
-        ForEach(xpFloaters) { f in
-            XPFloaterView(amount: f.amount) { xpFloaters.removeAll { $0.id == f.id } }
-        }
-    }
-
-    @ViewBuilder private var comboOverlay: some View {
-        if showCombo {
-            ComboOverlayView(combo: comboDisplayValue)
-                .onAppear {
-                    DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { showCombo = false }
-                }
         }
     }
 
@@ -330,12 +328,12 @@ struct LessonRunnerView: View {
 
     private func feedbackPanel(ok: Bool, question: Question) -> some View {
         LearningFeedbackPanel(
-            correct: ok, title: feedbackTitleText.isEmpty ? (ok ? "正确" : "再学会一点") : feedbackTitleText,
-            answer: question.feedbackAnswer, message: feedbackBubble,
+            correct: ok, title: feedback.title,
+            answer: question.feedbackAnswer, message: feedbackBubble, heartHint: heartHint,
             explanation: question.explanation, audio: question.audio?.explanation,
             buttonTitle: ok ? "继续" : "知道了", mood: mascotMood,
             reactionKey: index + 1,
-            onReport: { HapticEngine.shared.tap(); showReportSheet = true },
+            onReport: { audioPlayer.stop(); HapticEngine.shared.tap(); showReportSheet = true },
             onContinue: { proceed(question: question) }
         )
     }
@@ -346,19 +344,15 @@ struct LessonRunnerView: View {
     private func reportSheet(question: Question) -> some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
-                HStack(spacing: 10) {
-                    Image(systemName: "flag.fill")
-                        .font(.system(size: 20, weight: .heavy))
-                        .foregroundStyle(DuoColors.fox)
-                    Text("这道题怎么了？")
-                        .duoFont(.heading)
-                        .foregroundStyle(DuoColors.ink)
-                }
-                .padding(.top, 18)
+                Text("这道题怎么了？")
+                    .duoFont(.heading)
+                    .foregroundStyle(DuoColors.ink)
+                    .accessibilityAddTraits(.isHeader)
+                    .padding(.top, 18)
 
-                Text("你的反馈只保存在这台设备上，可在「设置」里查看。")
-                    .duoFont(.micro)
-                    .foregroundStyle(DuoColors.inkSofter)
+                Text("反馈仅保存在本机，可在「设置」中查看。")
+                    .duoFont(.body)
+                    .foregroundStyle(DuoColors.inkMuted)
 
                 ForEach(QuestionReport.Kind.allCases, id: \.self) { kind in
                     Button {
@@ -389,15 +383,15 @@ struct LessonRunnerView: View {
                                 )
                         }
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(StudyPressStyle())
                     .disabled(reportedKind != nil)
                     .accessibilityIdentifier("report-\(kind.rawValue)")
                 }
 
                 if reportedKind != nil {
-                    Text("已记录，谢谢小侦探！🕵️")
-                        .duoFont(.caption)
-                        .foregroundStyle(DuoColors.primary)
+                    Text("已记录，谢谢！")
+                        .duoFont(.body, weight: .bold)
+                        .foregroundStyle(DuoColors.successInk)
                         .frame(maxWidth: .infinity, alignment: .center)
                         .transition(.scale.combined(with: .opacity))
                 }
@@ -407,7 +401,7 @@ struct LessonRunnerView: View {
         }
         .safeAreaInset(edge: .bottom, spacing: 0) {
             LearningActionDock {
-                Button("取消") { showReportSheet = false }
+                Button(reportedKind == nil ? "取消" : "完成") { showReportSheet = false }
                     .buttonStyle(ChunkyButtonStyle(.ghost))
                     .accessibilityIdentifier("report-dismiss")
             }
@@ -427,7 +421,7 @@ struct LessonRunnerView: View {
         )
         HapticEngine.shared.success()
         SFXEngine.shared.play(.tap)
-        withAnimation(Motion.bounce) { reportedKind = kind }
+        withAnimation(reduceMotion ? nil : Motion.bounce) { reportedKind = kind }
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.9) {
             showReportSheet = false
         }
@@ -436,11 +430,28 @@ struct LessonRunnerView: View {
     // MARK: - Check footer
 
     private func checkFooter(question: Question) -> some View {
-        let empty = currentAnswer.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-        return LearningActionDock {
-            Button("检查答案") { check(question: question) }
-                .buttonStyle(ChunkyButtonStyle(empty ? .disabled : .primary))
-                .disabled(empty).accessibilityIdentifier("检查答案")
+        let empty = !question.canSubmit(currentAnswer)
+        return LearningActionDock(showsDivider: false) {
+            if question.type == .matching && !isExamLesson && empty {
+                Text("配齐后自动检查")
+                    .duoFont(.body, weight: .semibold)
+                    .foregroundStyle(DuoColors.inkMuted)
+                    .frame(minHeight: 48)
+                    .accessibilityIdentifier("pair-completion-hint")
+            } else {
+                Button { check(question: question) } label: {
+                    AnswerCheckLabel(question: question, ready: !empty, eliminating: eliminationIDs.contains(question.id))
+                }
+                .buttonStyle(ChunkyButtonStyle(.primary))
+                .disabled(empty)
+                // A selection animation belongs to its tile. Keep the new
+                // enabled state immediately reachable, even at larger text sizes.
+                .transaction(value: empty) { change in
+                    change.animation = nil
+                    change.disablesAnimations = true
+                }
+                .accessibilityIdentifier("检查答案")
+            }
         }
     }
 
@@ -473,22 +484,33 @@ struct LessonRunnerView: View {
 
     // MARK: - Quit confirm overlay (ios-lesson-13 / ios-feel-7)
 
-    /// 自绘退出挽留：难过的聪聪 + 主按钮「继续学习」置顶。零进度时根本
-    /// 不会走到这里（header 直接退出）。
+    private var pauseSummary: String {
+        if saveFailed { return "进度没能保存，请再试一次。" }
+        let retries = missedIDs.subtracting(solvedIDs).count
+        if retries > 0 {
+            return "做过 \(solvedIDs.count + retries) 道题，其中 \(retries) 道还要再试。下次可以接着做。"
+        }
+        return "已完成 \(solvedIDs.count) / \(originalTotal) 题。下次回来可以接着做。"
+    }
+
     private var quitConfirmOverlay: some View {
         LearningDialog(onDismiss: { showQuitConfirm = false }) {
             VStack(spacing: 16) {
                 MascotView(mood: .think, size: 92)
                 Text("先休息一下？").duoFont(.heading).foregroundStyle(DuoColors.ink)
-                Text("已答对 \(solvedIDs.count) / \(originalTotal) 题。退出会清除本次进度。")
-                    .duoFont(.caption).foregroundStyle(DuoColors.inkMuted)
+                Text(pauseSummary)
+                    .duoFont(.body).foregroundStyle(DuoColors.inkMuted)
             }.multilineTextAlignment(.center)
         } actions: {
             VStack(spacing: 10) {
-                Button("继续学习") { HapticEngine.shared.tap(); showQuitConfirm = false }
+                Button("继续做题") { HapticEngine.shared.tap(); showQuitConfirm = false }
                     .buttonStyle(ChunkyButtonStyle(.primary))
-                Button("退出") { progressStore.clearLessonSession(); path.removeLast() }
-                    .buttonStyle(ChunkyButtonStyle(.ghost)).accessibilityIdentifier("lesson-quit")
+                Button("保存并退出") {
+                    guard isCurrentLesson else { return }
+                    guard persistSession() else { saveFailed = true; return }
+                    path.removeLast()
+                }
+                .buttonStyle(ChunkyButtonStyle(.ghost)).accessibilityIdentifier("lesson-quit")
             }
         }
     }
@@ -500,19 +522,23 @@ struct LessonRunnerView: View {
         LearningDialog {
             VStack(spacing: 16) {
                 MascotView(mood: .wave, size: 92)
-                Text("上次学到一半哦").duoFont(.heading).foregroundStyle(DuoColors.ink)
-                Text("已答对 \(pendingResume?.solvedIds.count ?? 0) / \(originalTotal) 题，接着做还是重新来？")
-                    .duoFont(.caption).foregroundStyle(DuoColors.inkMuted)
+                Text(displayTitle).duoFont(.heading).foregroundStyle(DuoColors.ink)
+                Text("还剩 \(pendingResume?.queueIds.count ?? 0) 道题。重新开始会清除本课进度。")
+                    .duoFont(.body).foregroundStyle(DuoColors.inkMuted)
             }.multilineTextAlignment(.center)
         } actions: {
             VStack(spacing: 10) {
-                Button("继续上次（第 \((pendingResume?.solvedIds.count ?? 0) + 1) 题）") {
+                Button("继续上次") {
                     HapticEngine.shared.tap()
                     if let session = pendingResume { applyResume(session) }
                     pendingResume = nil
                 }
                 .buttonStyle(ChunkyButtonStyle(.primary)).accessibilityIdentifier("lesson-resume")
-                Button("重新开始") { progressStore.clearLessonSession(); pendingResume = nil }
+                Button("重新开始") {
+                    progressStore.clearLessonSession(for: lessonId)
+                    pendingResume = nil
+                    load()
+                }
                     .buttonStyle(ChunkyButtonStyle(.ghost)).accessibilityIdentifier("lesson-restart")
             }
         }
@@ -520,30 +546,36 @@ struct LessonRunnerView: View {
 
     private func autoNarrate(_ q: Question) {
         guard settings.autoNarrate, !settings.isMuted else { return }
-        guard let path = q.audio?.question else { return }
-        audioPlayer.play(path: path, settings: settings)
+        audioPlayer.narrate(q)
     }
 
     // MARK: - Actions
 
-    private func check(question: Question) {
+    private func check(question: Question, completedPairs: String? = nil) {
         guard phase == .answering, queue.indices.contains(index), queue[index].id == question.id else { return }
-        audioPlayer.stop()
-        let ok = Grade.gradeAnswer(question: question, userAnswer: currentAnswer)
+        let submitted = completedPairs ?? currentAnswer
+        guard question.canSubmit(submitted) else { return }
+        if let completedPairs { currentAnswer = completedPairs }
+        // When the last tap is a listening tile, its word has only just
+        // started. Let the learner hear it, with a quieter verdict underneath.
+        let finishingWord = completedPairs != nil && question.practiceMode == .listenPairs
+            && audioPlayer.isPlaying && audioPlayer.spokenQuestion.map(question.options.contains) == true
+        if !finishingWord { audioPlayer.stop() }
+        let ok = Grade.gradeAnswer(question: question, userAnswer: submitted)
         let repeated = missedIDs.contains(question.id)
-        feedbackTitleText = pickTitle(ok: ok)
+        feedback.grade(ok, english: bookId.hasPrefix("english-"), corrected: repeated)
+        heartHint = nil
+        guidedHint = nil
 
-        withAnimation(reduceMotion ? nil : Motion.reveal) {
+        withAnimation(reduceMotion ? nil : Motion.showVerdict) {
             phase = .checked
             isCorrect = ok
         }
 
         if ok {
             solvedIDs.insert(question.id)
-            combo += 1; maxCombo = max(maxCombo, combo)
-            // 连对升调(ios-lesson-12):第 1 连对是基准音,之后每级约 +1 半音,
-            // 引擎内封顶 8 级 —— 连对越长音越亮。correct 即刻播,不错峰。
-            HapticEngine.shared.verdict(true, combo: combo)
+            maxCombo = max(maxCombo, combo)
+            feedback.play()
             // Per-correct XP floater — mirrors the real per-question rate,
             // doubled on weekends / in unit challenges so the promise matches
             // the payout (both stack, same as the settlement formula).
@@ -553,26 +585,27 @@ struct LessonRunnerView: View {
             // Re-answered mistakes count toward mastery, not first-try XP.
             if !missedIDs.contains(question.id) {
                 sessionXp += floatXp
-                if !reduceMotion { xpFloaters.append(XPFloatItem(amount: floatXp)) }
-            }
-            if !reduceMotion, [3, 5, 10].contains(combo) {
-                // 反馈错峰(ios-feel-17):让 correct 音先落定,0.32s 后连击横幅
-                // 带着自己的音效(ComboOverlayView.onAppear 播 .combo)再登场。
-                let turn = index
-                let milestone = combo
-                DispatchQueue.main.asyncAfter(deadline: .now() + 0.32) {
-                    guard turn == index, phase == .checked else { return }
-                    comboDisplayValue = milestone
-                    showCombo = true
-                }
+                lastAward = floatXp
             }
         } else {
+            let firstHeartLoss = missedIDs.isEmpty && progressStore.hearts > 0
             missedIDs.insert(question.id)
-            combo = 0
-            queue.append(question)                       // re-practice later
-            HapticEngine.shared.verdict(false)
-            progressStore.loseHeart()
-            progressStore.recordMistake(lessonId: lessonId, lessonTitle: lesson?.title, question: question)
+            progressStore.recordLessonMiss(lessonId: lessonId, lessonTitle: displayTitle,
+                                           question: question, repeated: repeated) { remaining in
+                if StudyCoach.guide(question, repeated: repeated, exam: isExamLesson, hearts: remaining) {
+                    guidedHint = StudyCoach.authored(question)
+                }
+                feedback.play(guided: guidedHint != nil)
+                let slot = guidedHint != nil ? index + 1 : LessonRhythm.retryPosition(
+                    after: index, count: queue.count, exam: isExamLesson
+                )
+                queue.insert(question, at: slot)
+                let gap = slot - index - 1
+                feedbackBubble = gap == 0 ? "" : "再练 \(gap) 题后回来试试"
+                if repeated { heartHint = "订正不扣心，放心再试" }
+                if firstHeartLoss { heartHint = "这次用掉 1 颗心，还剩 \(remaining) 颗" }
+                return sessionSnapshot()
+            }
         }
 
         let remainingHearts = progressStore.hearts
@@ -584,58 +617,51 @@ struct LessonRunnerView: View {
             index: max(0, solvedIDs.count - (ok ? 1 : 0)), total: originalTotal, totalCorrectInSession: solvedIDs.count
         )
         mascotMood = MascotTriggers.decideMood(ctx)
-        if ok {
-            feedbackBubble = missedIDs.contains(question.id) ? "这道题学会了！" : (combo > 1 ? "连续答对 \(combo) 题" : "")
-        } else {
-            feedbackBubble = ""
-        }
+        if ok { feedbackBubble = "" }
 
-        if !ok, settings.autoNarrate, let audio = question.audio?.explanation {
-            audioPlayer.play(path: audio)
+        // Commit on the final check so leaving from feedback cannot replay it.
+        if solvedIDs.count == originalTotal {
+            commitResult()
+        } else if ok {
+            // A miss already saved its retry queue with the heart and SRS entry.
+            persistSession()
         }
-
-        // 每次判定后立即落盘会话（ios-lesson-3）：App 被杀 / 断心退出后，
-        // 下次进入同一课可从下一题无缝恢复。
-        persistSession()
     }
 
-    /// Persist the in-flight session. `queue[(index+1)...]` is the remaining
-    /// queue as of "after this question" — a wrong answer already re-appended
-    /// the question to the tail, so resuming never re-asks the front card.
-    private func persistSession() {
-        guard let lesson, index + 1 <= queue.count else { return }
-        let remaining = queue[(index + 1)...].map(\.id)
-        // 全部答完（结算在即）就没有可恢复的会话了。
-        guard solvedIDs.count < originalTotal, !remaining.isEmpty else { return }
-        progressStore.upsertLessonSession(ActiveLessonSession(
+    /// Before submission keep the current turn. On feedback only keep the
+    /// unplayed tail, including any scheduled retries in their exact positions.
+    private func sessionSnapshot() -> ActiveLessonSession? {
+        let start = phase == .checked ? index + 1 : index
+        guard let sessionKey, queue.indices.contains(start), completedResult == nil else { return nil }
+        return ActiveLessonSession(
             bookId: bookId,
             lessonId: lessonId,
-            queueIds: Array(remaining),
+            queueIds: queue[start...].map(\.id),
             solvedIds: Array(solvedIDs).sorted(),
             missedIds: Array(missedIDs).sorted(),
             combo: combo,
             maxCombo: maxCombo,
             sessionXp: sessionXp,
             startedAt: sessionStartedAt,
-            contentKey: LessonSessionCompatibility.contentKey(lesson)
-        ))
+            contentKey: sessionKey
+        )
+    }
+
+    @discardableResult
+    private func persistSession() -> Bool {
+        guard let session = sessionSnapshot() else { return false }
+        return progressStore.upsertLessonSession(session)
     }
 
     /// Restore runner state from a persisted session (resume path).
     private func applyResume(_ session: ActiveLessonSession) {
         guard let lesson else { return }
         let byId = Dictionary(uniqueKeysWithValues: lesson.questions.map { ($0.id, $0) })
-        let restoredQueue = session.queueIds.compactMap { byId[$0] }
-        // 课程内容更新导致队列失效 → 放弃恢复，从头来。
-        guard !restoredQueue.isEmpty, LessonSessionCompatibility.canResume(session, lesson: lesson) else {
-            progressStore.clearLessonSession()
-            return
-        }
-        queue = restoredQueue
+        queue = session.queueIds.compactMap { byId[$0] }
         index = 0
         solvedIDs = Set(session.solvedIds).intersection(byId.keys)
         missedIDs = Set(session.missedIds).intersection(byId.keys)
-        combo = session.combo
+        feedback = AnswerReaction(combo: session.combo)
         maxCombo = session.maxCombo
         sessionXp = session.sessionXp
         sessionStartedAt = session.startedAt
@@ -647,11 +673,12 @@ struct LessonRunnerView: View {
     /// Called by the feedback panel's continue button. Gates on hearts.
     private func proceed(question: Question) {
         guard phase == .checked, queue.indices.contains(index), queue[index].id == question.id else { return }
-        audioPlayer.stop()
-        if !isCorrectValue && progressStore.hearts <= 0 {
-            withAnimation(.easeOut(duration: 0.2)) { showOutOfHearts = true }
+        if !isCorrectValue && progressStore.hearts <= 0 && queue.dropFirst(index + 1).contains(where: { !missedIDs.contains($0.id) }) {
+            audioPlayer.stop()
+            withAnimation(reduceMotion ? nil : .easeOut(duration: 0.2)) { showOutOfHearts = true }
             return
         }
+        audioPlayer.advanceTurn(toResult: completedResult != nil)
         advance()
     }
 
@@ -659,14 +686,15 @@ struct LessonRunnerView: View {
 
     private func advance() {
         // progressTick 只在进度条真正前进(答对后的「继续」)时播(ios-lesson-20);
-        // 答错后的「知道了」进度没动,只给轻触感。
-        if isCorrectValue { SFXEngine.shared.play(.progressTick) }
-        HapticEngine.shared.tap()
-        guard let lesson else { return }
-        if solvedIDs.count >= originalTotal || index + 1 >= queue.count {
-            finish(lesson: lesson)
+        // 答错后的「知道了」不推进进度，沿用普通按钮的短音和轻触感。
+        if let completedResult {
+            openResult(completedResult)
         } else {
-            withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.2)) {
+            if isCorrectValue { SFXEngine.shared.play(.progressTick) }
+            HapticEngine.shared.tap()
+            withAnimation(reduceMotion ? nil : Motion.nextQuestion) {
+                guidedHint = nil
+                lastAward = 0
                 index += 1
                 currentAnswer = ""
                 isCorrect = nil
@@ -675,40 +703,52 @@ struct LessonRunnerView: View {
         }
     }
 
-    private func finish(lesson: Lesson) {
+    private func commitResult() {
+        guard completedResult == nil else { return }
         // 首答口径：missedIDs 记录的是「首答就错过」的题，correctCount = 首答答对数。
         let correctCount = originalTotal - missedIDs.count
-        let outcome = progressStore.completeLesson(lessonId: lessonId, correctCount: correctCount, questionCount: originalTotal)
-        let result = LessonRunResult(
-            bookId: bookId, lessonId: lessonId, lessonTitle: lesson.title,
-            questionCount: originalTotal, correctCount: correctCount, outcome: outcome
+        let outcome = progressStore.completeLesson(lessonId: lessonId, correctCount: correctCount, questionCount: originalTotal, assessed: lesson?.questions ?? [], missed: missedIDs)
+        completedResult = LessonRunResult(
+            bookId: bookId, lessonId: lessonId, lessonTitle: displayTitle,
+            questionCount: originalTotal, correctCount: correctCount, outcome: outcome, missedIDs: missedIDs
         )
-        path.removeLast(); path.append(.lessonResult(result))
     }
 
-    private func pickTitle(ok: Bool) -> String {
-        let pool = ok
-            ? ["答对了！", "做得好！", "继续保持！"]
-            : ["再想一想", "看看答案"]
-        return pool.randomElement() ?? (ok ? "正确" : "答错了")
+    private var isCurrentLesson: Bool {
+        path.last == .lesson(bookId: bookId, lessonId: lessonId)
+            || path.last == .resumeLesson(bookId: bookId, lessonId: lessonId)
+    }
+
+    private func openResult(_ result: LessonRunResult) {
+        guard isCurrentLesson else { return }
+        HapticEngine.shared.prepareForCompletion()
+        path[path.count - 1] = .lessonResult(result)
     }
 
     private func load() {
         do {
-            let l = try DataLoader.shared.loadLesson(bookId: bookId, lessonId: lessonId)
+            let source = try DataLoader.shared.loadLesson(bookId: bookId, lessonId: lessonId)
+            let l = CampusScene.lesson(source, resuming: progressStore.activeSession(for: lessonId))
             guard !l.questions.isEmpty else {
                 loadError = "这节课还没有题目，请返回课本检查下载。"
                 return
             }
             self.lesson = l
+            sessionKey = LessonSessionCompatibility.contentKey(l)
             self.queue = l.questions
+            eliminationIDs = LessonRhythm.eliminationIDs(l.questions, exam: isExamLesson)
             // 检测挂起会话（ios-lesson-3）：有实际进度才值得弹恢复层。
             if let session = progressStore.activeSession(for: lessonId),
                !session.solvedIds.isEmpty || !session.missedIds.isEmpty {
-                if LessonSessionCompatibility.canResume(session, lesson: l) {
+                if LessonSessionCompatibility.canResume(session, lesson: l),
+                   LessonSessionCompatibility.hasValidQueue(session, lesson: l) {
+                    if resumesDirectly {
+                        applyResume(session)
+                        return
+                    }
                     self.pendingResume = session
                 } else {
-                    progressStore.clearLessonSession()
+                    progressStore.clearLessonSession(for: lessonId)
                 }
             }
             // 课前知识讲解（content-2）：该课未完成、没看过讲解、也没有挂起

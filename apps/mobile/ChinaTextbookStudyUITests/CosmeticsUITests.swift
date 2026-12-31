@@ -123,7 +123,7 @@ final class CosmeticsUITests: XCTestCase {
 
         // The equipped skin must show on the profile avatar.
         app.buttons["tab-profile"].tap()
-        XCTAssertTrue(app.navigationBars["我的"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.navigationBars["个人主页"].waitForExistence(timeout: 5))
         attach(name: "04-profile-themed")
 
         // …and still be equipped when we come back to the shop.

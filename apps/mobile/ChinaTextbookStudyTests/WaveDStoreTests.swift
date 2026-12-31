@@ -71,14 +71,14 @@ final class WaveDStoreTests: XCTestCase {
         // A different lesson never sees someone else's session.
         XCTAssertNil(store.activeSession(for: "g1up-u1-kp2"))
 
-        // Upsert replaces in place (only one suspended session is kept).
+        // Upsert replaces the checkpoint for the same lesson.
         var updated = session
         updated.queueIds = [4, 5]
         updated.solvedIds = [1, 2, 3]
         store.upsertLessonSession(updated)
         XCTAssertEqual(store.activeSession(for: "g1up-u1-kp1"), updated)
 
-        store.clearLessonSession()
+        store.clearLessonSession(for: session.lessonId)
         XCTAssertNil(store.activeSession(for: "g1up-u1-kp1"))
         XCTAssertNil(store.progress.activeLesson)
     }
@@ -90,6 +90,30 @@ final class WaveDStoreTests: XCTestCase {
         // must come back field-for-field.
         let rebooted = ProgressStore()
         XCTAssertEqual(rebooted.activeSession(for: session.lessonId), session)
+    }
+
+    func testSwitchingBooksKeepsIndependentQueuesAndScores() throws {
+        let maths = makeSession()
+        var chinese = makeSession(lessonId: "chinese-g1up-u1-kp1")
+        chinese.bookId = "chinese-g1up"
+        chinese.queueIds = [4, 5, 3]
+        // An older save has only activeLesson and no pausedLessons.
+        var old = store.progress
+        old.activeLesson = maths
+        let restored = try bootStore(with: old)
+        XCTAssertTrue(restored.upsertLessonSession(chinese))
+        let rebooted = ProgressStore()
+        XCTAssertEqual(rebooted.activeSession(for: maths.lessonId), maths)
+        XCTAssertEqual(rebooted.activeSession(for: chinese.lessonId), chinese)
+        rebooted.upsertLessonSession(maths)
+        rebooted.completeLesson(lessonId: maths.lessonId, correctCount: 4, questionCount: 5)
+        let afterFinish = ProgressStore()
+        XCTAssertNil(afterFinish.activeSession(for: maths.lessonId))
+        XCTAssertEqual(afterFinish.activeSession(for: chinese.lessonId), chinese)
+        afterFinish.upsertLessonSession(maths)
+        afterFinish.clearLessonSession(for: chinese.lessonId)
+        XCTAssertNil(ProgressStore().activeSession(for: chinese.lessonId))
+        XCTAssertEqual(ProgressStore().activeSession(for: maths.lessonId), maths)
     }
 
     func testCompletingTheLessonDropsItsSession() {
@@ -311,5 +335,32 @@ final class WaveDStoreTests: XCTestCase {
             XCTAssertTrue(store.claimQuest(claimable))
             XCTAssertEqual(store.claimableQuestCount, expected - 1)
         }
+    }
+}
+
+extension WaveDStoreTests {
+    func testMakeupKeepsPandaAsleepUntilRealStudy() throws {
+        let today = day("2026-03-20")
+        var legacy = store.progress
+        legacy.streak = 4
+        legacy.lastActiveDate = "2026-03-10"
+        legacy.gems = 100
+        store = try bootStore(with: legacy)
+        XCTAssertTrue(store.makeUpYesterdayStreak(now: today))
+        let repaired = PersistenceService.widgetSnapshot(from: store.progress, now: today)
+        XCTAssertEqual(StreakDisplay(snapshot: repaired, date: today).greeting.mood, .sleeping)
+        XCTAssertEqual(store.progress.lastActiveDate, "2026-03-19")
+
+        store.awardReviewXP(0, reviewedCount: 1, now: today)
+        let saved = PersistenceService.widgetSnapshot(from: store.progress, now: today)
+        XCTAssertEqual(StreakDisplay(snapshot: saved, date: today).greeting.mood, .excited)
+        XCTAssertTrue(store.progress.studyActivity.reunion)
+        store.completeLesson(lessonId: "l1", correctCount: 5, questionCount: 5, now: today)
+        XCTAssertTrue(store.progress.studyActivity.reunion)
+        store.completeReading(id: "p1", xp: 10, now: day("2026-03-21"))
+        XCTAssertFalse(store.progress.studyActivity.reunion)
+        XCTAssertEqual(store.progress.studyActivity.day, "2026-03-21")
+        store.resetProgress()
+        XCTAssertEqual(store.pandaGreeting.mood, .happy)
     }
 }

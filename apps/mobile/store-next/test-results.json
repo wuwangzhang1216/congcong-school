@@ -1,0 +1,327 @@
+{
+  "candidate/DownloadJourneyUITests/testDownloadAndReopenChineseBook()/iPad Pro 13-inch (M5)": [
+    {
+      "run": "initial",
+      "status": "Passed",
+      "durationSeconds": 26.34
+    },
+    {
+      "run": "pass2",
+      "status": "Passed",
+      "durationSeconds": 18.46
+    }
+  ],
+  "candidate/DownloadJourneyUITests/testDownloadAndReopenChineseBook()/iPhone 17 Pro Max": [
+    {
+      "run": "initial",
+      "status": "Passed",
+      "durationSeconds": 25.99
+    },
+    {
+      "run": "pass2",
+      "status": "Passed",
+      "durationSeconds": 17.25
+    }
+  ],
+  "candidate/FirstRunJourneyUITests/testSaveResumeRetryFinishAndReview()/iPad Pro 13-inch (M5)": [
+    {
+      "run": "initial",
+      "status": "Failed",
+      "durationSeconds": 21.66
+    },
+    {
+      "run": "pass2",
+      "status": "Failed",
+      "durationSeconds": 110.31
+    },
+    {
+      "run": "acceptance",
+      "status": "Passed",
+      "durationSeconds": 55.32
+    },
+    {
+      "run": "journey",
+      "status": "Passed",
+      "durationSeconds": 57.47
+    }
+  ],
+  "candidate/FirstRunJourneyUITests/testSaveResumeRetryFinishAndReview()/iPhone 17 Pro Max": [
+    {
+      "run": "initial",
+      "status": "Failed",
+      "durationSeconds": 21.46
+    },
+    {
+      "run": "pass2",
+      "status": "Failed",
+      "durationSeconds": 108.22
+    },
+    {
+      "run": "acceptance",
+      "status": "Passed",
+      "durationSeconds": 52.73
+    },
+    {
+      "run": "journey",
+      "status": "Passed",
+      "durationSeconds": 55.45
+    }
+  ],
+  "candidate/ResourceCenterTests/testManagerEntrySearchAndQueue()/iPad Pro 13-inch (M5)": [
+    {
+      "run": "initial",
+      "status": "Passed",
+      "durationSeconds": 17.26
+    },
+    {
+      "run": "pass2",
+      "status": "Passed",
+      "durationSeconds": 17.37
+    }
+  ],
+  "candidate/ResourceCenterTests/testManagerEntrySearchAndQueue()/iPhone 17 Pro Max": [
+    {
+      "run": "initial",
+      "status": "Passed",
+      "durationSeconds": 26.74
+    },
+    {
+      "run": "pass2",
+      "status": "Passed",
+      "durationSeconds": 16.73
+    }
+  ],
+  "candidate/StoreListingScreenshotTests/testCaptureListingScreens()/iPad Pro 13-inch (M5)": [
+    {
+      "run": "initial",
+      "status": "Passed",
+      "durationSeconds": 20.63
+    },
+    {
+      "run": "pass2",
+      "status": "Passed",
+      "durationSeconds": 21.04
+    }
+  ],
+  "candidate/StoreListingScreenshotTests/testCaptureListingScreens()/iPhone 17 Pro Max": [
+    {
+      "run": "initial",
+      "status": "Passed",
+      "durationSeconds": 20.27
+    },
+    {
+      "run": "pass2",
+      "status": "Passed",
+      "durationSeconds": 20.09
+    }
+  ],
+  "candidate/SurfaceConsistencyUITests/testLiveReading()/iPad Pro 13-inch (M5)": [
+    {
+      "run": "initial",
+      "status": "Failed",
+      "durationSeconds": 14.51
+    },
+    {
+      "run": "pass2",
+      "status": "Passed",
+      "durationSeconds": 66.28
+    }
+  ],
+  "candidate/SurfaceConsistencyUITests/testLiveReading()/iPhone 17 Pro Max": [
+    {
+      "run": "initial",
+      "status": "Passed",
+      "durationSeconds": 63.61
+    },
+    {
+      "run": "pass2",
+      "status": "Passed",
+      "durationSeconds": 63.39
+    }
+  ],
+  "candidate/DownloadJourneyUITests/testDownloadAndReopenChineseBook()/iPhone 17 Pro": [
+    {
+      "run": "pass2",
+      "status": "Passed",
+      "durationSeconds": 34.34
+    }
+  ],
+  "candidate/FirstRunJourneyUITests/testSaveResumeRetryFinishAndReview()/iPhone 17 Pro": [
+    {
+      "run": "pass2",
+      "status": "Failed",
+      "durationSeconds": 106.86
+    },
+    {
+      "run": "acceptance",
+      "status": "Passed",
+      "durationSeconds": 54.18
+    },
+    {
+      "run": "journey",
+      "status": "Passed",
+      "durationSeconds": 55.35
+    }
+  ],
+  "candidate/ResourceCenterTests/testManagerEntrySearchAndQueue()/iPhone 17 Pro": [
+    {
+      "run": "pass2",
+      "status": "Passed",
+      "durationSeconds": 16.7
+    }
+  ],
+  "candidate/StoreListingScreenshotTests/testCaptureListingScreens()/iPhone 17 Pro": [
+    {
+      "run": "pass2",
+      "status": "Passed",
+      "durationSeconds": 21.55
+    }
+  ],
+  "candidate/SurfaceConsistencyUITests/testLiveReading()/iPhone 17 Pro": [
+    {
+      "run": "pass2",
+      "status": "Passed",
+      "durationSeconds": 63.79
+    }
+  ],
+  "candidate/WorkshopTests/testWorkshopFromMap()/iPad Pro 13-inch (M5)": [
+    {
+      "run": "pass2",
+      "status": "Passed",
+      "durationSeconds": 28.6
+    }
+  ],
+  "candidate/WorkshopTests/testWorkshopFromMap()/iPhone 17 Pro": [
+    {
+      "run": "pass2",
+      "status": "Passed",
+      "durationSeconds": 26.13
+    }
+  ],
+  "candidate/WorkshopTests/testWorkshopFromMap()/iPhone 17 Pro Max": [
+    {
+      "run": "pass2",
+      "status": "Passed",
+      "durationSeconds": 26.13
+    }
+  ],
+  "candidate/SurfaceConsistencyUITests/testInstallExtraSubjects()/iPad Pro 13-inch (M5)": [
+    {
+      "run": "acceptance",
+      "status": "Passed",
+      "durationSeconds": 20.3
+    }
+  ],
+  "candidate/SurfaceConsistencyUITests/testInstallExtraSubjects()/iPhone 17 Pro": [
+    {
+      "run": "acceptance",
+      "status": "Passed",
+      "durationSeconds": 19.82
+    }
+  ],
+  "candidate/SurfaceConsistencyUITests/testInstallExtraSubjects()/iPhone 17 Pro Max": [
+    {
+      "run": "acceptance",
+      "status": "Passed",
+      "durationSeconds": 20.0
+    }
+  ],
+  "candidate/SurfaceConsistencyUITests/testQuestionPlayback()/iPad Pro 13-inch (M5)": [
+    {
+      "run": "acceptance",
+      "status": "Passed",
+      "durationSeconds": 11.34
+    }
+  ],
+  "candidate/SurfaceConsistencyUITests/testQuestionPlayback()/iPhone 17 Pro": [
+    {
+      "run": "acceptance",
+      "status": "Passed",
+      "durationSeconds": 10.58
+    }
+  ],
+  "candidate/SurfaceConsistencyUITests/testQuestionPlayback()/iPhone 17 Pro Max": [
+    {
+      "run": "acceptance",
+      "status": "Passed",
+      "durationSeconds": 10.76
+    }
+  ],
+  "candidate/SurfaceConsistencyUITests/testOfflineChinese()/iPad Pro 13-inch (M5)": [
+    {
+      "run": "offline",
+      "status": "Passed",
+      "durationSeconds": 15.8
+    }
+  ],
+  "candidate/SurfaceConsistencyUITests/testOfflineChinese()/iPhone 17 Pro": [
+    {
+      "run": "offline",
+      "status": "Passed",
+      "durationSeconds": 18.17
+    }
+  ],
+  "candidate/SurfaceConsistencyUITests/testOfflineChinese()/iPhone 17 Pro Max": [
+    {
+      "run": "offline",
+      "status": "Passed",
+      "durationSeconds": 16.6
+    }
+  ],
+  "candidate/SurfaceConsistencyUITests/testOfflineEnglish()/iPad Pro 13-inch (M5)": [
+    {
+      "run": "offline",
+      "status": "Passed",
+      "durationSeconds": 19.29
+    }
+  ],
+  "candidate/SurfaceConsistencyUITests/testOfflineEnglish()/iPhone 17 Pro": [
+    {
+      "run": "offline",
+      "status": "Passed",
+      "durationSeconds": 18.53
+    }
+  ],
+  "candidate/SurfaceConsistencyUITests/testOfflineEnglish()/iPhone 17 Pro Max": [
+    {
+      "run": "offline",
+      "status": "Passed",
+      "durationSeconds": 19.01
+    }
+  ],
+  "candidate/SurfaceConsistencyUITests/testOfflineScience()/iPad Pro 13-inch (M5)": [
+    {
+      "run": "offline",
+      "status": "Passed",
+      "durationSeconds": 19.1
+    }
+  ],
+  "candidate/SurfaceConsistencyUITests/testOfflineScience()/iPhone 17 Pro": [
+    {
+      "run": "offline",
+      "status": "Passed",
+      "durationSeconds": 18.82
+    }
+  ],
+  "candidate/SurfaceConsistencyUITests/testOfflineScience()/iPhone 17 Pro Max": [
+    {
+      "run": "offline",
+      "status": "Passed",
+      "durationSeconds": 18.52
+    }
+  ],
+  "baseline/FirstRunJourneyUITests/testSaveResumeRetryFinishAndReview()/iPad Pro 13-inch (M5)": [
+    {
+      "run": "baseline/packaged",
+      "status": "Passed",
+      "durationSeconds": 58.45
+    }
+  ],
+  "baseline/FirstRunJourneyUITests/testSaveResumeRetryFinishAndReview()/iPhone 17 Pro Max": [
+    {
+      "run": "baseline/packaged",
+      "status": "Passed",
+      "durationSeconds": 55.99
+    }
+  ]
+}

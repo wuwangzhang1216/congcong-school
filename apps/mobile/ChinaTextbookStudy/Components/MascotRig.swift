@@ -113,6 +113,8 @@ struct MascotArtwork: View {
     let pose: MascotPose
     let sample: MascotMotionSample
     let side: CGFloat
+    var focus: Double? = nil
+    private var gaze: Double { focus == nil ? sample.gaze : 0.95 }
 
     var body: some View {
         let image = Image(pose.artwork(skin: skin))
@@ -149,7 +151,7 @@ struct MascotArtwork: View {
         } else {
             image.resizable().scaledToFit()
                 .overlay {
-                    if sample.eyelid > 0 || sample.gaze > 0, pose == .think || pose == .wave {
+                    if sample.eyelid > 0 || gaze > 0, pose == .think || pose == .wave {
                         animateEyes(pose == .think ? rig.think : rig.wave)
                     }
                 }
@@ -178,19 +180,19 @@ struct MascotArtwork: View {
                         line.move(to: .init(x: offset + 0.62, y: -0.86))
                         line.addLine(to: .init(x: offset - 0.62, y: 0.86))
                     }
-                    lid.stroke(streak, with: .color(.white.opacity(0.7 * max(sample.eyelid, sample.gaze))), lineWidth: 0.3)
+                    lid.stroke(streak, with: .color(.white.opacity(0.7 * max(sample.eyelid, gaze))), lineWidth: 0.3)
                     continue
                 }
 
-                if sample.gaze > 0 {
+                if gaze > 0 {
                     // Slide the pupils from the high, inquisitive resting gaze
                     // down toward the answer area. Preserve the outer eye patches.
-                    lid.opacity = min(1, sample.gaze * 2)
+                    lid.opacity = min(1, gaze * 2)
                     let white = Path(ellipseIn: .init(x: -0.99, y: -1.04, width: 1.98, height: 2.08))
                     lid.clip(to: white)
                     lid.fill(white, with: .radialGradient(Gradient(colors: [.white, Color(hex: 0xEBE7ED)]),
                                                           center: .zero, startRadius: 0.55, endRadius: 1.04))
-                    lid.translateBy(x: (i == 0 ? 0.32 : 0.12) + 0.12 * sample.gaze, y: -0.27 + 0.65 * sample.gaze)
+                    lid.translateBy(x: (i == 0 ? 0.32 : 0.12) + (focus.map { 0.28 * $0 } ?? 0.12 * gaze), y: -0.27 + 0.65 * gaze)
                     let pupil = Path(ellipseIn: .init(x: -0.64, y: -0.77, width: 1.28, height: 1.54))
                     lid.fill(pupil, with: .linearGradient(Gradient(colors: [Color(hex: 0x100E1F), Color(hex: 0x39384D)]),
                                                           startPoint: .init(x: 0, y: -0.32), endPoint: .init(x: 0, y: 0.76)))

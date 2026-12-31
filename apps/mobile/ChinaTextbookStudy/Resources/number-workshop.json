@@ -1,0 +1,728 @@
+[
+  {
+    "type": "choice",
+    "question": "帮果盘登记员数清画面里的苹果，选出苹果的总数。",
+    "answer": "3",
+    "options": [
+      "4",
+      "2",
+      "3"
+    ],
+    "explanation": "从一端开始，逐个点苹果，每个只数一次；再从另一端检查有没有漏数或重复数。",
+    "hint": "选一个苹果作起点，点一个数一个。",
+    "knowledge_point": "数一数，认一认",
+    "difficulty": 1,
+    "id": 1001,
+    "score": 5,
+    "numberTask": {
+      "stage": "guided",
+      "visual": {
+        "kind": "count",
+        "count": 3,
+        "emoji": "🍎",
+        "label": "苹果",
+        "layout": "line"
+      },
+      "hints": [
+        "点过的做个记号，每个只数一次。",
+        "从一个角开始，点一个数一个，最后数到几就是几个。"
+      ]
+    },
+    "audio": {
+      "question": "/audio/6d/6d9fbb19784d0307d930105dd9b5222c1b73d0e8d890f83941a121bf2c7a3d2c.edge-b346affe67b2.mp3",
+      "explanation": "/audio/e4/e4493d5372e3cc3b6060940af0f2ed295787a4839a885f9cf9291bc1a960e711.edge-762b04e6ac6c.mp3",
+      "options": [
+        "/audio/30/303628730a07d518af7e623839cd44f24e5b59e35bead7742ef57c19a0a88abf.edge-601b24a09dc3.mp3",
+        "/audio/f3/f3909a56ed901a24321959211b19ed0188c4e0c4e68389e7e2eb10bc46d26bd3.edge-b395ee5befda.mp3",
+        "/audio/92/92c51f55f228cffd2fc3cd27ce903138cc7919d035016b1c68e8cba082142b16.edge-49eedca93780.mp3"
+      ]
+    }
+  },
+  {
+    "type": "choice",
+    "question": "散放的苹果也要记入清单。请数一数画面里的苹果总数。",
+    "answer": "5",
+    "options": [
+      "6",
+      "4",
+      "5"
+    ],
+    "explanation": "苹果散开摆放也要一个一个数。按顺序点数，再检查每个苹果是否只数了一次。",
+    "hint": "先选一只苹果作起点，再依次点数。",
+    "knowledge_point": "数一数，认一认",
+    "difficulty": 1,
+    "id": 1002,
+    "score": 5,
+    "numberTask": {
+      "stage": "independent",
+      "visual": {
+        "kind": "count",
+        "count": 5,
+        "emoji": "🍎",
+        "label": "苹果",
+        "layout": "scatter"
+      },
+      "hints": [
+        "点过的做个记号，每个只数一次。",
+        "从一个角开始，点一个数一个，最后数到几就是几个。"
+      ]
+    },
+    "audio": {
+      "question": "/audio/e9/e9557647deaa219fbae9b604fa5a186630774b3577b8d11761c333e880c44a7f.edge-34f5e2777234.mp3",
+      "explanation": "/audio/3e/3ebc361c35cfb576d35aee7dc4477906d53dedbe48f4ff8a5ad0ffd25db363ec.edge-d6ae1692ac41.mp3",
+      "options": [
+        "/audio/0f/0fcf613eda92945e45f059bed90112dadb1b901b55cca19380eac55ddbcbc9b8.edge-bd54d9122647.mp3",
+        "/audio/30/303628730a07d518af7e623839cd44f24e5b59e35bead7742ef57c19a0a88abf.edge-601b24a09dc3.mp3",
+        "/audio/ce/cefa0d7e8dd030f754a6281684c60a839ac4a3a0503717f516f70cc003f19587.edge-31a5ebd02b38.mp3"
+      ]
+    }
+  },
+  {
+    "type": "choice",
+    "question": "苹果摊要核对这一排苹果的数量，请选出正确的总数。",
+    "answer": "5",
+    "options": [
+      "5",
+      "6",
+      "4"
+    ],
+    "explanation": "沿着苹果排列的方向逐个数，数完后再反向检查一遍，确认没有漏掉或重复。",
+    "hint": "从这一排的一端开始，按顺序数。",
+    "knowledge_point": "数一数，认一认",
+    "difficulty": 1,
+    "id": 1003,
+    "score": 5,
+    "numberTask": {
+      "stage": "independent",
+      "visual": {
+        "kind": "count",
+        "count": 5,
+        "emoji": "🍎",
+        "label": "苹果",
+        "layout": "line"
+      },
+      "hints": [
+        "点过的做个记号，每个只数一次。",
+        "从一个角开始，点一个数一个，最后数到几就是几个。"
+      ]
+    },
+    "audio": {
+      "question": "/audio/34/34c85ae4b9a7156e5c4860f0f5401d7520a164694519e4cdc53c7322f59e5f9d.edge-be3740434329.mp3",
+      "explanation": "/audio/31/317b91562ce3e153eb3c3f3e18c10d362d4879a85d9eac5910d7d854d13f2b08.edge-cabacc94d388.mp3",
+      "options": [
+        "/audio/ce/cefa0d7e8dd030f754a6281684c60a839ac4a3a0503717f516f70cc003f19587.edge-31a5ebd02b38.mp3",
+        "/audio/0f/0fcf613eda92945e45f059bed90112dadb1b901b55cca19380eac55ddbcbc9b8.edge-bd54d9122647.mp3",
+        "/audio/30/303628730a07d518af7e623839cd44f24e5b59e35bead7742ef57c19a0a88abf.edge-601b24a09dc3.mp3"
+      ]
+    }
+  },
+  {
+    "type": "choice",
+    "question": "水果绘本要统计画面里的苹果，请选出苹果的总数。",
+    "answer": "8",
+    "options": [
+      "7",
+      "8",
+      "9"
+    ],
+    "explanation": "按画面中苹果的排列顺序逐个点数，最后的数就是苹果总数；再扫一遍检查是否数全。",
+    "hint": "按照排列顺序点一个苹果，数一个。",
+    "knowledge_point": "数一数，认一认",
+    "difficulty": 1,
+    "id": 1004,
+    "score": 5,
+    "numberTask": {
+      "stage": "independent",
+      "visual": {
+        "kind": "count",
+        "count": 8,
+        "emoji": "🍎",
+        "label": "苹果",
+        "layout": "frame"
+      },
+      "hints": [
+        "点过的做个记号，每个只数一次。",
+        "从一个角开始，点一个数一个，最后数到几就是几个。"
+      ]
+    },
+    "audio": {
+      "question": "/audio/e6/e6e86454545a79ea0a0557f2ef3143bb169e40b945796b1c32044767ace51421.edge-9107bc452920.mp3",
+      "explanation": "/audio/96/96b4d4dea667c47ee4181e8ed5759c921091a3c73641f2854791770ebea497d4.edge-70aaac59337b.mp3",
+      "options": [
+        "/audio/3a/3a1925ae6f936f06757a5f764752efe7586f95af457527097ae6da9355dc8342.edge-f91cc7517efc.mp3",
+        "/audio/88/88018659fefdf42242adf9be0a845436ce6a96886fdbeddbeac45e3ffa4c4694.edge-5fcb34f662f8.mp3",
+        "/audio/62/62107dbd6e7ba942dc6151fb7b4a9f2bfa1125510a8387cba51b918ab0a726d2.edge-a81f05dd71c7.mp3"
+      ]
+    }
+  },
+  {
+    "type": "choice",
+    "question": "自然观察记录要填写画面里的小鸟总数，选出正确的数量。",
+    "answer": "6",
+    "options": [
+      "6",
+      "7",
+      "5"
+    ],
+    "explanation": "小鸟的位置分散时，可以从一只开始按顺序点数，并留意已经数过的小鸟，避免重数。",
+    "hint": "先找一只小鸟作起点，再逐只数下去。",
+    "knowledge_point": "数一数，认一认",
+    "difficulty": 2,
+    "id": 1005,
+    "score": 5,
+    "numberTask": {
+      "stage": "transfer",
+      "visual": {
+        "kind": "count",
+        "count": 6,
+        "emoji": "🐦",
+        "label": "小鸟",
+        "layout": "scatter"
+      },
+      "hints": [
+        "点过的做个记号，每个只数一次。",
+        "从一个角开始，点一个数一个，最后数到几就是几个。"
+      ]
+    },
+    "audio": {
+      "question": "/audio/2a/2a4593768709a3416ff5f75284d6e6c1cbbbd434d0e6368b1db6a44dcaee25fd.edge-4b96b80ae00c.mp3",
+      "explanation": "/audio/46/463509c656e8275843d26d4aa219be661d40b98a8a3e1f27e72a9e6782087f52.edge-b9ce5e183f53.mp3",
+      "options": [
+        "/audio/0f/0fcf613eda92945e45f059bed90112dadb1b901b55cca19380eac55ddbcbc9b8.edge-bd54d9122647.mp3",
+        "/audio/3a/3a1925ae6f936f06757a5f764752efe7586f95af457527097ae6da9355dc8342.edge-f91cc7517efc.mp3",
+        "/audio/ce/cefa0d7e8dd030f754a6281684c60a839ac4a3a0503717f516f70cc003f19587.edge-31a5ebd02b38.mp3"
+      ]
+    }
+  },
+  {
+    "type": "choice",
+    "question": "请帮绘本编辑清点这一页的小鸟，选出小鸟的总数。",
+    "answer": "10",
+    "options": [
+      "8",
+      "9",
+      "10"
+    ],
+    "explanation": "按排列顺序逐只点数，数完后再从头检查一次，确认每只小鸟都数到且没有重复。",
+    "hint": "按排列顺序点一只数一只。",
+    "knowledge_point": "数一数，认一认",
+    "difficulty": 2,
+    "id": 1006,
+    "score": 5,
+    "numberTask": {
+      "stage": "transfer",
+      "visual": {
+        "kind": "count",
+        "count": 10,
+        "emoji": "🐦",
+        "label": "小鸟",
+        "layout": "frame"
+      },
+      "hints": [
+        "点过的做个记号，每个只数一次。",
+        "从一个角开始，点一个数一个，最后数到几就是几个。"
+      ]
+    },
+    "audio": {
+      "question": "/audio/65/65a73a91589690a49a0d727aa5ea668dfc1690d8fd969825f2938a19bff22b24.edge-96a0c1196625.mp3",
+      "explanation": "/audio/e8/e890872559a907942cda4ba50d944e4ccf6b67d84627d6f86875af6f1b14db3c.edge-0ae8b285fc53.mp3",
+      "options": [
+        "/audio/88/88018659fefdf42242adf9be0a845436ce6a96886fdbeddbeac45e3ffa4c4694.edge-5fcb34f662f8.mp3",
+        "/audio/62/62107dbd6e7ba942dc6151fb7b4a9f2bfa1125510a8387cba51b918ab0a726d2.edge-a81f05dd71c7.mp3",
+        "/audio/c3/c3c49d9fff3ffe29f14e71ce223fa435e4edf7fdde7c5c031798d7520782c4f4.edge-861fc0cfb982.mp3"
+      ]
+    }
+  },
+  {
+    "type": "choice",
+    "question": "每只兔子分一根萝卜。点一点，配成对。谁多，还是同样多？",
+    "answer": "同样多",
+    "options": [
+      "兔子多",
+      "同样多",
+      "萝卜多"
+    ],
+    "explanation": "把每只兔子和一根萝卜配成一对，两组都配完了，没有剩下，所以同样多。",
+    "hint": "先找一只兔子和一根萝卜配成一对，再接着配。",
+    "knowledge_point": "配一配，比多少",
+    "difficulty": 1,
+    "id": 1101,
+    "score": 5,
+    "numberTask": {
+      "stage": "guided",
+      "visual": {
+        "kind": "compare",
+        "left": 3,
+        "right": 3,
+        "leftEmoji": "🐰",
+        "rightEmoji": "🥕",
+        "leftLabel": "兔子",
+        "rightLabel": "萝卜"
+      },
+      "hints": [
+        "试着让上面一个和下面一个配成一对。",
+        "一个配一个，看看哪一组还剩下；没有剩下就是同样多。"
+      ]
+    },
+    "audio": {
+      "question": "/audio/cd/cddd15dd20b9e9ca2e5979861796c845723fab2d6732a865c677b9641bf81048.edge-f81f98901e2f.mp3",
+      "explanation": "/audio/15/15e7bbf666962d4501fa531dfc71f1b1b7047bd18a360d128f58d99b45b711bc.edge-a38330a9e4f8.mp3",
+      "options": [
+        "/audio/72/72002b86b01b525baf99e82532775e2d2fc2f757c9a170387d98194edf740623.edge-872cee965535.mp3",
+        "/audio/4b/4b17880e1cc99e1c31b7d56ef446c2a6271c2e39da942e90b01a2f3417a2dd00.edge-e006125fb716.mp3",
+        "/audio/9e/9e31e76f232c731e1ea0a5f5e9c82ccc2ffd08628ba854555e491e08f429b39a.edge-fdb57ffcb36c.mp3"
+      ]
+    }
+  },
+  {
+    "type": "choice",
+    "question": "给兔子们准备萝卜餐点时，按每只兔子一根来核对。看图一一配对，选出两组的数量关系。",
+    "answer": "兔子多",
+    "options": [
+      "兔子多",
+      "同样多",
+      "萝卜多"
+    ],
+    "explanation": "把4只兔子分别和3根萝卜配对，萝卜配完后还有兔子没有配上，所以兔子多。",
+    "hint": "从一只兔子和一根萝卜开始配，配完一对再找下一对。",
+    "knowledge_point": "配一配，比多少",
+    "difficulty": 1,
+    "id": 1102,
+    "score": 5,
+    "numberTask": {
+      "stage": "independent",
+      "visual": {
+        "kind": "compare",
+        "left": 4,
+        "right": 3,
+        "leftEmoji": "🐰",
+        "rightEmoji": "🥕",
+        "leftLabel": "兔子",
+        "rightLabel": "萝卜"
+      },
+      "hints": [
+        "试着让上面一个和下面一个配成一对。",
+        "一个配一个，看看哪一组还剩下；没有剩下就是同样多。"
+      ]
+    },
+    "audio": {
+      "question": "/audio/26/26b529ae12d9ec16e6295ae1f899c0f93e8331f87466d2620ff314f346ef8608.edge-49dfa39498b6.mp3",
+      "explanation": "/audio/2e/2eb22925a05e430214436e153218d0b32139d38e01ec444864c08e74a5b27bb9.edge-f11c501da34b.mp3",
+      "options": [
+        "/audio/72/72002b86b01b525baf99e82532775e2d2fc2f757c9a170387d98194edf740623.edge-872cee965535.mp3",
+        "/audio/4b/4b17880e1cc99e1c31b7d56ef446c2a6271c2e39da942e90b01a2f3417a2dd00.edge-e006125fb716.mp3",
+        "/audio/9e/9e31e76f232c731e1ea0a5f5e9c82ccc2ffd08628ba854555e491e08f429b39a.edge-fdb57ffcb36c.mp3"
+      ]
+    }
+  },
+  {
+    "type": "choice",
+    "question": "农场小朋友要核对图里萝卜和兔子的数量，打算让每只兔子对应一根萝卜。看图配一配，选出两组的关系。",
+    "answer": "萝卜多",
+    "options": [
+      "兔子多",
+      "同样多",
+      "萝卜多"
+    ],
+    "explanation": "3只兔子分别和3根萝卜配对后，还有萝卜没有配上，所以萝卜多。",
+    "hint": "先让每只兔子找到一根萝卜，再看看是否还有物品没配上。",
+    "knowledge_point": "配一配，比多少",
+    "difficulty": 1,
+    "id": 1103,
+    "score": 5,
+    "numberTask": {
+      "stage": "independent",
+      "visual": {
+        "kind": "compare",
+        "left": 3,
+        "right": 5,
+        "leftEmoji": "🐰",
+        "rightEmoji": "🥕",
+        "leftLabel": "兔子",
+        "rightLabel": "萝卜"
+      },
+      "hints": [
+        "试着让上面一个和下面一个配成一对。",
+        "一个配一个，看看哪一组还剩下；没有剩下就是同样多。"
+      ]
+    },
+    "audio": {
+      "question": "/audio/21/212be7ea667cc7b9fdb9848ca3c9755693496b407e412888b56fdbb2d2f9f1f5.edge-4520eb4ce087.mp3",
+      "explanation": "/audio/5f/5f9dff99f11c33e815197cc00b2aa0609f1aefc223120c6e304e7a71e94aa668.edge-058a58bed697.mp3",
+      "options": [
+        "/audio/72/72002b86b01b525baf99e82532775e2d2fc2f757c9a170387d98194edf740623.edge-872cee965535.mp3",
+        "/audio/4b/4b17880e1cc99e1c31b7d56ef446c2a6271c2e39da942e90b01a2f3417a2dd00.edge-e006125fb716.mp3",
+        "/audio/9e/9e31e76f232c731e1ea0a5f5e9c82ccc2ffd08628ba854555e491e08f429b39a.edge-fdb57ffcb36c.mp3"
+      ]
+    }
+  },
+  {
+    "type": "choice",
+    "question": "点一列，把一只兔子和一根萝卜配成对。配完后，你发现了什么？",
+    "answer": "同样多",
+    "options": [
+      "兔子多",
+      "同样多",
+      "萝卜多"
+    ],
+    "explanation": "5只兔子和5根萝卜可以一一配成5对，没有剩下，所以同样多。",
+    "hint": "点一列配一对，再看看有没有剩下的兔子或萝卜。",
+    "knowledge_point": "配一配，比多少",
+    "difficulty": 1,
+    "id": 1104,
+    "score": 5,
+    "numberTask": {
+      "stage": "independent",
+      "visual": {
+        "kind": "compare",
+        "left": 5,
+        "right": 5,
+        "leftEmoji": "🐰",
+        "rightEmoji": "🥕",
+        "leftLabel": "兔子",
+        "rightLabel": "萝卜"
+      },
+      "hints": [
+        "试着让上面一个和下面一个配成一对。",
+        "一个配一个，看看哪一组还剩下；没有剩下就是同样多。"
+      ]
+    },
+    "audio": {
+      "question": "/audio/8f/8f4da227f587afa05d2feccc1f338916a3d234bd333b48dc60a0b46a9f910e15.edge-c3a62e3eeff6.mp3",
+      "explanation": "/audio/eb/eb34c36bb145e320fec1ee60b66012110b06a94cb8af242c6e9f4c384f83a945.edge-1e0dde8df2a9.mp3",
+      "options": [
+        "/audio/72/72002b86b01b525baf99e82532775e2d2fc2f757c9a170387d98194edf740623.edge-872cee965535.mp3",
+        "/audio/4b/4b17880e1cc99e1c31b7d56ef446c2a6271c2e39da942e90b01a2f3417a2dd00.edge-e006125fb716.mp3",
+        "/audio/9e/9e31e76f232c731e1ea0a5f5e9c82ccc2ffd08628ba854555e491e08f429b39a.edge-fdb57ffcb36c.mp3"
+      ]
+    }
+  },
+  {
+    "type": "choice",
+    "question": "小鸟要找窝休息，帮看护员检查一只小鸟配一个小窝。看图配一配，选出两组的数量关系。",
+    "answer": "小鸟多",
+    "options": [
+      "小鸟多",
+      "同样多",
+      "小窝多"
+    ],
+    "explanation": "4个小窝分别和4只小鸟配对后，还有一只小鸟没有配上，所以小鸟多。",
+    "hint": "先让每只小鸟和一个小窝配成一对，再看看有没有剩下。",
+    "knowledge_point": "配一配，比多少",
+    "difficulty": 2,
+    "id": 1105,
+    "score": 5,
+    "numberTask": {
+      "stage": "transfer",
+      "visual": {
+        "kind": "compare",
+        "left": 5,
+        "right": 4,
+        "leftEmoji": "🐦",
+        "rightEmoji": "🪹",
+        "leftLabel": "小鸟",
+        "rightLabel": "小窝"
+      },
+      "hints": [
+        "试着让上面一个和下面一个配成一对。",
+        "一个配一个，看看哪一组还剩下；没有剩下就是同样多。"
+      ]
+    },
+    "audio": {
+      "question": "/audio/35/35c3c68dc405fb7d7a2334870ed8a1e15b21012a1268c5e3fb86563c0150a0ec.edge-eae3dad554b9.mp3",
+      "explanation": "/audio/50/50658d81e3f54bb26449341e45585709cf6edc68d8ad9123a274cb71c2aadb75.edge-5d611cdf09ec.mp3",
+      "options": [
+        "/audio/7e/7ed065d97eecad056b43d1ecbe3f7cd4a44301a87c377a07613b18972dee02c7.edge-5c075c706204.mp3",
+        "/audio/4b/4b17880e1cc99e1c31b7d56ef446c2a6271c2e39da942e90b01a2f3417a2dd00.edge-e006125fb716.mp3",
+        "/audio/a3/a3a7e6b99bd4d6d2f9c594d09d5fa4b43dd308eba404d731fc4ce3a90d5f3845.edge-d9fcc42567b5.mp3"
+      ]
+    }
+  },
+  {
+    "type": "choice",
+    "question": "看护员为鸟窝安排住客，规定一个鸟窝对应一只小鸟。按图一一配对，选一句写进清点记录。",
+    "answer": "小窝多",
+    "options": [
+      "小鸟多",
+      "同样多",
+      "小窝多"
+    ],
+    "explanation": "4只小鸟分别和4个鸟窝配对后，还有鸟窝没有配上，所以小窝多。",
+    "hint": "试着让每只小鸟都配上一个鸟窝，再看看鸟窝是否也都配上了。",
+    "knowledge_point": "配一配，比多少",
+    "difficulty": 2,
+    "id": 1106,
+    "score": 5,
+    "numberTask": {
+      "stage": "transfer",
+      "visual": {
+        "kind": "compare",
+        "left": 4,
+        "right": 6,
+        "leftEmoji": "🐦",
+        "rightEmoji": "🪹",
+        "leftLabel": "小鸟",
+        "rightLabel": "小窝"
+      },
+      "hints": [
+        "试着让上面一个和下面一个配成一对。",
+        "一个配一个，看看哪一组还剩下；没有剩下就是同样多。"
+      ]
+    },
+    "audio": {
+      "question": "/audio/2e/2e440de660c37290ba0ec3390bb21e277d902d3fe7ff9d6ea3f0660441957756.edge-79d27cb30501.mp3",
+      "explanation": "/audio/b9/b9b78d7f7dcf1fc280a65d6cad8ba0e4296cfbfd506c8b1642bf4d4d22f66296.edge-e197f3cd42b9.mp3",
+      "options": [
+        "/audio/7e/7ed065d97eecad056b43d1ecbe3f7cd4a44301a87c377a07613b18972dee02c7.edge-5c075c706204.mp3",
+        "/audio/4b/4b17880e1cc99e1c31b7d56ef446c2a6271c2e39da942e90b01a2f3417a2dd00.edge-e006125fb716.mp3",
+        "/audio/a3/a3a7e6b99bd4d6d2f9c594d09d5fa4b43dd308eba404d731fc4ce3a90d5f3845.edge-d9fcc42567b5.mp3"
+      ]
+    }
+  },
+  {
+    "type": "choice",
+    "question": "猫咪食堂开门前，给画面中的小猫和碗逐个配成一对。配完后选出最合适的情况。",
+    "answer": "刚好够",
+    "options": [
+      "不够",
+      "刚好够",
+      "够，还有剩下"
+    ],
+    "explanation": "画面里有3只小猫和3个碗。一只猫配一个碗后都配上了，也没有碗剩下，所以刚好够。",
+    "hint": "从一只小猫开始，给它配一个碗，再依次配下去。",
+    "knowledge_point": "分一分，够不够",
+    "difficulty": 1,
+    "id": 1201,
+    "score": 5,
+    "numberTask": {
+      "stage": "guided",
+      "visual": {
+        "kind": "share",
+        "learners": 3,
+        "resources": 3,
+        "learnerEmoji": "🐱",
+        "resourceEmoji": "🥣",
+        "learnerLabel": "小猫",
+        "resourceLabel": "碗"
+      },
+      "hints": [
+        "试着给每个朋友放一个。",
+        "每人一个。还有朋友没分到就是不够，每人都有且没有剩下就是刚好。"
+      ]
+    },
+    "audio": {
+      "question": "/audio/eb/ebe76a877d094ed1859368c69b902171870689f4baf223d2ff135d4f308aab66.edge-90dbcddfc15a.mp3",
+      "explanation": "/audio/0f/0fb8ca7f41f4ca4285e0d7b72e8f1d515548e38ec6780b167af033fafcf8b3b7.edge-d0e69d49a93f.mp3",
+      "options": [
+        "/audio/cf/cfe355d8c7494bd3ebde317186f25c21458e6bf4fae43c948f9961ed1e9e3fbf.edge-fca67726d6ed.mp3",
+        "/audio/0f/0f306e6f6e72fd19d1be825964277e3aa7661d6b4c89263502dff427b777c5b1.edge-68fc3075cdb5.mp3",
+        "/audio/89/89d0fcd5b67252255cc2e2149bf2847ddfbc0a5a8c15a1f57eaf96e61abb4789.edge-196beefa9d62.mp3"
+      ]
+    }
+  },
+  {
+    "type": "choice",
+    "question": "小猫们要喝水了。照着一只猫配一个碗的办法操作，再选出分配结果。",
+    "answer": "不够",
+    "options": [
+      "不够",
+      "刚好够",
+      "够，还有剩下"
+    ],
+    "explanation": "画面里有4只小猫和3个碗。每只猫配一个碗后，还会有一只小猫没有碗，所以不够。",
+    "hint": "先给每只小猫各配一个碗，别让同一个碗配给两只猫。",
+    "knowledge_point": "分一分，够不够",
+    "difficulty": 1,
+    "id": 1202,
+    "score": 5,
+    "numberTask": {
+      "stage": "independent",
+      "visual": {
+        "kind": "share",
+        "learners": 4,
+        "resources": 3,
+        "learnerEmoji": "🐱",
+        "resourceEmoji": "🥣",
+        "learnerLabel": "小猫",
+        "resourceLabel": "碗"
+      },
+      "hints": [
+        "试着给每个朋友放一个。",
+        "每人一个。还有朋友没分到就是不够，每人都有且没有剩下就是刚好。"
+      ]
+    },
+    "audio": {
+      "question": "/audio/92/9208e10014278aef286e47e98b721a9355725c200e50980061b9931fae5efe1d.edge-c3f0a8b6b274.mp3",
+      "explanation": "/audio/b0/b0e6beb54b6e375c62858e0fed87854e397c588d37f2d983f5f6efc4b36090a5.edge-0c20464b2846.mp3",
+      "options": [
+        "/audio/cf/cfe355d8c7494bd3ebde317186f25c21458e6bf4fae43c948f9961ed1e9e3fbf.edge-fca67726d6ed.mp3",
+        "/audio/0f/0f306e6f6e72fd19d1be825964277e3aa7661d6b4c89263502dff427b777c5b1.edge-68fc3075cdb5.mp3",
+        "/audio/89/89d0fcd5b67252255cc2e2149bf2847ddfbc0a5a8c15a1f57eaf96e61abb4789.edge-196beefa9d62.mp3"
+      ]
+    }
+  },
+  {
+    "type": "choice",
+    "question": "小猫食堂收工了，值日生要核对碗有没有都找到小猫搭档。逐只配好后，选出检查结果。",
+    "answer": "够，还有剩下",
+    "options": [
+      "不够",
+      "刚好够",
+      "够，还有剩下"
+    ],
+    "explanation": "画面里有3只小猫和5个碗。给每只猫配一个碗后，还有碗没有配上小猫，所以够用，还有剩下。",
+    "hint": "逐只给小猫配碗，留心哪些碗还没找到搭档。",
+    "knowledge_point": "分一分，够不够",
+    "difficulty": 1,
+    "id": 1203,
+    "score": 5,
+    "numberTask": {
+      "stage": "independent",
+      "visual": {
+        "kind": "share",
+        "learners": 3,
+        "resources": 5,
+        "learnerEmoji": "🐱",
+        "resourceEmoji": "🥣",
+        "learnerLabel": "小猫",
+        "resourceLabel": "碗"
+      },
+      "hints": [
+        "试着给每个朋友放一个。",
+        "每人一个。还有朋友没分到就是不够，每人都有且没有剩下就是刚好。"
+      ]
+    },
+    "audio": {
+      "question": "/audio/7d/7d16b6d0e4ee5bd98c9072ada3a00d482dd58cdfb0f506c88583268437c17333.edge-3525a425f1d5.mp3",
+      "explanation": "/audio/9a/9a9c31425f80804757eafcebb50d013a8dcea1c3a007efeab027fa9332ba075b.edge-668c9f0ebc20.mp3",
+      "options": [
+        "/audio/cf/cfe355d8c7494bd3ebde317186f25c21458e6bf4fae43c948f9961ed1e9e3fbf.edge-fca67726d6ed.mp3",
+        "/audio/0f/0f306e6f6e72fd19d1be825964277e3aa7661d6b4c89263502dff427b777c5b1.edge-68fc3075cdb5.mp3",
+        "/audio/89/89d0fcd5b67252255cc2e2149bf2847ddfbc0a5a8c15a1f57eaf96e61abb4789.edge-196beefa9d62.mp3"
+      ]
+    }
+  },
+  {
+    "type": "choice",
+    "question": "小猫和碗要整理成一对一的组合。看画面逐个配对，再选配对结束时的情形。",
+    "answer": "刚好够",
+    "options": [
+      "不够",
+      "刚好够",
+      "够，还有剩下"
+    ],
+    "explanation": "画面里有5只小猫和5个碗。一只猫配一个碗后，所有猫和碗都配成了对，没有剩下，所以刚好够。",
+    "hint": "先把一只小猫和一个碗配起来，再接着配其他的。",
+    "knowledge_point": "分一分，够不够",
+    "difficulty": 1,
+    "id": 1204,
+    "score": 5,
+    "numberTask": {
+      "stage": "independent",
+      "visual": {
+        "kind": "share",
+        "learners": 5,
+        "resources": 5,
+        "learnerEmoji": "🐱",
+        "resourceEmoji": "🥣",
+        "learnerLabel": "小猫",
+        "resourceLabel": "碗"
+      },
+      "hints": [
+        "试着给每个朋友放一个。",
+        "每人一个。还有朋友没分到就是不够，每人都有且没有剩下就是刚好。"
+      ]
+    },
+    "audio": {
+      "question": "/audio/51/51412e4584941c0fc44621fc5fc5634abad4c1d63085dff78bd3df5c6d1c5fff.edge-1c0e08302fb5.mp3",
+      "explanation": "/audio/cf/cf49b46b04458c32d695beb1c2be1a0b034ee8a0413096b72d8479174174f632.edge-3f39f683fb4b.mp3",
+      "options": [
+        "/audio/cf/cfe355d8c7494bd3ebde317186f25c21458e6bf4fae43c948f9961ed1e9e3fbf.edge-fca67726d6ed.mp3",
+        "/audio/0f/0f306e6f6e72fd19d1be825964277e3aa7661d6b4c89263502dff427b777c5b1.edge-68fc3075cdb5.mp3",
+        "/audio/89/89d0fcd5b67252255cc2e2149bf2847ddfbc0a5a8c15a1f57eaf96e61abb4789.edge-196beefa9d62.mp3"
+      ]
+    }
+  },
+  {
+    "type": "choice",
+    "question": "小熊们准备野餐，按一只小熊配一个杯子的办法分一分。完成后选出最合适的情况。",
+    "answer": "够，还有剩下",
+    "options": [
+      "不够",
+      "刚好够",
+      "够，还有剩下"
+    ],
+    "explanation": "画面里有4只小熊和5个杯子。每只小熊配一个杯子后，还有一个杯子没有配上，所以够用，还有剩下。",
+    "hint": "先拿一个杯子配给一只小熊，再依次给其他小熊配杯子。",
+    "knowledge_point": "分一分，够不够",
+    "difficulty": 2,
+    "id": 1205,
+    "score": 5,
+    "numberTask": {
+      "stage": "transfer",
+      "visual": {
+        "kind": "share",
+        "learners": 4,
+        "resources": 5,
+        "learnerEmoji": "🐻",
+        "resourceEmoji": "🥤",
+        "learnerLabel": "小熊",
+        "resourceLabel": "杯子"
+      },
+      "hints": [
+        "试着给每个朋友放一个。",
+        "每人一个。还有朋友没分到就是不够，每人都有且没有剩下就是刚好。"
+      ]
+    },
+    "audio": {
+      "question": "/audio/c5/c5fc8a1843f9b0d3f41c0e0b3e339d2d60616aacdf791cf0e8a608881e9b743c.edge-1da75e42ed77.mp3",
+      "explanation": "/audio/07/07cc6cd1a662b2a78c51107fc0c0581d1892dfa600bb72f35ad704fa10001ed5.edge-b6e707b2ca97.mp3",
+      "options": [
+        "/audio/cf/cfe355d8c7494bd3ebde317186f25c21458e6bf4fae43c948f9961ed1e9e3fbf.edge-fca67726d6ed.mp3",
+        "/audio/0f/0f306e6f6e72fd19d1be825964277e3aa7661d6b4c89263502dff427b777c5b1.edge-68fc3075cdb5.mp3",
+        "/audio/89/89d0fcd5b67252255cc2e2149bf2847ddfbc0a5a8c15a1f57eaf96e61abb4789.edge-196beefa9d62.mp3"
+      ]
+    }
+  },
+  {
+    "type": "choice",
+    "question": "小熊们排好队等杯子。请把杯子逐个配给不同的小熊，再选出配完后的情况。",
+    "answer": "不够",
+    "options": [
+      "不够",
+      "刚好够",
+      "够，还有剩下"
+    ],
+    "explanation": "画面里有5只小熊和4个杯子。每只小熊需要一个杯子，配完后会有一只小熊没有杯子，所以不够。",
+    "hint": "从队伍第一只小熊开始，每只小熊配一个不同的杯子。",
+    "knowledge_point": "分一分，够不够",
+    "difficulty": 2,
+    "id": 1206,
+    "score": 5,
+    "numberTask": {
+      "stage": "transfer",
+      "visual": {
+        "kind": "share",
+        "learners": 5,
+        "resources": 4,
+        "learnerEmoji": "🐻",
+        "resourceEmoji": "🥤",
+        "learnerLabel": "小熊",
+        "resourceLabel": "杯子"
+      },
+      "hints": [
+        "试着给每个朋友放一个。",
+        "每人一个。还有朋友没分到就是不够，每人都有且没有剩下就是刚好。"
+      ]
+    },
+    "audio": {
+      "question": "/audio/b9/b9752c047947891d051e6b773ec991a35169a1f11b696a82e582d77581fc05d1.edge-e3073cc6232b.mp3",
+      "explanation": "/audio/68/68b48b1c3b9b525fdb9015cf4929dbc86cc481a83f1485f0e6b1fc3fe4abe8b0.edge-b80c3595e90c.mp3",
+      "options": [
+        "/audio/cf/cfe355d8c7494bd3ebde317186f25c21458e6bf4fae43c948f9961ed1e9e3fbf.edge-fca67726d6ed.mp3",
+        "/audio/0f/0f306e6f6e72fd19d1be825964277e3aa7661d6b4c89263502dff427b777c5b1.edge-68fc3075cdb5.mp3",
+        "/audio/89/89d0fcd5b67252255cc2e2149bf2847ddfbc0a5a8c15a1f57eaf96e61abb4789.edge-196beefa9d62.mp3"
+      ]
+    }
+  }
+]

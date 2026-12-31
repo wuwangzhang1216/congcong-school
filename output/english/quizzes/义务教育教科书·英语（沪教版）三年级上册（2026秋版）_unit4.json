@@ -1,0 +1,689 @@
+{
+  "textbook": "（根据2022年版课程标准修订）义务教育教科书·英语 三年级上册（沪教版·2026秋版）",
+  "unit": "Unit 4 How do we have fun?",
+  "unit_number": 4,
+  "unit_test": {
+    "title": "Unit 4 How do we have fun?·配套练习",
+    "total_score": 180,
+    "time_minutes": 18,
+    "questions": [
+      {
+        "type": "choice",
+        "question": "At break time, Amy turns a rope and jumps over it again and again. What can Amy say?",
+        "options": [
+          "I can run.",
+          "I can fly a kite.",
+          "I can skip.",
+          "I can ride a bike."
+        ],
+        "answer": "C",
+        "explanation": "Amy is jumping over a rope repeatedly, so the matching activity is skip. After can, use the action word directly: I can skip.",
+        "knowledge_point": "Unit 4 核心词汇",
+        "difficulty": 1,
+        "score": 10,
+        "id": 40001,
+        "hint": "Look for the action Amy repeats with the rope.",
+        "audio": {
+          "question": "/audio/9c/9ca174ab592e520d68536423395e91d8a0b142e02e879dd5cbf5a3d9760457f3.mp3",
+          "explanation": "/audio/77/77ff3523b7b17853a5de425ec37aeae56e68c6afdf278b7bf97f46ebe14686db.mp3",
+          "options": [
+            "/audio/25/2519ce8ea2c7f0ab4f0ad35bedaebc931ee590fd82618ec0b3a43967e46132f3.mp3",
+            "/audio/7b/7b3774a121a32e0e693bb314e93a9e236203310e0efdcabcd97d3bb11ddb66ac.mp3",
+            "/audio/1d/1d5b213d0193ac561fb227f73cb8b93ee39a286b38eabcfb0be0ba5d521e420b.mp3",
+            "/audio/64/6414924dabed0f6691c9b804607274839168164e452b270916f44ec9a3cafc2e.mp3"
+          ]
+        }
+      },
+      {
+        "type": "matching",
+        "question": "把每个英文活动词块和相符的中文情景配起来。",
+        "options": [
+          "skip",
+          "run",
+          "fly a kite",
+          "ride a bike",
+          "快速向前跑",
+          "让风筝在空中飞",
+          "沿着小路骑自行车",
+          "连续越过跳绳"
+        ],
+        "answer": "A-4,B-1,C-2,D-3",
+        "explanation": "skip 是连续跳绳，run 是跑，fly a kite 是让风筝飞，ride a bike 是骑自行车。逐个核对动作和情景即可配对。",
+        "knowledge_point": "Unit 4 核心词汇",
+        "difficulty": 1,
+        "score": 10,
+        "id": 40002,
+        "hint": "先认出每个英文词块表示的活动，再找对应的动作情景。",
+        "audio": {
+          "question": "/audio/15/15832ba79a08049be25470fe394d728a38240570b89de0f98572b9e2e79f3ae8.mp3",
+          "explanation": "/audio/ae/aeb8de0c0ec64d19b09b459ad6b30f85d0b209c262df6262a75881959b28a5c9.mp3",
+          "options": [
+            "/audio/6f/6f1e66f620483e5d6ff09347cd45358a8a8cb994a38f93285f5a42c7fe78f5af.mp3",
+            "/audio/1a/1a6e2634b921672969a7229d997cca7260f9f046b5bd23170bc0b748846f4826.mp3",
+            "/audio/4e/4e94148340a5ced5b504bec6151d22e430169cfce51a8817b7971fd3daaa0e55.mp3",
+            "/audio/21/214bd9caa23a97143be8600e2a5fb437ce887edb2d97fd01c1a364f007c5044f.mp3",
+            "/audio/b0/b0acf0023f9a9f606a266ec5b0025fd7f59386d3f149d95db9fe267fba9639a0.mp3",
+            "/audio/c3/c3602a3e5602b4357515fa35bec07891178cba20fa91ce5c6fe1473e6f4d8790.mp3",
+            "/audio/1e/1e5e8e29c049d4ecb39e713745776ffffc7ea1d5bd06b4394f6fadc9967b7622.mp3",
+            "/audio/4e/4eb3de87c1872cc6395bccfb21f48e327018fa8ff28e26f6ff68c72711590b28.mp3"
+          ]
+        }
+      },
+      {
+        "type": "word_order",
+        "question": "Put these words in order to make a sentence that starts with I and says you can run.",
+        "options": [
+          "run",
+          "I",
+          "can"
+        ],
+        "answer": "I,can,run",
+        "explanation": "I 放在句首，can 后面直接接动作 run，组成 I can run.",
+        "knowledge_point": "Unit 4 核心词汇",
+        "difficulty": 1,
+        "score": 10,
+        "id": 40003,
+        "hint": "先找句子的开头，再把动作词放在 can 后面。",
+        "audio": {
+          "question": "/audio/b4/b46c0f80304f5ec4a69f8457ea36ffd08e73130901be124f6b56634658c7a390.mp3",
+          "explanation": "/audio/1c/1c577a15358266a1706c4a6b30099e8c7368a6e11f7890d6208f31f719dc54d1.mp3",
+          "options": [
+            "/audio/1a/1a6e2634b921672969a7229d997cca7260f9f046b5bd23170bc0b748846f4826.mp3",
+            "/audio/7f/7f7e65e71f31f277c8e05fd5ff36b260943f50c89e95e7fe019c851ebf453a03.mp3",
+            "/audio/30/30451e10f92bc0267e206e27c7bdc8e07d3adcb1729c5511b741db7054c9b8d1.mp3"
+          ]
+        }
+      },
+      {
+        "type": "fill_blank_text",
+        "question": "Complete the sentence with the Unit 4 phrase that matches the action. Ben pedals along the path on a bike. Ben can ____.",
+        "options": [],
+        "answer": "ride a bike",
+        "explanation": "Ben 骑着自行车沿路前进，对应 ride a bike。放进句子后是 Ben can ride a bike。",
+        "knowledge_point": "Unit 4 核心词汇",
+        "difficulty": 1,
+        "score": 10,
+        "id": 40004,
+        "hint": "先看 Ben 骑什么，再找对应的活动词组。",
+        "audio": {
+          "question": "/audio/55/55cbcdf4c687133e15bb84a745ded2c101b91584cb6ab9f60d68a644e764d8be.mp3",
+          "explanation": "/audio/bd/bdfe310de0bee3c4e22755f91c988e1ce388154286d0a0daffe8d36ba145fb80.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "true_false",
+        "question": "Mia holds a kite string as the kite rises in the wind. Mia is flying a kite.",
+        "options": [],
+        "answer": "对",
+        "explanation": "Mia 手里牵着风筝线，风筝正在升起，她正在放风筝，所以这句话正确。",
+        "knowledge_point": "Unit 4 核心词汇",
+        "difficulty": 1,
+        "score": 10,
+        "id": 40005,
+        "hint": "先判断风筝和线索显示的是哪种活动。",
+        "audio": {
+          "question": "/audio/41/4191d0118c383708702421825438242a95fe6f313be0a974d81d9a873edd4e13.mp3",
+          "explanation": "/audio/0a/0a3d7d55d109aa5063669f81b418bfa7e776b6cb0cd9231e3c6b2f1d99dede42.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "choice",
+        "question": "Jay stands on a small board with wheels and rolls along the path. Which word names what he is riding?",
+        "options": [
+          "skateboard",
+          "bike",
+          "kite",
+          "rope"
+        ],
+        "answer": "A",
+        "explanation": "Jay 脚下是带轮子的滑板，因此用 skateboard。bike 是自行车，kite 是风筝，rope 是绳子。",
+        "knowledge_point": "Unit 4 核心词汇",
+        "difficulty": 1,
+        "score": 10,
+        "id": 40006,
+        "hint": "注意 Jay 脚下带轮子的物品是什么。",
+        "audio": {
+          "question": "/audio/25/25727b0b7a2e8acc4bdc32dfe73a62a43ccfd67e3b791afc3bd742515d336ebb.mp3",
+          "explanation": "/audio/8c/8ca693d7eb4e67c1e768c65ff256c5afbd6db2237eda1a7704cd036cf0209cb5.mp3",
+          "options": [
+            "/audio/74/74eb03fc1593083fdb33361287d4eff49d0d7e037c2ec183e00920bbc6d25a6d.mp3",
+            "/audio/b1/b1c7fad61b048f1bef2b51f95e47bd1ba36558da19a9eaa4683b676c70bec699.mp3",
+            "/audio/82/8266fb8ce94b95dbb78c585a1ec278c2a8d0097e476663f0b165100a18e5a3e2.mp3",
+            "/audio/32/32c18b3142c2b2aeee099fbd74de3fb7474681f4bd26dc52b5e557a1f2049cdf.mp3"
+          ]
+        }
+      },
+      {
+        "type": "word_order",
+        "question": "在公园里，给拿着风筝的孩子排一句话。以“I”开头，并用上每个词块：kite.，I，a，can，fly。",
+        "options": [
+          "kite.",
+          "I",
+          "a",
+          "can",
+          "fly"
+        ],
+        "answer": "I,can,fly,a,kite.",
+        "explanation": "句子要先说“I”，再用“I can + 动作”表达会做什么，最后组成“fly a kite”。",
+        "knowledge_point": "Unit 4 重点句型",
+        "difficulty": 1,
+        "score": 10,
+        "id": 40007,
+        "hint": "先找句子开头的“I”，再想想 can 后面接什么。",
+        "audio": {
+          "question": "/audio/e6/e668f3cdba393c4339c1ee73356e96eca338a5b0248056b1b9cee7d8ec2098f5.mp3",
+          "explanation": "/audio/ae/ae722d2aaea0b9b6030c669df8775910d4d1df62757cefedae9d7c186ecd582e.mp3",
+          "options": [
+            "/audio/87/874579fe566bb9388a037f5d8e302331d073ea75e41e0c1baf8caf39a7b375cd.mp3",
+            "/audio/7f/7f7e65e71f31f277c8e05fd5ff36b260943f50c89e95e7fe019c851ebf453a03.mp3",
+            "/audio/45/45347bcb800c5d0a303b3b646a9cca41ac7b3d195566f5244bdf58c084f55d51.mp3",
+            "/audio/30/30451e10f92bc0267e206e27c7bdc8e07d3adcb1729c5511b741db7054c9b8d1.mp3",
+            "/audio/cf/cf109dd48f6650c44201537085e442061a5ced3063efe7645b373fd13b1658bb.mp3"
+          ]
+        }
+      },
+      {
+        "type": "matching",
+        "question": "把公园活动词和对应的中文意思配起来。",
+        "options": [
+          "A. run",
+          "B. fly a kite",
+          "C. skateboard",
+          "D. ride a bike",
+          "1. 玩滑板",
+          "2. 骑自行车",
+          "3. 放风筝",
+          "4. 跑"
+        ],
+        "answer": "A-4,B-3,C-1,D-2",
+        "explanation": "run 是跑，fly a kite 是放风筝，skateboard 是玩滑板，ride a bike 是骑自行车。",
+        "knowledge_point": "Unit 4 重点句型",
+        "difficulty": 1,
+        "score": 10,
+        "id": 40008,
+        "hint": "从你熟悉的活动词开始，逐个找意思相同的中文词块。",
+        "audio": {
+          "question": "/audio/ae/aedc35d83ced2b1117d79e2d7f0c2aaedd47e72f7b2bddc891673792659ace6e.mp3",
+          "explanation": "/audio/7e/7e4badc7925a096f0b963ccc1280fd43f4c238f999584ff1af87ef69aaba1bec.mp3",
+          "options": [
+            "/audio/65/65bbbb08084ccd2385fbf4d83ab3f52a958a09bca3e471313f92210f57017796.mp3",
+            "/audio/4d/4d430d780585a65eebea70c6ff185a56f25c6667b461d718e6f086b885187b12.mp3",
+            "/audio/76/76717eb53fca803e5ef347f34dcf2517806f25322c9604fab9268a1175a2905b.mp3",
+            "/audio/04/04f03d000789e3c632e686448ed6302489d49325add7e421cc5ea685ff041c2f.mp3",
+            "/audio/0f/0f247f9205e688f2f62b5f78c817f03491c4ecfad8d5f68198dad2a74115022f.mp3",
+            "/audio/7b/7b55c9e91e5496f2f57035119af7cbdb3a0e92c147bea3e87b2288fec16d9577.mp3",
+            "/audio/d4/d4a41d3f6c810766c5cfc01defb342feb81192c70265475b6d218fef2f042e6c.mp3",
+            "/audio/5a/5aa5914ec498857110361565ae85b69de10171474c33f36111c105a8e2c16717.mp3"
+          ]
+        }
+      },
+      {
+        "type": "true_false",
+        "question": "在句子“Mia can skip”中，can 放在动作词前面。",
+        "options": [],
+        "answer": "对",
+        "explanation": "句型是“人物 + can + 动作词”，所以 can 在动作词 skip 前面，这个说法正确。",
+        "knowledge_point": "Unit 4 重点句型",
+        "difficulty": 1,
+        "score": 10,
+        "id": 40009,
+        "hint": "看看句子里 can 和 skip 的先后位置。",
+        "audio": {
+          "question": "/audio/c2/c23de2b1820e00ad30f1f4803c7f513d744f1ff21abc796e00c5fdafd664a1bb.mp3",
+          "explanation": "/audio/d1/d1ca6298c1e7d3734bff89f5b50be883fb8b70c1dd61c9d6fe0ed85cbcebd19f.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "fill_blank_text",
+        "question": "Nina 在体育课上反复跳过一根绳子。用一个动作词补全句子：She can ____。",
+        "options": [],
+        "answer": "skip",
+        "explanation": "跳绳这个动作可以用 skip 表达，所以句子是“She can skip.”",
+        "knowledge_point": "Unit 4 重点句型",
+        "difficulty": 1,
+        "score": 10,
+        "id": 40010,
+        "hint": "想一想，反复跳过绳子对应哪个动作词。",
+        "audio": {
+          "question": "/audio/5e/5ee72a77d5e7659cf394827ede974f9f23145b3d3f1f3c2397a26d21b104910f.mp3",
+          "explanation": "/audio/bb/bb09141cd80feb8ef3ac5b3dd7d42dd8a6210fe27321cd65ac60aae2de6d36ed.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "choice",
+        "question": "公园俱乐部要给一张照片配英文说明：Sam 正踩着踏板沿小路骑行。哪句话符合照片内容？",
+        "options": [
+          "Sam can fly a kite.",
+          "Sam can skateboard.",
+          "Sam can run.",
+          "Sam can ride a bike."
+        ],
+        "answer": "D",
+        "explanation": "照片中 Sam 骑着自行车，所以“Sam can ride a bike.”符合画面描述。",
+        "knowledge_point": "Unit 4 重点句型",
+        "difficulty": 1,
+        "score": 10,
+        "id": 40011,
+        "hint": "先找照片里需要踩踏板的活动。",
+        "audio": {
+          "question": "/audio/c4/c40000753629637216e5258aba0ca7dfdfab864424aef0dd13b0431593dac47a.mp3",
+          "explanation": "/audio/24/24426469e9351397c218480f8391a59eea84bd7e65dc4825e1501e820c0071d7.mp3",
+          "options": [
+            "/audio/d2/d290e69e25c94048a289d638e8753454215cdd575cf859d1b1754fd6a6469914.mp3",
+            "/audio/7d/7d8635831145d8ba4f27cb999f6a821fd5452172e9805c42ccc8457a1ea0d261.mp3",
+            "/audio/95/958ed00191a519611c93679a0dcaded56f209343c01f4764c98d35fead639f9a.mp3",
+            "/audio/c0/c0bd9b5e41ed3e08fb65e4b981454133b08479ddba936239a983f0a38ef6fc98.mp3"
+          ]
+        }
+      },
+      {
+        "type": "word_order",
+        "question": "为 Mia 的活动采访排出一个问句。以“What”开头，并把“do”放在句尾。",
+        "options": [
+          "do?",
+          "can",
+          "What",
+          "Mia"
+        ],
+        "answer": "What,can,Mia,do?",
+        "explanation": "询问 Mia 会做什么，要用“What can Mia do?”，其中 can 放在人物 Mia 前面。",
+        "knowledge_point": "Unit 4 重点句型",
+        "difficulty": 1,
+        "score": 10,
+        "id": 40012,
+        "hint": "先放句首的“What”，再按英语问句的语序排列其余词块。",
+        "audio": {
+          "question": "/audio/df/dfa213aa1dc727cffa12a46bdc1ab37096988c2c961fd8b23469ab339cf28f18.mp3",
+          "explanation": "/audio/57/575a17215c6d6b57e392d5d1b4e3302292c177d72091c6bd8de4cee378626f47.mp3",
+          "options": [
+            "/audio/f2/f2afdfba870b63273f53132a75746989c93071a060dc93539902e1292c03308c.mp3",
+            "/audio/30/30451e10f92bc0267e206e27c7bdc8e07d3adcb1729c5511b741db7054c9b8d1.mp3",
+            "/audio/d3/d3d628df19e9beaa506bb7f68d99716765918263dcbfd01971f462b948990550.mp3",
+            "/audio/64/641c89a2fab473429e6ebb237eef2456e9ecdec2fbf5dc2a7dbe9c352ce792ba.mp3"
+          ]
+        }
+      },
+      {
+        "type": "choice",
+        "question": "读公园小记：Kai holds his kite. The kite flies high in the wind. Which activity is Kai doing?",
+        "options": [
+          "skip",
+          "ride a bike",
+          "fly a kite",
+          "run"
+        ],
+        "answer": "C",
+        "explanation": "Kai拿着风筝，风筝在风中高高飞起，说明他在放风筝。",
+        "knowledge_point": "Unit 4 主题阅读",
+        "difficulty": 1,
+        "score": 10,
+        "id": 40013,
+        "hint": "先找小记里提到的物品和它的状态，再判断对应的活动。",
+        "audio": {
+          "question": "/audio/d3/d3380cc421af8f867dabf2da317d7a8258d983f3e41ca80e02c1ef3a5c0b8365.mp3",
+          "explanation": "/audio/5d/5dd8f1a0ea01b5edc30ea99c677d9e4c495ee4d378f66aa8629247f95b921e27.mp3",
+          "options": [
+            "/audio/6f/6f1e66f620483e5d6ff09347cd45358a8a8cb994a38f93285f5a42c7fe78f5af.mp3",
+            "/audio/21/214bd9caa23a97143be8600e2a5fb437ce887edb2d97fd01c1a364f007c5044f.mp3",
+            "/audio/4e/4e94148340a5ced5b504bec6151d22e430169cfce51a8817b7971fd3daaa0e55.mp3",
+            "/audio/1a/1a6e2634b921672969a7229d997cca7260f9f046b5bd23170bc0b748846f4826.mp3"
+          ]
+        }
+      },
+      {
+        "type": "true_false",
+        "question": "便条写着：Jo can ride a bike. 判断陈述：The note says Jo can fly a kite.",
+        "options": [],
+        "answer": "错",
+        "explanation": "便条写的是 Jo 会骑自行车，不是会放风筝，所以这个关于便条内容的陈述是错的。",
+        "knowledge_point": "Unit 4 主题阅读",
+        "difficulty": 1,
+        "score": 10,
+        "id": 40014,
+        "hint": "对照便条里的活动词组，检查陈述说的内容是否一致。",
+        "audio": {
+          "question": "/audio/2c/2cd378910213dab2aae70a68e598004c73fb622e45ffa06dac8c95314adbe794.mp3",
+          "explanation": "/audio/0b/0b5f774e37ed59c6f7761670c056f4cf075ec5a987a1dd7fb475d15a29160f4e.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "word_order",
+        "question": "公园活动牌上的英文词块被打乱了。按“人物 + can + 动作”的顺序排成完整句子。",
+        "options": [
+          "skateboard.",
+          "can",
+          "She"
+        ],
+        "answer": "She,can,skateboard.",
+        "explanation": "人物放在句首，can 后面接动作原形，句子排成 She can skateboard.",
+        "knowledge_point": "Unit 4 主题阅读",
+        "difficulty": 1,
+        "score": 10,
+        "id": 40015,
+        "hint": "先找人物词块，再看 can 后面要接什么。",
+        "audio": {
+          "question": "/audio/6e/6e3515deaacd56eabe2a926df2c804f8212dece175693350a99ad86326f1c401.mp3",
+          "explanation": "/audio/dd/ddaddafd8ae13028314bb3ec45779ad3527ee011b382af85907dc5a635237e3a.mp3",
+          "options": [
+            "/audio/64/64bfab079534de2fda248e25f5786ebac150905ffeea59c19797baa0d7923754.mp3",
+            "/audio/30/30451e10f92bc0267e206e27c7bdc8e07d3adcb1729c5511b741db7054c9b8d1.mp3",
+            "/audio/59/59d3943c372299d6a32b5c2eaa5cfd01d4a40dcf7c1d18ae0fbaca65955573d7.mp3"
+          ]
+        }
+      },
+      {
+        "type": "fill_blank_text",
+        "question": "Park diary: “I jump over a rope again and again. I can ____.” Use one phrase from the word bank: run, skip, fly a kite, ride a bike.",
+        "options": [],
+        "answer": "skip",
+        "explanation": "日记写的是反复跳过绳子，这个活动对应 skip；词库里的其他活动不符合线索。",
+        "knowledge_point": "Unit 4 主题阅读",
+        "difficulty": 1,
+        "score": 10,
+        "id": 40016,
+        "hint": "先看日记里反复做的动作，再从词库中找对应的活动。",
+        "audio": {
+          "question": "/audio/cc/cc6742b7ffdf9e1e6fc0a4846c95c90870d22e9f1d3efdd5c0ceba4ea8b252f4.mp3",
+          "explanation": "/audio/8d/8ddcef4b31dcc54c94b2a77646dd62e396e302e050d80e9c30671c7415168c41.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "choice",
+        "question": "公园活动记录里的句子写错了：Sam can runs. 选出改正后的句子。",
+        "options": [
+          "Sam can running.",
+          "Sam can run.",
+          "Sam cans run."
+        ],
+        "answer": "B",
+        "explanation": "can 后面要接动词原形 run，不能写 runs、running，也不能把 can 写成 cans。",
+        "knowledge_point": "Unit 4 主题阅读",
+        "difficulty": 1,
+        "score": 10,
+        "id": 40017,
+        "hint": "先检查 can 后面的动词形式。",
+        "audio": {
+          "question": "/audio/2b/2b8a1d52a143ac8529aa1cb309e641ebcc0b80c99e9273a63cae68b82a19813f.mp3",
+          "explanation": "/audio/1d/1d15b8d1ba610a95b4d97651a8712940a87ded3986bb15cbd3e4b1c05bae2871.mp3",
+          "options": [
+            "/audio/86/861ca096fe2dcc2d8c16896673b9ed08532494eae4825142b07958805c351b9d.mp3",
+            "/audio/95/958ed00191a519611c93679a0dcaded56f209343c01f4764c98d35fead639f9a.mp3",
+            "/audio/15/15ee5dc9f24e6322475eef950bca15a7f074e8b3d490c294b9ab370f05ac83a5.mp3"
+          ]
+        }
+      },
+      {
+        "type": "matching",
+        "question": "公园社团记录：May can skip. Ben can run. Tom can fly a kite. Mia can ride a bike. 根据记录，把每个问题与合适的回答配对。",
+        "options": [
+          "What can May do?",
+          "What can Ben do?",
+          "What can Tom do?",
+          "What can Mia do?",
+          "He can run.",
+          "She can ride a bike.",
+          "He can fly a kite.",
+          "She can skip."
+        ],
+        "answer": "A-4,B-1,C-3,D-2",
+        "explanation": "May 对应 skip，Ben 对应 run，Tom 对应 fly a kite，Mia 对应 ride a bike；回答中的 he、she 也与每个人对应。",
+        "knowledge_point": "Unit 4 主题阅读",
+        "difficulty": 1,
+        "score": 10,
+        "id": 40018,
+        "hint": "先从记录中找出每个人会做的活动，再核对回答里的 he 或 she。",
+        "audio": {
+          "question": "/audio/9c/9cc057702c0797f12e2d12336246738c130c663dff5170f0bc69b627db432a06.mp3",
+          "explanation": "/audio/8e/8edc79f71c3f79e402084eba4c002d624b38d9b48007fdd4b45a18496b8e9be6.mp3",
+          "options": [
+            "/audio/e3/e330c641297897f3a250d2878678edf2007a73c25e135ed0057a44aaf74f1355.mp3",
+            "/audio/8b/8b7a2df7e7d8bcdab44b850dcd02a63a988b118b7a84f6a15200ea54a346694c.mp3",
+            "/audio/e2/e241fb4591918c20aa50b0d92eae9a2b7a3a4756cc8301064a9da3f0a34edee4.mp3",
+            "/audio/1e/1ed297e9b5be515b9d61776b935d40448e99de55d5e5849ef4172c2225d8b5a9.mp3",
+            "/audio/0b/0b1697cb2fa48c5f3b82ebdecf1cf04cb1c75d8791a78cdaaf3582cbe927aaca.mp3",
+            "/audio/08/084ff6b789659c76feb3e5c8b57b0e8b865237aed62b0c4f4a246107f0b567ca.mp3",
+            "/audio/ab/abaed23ad9131b2503c79e178738606be621983934fb8a55b479d3c964a6c293.mp3",
+            "/audio/e2/e23a893e0f6c5032989429a9ef75f8c5d2cfce6a2befa9b2563b1fdc3cd755c2.mp3"
+          ]
+        }
+      }
+    ]
+  },
+  "exam": {
+    "title": "Unit 4 How do we have fun?·单元挑战",
+    "total_score": 60,
+    "time_minutes": 10,
+    "questions": [
+      {
+        "type": "choice",
+        "question": "A child sends a kite into the air at the beach. Which action is the child doing?",
+        "options": [
+          "fly a kite",
+          "run",
+          "skip",
+          "ride a bike"
+        ],
+        "answer": "A",
+        "explanation": "The child is flying a kite. Running and skipping are actions on foot, and riding a bike uses a bicycle.",
+        "knowledge_point": "Unit 4 核心词汇",
+        "difficulty": 2,
+        "score": 10,
+        "id": 40900,
+        "hint": "Notice what is moving in the air.",
+        "audio": {
+          "question": "/audio/a4/a47a7d48816a852a993f0aac2837960eac4eb48c00c67bf62f6e50f668d6b8b0.mp3",
+          "explanation": "/audio/d7/d721db726cb111afc1ec97195e5b1434e893205d23368f2716339c960b0b348e.mp3",
+          "options": [
+            "/audio/4e/4e94148340a5ced5b504bec6151d22e430169cfce51a8817b7971fd3daaa0e55.mp3",
+            "/audio/1a/1a6e2634b921672969a7229d997cca7260f9f046b5bd23170bc0b748846f4826.mp3",
+            "/audio/6f/6f1e66f620483e5d6ff09347cd45358a8a8cb994a38f93285f5a42c7fe78f5af.mp3",
+            "/audio/21/214bd9caa23a97143be8600e2a5fb437ce887edb2d97fd01c1a364f007c5044f.mp3"
+          ]
+        }
+      },
+      {
+        "type": "fill_blank_text",
+        "question": "At the skate park, Ben stands on a board with wheels. Choose one word from the word bank to finish: run / skip / skateboard / ride a bike. He can _____.",
+        "options": [],
+        "answer": "skateboard",
+        "explanation": "Ben stands on a wheeled board, so the action is skateboard. Check that the word fits after “He can.”",
+        "knowledge_point": "Unit 4 核心词汇",
+        "difficulty": 2,
+        "score": 10,
+        "id": 40901,
+        "hint": "Look at the equipment Ben is standing on.",
+        "audio": {
+          "question": "/audio/07/0746b624056cd5b52b69297cfafe972f967d2e51fe0cd0c5b1b022ca241fe9da.mp3",
+          "explanation": "/audio/50/502bea3520eb6832f6eb71942d2ed6904d849ec6412c99f5918753f805083e98.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "word_order",
+        "question": "Arrange the words to ask a friend what activity they can do. Begin with What.",
+        "options": [
+          "you",
+          "do?",
+          "can",
+          "What"
+        ],
+        "answer": "What,can,you,do?",
+        "explanation": "A question with What asks about an activity. Put can before you, then finish with do.",
+        "knowledge_point": "Unit 4 重点句型",
+        "difficulty": 2,
+        "score": 10,
+        "id": 40902,
+        "hint": "Start with the question word, then place can before the person.",
+        "audio": {
+          "question": "/audio/ff/ffd513465bbbb3830cc5398659c1dc78e1db0f6846cbe04988f66fea43ad5fd8.mp3",
+          "explanation": "/audio/98/9831c88082b6d08e2c0d76624f092ca4bdda916db1b4c5455928f09ac5f4b056.mp3",
+          "options": [
+            "/audio/17/17927bdf2d3e175802dfe20c2b6f1e1efdc6b94e90929da1dfba2a2ae77c0aa7.mp3",
+            "/audio/f2/f2afdfba870b63273f53132a75746989c93071a060dc93539902e1292c03308c.mp3",
+            "/audio/30/30451e10f92bc0267e206e27c7bdc8e07d3adcb1729c5511b741db7054c9b8d1.mp3",
+            "/audio/d3/d3d628df19e9beaa506bb7f68d99716765918263dcbfd01971f462b948990550.mp3"
+          ]
+        }
+      },
+      {
+        "type": "true_false",
+        "question": "Leo's note says, “I can run. I cannot skip.” Leo can skip.",
+        "options": [],
+        "answer": "错",
+        "explanation": "Leo's note says he cannot skip, so the statement that he can skip does not match the note.",
+        "knowledge_point": "Unit 4 重点句型",
+        "difficulty": 2,
+        "score": 10,
+        "id": 40903,
+        "hint": "Compare the final statement with the actions in Leo's note.",
+        "audio": {
+          "question": "/audio/c3/c373649901bccb2134fd642eca10cf4ef2fd755b71ad1875551d0994d0e532c0.mp3",
+          "explanation": "/audio/ca/ca0b011214e4a7a09524702b629e1fdcc59880323ea2336d47c4944b4ef68689.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "matching",
+        "question": "把前四个动作词依次记作 A—D，后四个意思依次记作 1—4，完成配对。",
+        "options": [
+          "skip",
+          "run",
+          "fly a kite",
+          "ride a bike",
+          "骑自行车",
+          "跑步",
+          "跳绳",
+          "放风筝"
+        ],
+        "answer": "A-3,B-2,C-4,D-1",
+        "explanation": "skip 是跳绳，run 是跑步，fly a kite 是放风筝，ride a bike 是骑自行车。逐个核对动作和意思即可检查配对。",
+        "knowledge_point": "Unit 4 主题阅读",
+        "difficulty": 2,
+        "score": 10,
+        "id": 40904,
+        "hint": "先读懂前四个动作词，再逐一找意思相同的词块。",
+        "audio": {
+          "question": "/audio/f3/f3748d37dbeedafeb9a060cf1b7ceb02e5a454a4f1074136d6deeae3dfc3f151.mp3",
+          "explanation": "/audio/7f/7f410e06e172b80e199581aea6c321ab67df7536ce3d43bbc09822098c9193e0.mp3",
+          "options": [
+            "/audio/6f/6f1e66f620483e5d6ff09347cd45358a8a8cb994a38f93285f5a42c7fe78f5af.mp3",
+            "/audio/1a/1a6e2634b921672969a7229d997cca7260f9f046b5bd23170bc0b748846f4826.mp3",
+            "/audio/4e/4e94148340a5ced5b504bec6151d22e430169cfce51a8817b7971fd3daaa0e55.mp3",
+            "/audio/21/214bd9caa23a97143be8600e2a5fb437ce887edb2d97fd01c1a364f007c5044f.mp3",
+            "/audio/f6/f6ea6defe890a77a4dff74e80d49dfbbd6041ec3cdfd4509feb9e7c478d3bfa2.mp3",
+            "/audio/50/507e73bf4522f0b143b58eb1f9b5b79719ca63bb1ab54e605bbb44ea522f197a.mp3",
+            "/audio/c7/c72d4fe8a0487c0f2543cce8517c08f73846180b18b41337bbf07361341ab878.mp3",
+            "/audio/d6/d6675adcbce0d229be8f1e1f0eac06b9f70c8f4fae8a5e8092b44ccde88efc51.mp3"
+          ]
+        }
+      },
+      {
+        "type": "choice",
+        "question": "Read the park note: Sam can fly a kite. Mia can ride a bike. Who can ride a bike?",
+        "options": [
+          "Sam",
+          "Neither child",
+          "Both children",
+          "Mia"
+        ],
+        "answer": "D",
+        "explanation": "The note says Mia can ride a bike, so Mia is the correct choice. Check the subject of that sentence.",
+        "knowledge_point": "Unit 4 主题阅读",
+        "difficulty": 2,
+        "score": 10,
+        "id": 40905,
+        "hint": "Find the name in the sentence with “ride a bike.”",
+        "audio": {
+          "question": "/audio/cf/cf222111a42ed09560b33a01d42716588cd7614ee948ca4be7a76cb790dacca1.mp3",
+          "explanation": "/audio/4c/4c44020ae0300beeb49851d5b78b1578013193400510782e94de09f9156f7a46.mp3",
+          "options": [
+            "/audio/03/036db264db178703e80437d3dd3855b4c9e8e983bd3ca965cc33deacf10ae9eb.mp3",
+            "/audio/39/39532a6059dca167e1ce26ea7f935b4ad5918efcf37b40a277062c09a7a9c75b.mp3",
+            "/audio/b2/b2c8f802ecb99e6a32fe559f0759153956ce72f1db0e95ab49d70bebcfc795ef.mp3",
+            "/audio/64/641c89a2fab473429e6ebb237eef2456e9ecdec2fbf5dc2a7dbe9c352ce792ba.mp3"
+          ]
+        }
+      }
+    ]
+  },
+  "knowledge_summary": [
+    {
+      "point": "Unit 4 核心词汇",
+      "core_concept": "核心词汇：skip, run, fly a kite, skateboard, ride a bike",
+      "key_formula": "What can you do? — I can run.",
+      "tips": "can 后面直接跟动作：I can run / She can skip。",
+      "common_mistakes": [
+        "把 fly a kite 和 ride a bike 记混。"
+      ],
+      "audio": {
+        "point": "/audio/15/159cf6fd0003216c7e300235720417f0fe82ad7e40e2dac4c5ce335c50ce43db.mp3",
+        "core_concept": "/audio/c8/c86ff46399b39fd3c8df7c85a4a57fee4b1d316bf7ccc9f58a299d58d9c36ae2.mp3",
+        "key_formula": "/audio/05/058870c333ce5916fab831f8c61cc6ac17ed65664a3bf97d348cb53aa1c0e8d4.mp3",
+        "tips": "/audio/d1/d1f7cd35a49601696f1fc2debab350a054c05d3ecfa79f4f80cddd8e00274bcd.mp3",
+        "common_mistakes": [
+          "/audio/47/47236588444f23703173f36b94719ce6b5697a856cc299817a189689de64a615.mp3"
+        ]
+      }
+    },
+    {
+      "point": "Unit 4 重点句型",
+      "core_concept": "重点句型：I can run. She can skip.",
+      "key_formula": "What can you do? — I can run.",
+      "tips": "can 后面直接跟动作：I can run / She can skip。",
+      "common_mistakes": [
+        "把 fly a kite 和 ride a bike 记混。"
+      ],
+      "audio": {
+        "point": "/audio/b6/b611f6e12a84be0ca60a26982383b2dbe1aac7842bea99704fac14485580fd4d.mp3",
+        "core_concept": "/audio/67/67be081f23b4c0ea13712f491ebbb36576514502604ec20eacbc527f3669bf8d.mp3",
+        "key_formula": "/audio/05/058870c333ce5916fab831f8c61cc6ac17ed65664a3bf97d348cb53aa1c0e8d4.mp3",
+        "tips": "/audio/d1/d1f7cd35a49601696f1fc2debab350a054c05d3ecfa79f4f80cddd8e00274bcd.mp3",
+        "common_mistakes": [
+          "/audio/47/47236588444f23703173f36b94719ce6b5697a856cc299817a189689de64a615.mp3"
+        ]
+      }
+    },
+    {
+      "point": "Unit 4 主题阅读",
+      "core_concept": "阅读：《In the park》",
+      "key_formula": "What can you do? — I can run.",
+      "tips": "can 后面直接跟动作：I can run / She can skip。",
+      "common_mistakes": [
+        "把 fly a kite 和 ride a bike 记混。"
+      ],
+      "audio": {
+        "point": "/audio/e2/e295d937fca37438efeef5187c5d575e52de739347fc19f185b26dd360737645.mp3",
+        "core_concept": "/audio/7c/7ce98c83432da4532b048b08ad15c6f6bc97aa8056ca690a955e581b95c4afe6.mp3",
+        "key_formula": "/audio/05/058870c333ce5916fab831f8c61cc6ac17ed65664a3bf97d348cb53aa1c0e8d4.mp3",
+        "tips": "/audio/d1/d1f7cd35a49601696f1fc2debab350a054c05d3ecfa79f4f80cddd8e00274bcd.mp3",
+        "common_mistakes": [
+          "/audio/47/47236588444f23703173f36b94719ce6b5697a856cc299817a189689de64a615.mp3"
+        ]
+      }
+    }
+  ],
+  "exam_knowledge": {
+    "point": "第 4 单元挑战",
+    "core_concept": "核心词汇：skip, run, fly a kite, skateboard, ride a bike",
+    "key_formula": "What can you do? — I can run.",
+    "tips": "can 后面直接跟动作：I can run / She can skip。",
+    "common_mistakes": [
+      "把 fly a kite 和 ride a bike 记混。"
+    ],
+    "audio": {
+      "point": "/audio/97/9784b910d105f20cbbe89cceae81563933f32ad8e9c3a8a83473b6aae9801c02.mp3",
+      "core_concept": "/audio/c8/c86ff46399b39fd3c8df7c85a4a57fee4b1d316bf7ccc9f58a299d58d9c36ae2.mp3",
+      "key_formula": "/audio/05/058870c333ce5916fab831f8c61cc6ac17ed65664a3bf97d348cb53aa1c0e8d4.mp3",
+      "tips": "/audio/d1/d1f7cd35a49601696f1fc2debab350a054c05d3ecfa79f4f80cddd8e00274bcd.mp3",
+      "common_mistakes": [
+        "/audio/47/47236588444f23703173f36b94719ce6b5697a856cc299817a189689de64a615.mp3"
+      ]
+    }
+  }
+}

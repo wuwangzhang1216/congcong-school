@@ -1,5 +1,19 @@
 import SwiftUI
 
+private extension Story {
+    // Pick a concrete object from the title before falling back to the unit.
+    // The same motif follows the child from the library to the open story.
+    var cover: ReadingMotif {
+        let base: ReadingMotif = switch subject {
+        case .math: .init("number.square.fill", DuoColors.whale)
+        case .science: .init("flask.fill", DuoColors.treeFrog)
+        case .english: .init("bubble.left.and.bubble.right.fill", DuoColors.fox)
+        default: .init("book.pages.fill", DuoColors.beetle)
+        }
+        return ReadingMotif.match(title) ?? ReadingMotif.match(focus ?? unitTitle) ?? base
+    }
+}
+
 /// Per-book story list — illustrated cards with completion crowns.
 struct StoryListView: View {
     let bookId: String
@@ -12,25 +26,26 @@ struct StoryListView: View {
     var body: some View {
         ScrollView {
             if !stories.isEmpty {
-                ReadingLibrary(items: stories, title: "读故事，练理解", matches: { story, term in
+                ReadingLibrary(items: stories, reward: "每篇最高 \(Economy.ReadingXP.storyGood) XP", matches: { story, term in
                     story.title.localizedStandardContains(term)
+                        || story.unitTitle.localizedStandardContains(term)
+                        || story.focus?.localizedStandardContains(term) == true
                         || story.sentences.contains { $0.text.localizedStandardContains(term) }
                 }, completed: { story in
                     progressStore.isReadingCompleted(Reading.id(.story, story.id))
                 }) { s, done in
+                    let motif = s.cover
                     Button { path.append(.storyReader(bookId: bookId, storyId: s.id)) } label: {
                         ReadingCard(
                             title: s.title,
-                            subtitle: "第 \(s.unitNumber) 单元 · \(s.questions.count) 题",
-                            symbol: "book.pages.fill",
-                            tint: DuoColors.beetle,
+                            subtitle: [s.focus ?? "第 \(s.unitNumber) 单元", s.questions.isEmpty ? nil : "\(s.questions.count) 题"].compactMap { $0 }.joined(separator: " · "),
+                            symbol: motif.symbol,
+                            tint: motif.tint,
                             done: done,
-                            rewardXP: Economy.ReadingXP.storyGood,
-                            imageURL: AssetDownloader.storyImageURL(bookId: bookId, storyId: s.id, imagePath: s.image),
-                            variableReward: !s.questions.isEmpty
+                            imageURL: AssetDownloader.storyImageURL(bookId: bookId, storyId: s.id, imagePath: s.image)
                         )
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(StudyPressStyle())
                     .accessibilityIdentifier("story-\(s.id)")
                 }
             } else {
@@ -71,12 +86,18 @@ struct StoryReaderView: View {
     @State private var listenedWholeThing = false
 
     // ---- Quiz state ----
+    @State private var feedback = AnswerReaction()
     @State private var qIndex = 0
     @State private var qPhase: LessonRunnerView.QuestionPhase = .answering
     @State private var currentAnswer = ""
     @State private var isCorrect: Bool? = nil
     @State private var correctCount = 0
     @State private var awarded = false
+    @State private var presentedResult = false
+    @State private var showingSource = false
+    @State private var leavingQuiz = false
+    @State private var firstMiss: Int?
+    @State private var returnSentence: Int?
 
     @ObservedObject private var audioPlayer = AudioPlayer.shared
     @ObservedObject private var progressStore = ProgressStore.shared
@@ -121,13 +142,16 @@ struct StoryReaderView: View {
     // ============================================================
 
     private func readingPhase(_ story: Story) -> some View {
-        ScrollViewReader { proxy in
+        let hasAudio = audioPlayer.hasAnyResolvable(story.sentences.map(\.audio))
+        return ScrollViewReader { proxy in
             ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
                     illustrationHeader(story)
-                    LearningSectionTitle(title: "先读故事，再试一试", detail: "\(story.sentences.count) 句\(story.questions.isEmpty ? "" : " · \(story.questions.count) 道阅读理解题")")
+                    if hasAudio {
+                        Text(ReadingSentenceRow.playHint).duoFont(.caption).foregroundStyle(DuoColors.inkMuted)
+                    }
 
-                    LazyVStack(alignment: .leading, spacing: 4) {
+                    LazyVStack(alignment: .leading, spacing: 10) {
                         ForEach(Array(story.sentences.enumerated()), id: \.offset) { idx, s in
                             sentenceRow(s, index: idx).id(idx)
                         }
@@ -142,12 +166,18 @@ struct StoryReaderView: View {
                         MascotView(mood: .think, size: 50, narrates: true)
                         ReadAllButton(sentences: story.sentences, isPlaying: audioPlayer.isPlaying,
                                       onCompleted: { listenedWholeThing = true })
-                        SlowModeBadge()
+                        if hasAudio { SlowModeBadge() }
                     }
+                    ReadingPosition(index: audioPlayer.nowPlayingIndex, total: story.sentences.count, finished: listenedWholeThing)
                 }
             }
             .safeAreaInset(edge: .bottom, spacing: 0) {
                 LearningActionDock { bottomAction(story) }
+            }
+            .task {
+                guard let returnSentence else { return }
+                await Task.yield()
+                proxy.scrollTo(returnSentence, anchor: .center)
             }
             .onChange(of: audioPlayer.nowPlayingIndex) { _, idx in
                 if let idx, idx < story.sentences.count {
@@ -157,70 +187,56 @@ struct StoryReaderView: View {
         }
     }
 
-    /// 插画（content-8）：本地文件存在时显示，缺失时优雅降级为占位色块。
+    /// Avoid repeating the quiz count under a placeholder cover.
     @ViewBuilder
     private func illustrationHeader(_ story: Story) -> some View {
-        let url = AssetDownloader.storyImageURL(bookId: bookId, storyId: story.id, imagePath: story.image)
-        Group {
-            if let url, let ui = UIImage(contentsOfFile: url.path) {
-                Image(uiImage: ui)
-                    .resizable()
-                    .aspectRatio(contentMode: .fill)
-                    .frame(maxWidth: .infinity)
-                    .frame(height: 180)
-                    .clipped()
-            } else {
-                ZStack {
-                    LinearGradient(
-                        colors: [DuoColors.beetle.opacity(0.55), DuoColors.beetle],
-                        startPoint: .topLeading, endPoint: .bottomTrailing
-                    )
-                    Image(systemName: "book.pages.fill")
-                        .font(.system(size: 44, weight: .bold))
-                        .foregroundStyle(.white.opacity(0.85))
-                }
-                .frame(maxWidth: .infinity)
-                .frame(height: 120)
-            }
+        if let url = AssetDownloader.storyImageURL(bookId: bookId, storyId: story.id, imagePath: story.image),
+           let ui = UIImage(contentsOfFile: url.path) {
+            Image(uiImage: ui)
+                .resizable().aspectRatio(contentMode: .fill)
+                .frame(maxWidth: .infinity).frame(height: 180)
+                .clipShape(.rect(cornerRadius: Radius.card))
+        } else if let focus = story.focus, !focus.isEmpty, focus != story.title {
+            Text(focus).duoFont(.subhead, weight: .bold)
+                .foregroundStyle(DuoColors.ink).accessibilityAddTraits(.isHeader)
         }
-        .clipShape(.rect(cornerRadius: Radius.card))
-        .overlay { RoundedRectangle(cornerRadius: Radius.card).strokeBorder(DuoColors.border, lineWidth: 2) }
     }
 
     private func sentenceRow(_ s: PassageSentence, index: Int) -> some View {
-        let active = audioPlayer.nowPlayingIndex == index
-        return HStack(alignment: .top, spacing: 10) {
-            Text(s.text)
-                .duoFont(.heading, weight: active ? .heavy : .regular)
-                .foregroundStyle(active ? DuoColors.successInk : DuoColors.ink)
-                .lineSpacing(6)
-                .frame(maxWidth: .infinity, alignment: .leading)
-            SlowTTSButton(path: s.audio, size: 16, highlightIndex: index)
-        }
-        .padding(Space.s)
-        .background(active ? DuoColors.primary.opacity(0.10) : Color.clear, in: .rect(cornerRadius: Radius.control))
+        ReadingSentenceRow(sentence: s, index: index, active: audioPlayer.nowPlayingIndex == index,
+                           evidence: returnSentence == index && phase == .reading)
     }
 
     /// Bottom of the reading phase: quiz entry, or a listen-gated completion
     /// button for the rare story without questions (content-5).
+    private func startQuiz() {
+        audioPlayer.stop()
+        HapticEngine.shared.tap()
+        qIndex = 0
+        feedback = .init()
+        currentAnswer = ""
+        qPhase = .answering
+        isCorrect = nil
+        correctCount = 0
+        firstMiss = nil
+        returnSentence = nil
+        awarded = false
+        presentedResult = false
+        withAnimation(reduceMotion ? nil : Motion.reveal) { phase = .quiz }
+    }
+
     @ViewBuilder
     private func bottomAction(_ story: Story) -> some View {
         let done = progressStore.isReadingCompleted(storyRewardId)
         if !story.questions.isEmpty {
             VStack(spacing: 8) {
-                Button {
-                    AudioPlayer.shared.stop()
-                    HapticEngine.shared.tap()
-                    // Reset quiz state so a retake starts clean.
-                    qIndex = 0; currentAnswer = ""; qPhase = .answering; isCorrect = nil; correctCount = 0
-                    withAnimation(reduceMotion ? nil : Motion.reveal) { phase = .quiz }
-                } label: {
-                    Text(done ? "再答一次题" : "开始答题  \(story.questions.count) 道题")
+                Button(action: startQuiz) {
+                    Text(done ? "再答一次" : "开始答题  \(story.questions.count) 道题")
                 }
                 .buttonStyle(ChunkyButtonStyle(.primary))
                 .accessibilityIdentifier("story-quiz-start")
                 if done {
-                    Text("已读完 ✓ 奖励只发一次，但可以再练").duoFont(.micro).foregroundStyle(DuoColors.inkMuted)
+                    Text("本篇奖励已领取").duoFont(.caption).foregroundStyle(DuoColors.inkMuted)
                         .frame(maxWidth: .infinity)
                 }
             }
@@ -228,24 +244,25 @@ struct StoryReaderView: View {
         } else {
             // 没有音频包时「听完整个故事」永远解不开(iosretention-6):
             // 给一条不依赖音频的出路,自己读一遍也算读完。
-            let audioReady = AudioPlayer.shared.hasAnyResolvable(story.sentences.map(\.audio))
+            let audioReady = AudioPlayer.shared.hasAllResolvable(story.sentences.map(\.audio))
             let eligible = done || listenedWholeThing || !audioReady
             VStack(spacing: 8) {
                 Button {
-                    guard !done, eligible else { return }
+                    if done { dismiss(); return }
+                    guard eligible else { return }
                     progressStore.completeReading(id: storyRewardId, xp: Economy.ReadingXP.storyGood)
                     HapticEngine.shared.success(); SFXEngine.shared.play(.complete)
                 } label: {
-                    Text(done ? "已读完 ✓" : "读完了  +\(Economy.ReadingXP.storyGood) XP")
+                    Text(done ? "返回故事列表" : "读完了  +\(Economy.ReadingXP.storyGood) XP")
                 }
-                .buttonStyle(ChunkyButtonStyle(done || !eligible ? .disabled : .primary))
-                .disabled(done || !eligible)
+                .buttonStyle(ChunkyButtonStyle(!eligible ? .disabled : .primary))
+                .disabled(!eligible)
                 if !done && !eligible {
-                    Text("先听完整个故事，就能领奖励啦").duoFont(.micro).foregroundStyle(DuoColors.inkMuted)
+                    Text("听完故事就可以完成。").duoFont(.caption).foregroundStyle(DuoColors.inkMuted)
                         .frame(maxWidth: .infinity)
                 } else if !done && !audioReady {
-                    Text("音频还没下载完，去「课本」页补下载就能听啦；先自己读一遍，也能领奖励～")
-                        .duoFont(.micro).foregroundStyle(DuoColors.inkMuted)
+                    Text("录音不完整，可以自己读。稍后可在课本页补音频。")
+                        .duoFont(.caption).foregroundStyle(DuoColors.inkMuted)
                         .multilineTextAlignment(.center)
                         .frame(maxWidth: .infinity)
                 }
@@ -259,35 +276,106 @@ struct StoryReaderView: View {
     // ============================================================
 
     private func quizPhase(_ story: Story) -> some View {
-        let q = Self.question(from: story.questions[qIndex])
+        let item = story.questions[qIndex]
+        let q = item.practiceQuestion
+        let hasEvidence = qPhase == .checked && item.evidenceSentenceIndices?.isEmpty == false
         return VStack(spacing: 0) {
-            LearningActivityHeader(progress: Double(qIndex + (qPhase == .checked ? 1 : 0)) / Double(max(story.questions.count, 1)),
-                                   position: "\(qIndex + 1)/\(story.questions.count)", closeLabel: "返回故事",
-                                   onClose: { AudioPlayer.shared.stop(); withAnimation(reduceMotion ? nil : Motion.reveal) { phase = .reading } })
-
-                .frame(maxWidth: LearningLayout.contentWidth)
-            PracticeQuestionView(question: q, context: "阅读理解", answer: currentAnswer,
-                                 phase: qPhase, isCorrect: isCorrect, onChange: { currentAnswer = $0 })
-                .id(qIndex)
+            HStack(spacing: 0) {
+                LearningActivityHeader(progress: Double(qIndex + (qPhase == .checked ? 1 : 0)) / Double(max(story.questions.count, 1)),
+                                       position: "\(qIndex + 1)/\(story.questions.count)", closeLabel: "退出练习",
+                                       onClose: {
+                                           audioPlayer.stop()
+                                           if qIndex > 0 || qPhase == .checked || !currentAnswer.isEmpty {
+                                               leavingQuiz = true
+                                           } else {
+                                               withAnimation(reduceMotion ? nil : Motion.reveal) { phase = .reading }
+                                           }
+                                       })
+                Button {
+                    audioPlayer.stop()
+                    showingSource = true
+                } label: {
+                    Label(hasEvidence ? "看依据" : "看原文", systemImage: "text.book.closed.fill")
+                        .duoFont(.caption, weight: .bold)
+                        .foregroundStyle(DuoColors.linkInk)
+                        .fixedSize()
+                        .padding(.horizontal, 10).frame(minHeight: 44)
+                        .background(DuoColors.selectedFill, in: Capsule())
+                }
+                .buttonStyle(StudyPressStyle())
+                .accessibilityLabel(hasEvidence ? "查看原文依据" : "回看原文")
+                .accessibilityIdentifier("story-source")
+                .padding(.trailing, 16)
+            }
+            .frame(maxWidth: LearningLayout.contentWidth)
+            let turn = qIndex
+            PracticeTurn(id: turn, verdict: isCorrect) {
+                PracticeQuestionView(question: q, context: "阅读理解",
+                                     answer: currentAnswer,
+                                     phase: qPhase, isCorrect: isCorrect, onChange: { if turn == qIndex && qPhase == .answering { currentAnswer = $0 } })
+                    .task {
+                        if turn == qIndex && qPhase == .answering && SettingsStore.shared.autoNarrate { audioPlayer.narrate(q) }
+                    }
+            } feedback: { ok in
+                LearningFeedbackPanel(correct: ok, title: feedback.title, answer: q.feedbackAnswer,
+                                      explanation: q.explanation, audio: q.audio?.explanation,
+                                      buttonTitle: qIndex + 1 >= story.questions.count ? "看结果" : "继续",
+                                      reactionKey: qIndex + 1, onContinue: { advance(story) })
+            } check: {
+                LearningActionDock {
+                    let ready = q.canSubmit(currentAnswer)
+                    Button { check(q) } label: { AnswerCheckLabel(question: q, ready: ready) }
+                        .buttonStyle(ChunkyButtonStyle(ready ? .primary : .disabled))
+                        .disabled(!ready)
+                        .accessibilityIdentifier("检查答案")
+                }
+            }
         }
-        .safeAreaInset(edge: .bottom, spacing: 0) { quizFooter(story, q: q) }
-        .answerMascotPlacement(turn: qIndex, checked: qPhase == .checked)
+        .confirmationDialog("这次练习还没完成", isPresented: $leavingQuiz, titleVisibility: .visible) {
+            Button("退出练习，返回故事", role: .destructive) { StudyActionFeedback.perform { phase = .reading } }
+            Button("继续答题", role: .cancel) {}
+        } message: {
+            Text("退出后要从第一题重新开始。想找线索，可以点右上角查看原文。")
+        }
+        .sheet(isPresented: $showingSource) {
+            sourceSheet(story, item: item)
+        }
+        .answerMascotPlacement(turn: qIndex, checked: qPhase == .checked, feedback: feedback)
     }
 
-    @ViewBuilder
-    private func quizFooter(_ story: Story, q: Question) -> some View {
-        if qPhase == .checked, let ok = isCorrect {
-            LearningFeedbackPanel(correct: ok, title: ok ? "答对了！" : "再学会一点", answer: q.feedbackAnswer,
-                                  explanation: q.explanation, audio: q.audio?.explanation,
-                                  buttonTitle: qIndex + 1 >= story.questions.count ? "看结果" : "继续",
-                                  reactionKey: qIndex + 1, onContinue: { advance(story) })
-        } else {
-            LearningActionDock {
-                Button("检查答案") { check(q) }
-                    .buttonStyle(ChunkyButtonStyle(currentAnswer.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? .disabled : .primary))
-                    .disabled(currentAnswer.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
-                    .accessibilityIdentifier("检查答案")
+    private func sourceSheet(_ story: Story, item: StoryQuestion) -> some View {
+        let evidence = Set(qPhase == .checked ? (item.evidenceSentenceIndices ?? []) : [])
+        return NavigationStack {
+            ScrollViewReader { proxy in
+                ScrollView {
+                    LazyVStack(alignment: .leading, spacing: 10) {
+                        ForEach(Array(story.sentences.enumerated()), id: \.offset) { index, sentence in
+                            VStack(alignment: .leading, spacing: 4) {
+                                if evidence.contains(index + 1) {
+                                    Label("原文依据", systemImage: "bookmark.fill")
+                                        .duoFont(.caption).foregroundStyle(DuoColors.successInk)
+                                }
+                                ReadingSentenceRow(sentence: sentence, index: index,
+                                                   active: audioPlayer.nowPlayingIndex == index,
+                                                   evidence: evidence.contains(index + 1))
+                            }
+                            .id(index + 1)
+                        }
+                    }
+                    .learningContent()
+                }
+                .onAppear {
+                    if let first = evidence.min() { proxy.scrollTo(first, anchor: .center) }
+                }
             }
+            .navigationTitle(story.title)
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("返回练习") { StudyActionFeedback.perform { showingSource = false } }
+                }
+            }
+            .onDisappear { audioPlayer.stop() }
         }
     }
 
@@ -295,24 +383,24 @@ struct StoryReaderView: View {
         guard qPhase == .answering else { return }
         audioPlayer.stop()
         let ok = Grade.gradeAnswer(question: q, userAnswer: currentAnswer)
-        withAnimation(reduceMotion ? nil : Motion.reveal) { isCorrect = ok; qPhase = .checked }
-        if ok {
-            correctCount += 1
-            HapticEngine.shared.verdict(true)
-        } else {
-            HapticEngine.shared.verdict(false)
-        }
+        withAnimation(reduceMotion ? nil : Motion.showVerdict) { isCorrect = ok; qPhase = .checked }
+        feedback.grade(ok, english: story?.subject == .english)
+        feedback.play()
+        if ok { correctCount += 1 }
+        else if firstMiss == nil { firstMiss = qIndex }
     }
 
     private func advance(_ story: Story) {
         guard qPhase == .checked else { return }
-        audioPlayer.stop()
-        SFXEngine.shared.play(.progressTick); HapticEngine.shared.tap()
+        audioPlayer.advanceTurn()
         if qIndex + 1 < story.questions.count {
-            withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.2)) {
+            if isCorrect == true { SFXEngine.shared.play(.progressTick) }
+            HapticEngine.shared.tap()
+            withAnimation(reduceMotion ? nil : Motion.nextQuestion) {
                 qIndex += 1; currentAnswer = ""; isCorrect = nil; qPhase = .answering
             }
         } else {
+            HapticEngine.shared.prepareForCompletion()
             withAnimation(reduceMotion ? nil : Motion.reveal) { phase = .result }
         }
     }
@@ -343,28 +431,47 @@ struct StoryReaderView: View {
                        reactTo: acc >= Economy.ReadingXP.goodThreshold ? .levelup : nil)
             StarRevealView(earnedStars: stars(story))
             Text(acc >= Economy.ReadingXP.goodThreshold ? "读得真棒！" : "读完啦！").duoFont(.title).foregroundStyle(DuoColors.ink)
-            Text("答对 \(correctCount) / \(story.questions.count) 题 · 正确率 \(Int((acc * 100).rounded()))%")
+            Text("答对 \(correctCount) / \(story.questions.count) 题")
                 .duoFont(.subhead).foregroundStyle(DuoColors.inkMuted)
 
             HStack(spacing: 6) {
                 Image(systemName: "bolt.fill").font(.system(size: 15, weight: .heavy))
                 Text(alreadyDone && awarded == false ? "已领过奖励" : "+\(xp) XP").duoNumeral(.subhead)
             }
-            .foregroundStyle(DuoColors.secondary)
+            .foregroundStyle(DuoColors.linkInk)
             .padding(.horizontal, 16).padding(.vertical, 9)
-            .background(DuoColors.secondary.opacity(0.14), in: .capsule)
+            .background(DuoColors.selectedFill, in: .capsule)
 
             Spacer()
           }
         }
         .safeAreaInset(edge: .bottom, spacing: 0) {
             LearningActionDock {
-                Button("完成") { dismiss() }.buttonStyle(ChunkyButtonStyle(.primary))
-                    .accessibilityIdentifier("story-result-done")
+                VStack(spacing: 8) {
+                    if let firstMiss, story.questions.indices.contains(firstMiss) {
+                        let source = story.questions[firstMiss].evidenceSentenceIndices?.first {
+                            $0 >= 1 && $0 <= story.sentences.count
+                        }
+                        Button(source == nil ? "再读一遍" : "回看原文") {
+                            returnSentence = source.map { $0 - 1 }
+                            withAnimation(reduceMotion ? nil : Motion.reveal) { phase = .reading }
+                        }
+                        .buttonStyle(StudyTextActionStyle())
+                        .accessibilityIdentifier("story-result-evidence")
+
+                        Button("再答一次", action: startQuiz)
+                            .accessibilityHint("再次答题不重复计分")
+                            .buttonStyle(ChunkyButtonStyle(.secondary))
+                            .accessibilityIdentifier("story-result-retry")
+                    }
+                    Button("完成") { dismiss() }.buttonStyle(ChunkyButtonStyle(.primary))
+                        .accessibilityIdentifier("story-result-done")
+                }
             }
         }
         .onAppear {
-            guard !awarded else { return }
+            guard !presentedResult else { return }
+            presentedResult = true
             // completeReading 内部按 id 幂等 —— 二刷不再发 XP。
             if !alreadyDone {
                 awarded = true
@@ -374,21 +481,4 @@ struct StoryReaderView: View {
         }
     }
 
-    // MARK: - Adapter
-
-    /// Adapt a StoryQuestion into the lesson Question type so the shared
-    /// renderer + grader can drive it.
-    static func question(from q: StoryQuestion) -> Question {
-        let type: QuestionType
-        switch q.type {
-        case "true_false": type = .trueFalse
-        case "choice":     type = .choice
-        default:            type = .fillBlankText
-        }
-        return Question(
-            id: q.id, type: type, score: 1, difficulty: 1, knowledgePoint: "",
-            question: q.question, options: q.options, answer: q.answer,
-            explanation: q.explanation, audio: q.audio
-        )
-    }
 }

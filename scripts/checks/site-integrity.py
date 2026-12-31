@@ -174,8 +174,9 @@ def main():
     current_books = [book for book in books if not book.get('supersededBy')]
     current_six_three = [book for book in current_books if book.get('schoolSystem','6-3') == '6-3']
     local = any(b['id'].endswith('-54-practice') for b in books)
-    if len(current_six_three) != 45:
-        error('index', f'expected 45 current six-three books, found {len(current_six_three)}')
+    editions = json.loads((ROOT/'content/editions/parallel.json').read_text())
+    if len(current_six_three) != 44 + len(editions) or not set(editions) <= {b['id'] for b in current_six_three}:
+        error('index', f'expected 44 standard books plus {editions}, found {len(current_six_three)}')
     parallel_catalog = ROOT/'content/editions/five-four/catalog.json'
     expected_parallel = {b['id'] for b in json.loads(parallel_catalog.read_text())['books']} if parallel_catalog.is_file() else set()
     if local:
@@ -290,7 +291,10 @@ def main():
                     error(route, 'empty sentence data')
                 if local and any(not sentence.get('audio') for sentence in sentences):
                     error(route, 'missing sentence audio')
-                if local and kind == 'passages' and not item.get('pageImages'):
+                if local and kind == 'passages' and not item.get('pageImages') and not (
+                    item.get('curriculumRole') == 'revision' and item.get('author') == '聪聪学堂'
+                    and (ROOT/'content/readers'/book_id/'passages.json').is_file()
+                ):
                     error(route, 'missing page images')
                 counts[f'{kind}_sentences'] += len(sentences)
                 counts[f'{kind}_sentence_audio'] += sum(bool(s.get('audio')) for s in sentences)

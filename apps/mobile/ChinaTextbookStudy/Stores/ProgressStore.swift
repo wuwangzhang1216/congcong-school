@@ -37,7 +37,7 @@ final class ProgressStore: ObservableObject {
         #if DEBUG
         // UI tests launch with `-uitest` to get a hermetic, deterministic state:
         // no persisted progress, onboarding already done, seed book selected.
-        if ProcessInfo.processInfo.arguments.contains("-uitest") {
+        if ProcessInfo.processInfo.arguments.contains("-uitest") && !StudyAutomation.resumesLesson {
             var fresh = Self.freshProgress()
             fresh.gems = 500
             fresh.hearts = ProcessInfo.processInfo.arguments.contains("-uitest-zero-hearts") ? 0 : Self.maxHearts
@@ -163,6 +163,8 @@ final class ProgressStore: ObservableObject {
         lessonId: String,
         correctCount: Int,
         questionCount: Int,
+        assessed: [Question] = [],
+        missed: Set<Int> = [],
         now: Date = Date()
     ) -> LessonOutcome {
         // Hearts may have recharged while the learner sat in the lesson —
@@ -196,8 +198,12 @@ final class ProgressStore: ObservableObject {
         var p = progress
         rollDailyIfNeeded(&p, now: now)
 
+        if assessed.count == total {
+            StudyPlan.record(assessed, missed: missed, in: &p, now: now)
+        }
+
         // A finished lesson has no session to resume (parity-13 invariant).
-        if p.activeLesson?.lessonId == lessonId { p.activeLesson = nil }
+        p.removeSession(for: lessonId)
 
         let priorStars = p.completedLessons[lessonId]?.stars ?? 0
         let firstPerfect = stars == 3 && priorStars < 3
@@ -252,29 +258,24 @@ final class ProgressStore: ObservableObject {
 
     // MARK: - Lesson session persistence (parity-13)
 
-    /// The suspended session for `lessonId`, if one was saved. A session
-    /// belonging to a different lesson is ignored (a new run of another
-    /// lesson simply overwrites it via `upsertLessonSession`).
     func activeSession(for lessonId: String) -> ActiveLessonSession? {
-        guard let session = progress.activeLesson, session.lessonId == lessonId else { return nil }
-        return session
+        if let latest = progress.activeLesson, latest.lessonId == lessonId { return latest }
+        return progress.pausedLessons?[lessonId]
     }
 
-    /// Persist the in-flight lesson session so quitting mid-lesson (or the
-    /// app being killed) resumes at the same question next time. Only one
-    /// session is kept — starting another lesson replaces it.
-    func upsertLessonSession(_ session: ActiveLessonSession) {
+    /// A lesson has one checkpoint. Switching subjects must not overwrite it.
+    @discardableResult
+    func upsertLessonSession(_ session: ActiveLessonSession) -> Bool {
         var p = progress
-        p.activeLesson = session
+        p.checkpoint(session)
         progress = p
-        save()
+        return save()
     }
 
-    /// Drop the suspended session (lesson finished or explicitly abandoned).
-    func clearLessonSession() {
-        guard progress.activeLesson != nil else { return }
+    func clearLessonSession(for lessonId: String) {
+        guard activeSession(for: lessonId) != nil else { return }
         var p = progress
-        p.activeLesson = nil
+        p.removeSession(for: lessonId)
         progress = p
         save()
     }
@@ -282,6 +283,34 @@ final class ProgressStore: ObservableObject {
     /// Add a mistaken question to the SRS bank if it isn't already there.
     func recordMistake(lessonId: String, lessonTitle: String?, question: Question, now: Date = Date()) {
         var p = progress
+        Self.recordMistake(in: &p, lessonId: lessonId, lessonTitle: lessonTitle, question: question, now: now)
+        progress = p
+        save()
+    }
+
+    /// A miss changes the heart timer, SRS bank and resume queue together.
+    /// Resolve the retry against the post-charge count, then publish and save
+    /// one complete snapshot. Never persist a deducted heart with the old turn.
+    @discardableResult
+    func recordLessonMiss(lessonId: String, lessonTitle: String?, question: Question,
+                          repeated: Bool, now: Date = Date(),
+                          checkpoint: (_ remainingHearts: Int) -> ActiveLessonSession?) -> Bool {
+        var p = progress
+        if StudyCoach.losesHeart(wrong: true, repeated: repeated) {
+            Self.consumeHeart(in: &p, now: now)
+        }
+        let session = checkpoint(p.hearts ?? Self.maxHearts)
+        if !repeated {
+            Self.recordMistake(in: &p, lessonId: lessonId, lessonTitle: lessonTitle, question: question, now: now)
+        }
+        if let session { p.checkpoint(session) }
+        progress = p
+        return save()
+    }
+
+    private static func recordMistake(in p: inout UserProgress, lessonId: String, lessonTitle: String?,
+                                      question: Question, now: Date) {
+        Quests.freeze(&p, now: now)
         if let index = p.mistakesBank.firstIndex(where: { $0.lessonId == lessonId && $0.question.id == question.id }) {
             // Missing a previously learned skill brings it back to today's path.
             var entry = SRS.review(entry: p.mistakesBank[index], isCorrect: false, now: now)
@@ -296,8 +325,6 @@ final class ProgressStore: ObservableObject {
                 now: now
             ))
         }
-        progress = p
-        save()
     }
 
     /// Apply a review result against the SRS bank (parity-7, aligned with
@@ -316,6 +343,7 @@ final class ProgressStore: ObservableObject {
         guard let idx = p.mistakesBank.firstIndex(where: {
             $0.lessonId == lessonId && $0.question.id == questionId
         }) else { return false }
+        Quests.freeze(&p, now: now)
         let wasGraduated = SRS.isGraduated(p.mistakesBank[idx])
         var updated = SRS.review(entry: p.mistakesBank[idx], isCorrect: isCorrect, now: now)
         var newlyGraduated = false
@@ -485,6 +513,7 @@ final class ProgressStore: ObservableObject {
         else { return false }
         guard spendGems(Economy.streakMakeupCost) else { return false }
         var p = progress
+        p.pandaActivity = p.studyActivity
         p.lastActiveDate = SRS.dateString(daysFromNow: -1, now: now)
         progress = p
         save()
@@ -541,10 +570,17 @@ final class ProgressStore: ObservableObject {
 
     /// Lose one heart. Called on wrong answer in lesson runner.
     func loseHeart(now: Date = Date()) {
+        var p = progress
+        Self.consumeHeart(in: &p, now: now)
+        guard p.hearts != progress.hearts || p.nextHeartAt != progress.nextHeartAt else { return }
+        progress = p
+        save()
+    }
+
+    private static func consumeHeart(in p: inout UserProgress, now: Date) {
         // Settle any pending recharge first so we never eat a heart the timer
         // already gave back while no UI was ticking it.
-        tickHeartRecharge(now: now)
-        var p = progress
+        rechargeHearts(in: &p, now: now)
         let current = p.hearts ?? Self.maxHearts
         guard current > 0 else { return }
         p.hearts = current - 1
@@ -552,8 +588,6 @@ final class ProgressStore: ObservableObject {
         if p.nextHeartAt == nil {
             p.nextHeartAt = (now.timeIntervalSince1970 + Self.heartRechargeSeconds) * 1000
         }
-        progress = p
-        save()
     }
 
     /// Win back heart(s) mid-lesson (ios-economy-4: practice earn-back).
@@ -605,19 +639,20 @@ final class ProgressStore: ObservableObject {
     /// 而不是直接返回。满心则顺手清掉残留计时。
     func tickHeartRecharge(now: Date = Date()) {
         var p = progress
+        Self.rechargeHearts(in: &p, now: now)
+        guard p.hearts != progress.hearts || p.nextHeartAt != progress.nextHeartAt else { return }
+        progress = p
+        save()
+    }
+
+    private static func rechargeHearts(in p: inout UserProgress, now: Date) {
         var currentHearts = p.hearts ?? Self.maxHearts
         guard currentHearts < Self.maxHearts else {
-            if p.nextHeartAt != nil {
-                p.nextHeartAt = nil
-                progress = p
-                save()
-            }
+            p.nextHeartAt = nil
             return
         }
         guard var nextMs = p.nextHeartAt else {
             p.nextHeartAt = (now.timeIntervalSince1970 + Self.heartRechargeSeconds) * 1000
-            progress = p
-            save()
             return
         }
         let nowMs = now.timeIntervalSince1970 * 1000
@@ -627,8 +662,6 @@ final class ProgressStore: ObservableObject {
         }
         p.hearts = currentHearts
         p.nextHeartAt = currentHearts < Self.maxHearts ? nextMs : nil
-        progress = p
-        save()
     }
 
     /// Day key the published state was last rendered against — lets
@@ -665,7 +698,10 @@ final class ProgressStore: ObservableObject {
             studiedToday: progress.lastActiveDate == today,
             now: now
         )
-        // 存档尽力镜像进 iCloud（Wave E2）：启动 / 回前台各刷一次，失败静默。
+        if pendingCloudRestore == nil {
+            PersistenceService.syncWidgetSnapshot(from: progress, now: now)
+        }
+        // Status lives in Settings, never interrupting a lesson.
         mirrorBackupToCloud(now: now)
     }
 
@@ -889,7 +925,7 @@ final class ProgressStore: ObservableObject {
         // 把重置误判成换新机，弹出「发现 iCloud 备份」——用户顺手点「从头开始」
         // 就会 disown 掉云端那份真备份，下一课把它洗成空档。
         // 想彻底覆盖云端存档仍可走设置页的手动恢复/备份入口。
-        UserDefaults.standard.set(true, forKey: Self.cloudRestoreHandledKey)
+        StudyAutomation.preferences.set(true, forKey: Self.cloudRestoreHandledKey)
         save()
     }
 
@@ -921,7 +957,7 @@ final class ProgressStore: ObservableObject {
     /// 的**派生语义**（显式标记 or box≥3 且答对≥2，core-2）：老档与从 web
     /// 导入的条目往往只有 box/correctCount，只认标记会让它们永远在队列里打转。
     var dueMistakes: [MistakeEntry] {
-        SRS.dueEntries(progress.mistakesBank)
+        StudyPlan.priority(SRS.dueEntries(progress.mistakesBank), history: progress.skillHistory ?? [:])
     }
 
     /// Entries mastered through the SRS loop (the「已掌握」bucket).
@@ -936,6 +972,7 @@ final class ProgressStore: ObservableObject {
     /// Roll the per-day counters over when the calendar day changes.
     private func rollDailyIfNeeded(_ p: inout UserProgress, now: Date) {
         let today = SRS.todayString(now: now)
+        Quests.freeze(&p, now: now)
         guard p.dailyDate != today else { return }
         p.dailyDate = today
         p.dailyLessons = 0
@@ -965,7 +1002,7 @@ final class ProgressStore: ObservableObject {
     }
 
     /// Today's three quests (stable for the calendar day).
-    var todayQuests: [Quest] { Quests.daily(for: SRS.todayString()) }
+    var todayQuests: [Quest] { Quests.personalized(progress) }
 
     /// How far along today's counters are for a given quest.
     func questProgress(_ quest: Quest, now: Date = Date()) -> Int {
@@ -1089,6 +1126,7 @@ final class ProgressStore: ObservableObject {
         )
         p.streak = adv.streak
         p.streakFreezes = adv.streakFreezes
+        p.pandaActivity = p.studyActivity.studying(on: now)
         p.lastActiveDate = adv.lastActiveDate
 
         let reward = Economy.streakMilestoneReward(p.streak)
@@ -1342,7 +1380,7 @@ final class ProgressStore: ObservableObject {
 
     static let cloudBackupKey = "cstf.backup.v1"
     /// NSUbiquitousKeyValueStore 总额 1MB —— 超过 900KB 就不写。
-    private static let cloudBackupByteLimit = 900_000
+    static let cloudBackupByteLimit = 900_000
     /// 用户已经对「云端那份档」做过决定（恢复 / 暂不）→ 不再弹恢复提示。
     static let cloudRestoreHandledKey = "cstf.cloudRestoreHandled"
     /// 本设备已与云端那份档**做过了断**：记下那份档的身份标记（见 `archiveMark`）。
@@ -1440,7 +1478,7 @@ final class ProgressStore: ObservableObject {
 
     /// 这份云端档是不是用户已经明确「了断」过的那一份？
     func isCloudArchiveDisowned(_ envelope: Backup.Envelope) -> Bool {
-        guard let mark = UserDefaults.standard.string(forKey: Self.cloudArchiveDisownedKey),
+        guard let mark = StudyAutomation.preferences.string(forKey: Self.cloudArchiveDisownedKey),
               !mark.isEmpty
         else { return false }
         return mark == Self.archiveMark(envelope)
@@ -1449,19 +1487,19 @@ final class ProgressStore: ObservableObject {
     /// 记下「本设备已与这份云端档做过了断」（恢复 / 暂不恢复都算）。
     private func rememberCloudArchiveDecision(_ envelope: Backup.Envelope?) {
         guard let envelope else { return }
-        UserDefaults.standard.set(Self.archiveMark(envelope), forKey: Self.cloudArchiveDisownedKey)
+        StudyAutomation.preferences.set(Self.archiveMark(envelope), forKey: Self.cloudArchiveDisownedKey)
     }
 
     /// 标记「本设备确认读到过 iCloud 键值库的内容」（读到值 / 收到变更通知 /
     /// 自己写成功过）—— 之后 `nil` 就可以放心当成「云端没有备份」。
     private func markCloudReadConfirmed() {
-        UserDefaults.standard.set(true, forKey: Self.cloudReadConfirmedKey)
+        StudyAutomation.preferences.set(true, forKey: Self.cloudReadConfirmedKey)
     }
 
     /// 读不到值时，能否认定「云端确实没有备份」？
     /// 确认过一次就永久成立；否则从首次尝试起等满 `cloudUnknownGraceSeconds`。
     private func isCloudEmptinessConfirmed(now: Date) -> Bool {
-        let defaults = UserDefaults.standard
+        let defaults = StudyAutomation.preferences
         if defaults.bool(forKey: Self.cloudReadConfirmedKey) { return true }
         let firstAttempt = defaults.double(forKey: Self.cloudFirstReadAtKey)
         guard firstAttempt > 0 else {
@@ -1477,6 +1515,9 @@ final class ProgressStore: ObservableObject {
     /// 读云端（三态）。坏档按「云端为空」处理 —— 读不懂的字节没有任何值得
     /// 保护的内容，继续拦着只会让这台设备永远备份不了。
     func cloudRead(now: Date = Date()) -> CloudReadState {
+        // The empty-replica grace-period logic is still exercised by hosted
+        // tests without ever synchronizing a real device's iCloud account.
+        if StudyAutomation.active { return isCloudEmptinessConfirmed(now: now) ? .empty : .unknown }
         let store = NSUbiquitousKeyValueStore.default
         // synchronize() 只把本地改动落盘；远端内容由系统异步下载 —— 所以下面
         // 读不到值时绝不能直接下「云端没有备份」的结论。
@@ -1489,52 +1530,9 @@ final class ProgressStore: ObservableObject {
         return isCloudEmptinessConfirmed(now: now) ? .empty : .unknown
     }
 
-    /// 把当前进度镜像进 iCloud 键值存储。任何失败（超限 / 无 iCloud /
-    /// 无授权）都静默 —— 镜像是加分项，绝不打扰学习。
-    ///
-    /// 写之前先读云端比对（见 `shouldMirrorBackup`）：镜像只会让云端变得更新，
-    /// 永远不会用更弱的进度盖掉更强的存档；云端状态未知时干脆不写。
+    /// Only write after the restore check. Conflicts are reviewed in Settings.
     func mirrorBackupToCloud(now: Date = Date()) {
-        #if DEBUG
-        if ProcessInfo.processInfo.arguments.contains("-uitest") { return }
-        #endif
-        let local = CloudSnapshot(progress)
-        // 空档 / 待决定：连云端都不必读（后两个参数取最宽松值，只留这两道闸门）。
-        guard Self.shouldMirrorBackup(
-            local: local,
-            cloud: nil,
-            restorePending: pendingCloudRestore != nil,
-            cloudArchiveDisowned: true,
-            cloudReadConfirmed: true
-        ) else { return }
-
-        let cloudSnapshot: CloudSnapshot?
-        let disowned: Bool
-        switch cloudRead(now: now) {
-        case .unknown:
-            return                      // 还没确认过云端内容 —— 只读不写
-        case .empty:
-            cloudSnapshot = nil
-            disowned = false
-        case .archive(let envelope):
-            cloudSnapshot = CloudSnapshot(envelope)
-            disowned = isCloudArchiveDisowned(envelope)
-        }
-        guard Self.shouldMirrorBackup(
-            local: local,
-            cloud: cloudSnapshot,
-            restorePending: false,
-            cloudArchiveDisowned: disowned,
-            cloudReadConfirmed: true     // 走到这里云端状态已确认
-        ) else { return }
-
-        guard let data = try? JSONEncoder().encode(exportBackupEnvelope(now: now)),
-              data.count < Self.cloudBackupByteLimit else { return }
-        let store = NSUbiquitousKeyValueStore.default
-        store.set(data, forKey: Self.cloudBackupKey)
-        store.synchronize()
-        // 自己写进去的值之后一定读得到 —— 云端状态从此确定。
-        markCloudReadConfirmed()
+        CloudSyncService.shared.sync(self, now: now)
     }
 
     /// 探测：本地还是空档、用户也没对云端那份档做过决定，而云端有真档 →
@@ -1544,12 +1542,10 @@ final class ProgressStore: ObservableObject {
     /// 换机首启时 KVS 常常还没到货，用户会先把引导走完 —— 拿
     /// `hasCompletedOnboarding` 当闸门等于把弹窗永久关死，用户主观就是「换机丢档」。
     func checkCloudRestoreOffer(now: Date = Date()) {
-        #if DEBUG
-        if ProcessInfo.processInfo.arguments.contains("-uitest") { return }
-        #endif
-        guard Self.shouldOfferCloudRestore(
+        guard !StudyAutomation.active else { return }
+        guard !CloudSyncService.shared.pausedForAccount, Self.shouldOfferCloudRestore(
             local: CloudSnapshot(progress),
-            restoreHandled: UserDefaults.standard.bool(forKey: Self.cloudRestoreHandledKey),
+            restoreHandled: StudyAutomation.preferences.bool(forKey: Self.cloudRestoreHandledKey),
             promptShowing: pendingCloudRestore != nil
         ) else { return }
         guard case .archive(let envelope) = cloudRead(now: now),
@@ -1581,13 +1577,17 @@ final class ProgressStore: ObservableObject {
 
     /// 注册 iCloud 键值库的外部变更监听（值到货 / 账号切换 / 配额）。
     private func startObservingCloudChanges() {
-        guard cloudChangeObserver == nil else { return }
+        guard !StudyAutomation.active, cloudChangeObserver == nil else { return }
         cloudChangeObserver = NotificationCenter.default.addObserver(
             forName: NSUbiquitousKeyValueStore.didChangeExternallyNotification,
             object: NSUbiquitousKeyValueStore.default,
             queue: .main
-        ) { [weak self] _ in
-            Task { @MainActor in self?.handleCloudStoreChangedExternally() }
+        ) { [weak self] note in
+            let reason = note.userInfo?[NSUbiquitousKeyValueStoreChangeReasonKey] as? Int
+            Task { @MainActor in
+                guard let self else { return }
+                CloudSyncService.shared.externalChange(self, reason: reason)
+            }
         }
     }
 
@@ -1611,7 +1611,7 @@ final class ProgressStore: ObservableObject {
         }
         hasCompletedOnboarding = true
         persistPrefs()
-        UserDefaults.standard.set(true, forKey: Self.cloudRestoreHandledKey)
+        StudyAutomation.preferences.set(true, forKey: Self.cloudRestoreHandledKey)
         rememberCloudArchiveDecision(envelope)
         pendingCloudRestore = nil
         refreshForNow(now: now)
@@ -1623,7 +1623,7 @@ final class ProgressStore: ObservableObject {
     /// 决定必须落盘（`rememberCloudArchiveDecision`），否则那份旧档会一直当这台
     /// 设备的上位档，把此后每一次镜像都拦下来 —— 新学习者学一整年也备份不了。
     func declineCloudRestore(now: Date = Date()) {
-        UserDefaults.standard.set(true, forKey: Self.cloudRestoreHandledKey)
+        StudyAutomation.preferences.set(true, forKey: Self.cloudRestoreHandledKey)
         // 正常路径上弹窗手里就攥着那份信封；万一没有（防御性调用），现读一次。
         var archive = pendingCloudRestore
         if archive == nil, case .archive(let envelope) = cloudRead(now: now) { archive = envelope }
@@ -1709,7 +1709,31 @@ final class ProgressStore: ObservableObject {
         return achievement.reward
     }
 
-    private func save() {
-        try? PersistenceService.write(progress, to: Self.progressFile)
+    @discardableResult
+    private func save() -> Bool {
+        do {
+            try PersistenceService.write(progress, to: Self.progressFile)
+            CloudSyncService.shared.schedule(self)
+            return true
+        } catch {
+            return false
+        }
+    }
+}
+
+private extension UserProgress {
+    mutating func checkpoint(_ session: ActiveLessonSession) {
+        if let previous = activeLesson, previous.lessonId != session.lessonId {
+            if pausedLessons == nil { pausedLessons = [:] }
+            pausedLessons?[previous.lessonId] = previous
+        }
+        removeSession(for: session.lessonId)
+        activeLesson = session
+    }
+
+    mutating func removeSession(for lessonId: String) {
+        if activeLesson?.lessonId == lessonId { activeLesson = nil }
+        pausedLessons?.removeValue(forKey: lessonId)
+        if pausedLessons?.isEmpty == true { pausedLessons = nil }
     }
 }

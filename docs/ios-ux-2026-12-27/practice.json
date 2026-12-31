@@ -1,0 +1,49 @@
+{
+  "changedLessons" : 3468,
+  "currentChoiceRuns5Plus" : 0,
+  "currentDefaultChoices" : 14718,
+  "currentExamRuns5Plus" : 0,
+  "currentRegularRuns5Plus" : 0,
+  "displayableHints" : 5416,
+  "guidedQuestions" : 4503,
+  "lessons" : 5879,
+  "modes" : {
+    "characters" : 1426,
+    "cloze" : 2241,
+    "comparison" : 18,
+    "compass" : 43,
+    "counters" : 107,
+    "elimination" : 798,
+    "equalSums" : 49,
+    "listenPairs" : 79,
+    "numberPicture" : 18,
+    "numberRecall" : 472,
+    "original" : 31992,
+    "placeValue" : 1264,
+    "punctuation" : 56,
+    "quantityRail" : 28,
+    "singleTile" : 64,
+    "spelling" : 905
+  },
+  "previousChoiceRuns5Plus" : 419,
+  "previousDefaultChoices" : 15559,
+  "providedHints" : 5416,
+  "questions" : 39560,
+  "remainingExamFiles" : [
+
+  ],
+  "remainingRegularFiles" : [
+
+  ],
+  "sourceChoiceRuns5Plus" : 818,
+  "sourceTypes" : {
+    "calculation" : 3865,
+    "choice" : 18563,
+    "fill_blank" : 926,
+    "fill_blank_text" : 5988,
+    "matching" : 1240,
+    "true_false" : 7810,
+    "word_order" : 1168
+  },
+  "verifiedWorkshop" : 18
+}

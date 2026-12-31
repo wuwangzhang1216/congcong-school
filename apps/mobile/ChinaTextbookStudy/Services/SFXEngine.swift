@@ -1,23 +1,15 @@
 import AVFoundation
 import Foundation
 
-/// Zero-dependency FM synthesis sound effects engine.
-/// Direct port of `apps/web/src/lib/sfx.ts` using AVAudioEngine.
-///
-/// Architecture: AVAudioSourceNode (real-time sample generation) → mixer → output
-/// Each `play()` call schedules a short-lived source node that auto-disconnects.
-///
-/// Wave F additions:
-/// - `play(_:pitchStep:)` — 连对升调(ios-lesson-12):每级约 +1 半音,封顶 8 级;
-/// - 新事件 `.pairMatch` / `.purchase` / `.questClaim` / `.chestOpen`(ios-feel-10/12);
-/// - correct / complete / star 增厚:白噪 click 瞬态 + 轻微 detune 双振荡器(ios-feel-11);
-/// - 音频会话统一交给 `AudioSessionCoordinator`(critic-4),SFX 走 `.ambient`。
+/// Original, locally rendered mono effects. The UI commits one action; a serial
+/// audio worker builds the clip and schedules it on a stable player graph.
 final class SFXEngine {
     static let shared = SFXEngine()
+    static let rewardAccentMilliseconds = 119
 
     /// 跨分区约定的事件名(Wave F):其他分区按 `play(_ sfx: SFX, pitchStep:)` 调用。
-    enum SFX: String, CaseIterable {
-        case correct, wrong, tap, complete, star, heartLoss, combo, unlock, progressTick
+    enum SFX: String, CaseIterable, Sendable {
+        case correct, wrong, guidedRetry, tap, place, remove, complete, star, heartLoss, combo, unlock, progressTick
         // Wave F(ios-feel-10/12)
         case pairMatch      // 配对成功:上行双音(支持 pitchStep 连对升调)
         case purchase       // 商店购买:收银双音
@@ -28,56 +20,146 @@ final class SFXEngine {
     /// 兼容旧名 —— 早期代码以 `Sound` 引用该枚举。
     typealias Sound = SFX
 
-    private let engine = AVAudioEngine()
-    private let mixer = AVAudioMixerNode()
-    private let sampleRate: Double = 44100
-    private let format: AVAudioFormat
+    private let output = Output()
+    private static let sampleRate = 44_100.0
+    @MainActor private var pendingVerdict: Task<Void, Never>?
 
-    private init() {
-        format = AVAudioFormat(standardFormatWithSampleRate: sampleRate, channels: 1)!
-        engine.attach(mixer)
-        mixer.outputVolume = 0.55
-        engine.connect(mixer, to: engine.mainMixerNode, format: format)
+    @MainActor func cancelPendingVerdict() {
+        pendingVerdict?.cancel()
+        pendingVerdict = nil
     }
 
-    /// 播放一个音效。
-    ///
-    /// `pitchStep`(ios-lesson-12):整组事件的频率乘 `2^(min(step, 8)/12)`,
-    /// 即每级抬高约 1 个半音、封顶 8 级 —— 连对越长音越亮,和多邻国一致。
-    /// 主要供 `.correct` / `.pairMatch` 使用,其他事件传 0(默认值)即可。
+    private init() {}
+
+    #if DEBUG && targetEnvironment(simulator)
+    static func isolatedForTests() -> SFXEngine { SFXEngine() }
+    var renderedFrames: AVAudioFramePosition { get async { await output.renderedFrames } }
+    #endif
+
     @MainActor
-    func play(_ sfx: SFX, pitchStep: Int = 0) {
-        guard SettingsStore.shared.effectsEnabled else { return }
-        ensureRunning()
-        var events = buildEvents(for: sfx)
-        if AudioPlayer.shared.isPlaying {
-            for index in events.indices { events[index].volume *= 0.28 }
+    func play(_ sfx: SFX, pitchStep: Int = 0, praiseDelayMS: Int? = nil) {
+        guard !StudyActionFeedback.capture(sfx, pitchStep: pitchStep),
+              SettingsStore.shared.effectsEnabled else { return }
+        let key = Clip(sound: sfx, step: min(8, max(0, pitchStep)), praiseDelayMS: praiseDelayMS)
+        let level: Float = AudioPlayer.shared.isPlaying ? 0.46 : 1
+        let isVerdict = [.correct, .combo, .wrong, .guidedRetry].contains(sfx)
+        let session = AudioSessionCoordinator.shared
+        let activation = isVerdict && AudioPlayer.shared.allowsAutoNarration
+            ? session.rewardActivation() : session.effectActivation()
+        let expiry = ContinuousClock.now.advanced(by: .milliseconds(400))
+        if isVerdict { cancelPendingVerdict() }
+        let work = Task.detached(priority: .userInitiated) { [output] in
+            guard await output.prepare(key), await activation.value, !Task.isCancelled,
+                  ContinuousClock.now < expiry else { return }
+            if !isVerdict {
+                guard await SettingsStore.shared.effectsEnabled else { return }
+            }
+            if await output.play(key, level: level) { return }
+            // An interrupted route may need one retry. Never schedule a stale
+            // verdict over the next answer.
+            await session.invalidateAfterInterruption()
+            guard await session.ensureAmbient(), await SettingsStore.shared.effectsEnabled,
+                  !Task.isCancelled, ContinuousClock.now < expiry else { return }
+            _ = await output.play(key, level: level)
         }
-        let step = max(0, min(pitchStep, 8))
-        if step > 0 {
-            let ratio = pow(2.0, Double(step) / 12.0)
-            for i in events.indices {
-                events[i].frequency *= ratio
-                if let end = events[i].endFrequency {
-                    events[i].endFrequency = end * ratio
+        if isVerdict { pendingVerdict = work }
+    }
+
+    /// Prepare immutable PCM before check, without activating a user's audio
+    /// session or ducking any other app. Yield between clips to prioritize taps.
+    @MainActor
+    func prepareAnswerSounds() async {
+        guard SettingsStore.shared.effectsEnabled else { return }
+        for key in Clip.answers {
+            guard !Task.isCancelled else { return }
+            _ = await output.prepare(key)
+        }
+    }
+
+    private struct Clip: Hashable, Sendable {
+        let sound: SFX
+        let step: Int
+        let praiseDelayMS: Int?
+
+        static let answers: [Clip] = {
+            var list = [Clip(sound: .wrong, step: 0, praiseDelayMS: nil),
+                        Clip(sound: .guidedRetry, step: 0, praiseDelayMS: nil)]
+            for step in 0...8 {
+                for delay in [nil, AnswerReaction.ordinaryDelayMS, AnswerReaction.celebrationDelayMS] {
+                    list.append(Clip(sound: .correct, step: step, praiseDelayMS: delay))
+                }
+                if [2, 4, 8].contains(step) {
+                    for delay in [nil, AnswerReaction.celebrationDelayMS] {
+                        list.append(Clip(sound: .combo, step: step, praiseDelayMS: delay))
+                    }
                 }
             }
-        }
-        scheduleEvents(events)
+            return list
+        }()
     }
 
-    // MARK: - Engine lifecycle
+    /// No engine, player node or buffer crosses this actor's boundary.
+    /// Keep overlapping sounds on separate nodes and never tear down a
+    /// short clip by wall-clock time before the hardware has rendered it.
+    private actor Output {
+        private let format = AVAudioFormat(standardFormatWithSampleRate: sampleRate, channels: 1)!
+        private var cache: [Clip: AVAudioPCMBuffer] = [:]
+        private var engine: AVAudioEngine?
+        private var players: [AVAudioPlayerNode] = []
+        private var cursor = 0
 
-    @MainActor
-    private func ensureRunning() {
-        // 会话类别统一交给协调器(critic-4):SFX 走 .ambient,
-        // 尊重静音拨片、与用户音乐混音;不再自己 setCategory。
-        AudioSessionCoordinator.shared.ensureAmbient()
-        guard !engine.isRunning else { return }
-        do {
-            try engine.start()
-        } catch {
-            print("[SFXEngine] start failed: \(error)")
+        #if DEBUG && targetEnvironment(simulator)
+        var renderedFrames: AVAudioFramePosition {
+            guard !players.isEmpty else { return 0 }
+            let last = players[(cursor + players.count - 1) % players.count]
+            guard let clock = last.lastRenderTime else { return 0 }
+            return last.playerTime(forNodeTime: clock)?.sampleTime ?? 0
+        }
+        #endif
+
+        func prepare(_ key: Clip) -> Bool {
+            if cache[key] != nil { return true }
+            let samples = SFXEngine.samples(for: key.sound, pitchStep: key.step, praiseDelayMS: key.praiseDelayMS)
+            let length = AVAudioFrameCount(samples.count)
+            guard let buffer = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: length),
+                  let channel = buffer.floatChannelData?[0] else { return false }
+            buffer.frameLength = length
+            samples.withUnsafeBufferPointer { source in
+                if let base = source.baseAddress { channel.update(from: base, count: samples.count) }
+            }
+            cache[key] = buffer
+            return true
+        }
+
+        func play(_ key: Clip, level: Float) -> Bool {
+            guard let buffer = cache[key] else { return false }
+            if engine?.isRunning != true {
+                let next = AVAudioEngine()
+                let route = next.outputNode.outputFormat(forBus: 0)
+                guard route.sampleRate > 0, route.channelCount > 0 else { return false }
+                let pool = (0..<6).map { _ in AVAudioPlayerNode() }
+                for player in pool {
+                    next.attach(player)
+                    next.connect(player, to: next.mainMixerNode, format: format)
+                }
+                next.prepare()
+                do {
+                    try next.start()
+                } catch {
+                    print("[SFXEngine] start failed: \(error)")
+                    return false
+                }
+                engine = next
+                players = pool
+                cursor = 0
+            }
+            guard engine?.isRunning == true, !Task.isCancelled else { return false }
+            let player = players[cursor]
+            cursor = (cursor + 1) % players.count
+            player.volume = level
+            player.scheduleBuffer(buffer, at: nil, options: .interrupts)
+            if !player.isPlaying { player.play() }
+            return player.isPlaying
         }
     }
 
@@ -103,14 +185,14 @@ final class SFXEngine {
     // MARK: - Thickening helpers (ios-feel-11)
 
     /// 3–8ms 白噪 click 瞬态:给关键音一个「敲击感」的起振,类似打击乐的 attack。
-    private func click(at start: Double = 0, volume: Float = 0.11) -> SynthEvent {
+    private static func click(at start: Double = 0, volume: Float = 0.11) -> SynthEvent {
         SynthEvent(startTime: start, duration: 0.005, frequency: 1000,
                    volume: volume, attack: 0.0004, waveform: .noise)
     }
 
     /// 轻微 detune 双振荡器:把整组事件抬高几音分、压低音量后叠回原事件,
     /// 两组振荡器间的缓慢拍频让音色更「厚」—— 纯代码,无音频资源。
-    private func detuned(_ events: [SynthEvent], cents: Double = 7, gain: Float = 0.32) -> [SynthEvent] {
+    private static func detuned(_ events: [SynthEvent], cents: Double = 7, gain: Float = 0.32) -> [SynthEvent] {
         let ratio = pow(2.0, cents / 1200.0)
         return events.map { e in
             var d = e
@@ -123,38 +205,26 @@ final class SFXEngine {
 
     // MARK: - Sound definitions (ported from sfx.ts)
 
-    private func buildEvents(for sound: SFX) -> [SynthEvent] {
+    private static func buildEvents(for sound: SFX, step: Double) -> [SynthEvent] {
         switch sound {
-        case .correct:
-            // Two FM bells (F#5 → A#5) + shimmer overtone,
-            // 增厚:白噪 click + detune 副本(ios-feel-11)。
-            let bells = [
-                SynthEvent(startTime: 0, duration: 0.42, frequency: 739.99,
-                           volume: 0.30, modRatio: 3.01, modDepth: 180),
-                SynthEvent(startTime: 0.11, duration: 0.55, frequency: 932.33,
-                           volume: 0.34, modRatio: 3.01, modDepth: 200),
-                SynthEvent(startTime: 0.11, duration: 0.35, frequency: 1864.66,
-                           volume: 0.08, modRatio: 4.5, modDepth: 60),
-            ]
-            return bells + detuned(bells) + [click(volume: 0.12)]
-
-        case .wrong:
-            // Gentle descending E4→D4 triangle + low sine pad
-            return [
-                SynthEvent(startTime: 0, duration: 0.21, frequency: 369.99,
-                           endFrequency: 329.63, volume: 0.15, attack: 0.014,
-                           waveform: .triangle),
-                SynthEvent(startTime: 0, duration: 0.24, frequency: 185,
-                           endFrequency: 164.81, volume: 0.09, attack: 0.01),
-            ]
+        case .correct, .combo, .wrong, .guidedRetry:
+            // Normally read from the app bundle. If an install is incomplete,
+            // keep a single quiet interaction cue and never play stale assets.
+            return buildEvents(for: .tap, step: 0)
 
         case .tap:
-            // Short high sine pop
             return [
-                SynthEvent(startTime: 0, duration: 0.04, frequency: 2400,
-                           volume: 0.10, attack: 0.0005),
+                click(volume: 0.063),
+                SynthEvent(duration: 0.100, frequency: 970, endFrequency: 690,
+                           volume: 0.25, attack: 0.0015),
+                SynthEvent(duration: 0.042, frequency: 492, endFrequency: 326,
+                           volume: 0.095, attack: 0.002),
             ]
-
+        case .place:
+            return [click(volume: 0.06),
+                    SynthEvent(duration: 0.115, frequency: 510, endFrequency: 840, volume: 0.23, attack: 0.002)]
+        case .remove:
+            return [SynthEvent(duration: 0.11, frequency: 740, endFrequency: 345, volume: 0.19)]
         case .complete:
             // Victory: C5-E5-G5-C6 arpeggio,增厚同 correct(ios-feel-11)。
             let notes: [(Double, Double)] = [(523.25, 0), (659.25, 0.12), (783.99, 0.24), (1046.5, 0.36)]
@@ -187,14 +257,6 @@ final class SFXEngine {
                            endFrequency: 220, volume: 0.18, attack: 0.005,
                            waveform: .triangle),
             ]
-
-        case .combo:
-            // C5-E5-G5 arpeggio
-            let notes = [523.25, 659.25, 783.99]
-            return notes.enumerated().map { i, f in
-                SynthEvent(startTime: Double(i) * 0.07, duration: 0.34, frequency: f,
-                           volume: 0.26, modRatio: 3.01, modDepth: 150)
-            }
 
         case .unlock:
             // Rich C6 harmonics
@@ -264,105 +326,138 @@ final class SFXEngine {
         }
     }
 
-    // MARK: - Real-time synthesis
+    /// Render the longer resonant effects offline (scripts/media/render-answer-sounds.py).
+    /// This keeps the first answer off the CPU-intensive oscillator path and
+    /// lets one cached buffer ring out while speech starts on its own player.
+    static func verdictSamples(for sound: SFX, pitchStep: Int) -> [Float]? {
+        let name: String
+        switch sound {
+        case .correct: name = "correct-\(min(8, max(0, pitchStep)))"
+        case .combo: name = "combo-\(pitchStep >= 8 ? 8 : pitchStep >= 4 ? 4 : 2)"
+        case .wrong, .guidedRetry: name = sound.rawValue
+        default: return nil
+        }
+        guard let url = Bundle.main.url(forResource: "cc-" + name, withExtension: "wav"),
+              let file = try? AVAudioFile(forReading: url),
+              file.processingFormat.sampleRate == sampleRate,
+              file.processingFormat.channelCount == 1, file.length > 0,
+              let pcm = AVAudioPCMBuffer(pcmFormat: file.processingFormat,
+                                         frameCapacity: AVAudioFrameCount(file.length)) else { return nil }
+        do { try file.read(into: pcm) } catch { return nil }
+        guard let channel = pcm.floatChannelData?[0], pcm.frameLength == file.length else { return nil }
+        return Array(UnsafeBufferPointer(start: channel, count: Int(pcm.frameLength)))
+    }
 
-    private func scheduleEvents(_ events: [SynthEvent]) {
-        for event in events {
-            // Each event gets its own source node with a render callback.
-            var phase: Double = 0
-            var modPhase: Double = 0
-            var sampleIndex: Int = 0
-            // 白噪声用 xorshift32 —— 渲染线程上零分配、零锁。
-            var noiseState: UInt32 = 0x9E3779B9
-            let sr = sampleRate
-            let totalSamples = Int(event.duration * sr)
-            let attackSamples = Int(event.attack * sr)
-            let startSample = Int(event.startTime * sr)
-
-            let sourceNode = AVAudioSourceNode(format: format) { _, _, frameCount, audioBufferList -> OSStatus in
-                let ablPointer = UnsafeMutableAudioBufferListPointer(audioBufferList)
-                let frames = Int(frameCount)
-
-                for frame in 0..<frames {
-                    let currentSample = sampleIndex + frame
-                    let activeSample = currentSample - startSample
-
-                    guard activeSample >= 0, activeSample < totalSamples else {
-                        ablPointer[0].mData?.assumingMemoryBound(to: Float.self)[frame] = 0
-                        if activeSample >= totalSamples {
-                            // Signal done — will be cleaned up after buffer completes
-                        }
-                        continue
-                    }
-
-                    let t = Double(activeSample) / sr
-                    let progress = t / event.duration
-
-                    // Frequency (with optional glide)
-                    let freq: Double
-                    if let endFreq = event.endFrequency {
-                        freq = event.frequency * pow(endFreq / event.frequency, progress)
-                    } else {
-                        freq = event.frequency
-                    }
-
-                    // Amplitude envelope: attack → sustain → exponential decay
-                    let env: Float
-                    if activeSample < attackSamples {
-                        env = event.volume * Float(activeSample) / Float(max(1, attackSamples))
-                    } else {
-                        // Exponential decay from peak to near-zero
-                        let decayProgress = (t - event.attack) / (event.duration - event.attack)
-                        env = event.volume * Float(exp(-4.0 * decayProgress))
-                    }
-
-                    // Generate sample
-                    var sample: Float
-                    if let modRatio = event.modRatio, let modDepth = event.modDepth {
-                        // FM synthesis: carrier + modulator
-                        let modFreq = freq * modRatio
-                        let modEnv = modDepth * exp(-3.0 * progress) // Modulation decays faster
-                        let modSignal = sin(modPhase * 2.0 * .pi)
-                        let carrierFreq = freq + modEnv * modSignal
-                        sample = env * Float(sin(phase * 2.0 * .pi))
-
-                        phase += carrierFreq / sr
-                        modPhase += modFreq / sr
-                    } else {
-                        // Simple oscillator
-                        switch event.waveform {
-                        case .sine:
-                            sample = env * Float(sin(phase * 2.0 * .pi))
-                        case .triangle:
-                            let p = phase.truncatingRemainder(dividingBy: 1.0)
-                            sample = env * Float(2.0 * abs(2.0 * p - 1.0) - 1.0)
-                        case .noise:
-                            // White-noise click transient (ios-feel-11)
-                            noiseState ^= noiseState << 13
-                            noiseState ^= noiseState >> 17
-                            noiseState ^= noiseState << 5
-                            sample = env * (Float(noiseState) / Float(UInt32.max) * 2.0 - 1.0)
-                        }
-                        phase += freq / sr
-                    }
-
-                    ablPointer[0].mData?.assumingMemoryBound(to: Float.self)[frame] = sample
-                }
-
-                sampleIndex += frames
-                return noErr
-            }
-
-            engine.attach(sourceNode)
-            engine.connect(sourceNode, to: mixer, format: format)
-
-            // Auto-detach after the event finishes.
-            let cleanupDelay = event.startTime + event.duration + 0.1
-            DispatchQueue.main.asyncAfter(deadline: .now() + cleanupDelay) { [weak self] in
-                guard let self else { return }
-                self.engine.disconnectNodeOutput(sourceNode)
-                self.engine.detach(sourceNode)
+    /// A sample-aligned gain curve on this cue alone. The early double hit
+    /// stays intact. A later tap, the narration and the system volume are
+    /// independent of the tail of this answer.
+    private static func makeRoomForSpeech(_ pcm: inout [Float], after delay: Int) {
+        guard delay == AnswerReaction.ordinaryDelayMS || delay == AnswerReaction.celebrationDelayMS else { return }
+        func index(_ offset: Int) -> Int {
+            min(pcm.count, Int((Double(delay + offset) * sampleRate / 1_000).rounded()))
+        }
+        func ramp(_ range: Range<Int>, from start: Double, to end: Double) {
+            guard !range.isEmpty else { return }
+            let ratio = pow(end / start, 1.0 / Double(range.count))
+            var gain = start
+            for i in range {
+                pcm[i] *= Float(gain)
+                gain *= ratio
             }
         }
+        let low = pow(10.0, -6.0 / 20)
+        let tail = pow(10.0, -3.0 / 20)
+        ramp(index(-10)..<index(45), from: 1, to: low)
+        ramp(index(45)..<index(290), from: low, to: low)
+        ramp(index(290)..<index(580), from: low, to: tail)
+        ramp(index(580)..<pcm.count, from: tail, to: tail)
+    }
+
+    /// Render outside the audio callback so startup never races the first
+    /// transient. Tests inspect this exact PCM, including the output gain.
+    static func samples(for sound: SFX, pitchStep: Int = 0, praiseDelayMS: Int? = nil) -> [Float] {
+        let sr = sampleRate
+        if var clip = verdictSamples(for: sound, pitchStep: pitchStep) {
+            if let delay = praiseDelayMS, sound == .correct || sound == .combo {
+                makeRoomForSpeech(&clip, after: delay)
+            }
+            return clip
+        }
+        let steps = Double(min(8, max(0, pitchStep)))
+        let events = buildEvents(for: sound, step: steps)
+        let ratio = pow(2.0, steps / 12.0)
+        let end = events.map { $0.startTime + $0.duration }.max() ?? 0
+        var result = [Float](repeating: 0, count: Int(ceil(end * sr)))
+        for var event in events {
+            event.frequency *= ratio
+            if let target = event.endFrequency { event.endFrequency = target * ratio }
+            var phase = 0.0
+            var modPhase = 0.0
+            var noiseState: UInt32 = 0x9E3779B9
+            let attackSamples = Int(event.attack * sr)
+            let startSample = Int(event.startTime * sr)
+            let length = Int(event.duration * sr)
+            let fadeSamples = min(length / 4, Int(0.003 * sr))
+            for activeSample in 0..<length {
+                let t = Double(activeSample) / sr
+                let progress = t / event.duration
+
+                // Frequency (with optional glide)
+                let freq: Double
+                if let endFreq = event.endFrequency {
+                    freq = event.frequency * pow(endFreq / event.frequency, progress)
+                } else {
+                    freq = event.frequency
+                }
+
+                // Amplitude envelope: attack → sustain → exponential decay
+                let env: Float
+                if activeSample < attackSamples {
+                    env = event.volume * Float(activeSample) / Float(max(1, attackSamples))
+                } else {
+                    // Exponential decay from peak to near-zero
+                    let decayProgress = (t - event.attack) / (event.duration - event.attack)
+                    env = event.volume * Float(exp(-4.0 * decayProgress))
+                }
+
+                // Generate sample
+                var sample: Float
+                if let modRatio = event.modRatio, let modDepth = event.modDepth {
+                    // FM synthesis: carrier + modulator
+                    let modFreq = freq * modRatio
+                    let modEnv = modDepth * exp(-3.0 * progress) // Modulation decays faster
+                    let modSignal = sin(modPhase * 2.0 * .pi)
+                    let carrierFreq = freq + modEnv * modSignal
+                    sample = env * Float(sin(phase * 2.0 * .pi))
+
+                    phase += carrierFreq / sr
+                    modPhase += modFreq / sr
+                } else {
+                    // Simple oscillator
+                    switch event.waveform {
+                    case .sine:
+                        sample = env * Float(sin(phase * 2.0 * .pi))
+                    case .triangle:
+                        let p = phase.truncatingRemainder(dividingBy: 1.0)
+                        sample = env * Float(2.0 * abs(2.0 * p - 1.0) - 1.0)
+                    case .noise:
+                        // White-noise click transient (ios-feel-11)
+                        noiseState ^= noiseState << 13
+                        noiseState ^= noiseState >> 17
+                        noiseState ^= noiseState << 5
+                        sample = env * (Float(noiseState) / Float(UInt32.max) * 2.0 - 1.0)
+                    }
+                    phase += freq / sr
+                }
+
+                // Exponential tails retain a small DC step at the cut. Taper
+                // each partial to zero to avoid clicks between short sounds.
+                if activeSample >= length - fadeSamples {
+                    sample *= Float(length - 1 - activeSample) / Float(fadeSamples)
+                }
+                result[startSample + activeSample] += sample * 0.55
+            }
+        }
+        return result
     }
 }

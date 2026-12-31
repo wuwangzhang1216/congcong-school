@@ -14,10 +14,11 @@ struct RootView: View {
     @StateObject private var progressStore = ProgressStore.shared
     @StateObject private var downloader = AssetDownloader.shared
     @ObservedObject private var settings = SettingsStore.shared
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.scenePhase) private var scenePhase
     @State private var siteIndex: SiteIndex?
     @State private var loadError: String?
+    @State private var loadAttempt = 0
+    @State private var didCheckCloud = false
 
     /// A purchased dark theme forces dark; otherwise the user's own preference.
     private var effectiveColorScheme: ColorScheme? {
@@ -27,22 +28,44 @@ struct RootView: View {
 
     var body: some View {
         Group {
-            if let siteIndex {
+            // The welcome screen needs no files. Keep its state while the
+            // installer prepares the book picker on a background worker.
+            if loadError == nil && (siteIndex != nil || !progressStore.hasCompletedOnboarding) {
                 MainShell(
                     progressStore: progressStore,
                     downloader: downloader,
                     siteIndex: siteIndex
                 )
-                .accessibilityHidden(!progressStore.hasCompletedOnboarding || progressStore.pendingCloudRestore != nil)
-                .allowsHitTesting(progressStore.hasCompletedOnboarding && progressStore.pendingCloudRestore == nil)
+                .accessibilityHidden(progressStore.pendingCloudRestore != nil)
+                .allowsHitTesting(progressStore.pendingCloudRestore == nil)
             } else if let loadError {
                 VStack(spacing: 12) {
-                    Text("加载失败").duoFont(.subhead)
+                    StudyIcon(.book, size: 72)
+                    Text("暂时没能打开课本").duoFont(.heading)
                     Text(loadError).duoFont(.caption).foregroundStyle(DuoColors.inkMuted)
+                    Button("重新加载") {
+                        self.loadError = nil
+                        loadAttempt += 1
+                    }.buttonStyle(ChunkyButtonStyle(.primary)).frame(maxWidth: 320)
                 }
                 .padding()
             } else {
-                ProgressView("加载中…")
+                // Keep the launch image stationary while the offline book unpacks.
+                ZStack {
+                    DuoColors.bg
+                    Image("PandaWave")
+                        .resizable().scaledToFit()
+                        .frame(width: 132, height: 132)
+                        .accessibilityHidden(true)
+                    VStack(spacing: 12) {
+                        Text("正在准备课本和语音")
+                            .duoFont(.subhead).foregroundStyle(DuoColors.ink)
+                        ProgressView().tint(DuoColors.macaw)
+                    }
+                    .offset(y: 120)
+                    .accessibilityElement(children: .combine)
+                }
+                .ignoresSafeArea()
             }
         }
         // Rounded typeface app-wide: any Text that doesn't specify its own
@@ -56,16 +79,6 @@ struct RootView: View {
         .onChange(of: progressStore.equippedTheme) { _, _ in
             progressStore.applyEquippedTheme()
         }
-        // First-run onboarding covers the shell until the learner picks a
-        // book and a daily goal.
-        .overlay {
-            if let siteIndex, !progressStore.hasCompletedOnboarding {
-                OnboardingView(progressStore: progressStore, siteIndex: siteIndex, onDone: {})
-                    .accessibilityHidden(progressStore.pendingCloudRestore != nil)
-                    .transition(.opacity)
-                    .zIndex(1)
-            }
-        }
         // Wave E2: 新装设备发现 iCloud 备份 → 弹「要恢复吗？」（压在引导之上）。
         .overlay {
             if let envelope = progressStore.pendingCloudRestore {
@@ -78,16 +91,17 @@ struct RootView: View {
                 .zIndex(2)
             }
         }
-        .animation(reduceMotion ? nil : .easeInOut(duration: 0.25), value: progressStore.hasCompletedOnboarding)
-        .task {
-            SeedInstaller.installIfNeeded()
+        .task(id: loadAttempt) {
+            await SeedInstaller.prepare()
+            guard !Task.isCancelled else { return }
             do {
-                siteIndex = try DataLoader.shared.loadSiteIndex()
+                // A damaged cached index must not strand a new learner offline.
+                siteIndex = try (try? DataLoader.shared.loadSiteIndex()) ?? DataLoader.shared.loadSeedIndex()
             } catch {
-                loadError = String(describing: error)
+                loadError = "课本目录暂时打不开，请重新加载。"
             }
             _ = downloader.loadCachedManifest()
-            downloader.recoverInterruptedDownloads()
+            if !StudyAutomation.active { downloader.recoverInterruptedDownloads() }
             if downloader.manifest == nil { Task { try? await downloader.loadManifest() } }
             // ⚠️ 顺序不可颠倒（iosstore-1）：先探测 iCloud 备份，再做每日结算。
             // refreshForNow 末尾会镜像存档进 iCloud —— 放在前面会让新装设备用
@@ -95,6 +109,7 @@ struct RootView: View {
             // 永久丢档。checkCloudRestoreOffer 先跑，pendingCloudRestore 一旦
             // 立起来，镜像与每日结算都会自动让路。
             progressStore.checkCloudRestoreOffer()
+            didCheckCloud = true
             // Settle hearts / day-derived state / the rolling reminder window
             // once at launch (the reminder part is a no-op unless the toggle
             // is on).
@@ -104,10 +119,13 @@ struct RootView: View {
         // yesterday: re-sync clocked state on every return to foreground and
         // whenever the calendar day rolls over while we stay frontmost.
         .onChange(of: scenePhase) { _, phase in
-            if phase == .active { progressStore.refreshForNow() }
+            if didCheckCloud && phase == .active { progressStore.refreshForNow() }
         }
-        .onReceive(NotificationCenter.default.publisher(for: .NSCalendarDayChanged)) { _ in
-            progressStore.refreshForNow()
+        // Calendar notifications can arrive off the main thread. The refresh
+        // publishes the heart count, league result and today's reward.
+        .onReceive(NotificationCenter.default.publisher(for: .NSCalendarDayChanged)
+            .receive(on: DispatchQueue.main)) { _ in
+            if didCheckCloud { progressStore.refreshForNow() }
         }
     }
 
@@ -158,14 +176,14 @@ enum ReviewPrompter {
     }
 
     /// Pure gate — unit-testable with an injected defaults suite.
-    static func shouldRequest(version: String, defaults: UserDefaults = .standard) -> Bool {
+    static func shouldRequest(version: String, defaults: UserDefaults = StudyAutomation.preferences) -> Bool {
         let recordedVersion = defaults.string(forKey: versionKey)
         let count = recordedVersion == version ? defaults.integer(forKey: countKey) : 0
         return count < maxRequestsPerVersion
     }
 
     /// Book-keeping — a new version resets the counter.
-    static func recordRequest(version: String, defaults: UserDefaults = .standard) {
+    static func recordRequest(version: String, defaults: UserDefaults = StudyAutomation.preferences) {
         let recordedVersion = defaults.string(forKey: versionKey)
         let count = recordedVersion == version ? defaults.integer(forKey: countKey) : 0
         defaults.set(version, forKey: versionKey)
@@ -176,6 +194,7 @@ enum ReviewPrompter {
     /// small delay lets the celebration dismissal animation settle first, so
     /// the system sheet never stomps on the confetti.
     static func requestAtHighlight() {
+        guard !StudyAutomation.active else { return }
         let version = currentVersion
         guard shouldRequest(version: version) else { return }
         recordRequest(version: version)
@@ -228,20 +247,27 @@ struct BookListView: View {
     @Binding var path: [AppRoute]
 
     @State private var includeLegacy = false
+    @State private var subject: SubjectId?
 
     var body: some View {
         ScrollView {
             VStack(spacing: 16) {
-                LearningSectionTitle(title: "挑一本课本，开始探索", detail: "优先展示当前教材，旧版进度继续保留。")
-                Toggle("显示旧版教材", isOn: $includeLegacy).duoFont(.caption).tint(DuoColors.primary)
-                ForEach(siteIndex.books.filter { $0.grade == grade && (includeLegacy || $0.supersededBy == nil) }, id: \.id) { book in
+                let editions = siteIndex.books.filter { $0.grade == grade }
+                let books = editions.filter { includeLegacy || $0.supersededBy == nil }
+                SubjectShelfTabs(books: books, selection: $subject)
+                ForEach(SubjectShelfTabs.visibleBooks(books, selection: subject)) { book in
                     Button {
                         HapticEngine.shared.tap()
                         path.append(.bookDetail(bookId: book.id))
                     } label: {
                         bookCard(book)
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(StudyPressStyle())
+                }
+                if editions.contains(where: { $0.supersededBy != nil }) {
+                    Toggle("显示旧版教材", isOn: $includeLegacy.withStudyFeedback)
+                        .duoFont(.body).tint(DuoColors.primary)
+                        .accessibilityHint("隐藏旧版教材仍会保留学习进度")
                 }
             }
             .learningContent()
@@ -253,30 +279,15 @@ struct BookListView: View {
 
     /// Brand card — same chunky sticker language as the home book picker.
     private func bookCard(_ book: Book) -> some View {
-        let cfg = Subjects.resolve(book: book)
-        return HStack(spacing: 14) {
-            ZStack {
-                RoundedRectangle(cornerRadius: Radius.control)
-                    .fill(DuoColors.underWhite(cfg.accent))
-                    .frame(width: 52, height: 52)
-                    .overlay {
-                        RoundedRectangle(cornerRadius: Radius.control)
-                            .stroke(Color.black.opacity(0.25), lineWidth: 2)
-                    }
-                Text(cfg.label)
-                    .duoFont(.subhead)
-                    .minimumScaleFactor(0.6)   // XXL 档在固定贴纸里自动收缩
-                    .foregroundStyle(.white)
-                    .padding(.horizontal, 2)
-            }
-            .frame(width: 52, height: 52)
+        HStack(spacing: 14) {
+            TextbookSpine(book: book)
             VStack(alignment: .leading, spacing: 4) {
                 Text(book.fullName)
                     .duoFont(.subhead)
                     .foregroundStyle(DuoColors.ink)
-                    .lineLimit(2)
+                    .fixedSize(horizontal: false, vertical: true)
                     .multilineTextAlignment(.leading)
-                Text("\(book.unitsCount) 单元 · \(book.lessonsCount) 节小课")
+                Text("\(book.unitsCount) 单元 · \(book.lessonsCount) 课")
                     .duoFont(.caption)
                     .foregroundStyle(DuoColors.inkMuted)
             }

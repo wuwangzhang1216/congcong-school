@@ -5,7 +5,7 @@ import CryptoKit
 enum LessonSessionCompatibility {
     static func contentKey(_ lesson: Lesson) -> String {
         var content = lesson
-        content.questions = content.questions.map { q in var copy = q; copy.audio = nil; return copy }
+        content.questions = content.questions.map { q in var copy = q; copy.audio = nil; copy.hint = nil; return copy }
         content.knowledge?.audio = nil
         let encoder = JSONEncoder()
         encoder.outputFormatting = [.sortedKeys]
@@ -13,6 +13,19 @@ enum LessonSessionCompatibility {
         // collapse different lessons to a shared resumable key.
         guard let data = try? encoder.encode(content) else { return "invalid-\(UUID().uuidString)" }
         return SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined()
+    }
+
+    /// A corrected mistake is still in missedIds for first-try scoring.
+    static func hasValidQueue(_ session: ActiveLessonSession, lesson: Lesson) -> Bool {
+        let ids = Set(lesson.questions.map(\.id))
+        let remaining = Set(session.queueIds)
+        let solved = Set(session.solvedIds)
+        return !remaining.isEmpty && ids.count == lesson.questions.count
+            && remaining.count == session.queueIds.count
+            && solved.count == session.solvedIds.count
+            && remaining.isDisjoint(with: solved)
+            && remaining.union(solved) == ids
+            && Set(session.missedIds).isSubset(of: ids)
     }
 
     static func canResume(_ session: ActiveLessonSession, lesson: Lesson) -> Bool {

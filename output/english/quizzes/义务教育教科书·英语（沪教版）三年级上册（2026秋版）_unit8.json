@@ -1,0 +1,695 @@
+{
+  "textbook": "（根据2022年版课程标准修订）义务教育教科书·英语 三年级上册（沪教版·2026秋版）",
+  "unit": "Unit 8 Why do we like birthdays?",
+  "unit_number": 8,
+  "unit_test": {
+    "title": "Unit 8 Why do we like birthdays?·配套练习",
+    "total_score": 180,
+    "time_minutes": 18,
+    "questions": [
+      {
+        "type": "matching",
+        "question": "把生日物品的英文标签和对应说明配起来。",
+        "options": [
+          "cake",
+          "candle",
+          "gift",
+          "card",
+          "写着生日祝福的卡片",
+          "生日餐桌上的甜点",
+          "插在蛋糕上并点亮的蜡烛",
+          "包好送给别人的东西"
+        ],
+        "answer": "A-2,B-3,C-4,D-1",
+        "explanation": "cake 是生日甜点，candle 可以插在蛋糕上点亮，gift 是送给别人的礼物，card 可以写生日祝福。逐项核对物品的用途，就能配对。",
+        "knowledge_point": "Unit 8 核心词汇",
+        "difficulty": 1,
+        "score": 10,
+        "id": 80001,
+        "hint": "先看每条说明讲的是吃的、点亮的，还是送人或写祝福的物品。",
+        "audio": {
+          "question": "/audio/51/51d4d51e2622930fd680335fbb949668a807f745985116a46eaf042cadd4c162.mp3",
+          "explanation": "/audio/0f/0f720aca26ce2fad6165cb645240f070ed819124f2b5cfa64d07e297ea56a92f.mp3",
+          "options": [
+            "/audio/2e/2e1c4ade8d5641724e4c8694141b5a16e5f3298d0f045ad2ec3b2669813615c4.mp3",
+            "/audio/c6/c68b3a7acc4c6a14152f6ba773232a68869597f433ba4aeee5bdf23d733bf2cd.mp3",
+            "/audio/03/039a6d60bb635d407b05508b3f68003b62c0102ac2ba64078e29e0a92631b080.mp3",
+            "/audio/ac/ac5d2a7c0de2c1a48ce2ced74175aada899357a63a49e78a093f79f2033482a5.mp3",
+            "/audio/a2/a2bbfd34182983949b55d9498c7023daacc9537a256e508a31a68f96b34321fa.mp3",
+            "/audio/ab/ab7c54d0c95c0c741cbcf4d3e9456ac8926c3ea227929b325bb4e3c28d872a79.mp3",
+            "/audio/68/6808675a746970e0166ed2a542054dd69f866a7cd722f63fa8fa3736315adb70.mp3",
+            "/audio/4b/4be5d7526c28f8261ed485e4f47f41a72291a5f53eee9032c7fe7dc7211ddf3d.mp3"
+          ]
+        }
+      },
+      {
+        "type": "fill_blank_text",
+        "question": "Complete with one lowercase English word from Unit 8: At a birthday party, people may put candles on this sweet food: _____.",
+        "options": [],
+        "answer": "cake",
+        "explanation": "生日聚会上，人们会把蜡烛放在蛋糕上，所以填 cake。检查答案是一个小写的 Unit 8 英语词。",
+        "knowledge_point": "Unit 8 核心词汇",
+        "difficulty": 1,
+        "score": 10,
+        "id": 80002,
+        "hint": "先想想生日蜡烛通常放在哪种甜点上。",
+        "audio": {
+          "question": "/audio/1d/1d204efdf06a3b458c7e6c217738a5dbc68cf56a37d4a2fa13a9f3f1f48fb362.mp3",
+          "explanation": "/audio/55/55730085dc2e750fcc5372fdf9c3b1971e457e4207bf0aeff858b360a601ca6e.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "word_order",
+        "question": "Put the word blocks in order to make a birthday gift message. Start with “This” and end with “you.”",
+        "options": [
+          "for",
+          "you",
+          "This",
+          "a",
+          "gift",
+          "is"
+        ],
+        "answer": "This,is,a,gift,for,you",
+        "explanation": "按英语语序排列，先说 This is，再说礼物 a gift，最后说 for you。组成 This is a gift for you.，检查每个词块都只用了一次。",
+        "knowledge_point": "Unit 8 核心词汇",
+        "difficulty": 1,
+        "score": 10,
+        "id": 80003,
+        "hint": "先把 This 和 is 放在句首，再整理礼物和收礼人的部分。",
+        "audio": {
+          "question": "/audio/1b/1b2c5234a82c4c0a6124fde155d5d0f4a8eb586d50ce616a0dc54ff3b3fa6b07.mp3",
+          "explanation": "/audio/35/35ca06c9dc11fcc9b8a2dc4387e0bfc2b23cad469c2b3b635fdb58a882260624.mp3",
+          "options": [
+            "/audio/79/79af38a272698a09c6842911903dfb892010fbd45222f4499ccaebf5a2422c4c.mp3",
+            "/audio/17/17927bdf2d3e175802dfe20c2b6f1e1efdc6b94e90929da1dfba2a2ae77c0aa7.mp3",
+            "/audio/49/4961b2211326fbc0e0d8c494691ddb4a37c415d04fe497b9a72a043dea8cd11d.mp3",
+            "/audio/45/45347bcb800c5d0a303b3b646a9cca41ac7b3d195566f5244bdf58c084f55d51.mp3",
+            "/audio/03/039a6d60bb635d407b05508b3f68003b62c0102ac2ba64078e29e0a92631b080.mp3",
+            "/audio/cb/cbc3aaa953754426f08303f7604e648c7fc5a65d2b1b715f4143e58c9786ba31.mp3"
+          ]
+        }
+      },
+      {
+        "type": "choice",
+        "question": "At a birthday party, Leo unwraps a small plane made for play. Which Unit 8 words name it?",
+        "options": [
+          "card",
+          "doll",
+          "toy plane"
+        ],
+        "answer": "C",
+        "explanation": "线索是可以拿来玩的飞机，Unit 8 中对应的词组是 toy plane。doll 是玩偶，card 是卡片。",
+        "knowledge_point": "Unit 8 核心词汇",
+        "difficulty": 1,
+        "score": 10,
+        "id": 80004,
+        "hint": "找出句子里表示“拿来玩的飞机”的线索。",
+        "audio": {
+          "question": "/audio/5f/5f8b997fcede0d037922999351f97a4dbc0b1e77fd7cdb683c70ef565a394396.mp3",
+          "explanation": "/audio/fb/fbffda40016d089d0113634ddba172bb6299809a7f9d9f5a6f4898171bf237b8.mp3",
+          "options": [
+            "/audio/ac/ac5d2a7c0de2c1a48ce2ced74175aada899357a63a49e78a093f79f2033482a5.mp3",
+            "/audio/68/68af442fb514b1b8c37e19906819c3258c729e0cf26b03fa2cbafad5e6ee63a7.mp3",
+            "/audio/51/514b1b6dafed7b46d3f780b385982844617a4a770c60b0280868ae04433d9b80.mp3"
+          ]
+        }
+      },
+      {
+        "type": "true_false",
+        "question": "At a birthday meal, noodles are food people eat.",
+        "options": [],
+        "answer": "对",
+        "explanation": "这句话是对的。noodles 指面条，是可以吃的食物。",
+        "knowledge_point": "Unit 8 核心词汇",
+        "difficulty": 1,
+        "score": 10,
+        "id": 80005,
+        "hint": "先想想 noodles 在生日餐桌上属于哪一类东西。",
+        "audio": {
+          "question": "/audio/f6/f6f4928c34ebdfe59c8108489bf655dbe4ba04e9a7362b5866b23c431e53c1a1.mp3",
+          "explanation": "/audio/80/805d36e3f2ac0ca6764f66e105d028870c371684eaccfe1d425e5f429f0da6ce.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "fill_blank_text",
+        "question": "A classmate says, “Happy birthday!” Write the two-word reply from Unit 8: _____.",
+        "options": [],
+        "answer": "Thank you",
+        "explanation": "听到别人说 Happy birthday!，可以回答 Thank you。检查答案正好是 Unit 8 中的两个词。",
+        "knowledge_point": "Unit 8 核心词汇",
+        "difficulty": 1,
+        "score": 10,
+        "id": 80006,
+        "hint": "想想收到生日祝福时，通常怎样礼貌回应。",
+        "audio": {
+          "question": "/audio/9f/9f1cb0cfb369d2f09803a233de77c8b4138a0b482f24205f89d6c14a1bb339fa.mp3",
+          "explanation": "/audio/7e/7e6b3cf2fe24611a592795bb86f127565a369b58f963f1a255b475a73e6659f9.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "matching",
+        "question": "把前四个英文词与后四个中文意思配对，每项只用一次。",
+        "options": [
+          "cake",
+          "candle",
+          "gift",
+          "card",
+          "卡片",
+          "蛋糕",
+          "礼物",
+          "蜡烛"
+        ],
+        "answer": "A-2,B-4,C-3,D-1",
+        "explanation": "cake 是蛋糕，candle 是蜡烛，gift 是礼物，card 是卡片。检查时看四个中文意思是否都恰好配了一次。",
+        "knowledge_point": "Unit 8 重点句型",
+        "difficulty": 1,
+        "score": 10,
+        "id": 80007,
+        "hint": "先认出每个英文词，再找意思对应的中文词。",
+        "audio": {
+          "question": "/audio/06/065829835bb3b3b898df0222ed3c28895411e2231c239992edb92fc70572947c.mp3",
+          "explanation": "/audio/70/70c326e17073beed03aa728ab98b354582d2654cbaa26b8a524af65285b6ae69.mp3",
+          "options": [
+            "/audio/2e/2e1c4ade8d5641724e4c8694141b5a16e5f3298d0f045ad2ec3b2669813615c4.mp3",
+            "/audio/c6/c68b3a7acc4c6a14152f6ba773232a68869597f433ba4aeee5bdf23d733bf2cd.mp3",
+            "/audio/03/039a6d60bb635d407b05508b3f68003b62c0102ac2ba64078e29e0a92631b080.mp3",
+            "/audio/ac/ac5d2a7c0de2c1a48ce2ced74175aada899357a63a49e78a093f79f2033482a5.mp3",
+            "/audio/cf/cf646cb130e86abf41133a9c902543c71b7c3f9269245ba24c091b0227b42127.mp3",
+            "/audio/4c/4c9d730d890454a435af860f2cca87e1b2f5d240deff6efed62079624adf11f4.mp3",
+            "/audio/01/01edd943efd16430c05960ab5b220039db9d2dd309903c16c1bd661c07f0f441.mp3",
+            "/audio/77/7770f96ef629193ff37a27325e7d7cab9b5b4bdf36c5fa3cdb546e05e100e2f1.mp3"
+          ]
+        }
+      },
+      {
+        "type": "word_order",
+        "question": "把词块排成 Unit 8 的完整英语陈述句：从 This 开始，表达“礼物是给你的”，并以句号结束。",
+        "options": [
+          "for",
+          "you.",
+          "This",
+          "gift",
+          "a",
+          "is"
+        ],
+        "answer": "This,is,a,gift,for,you.",
+        "explanation": "英语陈述句先说 This is，再说 a gift，最后用 for you 表示礼物是给你的。检查是否每个词块都用了一次，并以句号结尾。",
+        "knowledge_point": "Unit 8 重点句型",
+        "difficulty": 1,
+        "score": 10,
+        "id": 80008,
+        "hint": "先找句子开头的 This，再按英语陈述句的顺序排列其余词块。",
+        "audio": {
+          "question": "/audio/41/41c7fe22d654897f068df62bb0adec465276e16193ea8d6e80b7170d3db95080.mp3",
+          "explanation": "/audio/18/18ad9d3d5eaaa998337bf902cc64794dd392915c565a4e6b9e6dd22ee9626055.mp3",
+          "options": [
+            "/audio/79/79af38a272698a09c6842911903dfb892010fbd45222f4499ccaebf5a2422c4c.mp3",
+            "/audio/35/3541115aee9871691279628d4d18a3bebf814af4ae7902bc3cf059043e9c71c3.mp3",
+            "/audio/49/4961b2211326fbc0e0d8c494691ddb4a37c415d04fe497b9a72a043dea8cd11d.mp3",
+            "/audio/03/039a6d60bb635d407b05508b3f68003b62c0102ac2ba64078e29e0a92631b080.mp3",
+            "/audio/45/45347bcb800c5d0a303b3b646a9cca41ac7b3d195566f5244bdf58c084f55d51.mp3",
+            "/audio/cb/cbc3aaa953754426f08303f7604e648c7fc5a65d2b1b715f4143e58c9786ba31.mp3"
+          ]
+        }
+      },
+      {
+        "type": "choice",
+        "question": "生日桌上摆着一份烤好的甜点，大家会插上蜡烛再切块分享。它用哪个单元英语词表示？",
+        "options": [
+          "noodles",
+          "cake",
+          "candle",
+          "toy plane"
+        ],
+        "answer": "B",
+        "explanation": "这种可以切块分享的生日甜点是 cake。candle 是蜡烛，noodles 是面条，toy plane 是玩具飞机。",
+        "knowledge_point": "Unit 8 重点句型",
+        "difficulty": 1,
+        "score": 10,
+        "id": 80009,
+        "hint": "先找表示生日甜点的词。",
+        "audio": {
+          "question": "/audio/0d/0df3cc4eec19996647714f56818e2aad7b8e57ec56b164214e4e409d581cd36f.mp3",
+          "explanation": "/audio/b9/b97febcf2867c83691882d466389c816fc12b54a3ad3f8c2d6201297e856d761.mp3",
+          "options": [
+            "/audio/cb/cbe9956ada84fe284739c361577e74e83cae2b8e439a58ca7ba9561e00f4a07c.mp3",
+            "/audio/2e/2e1c4ade8d5641724e4c8694141b5a16e5f3298d0f045ad2ec3b2669813615c4.mp3",
+            "/audio/c6/c68b3a7acc4c6a14152f6ba773232a68869597f433ba4aeee5bdf23d733bf2cd.mp3",
+            "/audio/51/514b1b6dafed7b46d3f780b385982844617a4a770c60b0280868ae04433d9b80.mp3"
+          ]
+        }
+      },
+      {
+        "type": "true_false",
+        "question": "生日聚会上，Lina 对 Sam 说“Happy birthday!”，Sam 回答“Thank you!”。这组对话中 Sam 的回应合适。",
+        "options": [],
+        "answer": "对",
+        "explanation": "Lina 先祝 Sam 生日快乐，Sam 收到祝福后说 Thank you! 表示感谢，所以回应合适。检查对话顺序：先送上祝福，再表达感谢。",
+        "knowledge_point": "Unit 8 重点句型",
+        "difficulty": 1,
+        "score": 10,
+        "id": 80010,
+        "hint": "先分清谁在送上生日祝福、谁在接受祝福。",
+        "audio": {
+          "question": "/audio/02/028f51fc924cc0bc5ef84984f825553c61f500e4f0d495a2646258a91289fe6b.mp3",
+          "explanation": "/audio/11/1171ae75216e956b4aa3a6c1f88e4d170742c7f6ddc88e8ef80cd0539cc8a712.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "fill_blank_text",
+        "question": "Leo 递给朋友一张生日贺卡。请用 card 或 cake 补全他的话：This is a ___ for you.",
+        "options": [],
+        "answer": "card",
+        "explanation": "card 是卡片，cake 是蛋糕。Leo 送的是贺卡，所以填 card。",
+        "knowledge_point": "Unit 8 重点句型",
+        "difficulty": 1,
+        "score": 10,
+        "id": 80011,
+        "hint": "先看 Leo 递给朋友的是什么，再从词库里找对应的词。",
+        "audio": {
+          "question": "/audio/e8/e8f6fda3f431c8bd42b01f4c11f458be46e484e9c76a7b12e346f22e42abc6c6.mp3",
+          "explanation": "/audio/73/736a9b086fd0f664df8dbdfb07cb32d92da63dd850d123167c673ecd9c654f5a.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "choice",
+        "question": "生日宴上，Nina 把一份礼物递给 Tao，说：“This is a gift for you.” Tao 怎样礼貌回应？",
+        "options": [
+          "Thank you!",
+          "Happy birthday!",
+          "This is a card for you.",
+          "I like noodles."
+        ],
+        "answer": "A",
+        "explanation": "Tao 收到礼物后可以说 Thank you! 表示感谢。Happy birthday! 是生日祝福，This is a card for you. 是介绍卡片，I like noodles. 与收到礼物的回应不相符。",
+        "knowledge_point": "Unit 8 重点句型",
+        "difficulty": 1,
+        "score": 10,
+        "id": 80012,
+        "hint": "想一想收到别人送来的东西时，应该表达什么。",
+        "audio": {
+          "question": "/audio/19/19728fc213ed45d348e3aecceecfbce0ffeeb766ff0d4f320d08a0197ac23796.mp3",
+          "explanation": "/audio/52/521fa7de0cdb17d64ee2128a622cb112e660f7a49c307be423a22f6699562f38.mp3",
+          "options": [
+            "/audio/31/3198d762117b38984891cc289a4f8521cf25afeb213058c1008dbe5c8bfcc4d5.mp3",
+            "/audio/7d/7dc1f55c9c39a93c4bd6fb2083b1107b5a33ed0a8baf426fd63ac10af6bcd862.mp3",
+            "/audio/00/0074419c582fca45beed88a7c5df688856bc3863625ffbc0b0d1fc066fdce363.mp3",
+            "/audio/4f/4fc5862aa4ffb1aae2ca93a388ea79506cfec0196c3d902df0af77f61f00f9f7.mp3"
+          ]
+        }
+      },
+      {
+        "type": "choice",
+        "question": "Read the party note: “A candle is on the cake. Tao blows it out.” What does Tao blow out?",
+        "options": [
+          "a card",
+          "a candle",
+          "a doll",
+          "a toy plane"
+        ],
+        "answer": "B",
+        "explanation": "The note says Tao blows out the candle, so the correct answer is “a candle.”",
+        "knowledge_point": "Unit 8 主题阅读",
+        "difficulty": 1,
+        "score": 10,
+        "id": 80013,
+        "hint": "Look for the thing Tao blows out.",
+        "audio": {
+          "question": "/audio/94/94ecfcf1967e623abef4fcb7d372cc97413991b9239f10b33d5dc776a16ef7b2.mp3",
+          "explanation": "/audio/db/db1b9418740072c337a87952ea282c02173c9efa6e5ea10fc57a11f39a8af33c.mp3",
+          "options": [
+            "/audio/10/104627477297b6e459332f57bb9a49ffdcfba56d14b5e6e41e5b286a94588c72.mp3",
+            "/audio/2e/2eb5afdc2fe10c95b57bdf7e2ab3cc0db728ec3460808ffe56911b21965a5c74.mp3",
+            "/audio/08/0808a646f51eebbd4efd37d0eacfc197b966b6e3cf76b8f333ac904862bdef34.mp3",
+            "/audio/f3/f33c11f65716ad568ceff5f31bca1eb1fba395d9c13c685f7aada24559d81e9a.mp3"
+          ]
+        }
+      },
+      {
+        "type": "matching",
+        "question": "把每个英文词块和对应的中文意思配起来。",
+        "options": [
+          "A：candle",
+          "B：toy plane",
+          "C：noodles",
+          "D：card",
+          "1：卡片",
+          "2：蜡烛",
+          "3：面条",
+          "4：玩具飞机"
+        ],
+        "answer": "A-2,B-4,C-3,D-1",
+        "explanation": "candle 是蜡烛，toy plane 是玩具飞机，noodles 是面条，card 是卡片。",
+        "knowledge_point": "Unit 8 主题阅读",
+        "difficulty": 1,
+        "score": 10,
+        "id": 80014,
+        "hint": "先认出每个英文词块，再找对应的中文意思。",
+        "audio": {
+          "question": "/audio/40/408692943ebbb677889a2b4bd604ebe01953711ffa7642bd68df91b3e1dfc6b0.mp3",
+          "explanation": "/audio/ee/ee58953ca4fd38be9ff2f1082740aefe359389aa608981774fece00dd95ab7c6.mp3",
+          "options": [
+            "/audio/ca/cada0f0f556272f121ce63ee6e2732d62244cd14ff18ea1a464c044bbbd0f34b.mp3",
+            "/audio/1a/1a01fa9e7fe398b7b37adcae20b67dd8756c749f741b4915e1a5bcb37072bc1a.mp3",
+            "/audio/34/3443de895a730d727ae2c73e280cb45a41a2b236f959be9d48cd950f1ec51a40.mp3",
+            "/audio/f4/f4a2ab36dbf3660dfa2c43e09706f0b629bd54c263c8c8d2d757a911b6b10a8b.mp3",
+            "/audio/69/69e2a8893a46d631abc0c871f2bef1e31faf4dc92102171712337cf6dd3372a9.mp3",
+            "/audio/6a/6a5e0cecbafcb6f55ccffa320c4deb871e3ce96e24540360b9802710f5879d03.mp3",
+            "/audio/1b/1b016ba888688f331c73ebdd8ad6d642119092407050f9bbbcde850985d00d7f.mp3",
+            "/audio/37/3764c687b2dae5464f34d009bc75502d54f10ae44f379007c8eb8974b1d99cff.mp3"
+          ]
+        }
+      },
+      {
+        "type": "word_order",
+        "question": "把词块排成一句话：A 放最前，cake. 放最后，is 紧跟在 candle 后。",
+        "options": [
+          "on the",
+          "cake.",
+          "A",
+          "is",
+          "candle"
+        ],
+        "answer": "A,candle,is,on the,cake.",
+        "explanation": "句子按“A candle is on the cake.”排列。检查时确认每个词块只用一次，并且符合题目给出的顺序限制。",
+        "knowledge_point": "Unit 8 主题阅读",
+        "difficulty": 1,
+        "score": 10,
+        "id": 80015,
+        "hint": "先放好开头的 A，再根据 candle 和 is 的相邻要求往后排。",
+        "audio": {
+          "question": "/audio/4d/4de513db3548ad94a0d0b10893dd17892567f36a045bfacaa4ba0e0ff462178f.mp3",
+          "explanation": "/audio/58/58dcad6160a80ae9e9e561d01a04ca8b9f0adde3f72e89795b5ec18836ec1337.mp3",
+          "options": [
+            "/audio/b1/b1befc96e5432015dee66664ab420967b76ce05b84e97bc09e166ab87ce619db.mp3",
+            "/audio/68/68b6cd38edf474aec7420f8f57ffcec0999b63364b40274b88e6ee7184583773.mp3",
+            "/audio/32/328010005b9616e27a37035b34d01e8af03fac40f273cb4078b6d300dbf2ed29.mp3",
+            "/audio/cb/cbc3aaa953754426f08303f7604e648c7fc5a65d2b1b715f4143e58c9786ba31.mp3",
+            "/audio/c6/c68b3a7acc4c6a14152f6ba773232a68869597f433ba4aeee5bdf23d733bf2cd.mp3"
+          ]
+        }
+      },
+      {
+        "type": "fill_blank_text",
+        "question": "The present is a little airplane. Complete “toy ___” with one word from the word bank: plane, candle, noodles.",
+        "options": [],
+        "answer": "plane",
+        "explanation": "“玩具飞机”用英语说 toy plane。礼物像一架小飞机，因此空格填 plane。",
+        "knowledge_point": "Unit 8 主题阅读",
+        "difficulty": 1,
+        "score": 10,
+        "id": 80016,
+        "hint": "先看礼物的形状，再想想哪个词能和 toy 连用。",
+        "audio": {
+          "question": "/audio/eb/eb733acd198e3567e51b8ad615d0dce991b44b2199194ef598eeae328fc4c5db.mp3",
+          "explanation": "/audio/97/97c44f12f7a8d15e7e2aafcc8e7652cecbb398dcae0289d7303319ef2a2b15b8.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "choice",
+        "question": "Read: “At Mina’s birthday lunch, she eats noodles before opening her gift.” What does Mina eat first?",
+        "options": [
+          "noodles",
+          "cake",
+          "a doll",
+          "a card"
+        ],
+        "answer": "A",
+        "explanation": "句子说 Mina 在打开礼物之前先吃 noodles，所以答案是 noodles。",
+        "knowledge_point": "Unit 8 主题阅读",
+        "difficulty": 1,
+        "score": 10,
+        "id": 80017,
+        "hint": "按事情发生的先后顺序找她先吃的东西。",
+        "audio": {
+          "question": "/audio/04/0459432623e8857883f666d1ed43561b632889b43950f6aa4f8868a4cb4ee55d.mp3",
+          "explanation": "/audio/26/26b28b64fb904249b5e72022317fddd3ba81137571cf3b754046679812fac1a8.mp3",
+          "options": [
+            "/audio/cb/cbe9956ada84fe284739c361577e74e83cae2b8e439a58ca7ba9561e00f4a07c.mp3",
+            "/audio/2e/2e1c4ade8d5641724e4c8694141b5a16e5f3298d0f045ad2ec3b2669813615c4.mp3",
+            "/audio/08/0808a646f51eebbd4efd37d0eacfc197b966b6e3cf76b8f333ac904862bdef34.mp3",
+            "/audio/10/104627477297b6e459332f57bb9a49ffdcfba56d14b5e6e41e5b286a94588c72.mp3"
+          ]
+        }
+      },
+      {
+        "type": "fill_blank_text",
+        "question": "A card says, “Happy birthday, Leo!” Leo writes a two-word reply beneath it. Fill the blank using the phrase bank: Happy birthday / Thank you. ______",
+        "options": [],
+        "answer": "Thank you",
+        "explanation": "Leo 收到生日祝福后，用 Thank you 礼貌地表示感谢；Happy birthday 是祝福语，不是答谢语。",
+        "knowledge_point": "Unit 8 主题阅读",
+        "difficulty": 1,
+        "score": 10,
+        "id": 80018,
+        "hint": "先判断 Leo 是在祝福别人，还是在回应别人给他的祝福。",
+        "audio": {
+          "question": "/audio/10/1095dbb46be453b00d095c05467a2e96782333fae2c135957136c42fad2158f1.mp3",
+          "explanation": "/audio/6b/6b043e9007ce153439936ddaf79063e342d183b8ae9d7da43284a22b3853ca34.mp3",
+          "options": []
+        }
+      }
+    ]
+  },
+  "exam": {
+    "title": "Unit 8 Why do we like birthdays?·单元挑战",
+    "total_score": 60,
+    "time_minutes": 10,
+    "questions": [
+      {
+        "type": "choice",
+        "question": "生日聚会上，蛋糕上插着一根蜡做的细棒并点燃。哪个英语词指它？",
+        "options": [
+          "cake",
+          "card",
+          "candle",
+          "doll"
+        ],
+        "answer": "C",
+        "explanation": "点燃后插在蛋糕上的蜡棒是 candle。cake 是蛋糕，card 是卡片，doll 是玩偶。",
+        "knowledge_point": "Unit 8 核心词汇",
+        "difficulty": 2,
+        "score": 10,
+        "id": 80900,
+        "hint": "先想一想，题目描述的是蛋糕上的哪一种物品。",
+        "audio": {
+          "question": "/audio/f4/f43620b2cc7773e095b41f6dbfe4087e080eca09044debf310f97117434b6f7f.mp3",
+          "explanation": "/audio/da/dafc73c62e0321328eec53a2d5c56f3f1c2e14fd869a2190e54037a8c01314a3.mp3",
+          "options": [
+            "/audio/2e/2e1c4ade8d5641724e4c8694141b5a16e5f3298d0f045ad2ec3b2669813615c4.mp3",
+            "/audio/ac/ac5d2a7c0de2c1a48ce2ced74175aada899357a63a49e78a093f79f2033482a5.mp3",
+            "/audio/c6/c68b3a7acc4c6a14152f6ba773232a68869597f433ba4aeee5bdf23d733bf2cd.mp3",
+            "/audio/68/68af442fb514b1b8c37e19906819c3258c729e0cf26b03fa2cbafad5e6ee63a7.mp3"
+          ]
+        }
+      },
+      {
+        "type": "matching",
+        "question": "把前四个英文词块依次记作 A、B、C、D，后四个中文词块依次记作 1、2、3、4，完成英汉配对。",
+        "options": [
+          "toy plane",
+          "noodles",
+          "doll",
+          "candle",
+          "玩偶",
+          "面条",
+          "玩具飞机",
+          "蜡烛"
+        ],
+        "answer": "A-3,B-2,C-1,D-4",
+        "explanation": "toy plane 是玩具飞机，noodles 是面条，doll 是玩偶，candle 是蜡烛。对照每个词的意思即可检查配对。",
+        "knowledge_point": "Unit 8 核心词汇",
+        "difficulty": 2,
+        "score": 10,
+        "id": 80901,
+        "hint": "先逐个回想四个英文词块的意思，再和中文词块对应。",
+        "audio": {
+          "question": "/audio/32/328f2f92b50ca43b754b7134a667a018db62dcba4895da9710c4aaf264664973.mp3",
+          "explanation": "/audio/85/85c064b8a329e191a0401f785ab18d3003fc97ce979d44527611e8736d37a55f.mp3",
+          "options": [
+            "/audio/51/514b1b6dafed7b46d3f780b385982844617a4a770c60b0280868ae04433d9b80.mp3",
+            "/audio/cb/cbe9956ada84fe284739c361577e74e83cae2b8e439a58ca7ba9561e00f4a07c.mp3",
+            "/audio/68/68af442fb514b1b8c37e19906819c3258c729e0cf26b03fa2cbafad5e6ee63a7.mp3",
+            "/audio/c6/c68b3a7acc4c6a14152f6ba773232a68869597f433ba4aeee5bdf23d733bf2cd.mp3",
+            "/audio/0c/0cb13ca6d98da77f669a2b31bd84320e3a55e7f6fe82834b509c05af4b0ccbdb.mp3",
+            "/audio/55/554ecc1b98a4aefb44bf3dd407b571373e8b6c9dd96fc6cacec4c55e72862c86.mp3",
+            "/audio/5a/5aa237931b554494a134c5cd4faf84446ce409822f2de4744cd7acb3485b56fb.mp3",
+            "/audio/77/7770f96ef629193ff37a27325e7d7cab9b5b4bdf36c5fa3cdb546e05e100e2f1.mp3"
+          ]
+        }
+      },
+      {
+        "type": "word_order",
+        "question": "把词块排成完整句子，表达把玩偶送给对方的意思。句子以 This 开头，以 you 结尾。",
+        "options": [
+          "for",
+          "doll",
+          "This",
+          "a",
+          "you.",
+          "is"
+        ],
+        "answer": "This,is,a,doll,for,you.",
+        "explanation": "先用 This is 开头介绍物品，再说 a doll，最后用 for you 表示送给对方。检查时确认每个词块都用了恰好一次。",
+        "knowledge_point": "Unit 8 重点句型",
+        "difficulty": 2,
+        "score": 10,
+        "id": 80902,
+        "hint": "先把 This 放在句首、you 放在句末，再整理中间的词块。",
+        "audio": {
+          "question": "/audio/69/69e58d1ecc8cda602716c0b9c16d3e7d52b3cc5641b75a5c5dd138553245ccfd.mp3",
+          "explanation": "/audio/4b/4b3eb7f17e47adeca0b41468dbb19c1abb7e9bc6dd5fff9ecdd02b52c26a5615.mp3",
+          "options": [
+            "/audio/79/79af38a272698a09c6842911903dfb892010fbd45222f4499ccaebf5a2422c4c.mp3",
+            "/audio/68/68af442fb514b1b8c37e19906819c3258c729e0cf26b03fa2cbafad5e6ee63a7.mp3",
+            "/audio/49/4961b2211326fbc0e0d8c494691ddb4a37c415d04fe497b9a72a043dea8cd11d.mp3",
+            "/audio/45/45347bcb800c5d0a303b3b646a9cca41ac7b3d195566f5244bdf58c084f55d51.mp3",
+            "/audio/35/3541115aee9871691279628d4d18a3bebf814af4ae7902bc3cf059043e9c71c3.mp3",
+            "/audio/cb/cbc3aaa953754426f08303f7604e648c7fc5a65d2b1b715f4143e58c9786ba31.mp3"
+          ]
+        }
+      },
+      {
+        "type": "fill_blank_text",
+        "question": "从词库中选一个短语补全对话，只填所选短语。词库：Happy birthday!；Thank you! 朋友对你说：“Happy birthday!” 你应回答：____",
+        "options": [],
+        "answer": "Thank you!",
+        "explanation": "听到别人祝你生日快乐，可以回答 Thank you!，表示感谢。检查对话时，要让回应符合对方的祝福。",
+        "knowledge_point": "Unit 8 重点句型",
+        "difficulty": 2,
+        "score": 10,
+        "id": 80903,
+        "hint": "先判断朋友是在祝福你，还是在向你道谢。",
+        "audio": {
+          "question": "/audio/86/860a43f12b28cee336080dcec510f14062bf9c8183c4e7506b2e8e108566cb2d.mp3",
+          "explanation": "/audio/50/508246d2941799ab6a2b87a3ae5da6cf3c4314246f2ad637ad08ec154ed80b27.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "true_false",
+        "question": "读短文：At Nina's birthday lunch, Uncle Ben brings only noodles. May gives Nina a card. Nina says, “Thank you!” 判断：Uncle Ben gives Nina a card.",
+        "options": [],
+        "answer": "错",
+        "explanation": "短文说 Uncle Ben 只带了 noodles，card 是 May 给 Nina 的，所以陈述不正确。可以核对短文里送出卡片的人是谁。",
+        "knowledge_point": "Unit 8 主题阅读",
+        "difficulty": 2,
+        "score": 10,
+        "id": 80904,
+        "hint": "先在短文里找到 Uncle Ben 和 May 各自带来或送出的东西。",
+        "audio": {
+          "question": "/audio/5e/5ee3373e232f285b33ebd482e6bd404c4be104a2dd07c628699f870b5e164b4b.mp3",
+          "explanation": "/audio/83/83668f8cc39f14aefe45d0e141d73ae40fc5ab6d5c006e4e0429f36dbaf4bb39.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "choice",
+        "question": "读短文：At Lulu's birthday lunch, Aunt Mei gives her a card. Bo brings noodles. Who gives Lulu the card?",
+        "options": [
+          "the teacher",
+          "Bo",
+          "Lulu",
+          "Aunt Mei"
+        ],
+        "answer": "D",
+        "explanation": "短文说 Aunt Mei gives Lulu a card，所以送卡片的人是 Aunt Mei。回到短文中核对 card 前面的动作和人物即可。",
+        "knowledge_point": "Unit 8 主题阅读",
+        "difficulty": 2,
+        "score": 10,
+        "id": 80905,
+        "hint": "先找到短文中提到 card 的那句话，再看是谁送的。",
+        "audio": {
+          "question": "/audio/33/332b3a7b3651b478a3fe4b9f3d16ae02f69256ce488d85471112f17ac4a3b062.mp3",
+          "explanation": "/audio/28/288784b2039fc0ea62dcba46380059a43c3a617fae14d9d7147a10d01151e6c1.mp3",
+          "options": [
+            "/audio/f1/f183fa3b2e3d46de934edb7053c302a337f4b5b3c885b96c4e0f5a4f6097e981.mp3",
+            "/audio/df/df4d2874ece2ca7acd40b8ced7cb20129de932ca8b91923d489d3e0aaeda14e3.mp3",
+            "/audio/cb/cbdab42c586a75889d10506ba75e874cc601288d3dd77bf508eceeb7dfcb1fe3.mp3",
+            "/audio/cc/ccd2934e2ef6b366dc9a31b569b25869f4f88295706652b59210b6d43f459cd2.mp3"
+          ]
+        }
+      }
+    ]
+  },
+  "knowledge_summary": [
+    {
+      "point": "Unit 8 核心词汇",
+      "core_concept": "核心词汇：cake, candle, gift, toy plane, doll, card, noodles",
+      "key_formula": "Happy birthday! — Thank you! This is a gift for you.",
+      "tips": "祝生日说 Happy birthday!，回答 Thank you!。",
+      "common_mistakes": [
+        "把 Happy birthday 和 Thank you 答反。"
+      ],
+      "audio": {
+        "point": "/audio/58/58d29ab566eee35ac2183a1b71ddb5ed89219bed501109f81cf2d0f739fe0740.mp3",
+        "core_concept": "/audio/23/232447bb6241531a41868fd1005d2eb92849042adf61de51cc6141b568485d3c.mp3",
+        "key_formula": "/audio/c0/c083803a1b2871b4709e3d74377c62efad5365fa790f8f437a341cad43370f42.mp3",
+        "tips": "/audio/20/2030180ad05962e124382ca8c7194ec217bef5f5267d9a029390c201f850988f.mp3",
+        "common_mistakes": [
+          "/audio/cd/cd2942d0431886aa0dbb64b58ddec14da0baf2d4939a7d960469a3ede15ace3c.mp3"
+        ]
+      }
+    },
+    {
+      "point": "Unit 8 重点句型",
+      "core_concept": "重点句型：Happy birthday! This is a gift for you.",
+      "key_formula": "Happy birthday! — Thank you! This is a gift for you.",
+      "tips": "祝生日说 Happy birthday!，回答 Thank you!。",
+      "common_mistakes": [
+        "把 Happy birthday 和 Thank you 答反。"
+      ],
+      "audio": {
+        "point": "/audio/2d/2d37c7bcc9cdac2e422d6d673412cdf2636ad173393dd8215a536a20c6ed626c.mp3",
+        "core_concept": "/audio/32/32f6de6569580d7fc79a9e8f7c125ad4b348ffeb1366562a990dfa485b8cc8aa.mp3",
+        "key_formula": "/audio/c0/c083803a1b2871b4709e3d74377c62efad5365fa790f8f437a341cad43370f42.mp3",
+        "tips": "/audio/20/2030180ad05962e124382ca8c7194ec217bef5f5267d9a029390c201f850988f.mp3",
+        "common_mistakes": [
+          "/audio/cd/cd2942d0431886aa0dbb64b58ddec14da0baf2d4939a7d960469a3ede15ace3c.mp3"
+        ]
+      }
+    },
+    {
+      "point": "Unit 8 主题阅读",
+      "core_concept": "阅读：《Taotao's birthday》",
+      "key_formula": "Happy birthday! — Thank you! This is a gift for you.",
+      "tips": "祝生日说 Happy birthday!，回答 Thank you!。",
+      "common_mistakes": [
+        "把 Happy birthday 和 Thank you 答反。"
+      ],
+      "audio": {
+        "point": "/audio/3e/3ee8d148343167db206fe08f3ac6363975848ff191141a15a82c53cbb8d4434c.mp3",
+        "core_concept": "/audio/5b/5bd51ab446750c2e7be96ab4252d95bac292330104d9bb333471ad5086dfff0a.mp3",
+        "key_formula": "/audio/c0/c083803a1b2871b4709e3d74377c62efad5365fa790f8f437a341cad43370f42.mp3",
+        "tips": "/audio/20/2030180ad05962e124382ca8c7194ec217bef5f5267d9a029390c201f850988f.mp3",
+        "common_mistakes": [
+          "/audio/cd/cd2942d0431886aa0dbb64b58ddec14da0baf2d4939a7d960469a3ede15ace3c.mp3"
+        ]
+      }
+    }
+  ],
+  "exam_knowledge": {
+    "point": "第 8 单元挑战",
+    "core_concept": "核心词汇：cake, candle, gift, toy plane, doll, card, noodles",
+    "key_formula": "Happy birthday! — Thank you! This is a gift for you.",
+    "tips": "祝生日说 Happy birthday!，回答 Thank you!。",
+    "common_mistakes": [
+      "把 Happy birthday 和 Thank you 答反。"
+    ],
+    "audio": {
+      "point": "/audio/8a/8a7a7c6af638869e3cdfe0507063d734d2ac8f8b44f564c0621beb79189cbfef.mp3",
+      "core_concept": "/audio/23/232447bb6241531a41868fd1005d2eb92849042adf61de51cc6141b568485d3c.mp3",
+      "key_formula": "/audio/c0/c083803a1b2871b4709e3d74377c62efad5365fa790f8f437a341cad43370f42.mp3",
+      "tips": "/audio/20/2030180ad05962e124382ca8c7194ec217bef5f5267d9a029390c201f850988f.mp3",
+      "common_mistakes": [
+        "/audio/cd/cd2942d0431886aa0dbb64b58ddec14da0baf2d4939a7d960469a3ede15ace3c.mp3"
+      ]
+    }
+  }
+}

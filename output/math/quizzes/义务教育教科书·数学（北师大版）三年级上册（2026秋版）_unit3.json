@@ -1,0 +1,989 @@
+{
+  "textbook": "（根据2022年版课程标准修订）义务教育教科书·数学三年级上册（北师大版·2026秋版）",
+  "unit": "大数加与减（二）",
+  "unit_number": 3,
+  "unit_test": {
+    "title": "大数加与减（二）·配套练习",
+    "total_score": 300,
+    "time_minutes": 30,
+    "questions": [
+      {
+        "type": "choice",
+        "question": "图书车上午装入286册，下午又装入319册。车上书的总数最接近哪个整百数？",
+        "options": [
+          "500册",
+          "600册",
+          "700册",
+          "800册"
+        ],
+        "answer": "B",
+        "explanation": "286＋319＝605。605离600相差5，离700相差95，所以最接近600册。",
+        "knowledge_point": "捐书",
+        "difficulty": 1,
+        "score": 10,
+        "id": 30001,
+        "hint": "先求两次装入的总数，再比较它离相邻两个整百数各有多远。",
+        "audio": {
+          "question": "/audio/4b/4bc616d0dee84e97ff1b79791f0cec0e4f78ad6c53f7fa76c72eb9ec0b7d3f49.mp3",
+          "explanation": "/audio/44/44ccc12481cee0084019f5546a0cda57cf999ccda6b5a185b6f248abddf4dde9.mp3",
+          "options": [
+            "/audio/6f/6f9e087d1c0b2b733c5f47f4578348aeb25f80d5192be71dcb918430534f12d1.mp3",
+            "/audio/cf/cf03646f91b56fb640523b62915948d854d871a53e3eb005fa1aa41f51502ace.mp3",
+            "/audio/0d/0d402d39413f9f210c95b7af3d5910bf2e319a0ded86680ae079e968be34b1a9.mp3",
+            "/audio/fd/fd68152c8aa118c78bd74dda444316c19bea2b3c7f4a885fbf799ca9a5eed19c.mp3"
+          ]
+        }
+      },
+      {
+        "type": "calculation",
+        "question": "图书整理员在合箱记录上写着：一号箱有438册，二号箱有275册。两箱合并后共多少册？",
+        "options": [],
+        "answer": "713",
+        "explanation": "把相同数位对齐，从个位算起：8＋5＝13，个位写3并向十位进1；十位和百位继续相加，438＋275＝713。",
+        "knowledge_point": "捐书",
+        "difficulty": 1,
+        "score": 10,
+        "id": 30002,
+        "hint": "把两个数的相同数位对齐，从个位开始相加。",
+        "audio": {
+          "question": "/audio/18/184d3d27865e46dc3c663203501f740813fa0b86c1c2f185e067d96e85b49468.mp3",
+          "explanation": "/audio/13/1355db5ba2195abe6aedc7e7614509f2d004d6d29a919d2e93c580e846dfa9ae.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "matching",
+        "question": "把四条加法记录分别与正确的总册数配对。",
+        "options": [
+          "A 268＋157",
+          "B 349＋276",
+          "C 486＋238",
+          "D 157＋386",
+          "1 724册",
+          "2 543册",
+          "3 425册",
+          "4 625册"
+        ],
+        "answer": "A-3,B-4,C-1,D-2",
+        "explanation": "268＋157＝425，349＋276＝625，486＋238＝724，157＋386＝543，因此分别配对为A-3、B-4、C-1、D-2。",
+        "knowledge_point": "捐书",
+        "difficulty": 1,
+        "score": 10,
+        "id": 30003,
+        "hint": "先算各题个位，注意满十时要向前一位进1。",
+        "audio": {
+          "question": "/audio/58/581cf019dc745a1ecc47578341ee612b111657bf59bb089e29862008639ef69b.mp3",
+          "explanation": "/audio/0d/0d88c3a74ef4dcff88417748ccf0912914ba1d037f395f3365dbce7044608c51.mp3",
+          "options": [
+            "/audio/97/9711274baf0da74fdd20df51474fc4d126748030bc0f8800d490827e01526c88.mp3",
+            "/audio/8f/8f8578c559f01b8c346e7a2337b02d6ccbf3f5b8963720fb164bc6bb0c7e89e6.mp3",
+            "/audio/c9/c99628c9c8c2068bf6978ed113d137b221f58cd8c5b52e9c0e2da06b94b7337c.mp3",
+            "/audio/0b/0baa5b1f1a1fe941032ffea167a9d5844c30c2a42f334dfb14a5241560827604.mp3",
+            "/audio/56/56d33cdf3720ff80f5f09e3314633c638a81b12ff399d2e9581892b9765081b6.mp3",
+            "/audio/d0/d0986d1a472152ccc5ea6d6463dfa86b201a102a673240a383870b06716e853b.mp3",
+            "/audio/3a/3a267b50462a8d9986a8cb9974f95a55651b17ad05f695a74d4d4fc55dc39ca5.mp3",
+            "/audio/de/de3a573bf4fb09e3f30993ceddf648252d7e37b3f2f6553ad8252288ff4a9f20.mp3"
+          ]
+        }
+      },
+      {
+        "type": "fill_blank",
+        "question": "清点单记着：原来有268册，后来补入一些，最后共有615册。后来补入多少册？",
+        "options": [],
+        "answer": "347",
+        "explanation": "用总数减去原有册数：615－268＝347。检查：268＋347＝615，和清点单相符。",
+        "knowledge_point": "捐书",
+        "difficulty": 1,
+        "score": 10,
+        "id": 30004,
+        "hint": "想一想从原有册数增加到总数，还差多少。",
+        "audio": {
+          "question": "/audio/ea/ea88902c6eaff315fa39ff98e37b4fae014409dafecaba12b4493e756a09be50.mp3",
+          "explanation": "/audio/d7/d76c8731d3a2b6fd3b97838ea7f83b2f2f6e9831d23dcbff9d4f909de8c738eb.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "word_order",
+        "question": "把计算368＋257的竖式记录按发生顺序排好。",
+        "options": [
+          "个位写5并向十位进1",
+          "再算十位：6＋5＋1＝12",
+          "十位写2并向百位进1",
+          "最后算百位：3＋2＋1＝6",
+          "先算个位：8＋7＝15"
+        ],
+        "answer": "先算个位：8＋7＝15,个位写5并向十位进1,再算十位：6＋5＋1＝12,十位写2并向百位进1,最后算百位：3＋2＋1＝6",
+        "explanation": "先算个位并把进位送到十位，再算十位并把进位送到百位，最后算百位。按这个顺序得到的和是625。",
+        "knowledge_point": "捐书",
+        "difficulty": 1,
+        "score": 10,
+        "id": 30005,
+        "hint": "先找到个位相加的记录，再注意它产生的进位要进入哪一步。",
+        "audio": {
+          "question": "/audio/e1/e18364df2ecfda0037d00c2e99478ddfe32086fe28f66336838f2b0218fbc7db.mp3",
+          "explanation": "/audio/98/987a2a750e4c78504485b58fcc5c39f98000fec4ad0c0bc8ca078dac3b3a8dd4.mp3",
+          "options": [
+            "/audio/2d/2d661dad7900e6b24a4868973db79c799e12ab868808497f2b8a811ee05c3960.mp3",
+            "/audio/f1/f150fe3db89d71778e7bc6b46dda9c9bff5597f22d7b73d708edbe532d3927eb.mp3",
+            "/audio/f0/f0b883af5a27fe4e326cc81fb42f7e42a0046a9e027f7de6a2a6bbcb7d4fe55b.mp3",
+            "/audio/ad/ada0c1a26030bf81c2502a677654fe75bf433426e49937094dcfde49832cc85e.mp3",
+            "/audio/08/08c0386b26ca6389a07cfcbeed9388307937b94a9cb3aa24fff4e3f267bb5f77.mp3"
+          ]
+        }
+      },
+      {
+        "type": "true_false",
+        "question": "竖式计算468＋257时，个位相加得15，应在个位写5并向十位进1；十位相加时也要把进来的1算进去。",
+        "options": [],
+        "answer": "对",
+        "explanation": "个位8＋7＝15，个位写5并向十位进1；十位要算6＋5＋1，所以这句话正确。",
+        "knowledge_point": "捐书",
+        "difficulty": 1,
+        "score": 10,
+        "id": 30006,
+        "hint": "从个位往十位检查进位有没有被用上。",
+        "audio": {
+          "question": "/audio/dc/dca272b2a41e0e714db9d22de20c3c73db598036c6984634208daa74dd6a5419.mp3",
+          "explanation": "/audio/69/69aa58c1b906a92d458f8beff8380ee5570975382263bd8548c115ae472626cc.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "choice",
+        "question": "仓库有286袋燕麦和417袋玉米。把两个数都看成最接近的整百数，估一估一共有多少袋？",
+        "options": [
+          "600袋",
+          "800袋",
+          "700袋",
+          "900袋"
+        ],
+        "answer": "C",
+        "explanation": "286最接近300，417最接近400，300＋400＝700，所以估计一共有700袋。",
+        "knowledge_point": "小小养殖场",
+        "difficulty": 1,
+        "score": 10,
+        "id": 30101,
+        "hint": "先把两个数量分别取成最接近的整百数。",
+        "audio": {
+          "question": "/audio/fe/fec1035b12548d1308f0bfb9e9464481745cce9ebf281234899703f4d00d5326.mp3",
+          "explanation": "/audio/d2/d2c59c6e84fc87a0830b34bd795f527fe4a2fef20a24d2a30bde66c053b6fc2c.mp3",
+          "options": [
+            "/audio/a9/a90f849ff00cb9b5472f9878775f33f7ba54a669b5ad8bbfb7226fe4fef5af5a.mp3",
+            "/audio/0c/0c106273c0d245b086d8223367af602d7087a6dbf724d7ba69b8c81ad8c49cd1.mp3",
+            "/audio/94/9499138db7a50fc64242de23774bdfff8224f13df9912f534878608bf274bda6.mp3",
+            "/audio/73/7382489bcc2d39c059087ad5308d26f43d91d83f52598b6d80191692b7839599.mp3"
+          ]
+        }
+      },
+      {
+        "type": "calculation",
+        "question": "记录员把两批牧草的重量写在单据上：268千克和157千克。合计重量是多少千克？",
+        "options": [],
+        "answer": "425",
+        "explanation": "把两批牧草的重量相加：268＋157＝425，合计425千克。",
+        "knowledge_point": "小小养殖场",
+        "difficulty": 1,
+        "score": 10,
+        "id": 30102,
+        "hint": "按个位、十位、百位分别相加，注意个位满十要向十位进一。",
+        "audio": {
+          "question": "/audio/16/16a863f4fda7539f11e8f7ec7022e7d1b31a22511d43f771d88c1a90caff7f3e.mp3",
+          "explanation": "/audio/f1/f1e4be0766029c8dafd7f3a43faea47059a4da1a781d9152b35857ef59407ae9.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "matching",
+        "question": "请把每道加法算式与它的得数配对。",
+        "options": [
+          "A 238＋146",
+          "B 327＋259",
+          "C 415＋168",
+          "D 276＋318",
+          "1 594",
+          "2 384",
+          "3 586",
+          "4 583"
+        ],
+        "answer": "A-2,B-3,C-4,D-1",
+        "explanation": "238＋146＝384，327＋259＝586，415＋168＝583，276＋318＝594。按算式逐一计算后，就能找到对应的得数。",
+        "knowledge_point": "小小养殖场",
+        "difficulty": 1,
+        "score": 10,
+        "id": 30103,
+        "hint": "先从个位开始计算每道算式，再核对十位和百位。",
+        "audio": {
+          "question": "/audio/63/63ac2a2bcb3da3af3b7765fb4b43c39e2a3e21cb1fd9be646ccd8d9a15aa0ecc.mp3",
+          "explanation": "/audio/96/96a09d0e8b86c29a2e7c7c018a3d0fc258ac4d15b343090345614d493a0a4b7e.mp3",
+          "options": [
+            "/audio/f4/f478d448ab6decc331dad39baac8646a28fb567f45b02333b56891fff33df9f1.mp3",
+            "/audio/00/00a4da2f5c1994e20263df068419618c0783eefc8ae1fcc0371ba89270c632de.mp3",
+            "/audio/cb/cb37eee080dc4b8d6148187f1209229a702d5f603262b3993e035df866c97d03.mp3",
+            "/audio/b3/b3b34a3302228d8fb232665de20cc838d1b9a09bf88223c5cb57c458bc7fa1ea.mp3",
+            "/audio/b5/b5e9f92626c6bd381bd41b398efe1e2b07125a199dced92147b5d16dcad789d7.mp3",
+            "/audio/9d/9d3013fbccce8720c79c7bf780bbe5d8daeac9ee0c69aaec6f79a4dd904eb4cf.mp3",
+            "/audio/7c/7ce929e0f1abc8dea901baf6f6cb608014501e268262f6ffb59aa2522806c435.mp3",
+            "/audio/ed/ed0585e97d475bde722d8c005a2c63684bb21f40c13ac7b55be3ff7139643890.mp3"
+          ]
+        }
+      },
+      {
+        "type": "calculation",
+        "question": "饲养员为羊舍准备了642千克干草，上午用去278千克。午后盘点还剩多少千克？",
+        "options": [],
+        "answer": "364",
+        "explanation": "用准备的总量减去已经用掉的量：642－278＝364，所以还剩364千克。用364＋278＝642回查，结果正确；600－300约等于300，364也在合理范围内。",
+        "knowledge_point": "小小养殖场",
+        "difficulty": 1,
+        "score": 10,
+        "id": 30104,
+        "hint": "先用干草总量减去上午用掉的量，再用加法回查。",
+        "audio": {
+          "question": "/audio/da/da49d95e706e4a552e55c73c563a68ca1006dc82382d6ef48c3006b580feb13d.mp3",
+          "explanation": "/audio/1e/1e69894beba8aa36443d491e2db7e97e7d84059dc5fae89e7adb5ae909ae4db4.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "true_false",
+        "question": "把374＋218分别估成400和200，估算和为600；精确和是592，两个结果相差8，所以精确结果和估算接近。",
+        "options": [],
+        "answer": "对",
+        "explanation": "374最接近400，218最接近200，估算和是600。精确计算得374＋218＝592，相差8，精确结果接近估算结果，判断正确。",
+        "knowledge_point": "小小养殖场",
+        "difficulty": 1,
+        "score": 10,
+        "id": 30105,
+        "hint": "先核对两个加数各自估成多少，再比较估算和与精确和。",
+        "audio": {
+          "question": "/audio/3f/3f86f50e721694fde87a50dd0ae99754b0f04b0308da587341f47985f6515f31.mp3",
+          "explanation": "/audio/78/78ffb4d04faa4c4212611ff1c3f970beaac70316faf418604a81b7456a026f8b.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "word_order",
+        "question": "把486和217分别看成最接近的整百数，排列卡片组成估算等式；两个估计数按原加数先后放，加号在它们中间，约等号接在第二个估计数后，估算结果放最末。",
+        "options": [
+          "＋",
+          "200",
+          "≈",
+          "700",
+          "500"
+        ],
+        "answer": "500,＋,200,≈,700",
+        "explanation": "486最接近500，217最接近200，估算和是500＋200＝700。依照两个加数的先后摆放，再接上约等号和估算结果，卡片顺序唯一。",
+        "knowledge_point": "小小养殖场",
+        "difficulty": 1,
+        "score": 10,
+        "id": 30106,
+        "hint": "先分别把两个加数约成整百数，再按题目给出的先后关系摆放。",
+        "audio": {
+          "question": "/audio/e7/e79636d0b3f3a7f69758e0b833dd7d8326cdff344cfd1771e0bdeb8c71511e27.mp3",
+          "explanation": "/audio/92/922a901e07ae006bdb13adf9b7960dc500da12b43b458e2751f94fee190d84fb.mp3",
+          "options": [
+            "/audio/fb/fbfb2d15d8b13b5ffdd16b37f30d00c0c90c65be01dd3112566d11c7a6840d71.mp3",
+            "/audio/b0/b02d2c9e861f33e780f4efd30b7431aaf021ab1bda5d434fc6a8a75d82c7af6b.mp3",
+            "/audio/cc/cca5f96764ac5daefc8817db01ef9e497ca5786189e9d9c412d66546b4eea657.mp3",
+            "/audio/6f/6f3b623fd7824be2de641d620934e97b3676edd8d0d3930659f4b99b18567289.mp3",
+            "/audio/6a/6aa652d0d21321c9b91323c97fe68018f8d66ae21469517ccde6f75af62a09f5.mp3"
+          ]
+        }
+      },
+      {
+        "type": "choice",
+        "question": "班级义卖收入680元，用245元购置材料。哪道算式能求出节余的钱？",
+        "options": [
+          "680＋245",
+          "680－245",
+          "245－680"
+        ],
+        "answer": "B",
+        "explanation": "节余要从收入中减去支出，所以列式为680－245，结果是435元。支出小于收入，节余为正，符合实际。",
+        "knowledge_point": "节余多少钱",
+        "difficulty": 1,
+        "score": 10,
+        "id": 30201,
+        "hint": "先分清收入和支出，再想一想怎样算还剩的钱。",
+        "audio": {
+          "question": "/audio/55/5554adc61d5d1b377235cdc322afb8c8ee91abc25d5c1f8f140e0c630ca7d3a9.mp3",
+          "explanation": "/audio/1f/1f7b0b38c69ce0aa1f9e453f9556869e1861b0fad9286148ac57b913a1a8249c.mp3",
+          "options": [
+            "/audio/03/033b77ea3abf104f71e94498d66773e23b718482b8d16da0c372aa06a4fc2ec7.mp3",
+            "/audio/73/7316da4ae4267f04037b0f8f64854943d587713a1652bdd0a35edd5755b27fa6.mp3",
+            "/audio/ad/ad0ab0be87b3b941e2ddd8ef1635d045d01b5c371251b6c5f737043ecfe66e74.mp3"
+          ]
+        }
+      },
+      {
+        "type": "calculation",
+        "question": "请计算902－476，填得数。",
+        "options": [],
+        "answer": "426",
+        "explanation": "从个位减起，个位不够减要向前一位借。计算得902－476＝426；用426＋476＝902可以检查。",
+        "knowledge_point": "节余多少钱",
+        "difficulty": 1,
+        "score": 10,
+        "id": 30202,
+        "hint": "先看个位够不够减，再按相同数位依次计算。",
+        "audio": {
+          "question": "/audio/11/1180fb4a345fdcb9fdfb457f5cf297731fda218d19c0f74077749ffc836d8275.mp3",
+          "explanation": "/audio/32/32c9c27f6e695b514720f74007c3ebfd1cafbaeb33f212e41cc7d3efe66d9878.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "matching",
+        "question": "把四道减法算式与对应的得数配对。",
+        "options": [
+          "A 641－328",
+          "B 705－189",
+          "C 932－417",
+          "D 800－246",
+          "1 515",
+          "2 313",
+          "3 554",
+          "4 516"
+        ],
+        "answer": "A-2,B-4,C-1,D-3",
+        "explanation": "641－328＝313，705－189＝516，932－417＝515，800－246＝554。还可以把每个得数加回减数，检查是否得到原来的被减数。",
+        "knowledge_point": "节余多少钱",
+        "difficulty": 1,
+        "score": 10,
+        "id": 30203,
+        "hint": "逐个算出算式的差，再寻找相同的得数。",
+        "audio": {
+          "question": "/audio/86/86398ed4c812657d37fb356cd4687ae4ab997ae9403a76b328d3f88ed3acb51c.mp3",
+          "explanation": "/audio/45/45d43b6f87cd506b6f3c5512c3a135336805402f0f473c1edbc286e2bf639538.mp3",
+          "options": [
+            "/audio/48/488c160a6d28d497d2f36e6143e21d96e6337981cfd8229da63f555f5a2771db.mp3",
+            "/audio/24/24aa74ea8164ecead276c0341e17123e63cea353bd67a18f7267bec9c8f32257.mp3",
+            "/audio/99/9997fe2c77c149162d0c6cbefd912098e9e4b9a065836b6cd87c2f8990401e2a.mp3",
+            "/audio/a6/a6ed5721a75d843b58f1a7f22821d2b44faa11fb411eb78b2f0707e6ffc5b999.mp3",
+            "/audio/cd/cd7dc5508f1a6bbcf5a5b347f4de37faf8cb182516d470e0b7e83ab69f167688.mp3",
+            "/audio/64/6414359fb4258ce1488d825f29fdb156a4f83daf382657027f3fbb9333eef881.mp3",
+            "/audio/c4/c47a6eaa2bbfb84eee5f9dd504f2842c3f6a774118aef5cd1de03a4d286ca552.mp3",
+            "/audio/af/af38e4530789386ce3eaa2dbad3c3d1e886d466bb5fad757dd32c8bd6a343b8d.mp3"
+          ]
+        }
+      },
+      {
+        "type": "fill_blank",
+        "question": "社区书摊收入860元，结账时还剩526元。支出了多少元？填数，单位是元。",
+        "options": [],
+        "answer": "334",
+        "explanation": "支出＝收入－节余，860－526＝334元。检查：526＋334＝860，正好是收入。",
+        "knowledge_point": "节余多少钱",
+        "difficulty": 1,
+        "score": 10,
+        "id": 30204,
+        "hint": "从总收入中减去结账时剩下的钱。",
+        "audio": {
+          "question": "/audio/ea/ea4c61b48902c5277230987f5affa84a59630543a55d885295644fe7c180885b.mp3",
+          "explanation": "/audio/b1/b1f9ad19ef4e324f890ce63ad704af390455f1c973f47e8e1559105d37ff38ee.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "true_false",
+        "question": "冬令营义卖收入750元，支出368元，节余是482元。",
+        "options": [],
+        "answer": "错",
+        "explanation": "节余应为收入减去支出：750－368＝382元，不是482元。检查时，节余加支出应等于收入；382＋368＝750。",
+        "knowledge_point": "节余多少钱",
+        "difficulty": 1,
+        "score": 10,
+        "id": 30205,
+        "hint": "用收入减去支出算一算，也可以把节余和支出相加检查。",
+        "audio": {
+          "question": "/audio/ce/ce3fb3652d92348cdf385202ecbdd2d45962b5064d0e08904e6792df7b092378.mp3",
+          "explanation": "/audio/1f/1ffd8e5079ac082284b4ea3bd25aa3f5d639d9d047db6e7ec099a06831d146f2.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "word_order",
+        "question": "把词块排成符合节余算法的完整句子。",
+        "options": [
+          "支出",
+          "等于",
+          "节余",
+          "收入",
+          "减去"
+        ],
+        "answer": "收入,减去,支出,等于,节余",
+        "explanation": "节余是收入扣除支出后剩下的钱，因此句子应是“收入减去支出等于节余”。检查时，节余加上支出应能还原收入。",
+        "knowledge_point": "节余多少钱",
+        "difficulty": 1,
+        "score": 10,
+        "id": 30206,
+        "hint": "先排出表示收入和支出关系的减法部分，再接上结果。",
+        "audio": {
+          "question": "/audio/e2/e28438448c5067e43e8d60900196d4323614115bef4f4afa0f88892c1e54e9d8.mp3",
+          "explanation": "/audio/20/20be2f5ebea6ec568832a99f97ebce802042e6ce53f68cf52d71a2b8e7fdb0ea.mp3",
+          "options": [
+            "/audio/d3/d3954eb471907653e13b2d717586654a1710de6233fec82b7944873a5a8541a2.mp3",
+            "/audio/7c/7c1513f296689889921f6739298e77c9beef31fb765bd00672270409fcdb66b4.mp3",
+            "/audio/56/5677e2faed7a0749fab9a2e72edd76fc6cdb12cd2f55a39c1f4496297dc5ce21.mp3",
+            "/audio/3a/3adbdf2ba1db481c80e32563085e014d3558252549fbddfe8d9fd7d1665a2b31.mp3",
+            "/audio/4d/4dcd77f765657728e7dc11184eb121d5bfe7e0e0b5b52b7c5fd9a5eb1c2b8fb3.mp3"
+          ]
+        }
+      },
+      {
+        "type": "fill_blank",
+        "question": "成长档案记着：莉莉去年身高137厘米，这一年长高9厘米。今年身高应填多少厘米？____",
+        "options": [],
+        "answer": "146",
+        "explanation": "今年身高等于去年身高加上长高的厘米数：137＋9＝146。检查：146－137＝9，正好长高9厘米。",
+        "knowledge_point": "身高的增长",
+        "difficulty": 1,
+        "score": 10,
+        "id": 30301,
+        "hint": "把去年的身高和增加的厘米数合在一起。",
+        "audio": {
+          "question": "/audio/fe/fe33e6893028f4b822f3ffb106d747fc5edd55c5510e12536e776d8d147446d9.mp3",
+          "explanation": "/audio/41/417dccd708d89ca545e951f09a95b9c72991820cac09b410c4e99e76b2c2a5d2.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "matching",
+        "question": "四份成长档案把两次身高读数写成减法，请把算式和增长厘米数配对。",
+        "options": [
+          "145－132",
+          "168－157",
+          "156－139",
+          "174－158",
+          "16厘米",
+          "13厘米",
+          "17厘米",
+          "11厘米"
+        ],
+        "answer": "A-2,B-4,C-3,D-1",
+        "explanation": "145－132＝13，168－157＝11，156－139＝17，174－158＝16。四个结果各配一次，单位都是厘米。",
+        "knowledge_point": "身高的增长",
+        "difficulty": 1,
+        "score": 10,
+        "id": 30302,
+        "hint": "先把每个算式的相同数位对齐相减，再看每个结果配哪一项。",
+        "audio": {
+          "question": "/audio/5d/5dd8f7dc5a889a0d0f6c736069fd82a4ba95d4a5b6af56a0686118ba109d1984.mp3",
+          "explanation": "/audio/17/17be2dd2cc874da5adcc669c17577bde257b34f115fe55a78b8b7c293fc7d59d.mp3",
+          "options": [
+            "/audio/46/4694e3134394bfd0923b85f4e34864e0964c37e9a40a14545541d2c8e709fb8f.mp3",
+            "/audio/1a/1a4056739b9a0993bba9d0267b10c4e72a1dc0d96297cc735d2c4528a890f3b9.mp3",
+            "/audio/a6/a62050420d9e34479bec0168612b97991eee1fdb414ada352a6002aba7cd715e.mp3",
+            "/audio/9d/9d2c2cd5a6734e4f49586395f237e69962df98b1c8b92acab9e2acdc76a05bef.mp3",
+            "/audio/d7/d77e8177fcbf97d568b97efe731c1fecd11d2d4c6f266fca8ada05affcf762de.mp3",
+            "/audio/ef/ef1f708f413769d4405621282421c6647bdad53d3e05371242f2b0e6b18c51ab.mp3",
+            "/audio/f9/f9a7f279f8eb0e5c090992ee342fb1793630fbd6e18d73a2e29da0bf20214ff2.mp3",
+            "/audio/78/78a7560e7b093580b463ea8ba50dc691e3136e1692129c001f9a6e074393e6de.mp3"
+          ]
+        }
+      },
+      {
+        "type": "calculation",
+        "question": "小杰今年身高143厘米，比去年高17厘米。去年身高是多少厘米？",
+        "options": [],
+        "answer": "126",
+        "explanation": "今年身高减去长高的厘米数，就是去年身高：143－17＝126。检查：126＋17＝143。",
+        "knowledge_point": "身高的增长",
+        "difficulty": 1,
+        "score": 10,
+        "id": 30303,
+        "hint": "从今年的身高里减去这一年增加的厘米数。",
+        "audio": {
+          "question": "/audio/3f/3f7634c4de1f41093f2cf33d7f018585c7f95ce4e1f6c8614efa96e72a4eb263.mp3",
+          "explanation": "/audio/ee/ee1747dd877feb04f21b2a17aad150855ec2b2988dc1b99db2306b46c9cea789.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "choice",
+        "question": "成长卡记录小雨去年身高129厘米、今年148厘米，并写着“长高19厘米”。选出能用加法验算这条记录的算式。",
+        "options": [
+          "148＋19＝167",
+          "129＋29＝148",
+          "129＋19＝148",
+          "129＋18＝148"
+        ],
+        "answer": "C",
+        "explanation": "用去年身高加上增长量，应得到今年身高：129＋19＝148。其余算式不符合这条记录的加法验算关系，或计算结果不符。",
+        "knowledge_point": "身高的增长",
+        "difficulty": 1,
+        "score": 10,
+        "id": 30304,
+        "hint": "把去年身高和记录的增长量相加，看能不能回到今年身高。",
+        "audio": {
+          "question": "/audio/ac/ac0eb35729b2eaea83d0e29d89c0a6d91444bdacc92c72e40b04c307154b185f.mp3",
+          "explanation": "/audio/fe/feeae0108648426a46107f070697be823657ba08b8fcd518c10beb2850d495e5.mp3",
+          "options": [
+            "/audio/13/13e1cfabcfcee47c831c99a6c90e5aa0418f4560ff8dacaa24a1693cf9315f35.mp3",
+            "/audio/ee/eef5e825339ef55f06972afef44d41d137107b505098f41f86581d7520ba5802.mp3",
+            "/audio/fe/feb30d94c8b3677b2b0391d873a43200d5fa1f398d6878d7d6c4895a02675681.mp3",
+            "/audio/94/94d752fa1cc9fd8c60c3c3c013b85480c831636ee0e452b14ac117ff5404ca68.mp3"
+          ]
+        }
+      },
+      {
+        "type": "word_order",
+        "question": "把词块排成身高增长的计算式：左边写要找的量，右边写用今年身高减去年身高。",
+        "options": [
+          "去年身高",
+          "－",
+          "长高的厘米数",
+          "＝",
+          "今年身高"
+        ],
+        "answer": "长高的厘米数,＝,今年身高,－,去年身高",
+        "explanation": "增长量是两次身高的差，所以等号左边写长高的厘米数，右边写今年身高减去年身高。",
+        "knowledge_point": "身高的增长",
+        "difficulty": 1,
+        "score": 10,
+        "id": 30305,
+        "hint": "先确定等号左边要表示什么，再安排右边相减的两个量。",
+        "audio": {
+          "question": "/audio/c1/c16f3a170a1c38fd7815e8aa57a805e6815690d850626e973191b7fe7ac0dafc.mp3",
+          "explanation": "/audio/6e/6e1f6fc48fe98560866e8ca95c92973272d7f80710b8aedaf31e29174098b063.mp3",
+          "options": [
+            "/audio/a2/a20280c4749392b1fb3778207037bbd024d562aa66e3a4a4709d6e7033c448e1.mp3",
+            "/audio/5c/5c82b9c1d4409db5f526b2c18bf8ed15471e6513140e94669644979ad78e6c12.mp3",
+            "/audio/56/568312bc5bb4d34d011129710b6da56dee5c7e14631bc90d6d460470f89c6760.mp3",
+            "/audio/94/94fe9ad2812e8257c5355ac580e5fc8d0dc82ff754d71e6539c27ad37b92b05f.mp3",
+            "/audio/b1/b10c2f6645dbb2cd9fbcbb07a2a5bb278b70b5d2642d3fcfc067b29052aeacb4.mp3"
+          ]
+        }
+      },
+      {
+        "type": "true_false",
+        "question": "判断：乐乐去年身高136厘米，今年149厘米；要算长高多少，应列式149－136。",
+        "options": [],
+        "answer": "对",
+        "explanation": "长高的厘米数等于今年身高减去年身高，因此列式149－136的顺序正确。算得13厘米，再用136＋13＝149可以验算。",
+        "knowledge_point": "身高的增长",
+        "difficulty": 1,
+        "score": 10,
+        "id": 30306,
+        "hint": "先看哪个数表示今年的身高，再判断相减的顺序。",
+        "audio": {
+          "question": "/audio/c7/c76296e7f61fc8c8a7fd7f1d3152034b37b54a747dfae91fa65d550c1043aca3.mp3",
+          "explanation": "/audio/c4/c4d70a7c92828eb0a7f280c5ac8b078e9d1d79d275889f8522ef70f6882909cf.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "choice",
+        "question": "车管员要填写清洁车的月行驶路程。月初里程表读数是 2,340 千米，月底是 2,790 千米。应选哪个算式？",
+        "options": [
+          "2790 − 2340",
+          "2340 + 2790",
+          "2340 − 2790",
+          "2790 + 2340"
+        ],
+        "answer": "A",
+        "explanation": "里程表显示累计路程。要算这月增加了多少，应从月底读数中减去月初读数，所以选 2,790 − 2,340。",
+        "knowledge_point": "里程表",
+        "difficulty": 1,
+        "score": 10,
+        "id": 30401,
+        "hint": "先分清哪次读数早，哪次读数晚。",
+        "audio": {
+          "question": "/audio/49/49be1b7e821acf8a5381e921894748329eefafa523cf0238a582b560f5b9f75b.mp3",
+          "explanation": "/audio/16/1682b83b94d16f47cd8b5ac6de900810fae3843773c1faf3da4764f9534f8d87.mp3",
+          "options": [
+            "/audio/57/570690bb9a26841709a4e6134a7b267d175114b3d232ef690b53343855066282.mp3",
+            "/audio/5f/5fd3ae68f8d99f00da079acf49150d7ac1e0b701ac8cc9f5e2e0b5d5073ab56a.mp3",
+            "/audio/ee/ee85d75624294ef07c269b2fd2ac7983f12452fed060aff8c04776311cdb9cd7.mp3",
+            "/audio/f2/f286a9bc529f377fec67c3e471276897476473a6309f6ef83a73049a44b892ef.mp3"
+          ]
+        }
+      },
+      {
+        "type": "fill_blank",
+        "question": "巡检车本月行驶 286 千米，月初里程表读数是 3,714 千米。月末表上应读到多少千米？____ 千米",
+        "options": [],
+        "answer": "4000",
+        "explanation": "月末读数等于月初读数加上本月行驶路程：3,714 + 286 = 4,000。减去 286 千米能回到月初读数，可以检查。",
+        "knowledge_point": "里程表",
+        "difficulty": 1,
+        "score": 10,
+        "id": 30402,
+        "hint": "想想月初读数增加本月路程后会变成什么。",
+        "audio": {
+          "question": "/audio/76/7681c75f6ab486533b915650902f18592ef5b148e62e9792209e90c06a5c6575.mp3",
+          "explanation": "/audio/96/963b8a451a3662ded038468da4fecd65798e2085d52576b3d746fe411a628667.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "choice",
+        "question": "物流车月初里程表读数是 5,260 千米，月底是 5,590 千米。小满算出本月行驶 330 千米，哪条等式能检查这个结果？",
+        "options": [
+          "5260 + 330 = 5590",
+          "5260 − 330 = 4930",
+          "5590 + 330 = 5920",
+          "5590 − 5260 = 230"
+        ],
+        "answer": "A",
+        "explanation": "把月初读数和本月行驶路程相加，应回到月底读数。5,260 + 330 = 5,590，结果与月底读数相符。",
+        "knowledge_point": "里程表",
+        "difficulty": 1,
+        "score": 10,
+        "id": 30403,
+        "hint": "把月初读数和算出的路程合起来，看能否回到月末读数。",
+        "audio": {
+          "question": "/audio/da/dae46d0e6016aa24477208d0bbe672b6d48096badc8005d6a59586535b2d11cf.mp3",
+          "explanation": "/audio/c5/c552c300b5a7334e5d7788601079cc380369fc5ed04905696f66228aa948cf17.mp3",
+          "options": [
+            "/audio/40/4045ea9c4a74fd86670f074ef6660d5c22a7ba9d52d121614081fbb0f9e8e959.mp3",
+            "/audio/07/070da3b4e2831a92366808f3ab05e8e81706c4de715a01d80c8be8de5a89b2ba.mp3",
+            "/audio/94/94c0347761d9733339a546f149a0fc4bfe531844f289ca6d81feab3677edb499.mp3",
+            "/audio/4d/4d6523c01bad77d9e575ca1a376051ea7eccdd37f92a8313c70af413403370ef.mp3"
+          ]
+        }
+      },
+      {
+        "type": "matching",
+        "question": "把前四张车队月报（按 A、B、C、D 编号）分别与后四个行驶路程（按 1、2、3、4 编号）配对。",
+        "options": [
+          "月初 1,250 千米，月底 1,510 千米",
+          "月初 2,870 千米，月底 3,105 千米",
+          "月初 4,360 千米，月底 4,800 千米",
+          "月初 6,935 千米，月底 7,200 千米",
+          "440 千米",
+          "265 千米",
+          "260 千米",
+          "235 千米"
+        ],
+        "answer": "A-3,B-4,C-1,D-2",
+        "explanation": "每张月报都用月底读数减月初读数：A 是 260 千米，B 是 235 千米，C 是 440 千米，D 是 265 千米。逐项核对后再配对。",
+        "knowledge_point": "里程表",
+        "difficulty": 1,
+        "score": 10,
+        "id": 30404,
+        "hint": "先对每张月报计算月底读数减月初读数，再寻找相同的路程。",
+        "audio": {
+          "question": "/audio/db/dba513e040dd8e5fd4bec515af0450d94cdcfb1fcd49d2dfbccddabfc229c141.mp3",
+          "explanation": "/audio/e0/e079f23ae5b81108ca5b25cde8f9549b172f546decfde03d67b345583c6c18d0.mp3",
+          "options": [
+            "/audio/56/56e132c96502f8e719f399d1bece0ecd0b8f65ddde380e477e6a465b9b725cdd.mp3",
+            "/audio/e9/e937283a3ee22e9660e37fe48c267e3a926685536b430467f6069ba516c9fa1b.mp3",
+            "/audio/34/34bc0710fcf90ae00d5c43bcb2c69148f967accc4236dbf645aa1d27a22ddbca.mp3",
+            "/audio/7d/7d9dddf98687394d7df7b3f3f8c4f85a4fba42efa56aa83abeed07588a782924.mp3",
+            "/audio/ab/ab0029704f8d9abd2a355a1870ea4c2685069441d550b35e482b236899ed846c.mp3",
+            "/audio/6c/6c90a5977e5e190ea4f653abd22da82b0dc47c7d8cdbd6b7c4a6a0ca9e7af21e.mp3",
+            "/audio/b7/b7c8a64755a2e0fb97c5368afe68d76514277634211973381eef74ef55657d4d.mp3",
+            "/audio/9a/9aadb287ffad13ec9c229c428e89a50bd80962ecd5b88df10c9eb0504ce4f606.mp3"
+          ]
+        }
+      },
+      {
+        "type": "calculation",
+        "question": "公园养护车的月报记录：甲车月初读数 6,480 千米、月底读数 6,755 千米；乙车月初读数 4,920 千米、月底读数 5,240 千米。两车本月行驶路程相差多少千米？",
+        "options": [],
+        "answer": "45",
+        "explanation": "甲车本月行驶 6,755 − 6,480 = 275 千米，乙车本月行驶 5,240 − 4,920 = 320 千米。两车相差 320 − 275 = 45 千米。",
+        "knowledge_point": "里程表",
+        "difficulty": 1,
+        "score": 10,
+        "id": 30405,
+        "hint": "分别算出两辆车本月行驶的路程，再求它们的差。",
+        "audio": {
+          "question": "/audio/c0/c0ab0bc645ccfef3a9c2c0e3702ae138590f7dd7eb209a8114178ee6c1fe75c1.mp3",
+          "explanation": "/audio/39/39b341e1035a928e1eb087ede31ca944ce8cbdaccbee4f93c25c06aa392735e6.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "true_false",
+        "question": "清运车月初里程表读数为 7,860 千米，月底读数为 8,145 千米。把两次读数相加，就能得到本月行驶路程。",
+        "options": [],
+        "answer": "错",
+        "explanation": "里程表读数是累计路程，两次读数相加不能表示本月增加的路程。应计算 8,145 − 7,860 = 285 千米；用 7,860 + 285 能回到月底读数，检查结果合理。",
+        "knowledge_point": "里程表",
+        "difficulty": 1,
+        "score": 10,
+        "id": 30406,
+        "hint": "想一想本月路程对应的是两次累计读数的增加量，还是它们的总和。",
+        "audio": {
+          "question": "/audio/d4/d4f464c26b57fb28b305cb461f0f97deb5e3d30189f2c2cd7f8496537169a03c.mp3",
+          "explanation": "/audio/c8/c8fd6d403e3aee6fe25f7a23d6a123ccb138fa73f2fe01480a88460e1432ee89.mp3",
+          "options": []
+        }
+      }
+    ]
+  },
+  "exam": {
+    "title": "大数加与减（二）·单元挑战",
+    "total_score": 60,
+    "time_minutes": 15,
+    "questions": [
+      {
+        "type": "choice",
+        "question": "展览馆上午接待了596人，下午接待了398人。两场合计人数最接近哪个整百数？",
+        "options": [
+          "900人",
+          "1000人",
+          "1100人",
+          "1200人"
+        ],
+        "answer": "B",
+        "explanation": "596＋398＝994，合计人数最接近1000人。",
+        "knowledge_point": "捐书",
+        "difficulty": 2,
+        "score": 10,
+        "id": 39001,
+        "hint": "先估一估两场人数的总数，再比较它和相邻整百数的距离。",
+        "audio": {
+          "question": "/audio/8d/8de007b1d8003945b271eb588bd7292bf84c2d68460c3037bcb60467ff3911f9.mp3",
+          "explanation": "/audio/f6/f6d0f1b1d368a182b1562e08cd651f49c2be67a3080d93f0603a1fa548cd1c3f.mp3",
+          "options": [
+            "/audio/f0/f0d2ab92db53e905e48484bd895fa9bc3094771db621201ece2a4a125ecb4212.mp3",
+            "/audio/c6/c62be1b9acb40747b310039b9d72cd7a7badc8f1937f909e35d853d7f48cf38d.mp3",
+            "/audio/39/39d9b4a5b7c06d13d29d797513993dda88f989806f1e659379bad92d442899d0.mp3",
+            "/audio/29/292998b8e49b2d77440855e1fef418f79426eaf098b33b1d5e8dcc981807fd5f.mp3"
+          ]
+        }
+      },
+      {
+        "type": "calculation",
+        "question": "清理河道的两个小组分别收集了376千克和458千克垃圾。两组一共收集多少千克？",
+        "options": [],
+        "answer": "834",
+        "explanation": "把两个小组收集的质量相加：376＋458＝834，所以一共收集了834千克。",
+        "knowledge_point": "小小养殖场",
+        "difficulty": 2,
+        "score": 10,
+        "id": 39002,
+        "hint": "把两个小组的数量相加，从个位开始计算，注意进位。",
+        "audio": {
+          "question": "/audio/2e/2ee367577ad383c2edc9da046b388549561bf793880cdb6f77ac976add09c6b7.mp3",
+          "explanation": "/audio/25/258d9e8333247d7c2cd7e8dae1188badf6747dc0bd2cd25b2bdbec7e13141b82.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "matching",
+        "question": "把前四道算式分别和后四个得数配对。",
+        "options": [
+          "704 − 268",
+          "386 + 417",
+          "925 − 479",
+          "258 + 369",
+          "627",
+          "436",
+          "803",
+          "446"
+        ],
+        "answer": "A-2,B-3,C-4,D-1",
+        "explanation": "704－268＝436，386＋417＝803，925－479＝446，258＋369＝627。",
+        "knowledge_point": "节余多少钱",
+        "difficulty": 2,
+        "score": 10,
+        "id": 39003,
+        "hint": "先从个位开始算，减法注意退位，加法注意进位。",
+        "audio": {
+          "question": "/audio/f4/f479100116f775ec42ae81989760e13a789c88f1534fc04e404823a63e56bd06.mp3",
+          "explanation": "/audio/51/51f45ba98259b374b6f2debb9dafc44360243b2201337b44631235d6654d26b6.mp3",
+          "options": [
+            "/audio/94/946a9a781c45f39cd73b6c07f47d8768fb5b3201b22d1d3ebea4f23c170a4a8f.mp3",
+            "/audio/f8/f8317297491d636b704c5343123eef3115ad2a0a8441073853ebe0dc06ad4174.mp3",
+            "/audio/ce/ce51d263193abcb0e210967422041aefbe7bc2d124db44d7314108aa2400f625.mp3",
+            "/audio/d9/d96ff5c68e7623c2579716768d8f0b29eb58bb1c809de6e0f21c63ac8a8ed5fb.mp3",
+            "/audio/05/056342ddefeaec8ff60b862b12b47ec8695d1fbdd6fc99bb50f57a4739cdc4bf.mp3",
+            "/audio/09/093ac7353402005d767f9e2cbd5d9eb49ba27283386acda0589d6e2dff2e0c41.mp3",
+            "/audio/81/8102795896a21f727fac9c37e2a0ed9fab91b60ddeccd075f37bed141ecef693.mp3",
+            "/audio/8b/8b4d421ef9859fab63caeed3c56bc368a46d03c64af4fd7aceaffb18253b9396.mp3"
+          ]
+        }
+      },
+      {
+        "type": "fill_blank",
+        "question": "社区花圃栽了郁金香和月季共735株，其中郁金香286株。月季有□株？",
+        "options": [],
+        "answer": "449",
+        "explanation": "用花的总株数减去郁金香的株数：735－286＝449，月季有449株。",
+        "knowledge_point": "身高的增长",
+        "difficulty": 2,
+        "score": 10,
+        "id": 39004,
+        "hint": "总数减去已知的一部分，就能求出另一部分。",
+        "audio": {
+          "question": "/audio/b1/b1f855f046571b5de10b848ba90afa5921de14080ef42796040323efdb9c3152.mp3",
+          "explanation": "/audio/98/98c0f2d671feec16ee6b6d3ae55549e7e0f072b70c78eaa6e00783f567b6b56e.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "true_false",
+        "question": "仓库上午清点出368个小齿轮，下午清点出257个小齿轮，两次一共625个。",
+        "options": [],
+        "answer": "对",
+        "explanation": "368＋257＝625，所以两次清点的总数确实是625个。",
+        "knowledge_point": "里程表",
+        "difficulty": 2,
+        "score": 10,
+        "id": 39005,
+        "hint": "把上午和下午的数量相加，再核对个位上的进位。",
+        "audio": {
+          "question": "/audio/f7/f7c5827f7198d3b88a8366a15d77cb887e0c7acd35aa17f697bf88cdfb8acbff.mp3",
+          "explanation": "/audio/e1/e1f9fb1fa024f4865ea72155e9370dc63278add329cc22a585b4bd7d9b0dfc08.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "word_order",
+        "question": "把词块排成验算式：用差加减数，结果应等于被减数。原减法是802－367＝435。",
+        "options": [
+          "+",
+          "367",
+          "=",
+          "802",
+          "435"
+        ],
+        "answer": "435,+,367,=,802",
+        "explanation": "减法可以用差加减数来验算。435＋367＝802，结果等于被减数，原减法正确。",
+        "knowledge_point": "捐书",
+        "difficulty": 2,
+        "score": 10,
+        "id": 39006,
+        "hint": "先找出原减法中的差和减数，再按验算关系排列。",
+        "audio": {
+          "question": "/audio/e8/e85d7be7073ebf6e408fb97ad1ea6eaf08c52f5e09e46e90b3084458e82c5e2b.mp3",
+          "explanation": "/audio/cf/cf10d960ba89fe578fef5401d4fc4c73e61ff5c9ca69216ba4a5c3de58681985.mp3",
+          "options": [
+            "/audio/fb/fbfb2d15d8b13b5ffdd16b37f30d00c0c90c65be01dd3112566d11c7a6840d71.mp3",
+            "/audio/55/55786c4ef1bf83cffaa5a0919423565d7e5d4a6b79051fa24380f804b97e1c85.mp3",
+            "/audio/94/94fe9ad2812e8257c5355ac580e5fc8d0dc82ff754d71e6539c27ad37b92b05f.mp3",
+            "/audio/a6/a63a102bb084539f4cb012a04822ac155da1930e2013ee17c5e22e807840a6b0.mp3",
+            "/audio/91/918187affff051eae2ecc31ea491a4445bdbc3581713e17e4c26624fd50c14bb.mp3"
+          ]
+        }
+      }
+    ]
+  },
+  "knowledge_summary": [
+    {
+      "point": "捐书",
+      "core_concept": "三位数加三位数，相同数位对齐，从个位加起，满十向前一位进一。",
+      "key_formula": "相同数位对齐，从个位加起",
+      "tips": "先读清题目条件，再列式计算，最后检查结果是否合理。",
+      "common_mistakes": [
+        "没有读清题目条件就列式。",
+        "计算后忘记检查或写单位。"
+      ],
+      "audio": {
+        "point": "/audio/ff/ffd205aadac4a40dc2620b8851176c2b0c4c53d44ddf92fe4a70679e3836ddaa.mp3",
+        "core_concept": "/audio/4c/4c5481c664ccc0a90c091ba31ea27e6a36d87464ce3b6a2e78ea783bb0e8fc3e.mp3",
+        "key_formula": "/audio/b7/b770723efc616a905c016284a4ae34c8f4a8563d1948f82bbf81843f7899bafb.mp3",
+        "tips": "/audio/09/094cd5ce3b680de52e3e7ba1b327e42c57b59bdfca15438377eeb07fbaf28c03.mp3",
+        "common_mistakes": [
+          "/audio/bb/bb18f26de0af9cf4cadfeb96184b167db6e3c7de6a872141fd52fdb578db2a13.mp3",
+          "/audio/8c/8c3635bd689d9ff4a7ba8b57c07c344d1c4c1376c64d78bc5d0379e05c02eed0.mp3"
+        ]
+      }
+    },
+    {
+      "point": "小小养殖场",
+      "core_concept": "估算时可以把数看成接近的整百数，先估一估再计算。",
+      "key_formula": "估算：看成整百数再算",
+      "tips": "先读清题目条件，再列式计算，最后检查结果是否合理。",
+      "common_mistakes": [
+        "没有读清题目条件就列式。",
+        "计算后忘记检查或写单位。"
+      ],
+      "audio": {
+        "point": "/audio/81/81a0508df81656f81bb91aabe6b74a7a9330d152ccf0dd01a97edad8cc342773.mp3",
+        "core_concept": "/audio/d7/d7636dc65e05804f4c5425b44e4d3bba2e196ca1d14ff28443db75bd87fcbd38.mp3",
+        "key_formula": "/audio/9b/9becbc9435f44042b3371dfb6b7010e6ba089ce2dd32e35ae72572efc6704cea.mp3",
+        "tips": "/audio/09/094cd5ce3b680de52e3e7ba1b327e42c57b59bdfca15438377eeb07fbaf28c03.mp3",
+        "common_mistakes": [
+          "/audio/bb/bb18f26de0af9cf4cadfeb96184b167db6e3c7de6a872141fd52fdb578db2a13.mp3",
+          "/audio/8c/8c3635bd689d9ff4a7ba8b57c07c344d1c4c1376c64d78bc5d0379e05c02eed0.mp3"
+        ]
+      }
+    },
+    {
+      "point": "节余多少钱",
+      "core_concept": "节余的钱＝收入－支出，三位数减法从个位减起，不够减向前一位借一。",
+      "key_formula": "节余＝收入－支出",
+      "tips": "先读清题目条件，再列式计算，最后检查结果是否合理。",
+      "common_mistakes": [
+        "没有读清题目条件就列式。",
+        "计算后忘记检查或写单位。"
+      ],
+      "audio": {
+        "point": "/audio/0f/0f7ffe631ecb464b46b8f149e4effebd8c4e0552109b83fc11b674d49a5260f1.mp3",
+        "core_concept": "/audio/a9/a9518ee103f3471960a271a5808c4c11d6b67a62706367a63c0fda15d8e7aae4.mp3",
+        "key_formula": "/audio/c7/c726a9488b4912a09ee0bbb420112cac0efa6a6fe42851791d37840c0ecc4268.mp3",
+        "tips": "/audio/09/094cd5ce3b680de52e3e7ba1b327e42c57b59bdfca15438377eeb07fbaf28c03.mp3",
+        "common_mistakes": [
+          "/audio/bb/bb18f26de0af9cf4cadfeb96184b167db6e3c7de6a872141fd52fdb578db2a13.mp3",
+          "/audio/8c/8c3635bd689d9ff4a7ba8b57c07c344d1c4c1376c64d78bc5d0379e05c02eed0.mp3"
+        ]
+      }
+    },
+    {
+      "point": "身高的增长",
+      "core_concept": "长高了多少，用今年身高减去年身高。",
+      "key_formula": "增长＝今年－去年",
+      "tips": "先读清题目条件，再列式计算，最后检查结果是否合理。",
+      "common_mistakes": [
+        "没有读清题目条件就列式。",
+        "计算后忘记检查或写单位。"
+      ],
+      "audio": {
+        "point": "/audio/a4/a4dface313e115f7316577d9fd9a45e73938a603b17b33c09a9cbcca0dd7870b.mp3",
+        "core_concept": "/audio/48/4829c656e6f5f275c66316abb46d55d45f1c96b965af8a23fcd52730b204e61e.mp3",
+        "key_formula": "/audio/8e/8e1d732abeeb5020a0970d60bfba05ae23034b90b0e5192608a8b1404e1e227f.mp3",
+        "tips": "/audio/09/094cd5ce3b680de52e3e7ba1b327e42c57b59bdfca15438377eeb07fbaf28c03.mp3",
+        "common_mistakes": [
+          "/audio/bb/bb18f26de0af9cf4cadfeb96184b167db6e3c7de6a872141fd52fdb578db2a13.mp3",
+          "/audio/8c/8c3635bd689d9ff4a7ba8b57c07c344d1c4c1376c64d78bc5d0379e05c02eed0.mp3"
+        ]
+      }
+    },
+    {
+      "point": "里程表",
+      "core_concept": "这月行驶的路程＝月末读数－月初读数。",
+      "key_formula": "行驶路程＝月末读数－月初读数",
+      "tips": "先读清题目条件，再列式计算，最后检查结果是否合理。",
+      "common_mistakes": [
+        "没有读清题目条件就列式。",
+        "计算后忘记检查或写单位。"
+      ],
+      "audio": {
+        "point": "/audio/b2/b256e291b750701d87f679b1d24172e015c3834bf417d9fd1cbb79704f7a842e.mp3",
+        "core_concept": "/audio/bd/bdecc8910991a30f77d77edd08cbd1dd9cb7a4c7f0cf5c9ae3c911877c6de576.mp3",
+        "key_formula": "/audio/34/3440bdb0908b2dfb45d7ad476c6e986067f64fb0e3297e34120f1ddf8f00bdf7.mp3",
+        "tips": "/audio/09/094cd5ce3b680de52e3e7ba1b327e42c57b59bdfca15438377eeb07fbaf28c03.mp3",
+        "common_mistakes": [
+          "/audio/bb/bb18f26de0af9cf4cadfeb96184b167db6e3c7de6a872141fd52fdb578db2a13.mp3",
+          "/audio/8c/8c3635bd689d9ff4a7ba8b57c07c344d1c4c1376c64d78bc5d0379e05c02eed0.mp3"
+        ]
+      }
+    }
+  ],
+  "exam_knowledge": {
+    "point": "大数加与减（二）·单元挑战",
+    "core_concept": "大数加减挑战：相同数位对齐，从个位算起，进位和借位别漏。",
+    "key_formula": "相同数位对齐，从个位算起",
+    "tips": "先读清题目条件，再列式计算，最后检查结果是否合理。",
+    "common_mistakes": [
+      "没有读清题目条件就列式。",
+      "计算后忘记检查或写单位。"
+    ],
+    "audio": {
+      "point": "/audio/f6/f6248ae0b7823b02b40b41c2e6be646a4066d640c5394b57e5bbb10b12c9bc80.mp3",
+      "core_concept": "/audio/9a/9a97cae861fde762285c3c686073decba3afe19e1707499105f479119c238c53.mp3",
+      "key_formula": "/audio/69/69668537130cace9515035e215b60c6b0213ab65c185b576f5cc5c1af6633808.mp3",
+      "tips": "/audio/09/094cd5ce3b680de52e3e7ba1b327e42c57b59bdfca15438377eeb07fbaf28c03.mp3",
+      "common_mistakes": [
+        "/audio/bb/bb18f26de0af9cf4cadfeb96184b167db6e3c7de6a872141fd52fdb578db2a13.mp3",
+        "/audio/8c/8c3635bd689d9ff4a7ba8b57c07c344d1c4c1376c64d78bc5d0379e05c02eed0.mp3"
+      ]
+    }
+  }
+}

@@ -101,7 +101,7 @@ enum Achievements {
                     iconKey: .crown, colorHex: 0xA855F7, goal: 50, reward: 100,
                     progress: { $0.perfectedLessonCount }),
         // ===== Shop =====
-        Achievement(id: "first-cosmetic", category: .shop, name: "时尚启航",   description: "解锁第一件美妆道具",
+        Achievement(id: "first-cosmetic", category: .shop, name: "时尚启航",   description: "解锁第一件装扮",
                     iconKey: .sparkle, colorHex: 0xA855F7, goal: 1, reward: 20,
                     progress: { max(0, $0.ownedCosmeticCount - 3) }),
         Achievement(id: "gem-collector",  category: .shop, name: "宝石收藏家", description: "累计获得 500 颗宝石",

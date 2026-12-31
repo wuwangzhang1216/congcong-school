@@ -52,7 +52,8 @@ export default async function StoryListPage({
     if (!byUnit.has(s.unitNumber)) byUnit.set(s.unitNumber, []);
     byUnit.get(s.unitNumber)!.push(s);
   }
-  const units = [...byUnit.entries()].sort((a, b) => a[0] - b[0]);
+  // Preserve textbook order, including activities interleaved between numbered units.
+  const units = [...byUnit.entries()];
 
   return (
     <AppShell centerMaxWidth={720}>
@@ -73,7 +74,7 @@ export default async function StoryListPage({
         {units.map(([unitNum, stories]) => (
           <div key={unitNum}>
             <div className="text-xs font-extrabold text-ink-softer uppercase tracking-wider mb-2 px-1">
-              第{unitNum}单元 · {stories[0].unitTitle}
+              {stories[0].unitLabel ?? `第${unitNum}单元`} · {stories[0].unitTitle}
             </div>
             <div className="space-y-3 lg:space-y-0 lg:grid lg:grid-cols-2 lg:gap-3">
               {stories.map(s => (

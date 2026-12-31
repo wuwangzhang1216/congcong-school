@@ -1,0 +1,593 @@
+{
+  "textbook": "（根据2022年版课程标准修订）义务教育教科书·数学三年级上册（北师大版·2026秋版）",
+  "publisherLabel": "北师大版",
+  "sourceEdition": "2022课标修订版 · 北京师范大学出版社",
+  "edition": "beishida-2026",
+  "editionLabel": "北师大版·2026秋版",
+  "units": [
+    {
+      "unit_number": 1,
+      "title": "混合运算",
+      "knowledge_points": [
+        {
+          "name": "小熊购物",
+          "description": "买几件同样的东西又买另一样时，先用乘法算几件的钱，再加上另一样。",
+          "difficulty": 1,
+          "question_types": [
+            "calculation",
+            "choice",
+            "fill_blank",
+            "matching",
+            "true_false",
+            "word_order"
+          ]
+        },
+        {
+          "name": "买文具",
+          "description": "算式里有除法和加法时，先算除法，再算加法。",
+          "difficulty": 1,
+          "question_types": [
+            "calculation",
+            "choice",
+            "fill_blank",
+            "matching",
+            "true_false",
+            "word_order"
+          ]
+        },
+        {
+          "name": "过河",
+          "description": "有小括号的算式，先算小括号里面的，再算外面的。",
+          "difficulty": 1,
+          "question_types": [
+            "calculation",
+            "choice",
+            "fill_blank",
+            "matching",
+            "true_false",
+            "word_order"
+          ]
+        }
+      ]
+    },
+    {
+      "unit_number": 2,
+      "title": "测量（二）",
+      "knowledge_points": [
+        {
+          "name": "铅笔有多长",
+          "description": "量比较短的东西可以用分米、厘米、毫米，1分米＝10厘米，1厘米＝10毫米。",
+          "difficulty": 1,
+          "question_types": [
+            "calculation",
+            "choice",
+            "fill_blank",
+            "matching",
+            "true_false",
+            "word_order"
+          ]
+        },
+        {
+          "name": "1千米有多长",
+          "description": "量比较远的路程用千米，1千米＝1000米。",
+          "difficulty": 1,
+          "question_types": [
+            "calculation",
+            "choice",
+            "fill_blank",
+            "matching",
+            "true_false",
+            "word_order"
+          ]
+        },
+        {
+          "name": "旗杆有多高",
+          "description": "估测很高的东西，可以先量自己的身高作参照，再看它约有几个身高。",
+          "difficulty": 1,
+          "question_types": [
+            "calculation",
+            "choice",
+            "fill_blank",
+            "matching",
+            "true_false",
+            "word_order"
+          ]
+        }
+      ]
+    },
+    {
+      "unit_number": 101,
+      "title": "记录我们的校园",
+      "knowledge_points": [
+        {
+          "name": "美丽的校园",
+          "description": "记录校园先观察主要建筑的位置，再画平面图，图上要标方向标和名称。",
+          "difficulty": 1,
+          "question_types": [
+            "choice",
+            "fill_blank_text",
+            "matching",
+            "true_false",
+            "word_order"
+          ]
+        },
+        {
+          "name": "校园里的八个方向",
+          "description": "除了东、南、西、北，还有东北、东南、西南、西北，一共八个方向。",
+          "difficulty": 1,
+          "question_types": [
+            "choice",
+            "fill_blank_text",
+            "matching",
+            "true_false",
+            "word_order"
+          ]
+        },
+        {
+          "name": "有趣的“几点钟方向”",
+          "description": "以自己为中心，正前方是12点钟方向，正后方是6点钟，右手边是3点钟，左手边是9点钟。",
+          "difficulty": 1,
+          "question_types": [
+            "choice",
+            "fill_blank",
+            "matching",
+            "true_false",
+            "word_order"
+          ]
+        },
+        {
+          "name": "介绍美丽的校园",
+          "description": "介绍校园要按路线顺序说，用方向词说清建筑在哪里。",
+          "difficulty": 1,
+          "question_types": [
+            "choice",
+            "fill_blank_text",
+            "matching",
+            "true_false",
+            "word_order"
+          ]
+        }
+      ],
+      "label": "综合实践"
+    },
+    {
+      "unit_number": 3,
+      "title": "大数加与减（二）",
+      "knowledge_points": [
+        {
+          "name": "捐书",
+          "description": "三位数加三位数，相同数位对齐，从个位加起，满十向前一位进一。",
+          "difficulty": 1,
+          "question_types": [
+            "calculation",
+            "choice",
+            "fill_blank",
+            "matching",
+            "true_false",
+            "word_order"
+          ]
+        },
+        {
+          "name": "小小养殖场",
+          "description": "估算时可以把数看成接近的整百数，先估一估再计算。",
+          "difficulty": 1,
+          "question_types": [
+            "calculation",
+            "choice",
+            "matching",
+            "true_false",
+            "word_order"
+          ]
+        },
+        {
+          "name": "节余多少钱",
+          "description": "节余的钱＝收入－支出，三位数减法从个位减起，不够减向前一位借一。",
+          "difficulty": 1,
+          "question_types": [
+            "calculation",
+            "choice",
+            "fill_blank",
+            "matching",
+            "true_false",
+            "word_order"
+          ]
+        },
+        {
+          "name": "身高的增长",
+          "description": "长高了多少，用今年身高减去年身高。",
+          "difficulty": 1,
+          "question_types": [
+            "calculation",
+            "choice",
+            "fill_blank",
+            "matching",
+            "true_false",
+            "word_order"
+          ]
+        },
+        {
+          "name": "里程表",
+          "description": "这月行驶的路程＝月末读数－月初读数。",
+          "difficulty": 1,
+          "question_types": [
+            "calculation",
+            "choice",
+            "fill_blank",
+            "matching",
+            "true_false"
+          ]
+        }
+      ]
+    },
+    {
+      "unit_number": 4,
+      "title": "我们生活的空间（一）",
+      "knowledge_points": [
+        {
+          "name": "看一看（一）",
+          "description": "站在不同位置看同一个盒子，看到的面可能不一样，最多同时看到3个面。",
+          "difficulty": 1,
+          "question_types": [
+            "choice",
+            "fill_blank_text",
+            "matching",
+            "true_false",
+            "word_order"
+          ]
+        },
+        {
+          "name": "看一看（二）",
+          "description": "盒子的正面和背面相对，站在相对的两边，看到的面正好相反。",
+          "difficulty": 1,
+          "question_types": [
+            "choice",
+            "fill_blank_text",
+            "matching",
+            "true_false",
+            "word_order"
+          ]
+        },
+        {
+          "name": "看一看（三）",
+          "description": "盒子的左面和右面相对，站在左前方能看到左面和正面。",
+          "difficulty": 1,
+          "question_types": [
+            "choice",
+            "fill_blank",
+            "fill_blank_text",
+            "matching",
+            "true_false",
+            "word_order"
+          ]
+        },
+        {
+          "name": "看一看（四）",
+          "description": "相对的两个面不能同时看到，观察时要说清从哪个方向看。",
+          "difficulty": 1,
+          "question_types": [
+            "choice",
+            "fill_blank_text",
+            "matching",
+            "true_false",
+            "word_order"
+          ]
+        }
+      ]
+    },
+    {
+      "unit_number": 5,
+      "title": "认识图形",
+      "knowledge_points": [
+        {
+          "name": "认识角",
+          "description": "角有一个顶点和两条边，角的大小只与两条边张开的程度有关。",
+          "difficulty": 1,
+          "question_types": [
+            "choice",
+            "fill_blank_text",
+            "matching",
+            "true_false",
+            "word_order"
+          ]
+        },
+        {
+          "name": "比一比",
+          "description": "比角的大小，把顶点和一条边重合，再看另一条边。锐角比直角小，钝角比直角大、比平角小。",
+          "difficulty": 1,
+          "question_types": [
+            "choice",
+            "fill_blank_text",
+            "matching",
+            "true_false",
+            "word_order"
+          ]
+        },
+        {
+          "name": "认识直角",
+          "description": "判断是不是直角，用三角板上的直角比一比。比直角小的叫锐角，比直角大且比平角小的叫钝角。",
+          "difficulty": 1,
+          "question_types": [
+            "choice",
+            "fill_blank",
+            "matching",
+            "true_false",
+            "word_order"
+          ]
+        },
+        {
+          "name": "长方形与正方形",
+          "description": "长方形对边相等，正方形四条边都相等，它们都有4个直角；正方形是特殊的长方形。",
+          "difficulty": 1,
+          "question_types": [
+            "calculation",
+            "choice",
+            "fill_blank_text",
+            "matching",
+            "true_false",
+            "word_order"
+          ]
+        },
+        {
+          "name": "欣赏与设计",
+          "description": "用图形拼图案，可以把图形移动、转动，重复使用同一个图形能形成有规律的图案。",
+          "difficulty": 1,
+          "question_types": [
+            "calculation",
+            "choice",
+            "matching",
+            "true_false",
+            "word_order"
+          ]
+        }
+      ]
+    },
+    {
+      "unit_number": 102,
+      "title": "搭配中的学问",
+      "knowledge_points": [
+        {
+          "name": "搭配中的学问",
+          "description": "搭配时要有顺序、不重复、不遗漏：上衣件数乘裤子条数就是搭配种数。",
+          "difficulty": 1,
+          "question_types": [
+            "calculation",
+            "choice",
+            "fill_blank",
+            "matching",
+            "true_false",
+            "word_order"
+          ]
+        }
+      ],
+      "label": "数学好玩"
+    },
+    {
+      "unit_number": 6,
+      "title": "乘除法的应用（二）",
+      "knowledge_points": [
+        {
+          "name": "包饺子",
+          "description": "两位数乘一位数，可以把两位数拆成整十数和一位数分别乘，再相加。",
+          "difficulty": 1,
+          "question_types": [
+            "calculation",
+            "choice",
+            "fill_blank",
+            "matching",
+            "true_false",
+            "word_order"
+          ]
+        },
+        {
+          "name": "需要多少钱",
+          "description": "买东西需要的钱＝单价×数量，计算时注意进位。",
+          "difficulty": 1,
+          "question_types": [
+            "calculation",
+            "choice",
+            "fill_blank",
+            "matching",
+            "true_false"
+          ]
+        },
+        {
+          "name": "丰收了",
+          "description": "整十、整百数除以一位数，先想乘法口诀：几乘除数等于被除数。",
+          "difficulty": 1,
+          "question_types": [
+            "choice",
+            "fill_blank",
+            "matching",
+            "true_false",
+            "word_order"
+          ]
+        },
+        {
+          "name": "植树",
+          "description": "两位数除以一位数，可以把两位数拆成整十数和一位数分别除，再相加。",
+          "difficulty": 1,
+          "question_types": [
+            "calculation",
+            "choice",
+            "fill_blank",
+            "matching",
+            "true_false",
+            "word_order"
+          ]
+        }
+      ]
+    },
+    {
+      "unit_number": 7,
+      "title": "认识小数",
+      "knowledge_points": [
+        {
+          "name": "水果店",
+          "description": "以元为单位时，整数部分表示元，小数点后第一位表示角，第二位表示分。",
+          "difficulty": 1,
+          "question_types": [
+            "calculation",
+            "choice",
+            "fill_blank",
+            "matching",
+            "word_order"
+          ]
+        },
+        {
+          "name": "量身高",
+          "description": "身高用米作单位时，1米30厘米可以写成1.30米。",
+          "difficulty": 1,
+          "question_types": [
+            "calculation",
+            "choice",
+            "fill_blank",
+            "matching",
+            "true_false",
+            "word_order"
+          ]
+        },
+        {
+          "name": "货比三家",
+          "description": "比小数大小，先比整数部分，整数部分相同，再从十分位起逐位比较。",
+          "difficulty": 1,
+          "question_types": [
+            "choice",
+            "fill_blank",
+            "matching",
+            "true_false",
+            "word_order"
+          ]
+        },
+        {
+          "name": "存零用钱",
+          "description": "小数加法要把小数点对齐，再按整数加法计算。",
+          "difficulty": 1,
+          "question_types": [
+            "calculation",
+            "choice",
+            "fill_blank",
+            "matching",
+            "true_false",
+            "word_order"
+          ]
+        },
+        {
+          "name": "竹子的生长",
+          "description": "小数减法也要把小数点对齐，再按整数减法计算。",
+          "difficulty": 1,
+          "question_types": [
+            "calculation",
+            "choice",
+            "fill_blank",
+            "matching",
+            "true_false",
+            "word_order"
+          ]
+        },
+        {
+          "name": "生活中的小数",
+          "description": "生活中价格、身高、体重常用小数表示，读小数时小数点读作“点”。",
+          "difficulty": 1,
+          "question_types": [
+            "calculation",
+            "choice",
+            "fill_blank",
+            "matching",
+            "true_false",
+            "word_order"
+          ]
+        }
+      ]
+    },
+    {
+      "unit_number": 8,
+      "title": "调查与记录",
+      "knowledge_points": [
+        {
+          "name": "评选吉祥物",
+          "description": "调查时先记录每个人的选择，可以用画“正”字的方法，一个“正”字表示5票。",
+          "difficulty": 1,
+          "question_types": [
+            "calculation",
+            "choice",
+            "fill_blank",
+            "matching",
+            "true_false",
+            "word_order"
+          ]
+        },
+        {
+          "name": "购买水果",
+          "description": "根据调查结果做决定：喜欢的人多的多买，喜欢的人少的少买。",
+          "difficulty": 1,
+          "question_types": [
+            "calculation",
+            "choice",
+            "fill_blank",
+            "matching",
+            "true_false",
+            "word_order"
+          ]
+        }
+      ]
+    },
+    {
+      "unit_number": 103,
+      "title": "探索年月日的秘密",
+      "knowledge_points": [
+        {
+          "name": "走进年月日",
+          "description": "一年有12个月，7个大月31天，4个小月30天，平年365天，闰年366天。",
+          "difficulty": 1,
+          "question_types": [
+            "calculation",
+            "choice",
+            "fill_blank",
+            "matching",
+            "true_false",
+            "word_order"
+          ]
+        },
+        {
+          "name": "年月日知多少",
+          "description": "2月平年28天、闰年29天，一般每4年有一个闰年。",
+          "difficulty": 1,
+          "question_types": [
+            "calculation",
+            "choice",
+            "fill_blank",
+            "matching",
+            "true_false",
+            "word_order"
+          ]
+        },
+        {
+          "name": "一天有多长",
+          "description": "一天有24小时，1小时＝60分钟，1分钟＝60秒；下午1时到晚上11时，换成24时记时法要把小时数加12。",
+          "difficulty": 1,
+          "question_types": [
+            "calculation",
+            "choice",
+            "fill_blank",
+            "matching",
+            "true_false"
+          ]
+        },
+        {
+          "name": "畅谈年月日",
+          "description": "制作年历要先知道这一年1月1日是星期几，再把每个月的天数排进去。",
+          "difficulty": 1,
+          "question_types": [
+            "calculation",
+            "choice",
+            "fill_blank",
+            "matching",
+            "true_false",
+            "word_order"
+          ]
+        }
+      ],
+      "label": "综合实践"
+    }
+  ]
+}

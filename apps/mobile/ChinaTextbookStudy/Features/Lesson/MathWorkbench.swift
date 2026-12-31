@@ -62,7 +62,7 @@ struct CountingBoard: View {
                     } label: {
                         ZStack {
                             StudyShape(kind: symbols[index] == "★" ? .star : symbols[index] == "△" ? .triangle : .circle,
-                                       tint: mark != nil ? DuoColors.actionFace : symbols[index] == "★" ? DuoColors.bee : DuoColors.macaw)
+                                       tint: mark != nil ? DuoColors.humpback : symbols[index] == "★" ? DuoColors.bee : DuoColors.macaw)
                                 .frame(width: 37, height: 37)
                             if let mark {
                                 Text("\(mark + 1)").duoNumeral(.body).foregroundStyle(.white)
@@ -71,7 +71,7 @@ struct CountingBoard: View {
                         }
                         .frame(width: 44, height: 46).contentShape(Rectangle())
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(StudyPressStyle())
                     .accessibilityIdentifier("counter-\(index)")
                     .accessibilityLabel("\(name) \(index + 1)")
                     .accessibilityValue(mark.map { "第 \($0 + 1) 个" } ?? "还没数")
@@ -79,10 +79,11 @@ struct CountingBoard: View {
                 }
             }
             .frame(maxWidth: CGFloat(symbols.count * 52 - 8))
-            if !locked {
-                Text(order.isEmpty ? "点一点，数一数" : "数到了 \(order.count) 个")
-                    .duoFont(.caption).foregroundStyle(DuoColors.inkMuted)
-            }
+            Text(order.isEmpty ? "点一点，数一数" : "数到了 \(order.count) 个")
+                .duoFont(.caption, weight: .bold)
+                .foregroundStyle(DuoColors.inkMuted)
+                .contentTransition(.numericText())
+                .opacity(locked && order.isEmpty ? 0 : 1)
         }
     }
 }
@@ -140,7 +141,7 @@ struct NumberWorkbench: View {
                     Text(value.map(String.init) ?? "?")
                         .duoNumeral(.subhead).foregroundStyle(.white)
                         .frame(width: 36, height: 36)
-                        .background(color, in: Circle())
+                        .background(DuoColors.humpback, in: Circle())
                         .shadow(color: DuoColors.navy.opacity(0.28), radius: 1, y: 3)
                         .offset(x: width * CGFloat(value ?? 0) / 20, y: 3)
                 }
@@ -173,6 +174,7 @@ struct NumberWorkbench: View {
         let next = MathTool.mark(raw)
         guard value != next else { return }
         HapticEngine.shared.tap()
+        SFXEngine.shared.play(.tap, pitchStep: next / 3)
         onChange(String(next))
     }
 
@@ -180,7 +182,7 @@ struct NumberWorkbench: View {
         Button { set((value ?? 0) + delta) } label: {
             Image(systemName: delta > 0 ? "plus" : "minus").font(.title3.bold())
                 .frame(width: 54, height: 44)
-                .foregroundStyle(color).background(DuoColors.surface, in: .rect(cornerRadius: Radius.card))
+                .foregroundStyle(color).background(DuoColors.canvas, in: .rect(cornerRadius: Radius.card))
         }
         .buttonStyle(ChunkyChipStyle(isCapsule: false))
         .fixedSize()
@@ -203,21 +205,24 @@ private struct SplitTray: View {
                 tray(true)
                 tray(false)
             }
-            Text("拖动或轻点珠子").duoFont(.caption).foregroundStyle(DuoColors.inkMuted)
+            Text("点一下珠子，或长按后拖到另一边").duoFont(.caption).foregroundStyle(DuoColors.inkMuted)
         }
     }
 
     private func tray(_ isLeft: Bool) -> some View {
         let items = (0..<total).filter { left.contains($0) == isLeft }
         return VStack(spacing: 6) {
-            Text("\(items.count)").duoNumeral(.heading).foregroundStyle(DuoColors.ink)
+            Text("\(items.count)").duoNumeral(.heading)
+                .foregroundStyle(DuoColors.ink)
+                .contentTransition(.numericText())
+                .accessibilityLabel((isLeft ? "左边" : "右边") + "\(items.count) 颗")
             LazyVGrid(columns: [.init(.adaptive(minimum: 44), spacing: 2)], spacing: 2) {
                 ForEach(items, id: \.self) { bead in
                     Button { move(bead, toLeft: !isLeft) } label: {
                         StudyShape(kind: .circle, tint: isLeft ? DuoColors.macaw : DuoColors.bee)
                             .frame(width: 30, height: 30).frame(width: 44, height: 44)
                             .contentShape(Rectangle())
-                    }.buttonStyle(.plain)
+                    }.buttonStyle(StudyPressStyle())
                     .accessibilityLabel(isLeft ? "移到右边" : "移到左边")
                     .draggable("bead-\(bead)")
                 }
@@ -263,11 +268,11 @@ struct PuzzlePiece {
         else if option.contains("蓝") { tint = DuoColors.macaw }
         else if option.contains("绿") { tint = DuoColors.feather }
         else if option.contains("紫") { tint = DuoColors.beetle }
-        else { tint = DuoColors.macaw }
+        else { tint = kind == .box ? DuoColors.fox : DuoColors.macaw }
     }
 }
 
-private struct StudyShape: View {
+struct StudyShape: View {
     let kind: PuzzlePiece.Kind
     let tint: Color
 
@@ -310,7 +315,7 @@ private struct StudyShape: View {
                 ctx.fill(cap, with: .color(.white.opacity(0.30)))
                 return
             case .box, .cube:
-                let y: CGFloat = kind == .cube ? 24 : 40
+                let y: CGFloat = kind == .cube ? 24 : 54
                 ctx.fill(polygon([(5,y),(29,y-19),(95,y-19),(95,71),(71,90),(5,90)]), with: .color(dark))
                 ctx.fill(polygon([(5,y),(29,y-19),(95,y-19),(71,y)]), with: .color(tint))
                 ctx.fill(polygon([(5,y),(29,y-19),(95,y-19),(71,y)]), with: .color(.white.opacity(0.32)))
@@ -352,16 +357,44 @@ struct ShapePuzzle: View {
     var body: some View {
         VStack(spacing: compact ? 6 : 12) {
             if !checked {
-                Text(house ? "把屋顶拼上去" : car ? "给小车装上车轮" : "拖入或点选一个图形")
-                    .duoFont(.subhead).foregroundStyle(DuoColors.ink)
+                HStack(spacing: 8) {
+                    if house || car {
+                        Text(house ? "把屋顶拼上去" : "给小车装上车轮")
+                            .duoFont(.subhead).foregroundStyle(DuoColors.ink)
+                            .fixedSize(horizontal: true, vertical: false)
+                    }
+                    Text("点一下，或长按后拖进框里")
+                        .duoFont(house || car ? .caption : .subhead).foregroundStyle(DuoColors.ink)
+                }
                 ZStack {
+                    if house || car {
+                        Ellipse().fill(DuoColors.ink.opacity(0.10))
+                            .frame(width: house ? 116 : 180, height: 11).offset(y: 49)
+                    }
                     if house {
                         RoundedRectangle(cornerRadius: 5).fill(DuoColors.macaw)
                             .frame(width: 76, height: 48).offset(y: 26)
-                            .overlay { RoundedRectangle(cornerRadius: 3).fill(.white).frame(width: 21, height: 32).offset(y: 34) }
+                        HStack(alignment: .top, spacing: 7) {
+                            window
+                            RoundedRectangle(cornerRadius: 3).fill(.white).frame(width: 19, height: 31)
+                                .overlay(alignment: .trailing) {
+                                    Circle().fill(DuoColors.macaw).frame(width: 5, height: 5).padding(2)
+                                }
+                            window
+                        }
+                        .offset(y: 34)
                     } else if car {
                         RoundedRectangle(cornerRadius: 14).fill(DuoColors.bee).frame(width: 90, height: 40).offset(y: -23)
-                        RoundedRectangle(cornerRadius: 9).fill(DuoColors.fox).frame(width: 155, height: 34).offset(y: -4)
+                        HStack(spacing: 5) {
+                            ForEach(0..<2, id: \.self) { _ in
+                                RoundedRectangle(cornerRadius: 6).fill(.white).frame(width: 35, height: 18)
+                            }
+                        }.offset(y: -29)
+                        RoundedRectangle(cornerRadius: 9).fill(DuoColors.fox).frame(width: 155, height: 34)
+                            .overlay(alignment: .trailing) {
+                                Capsule().fill(.white).frame(width: 12, height: 7).padding(6)
+                            }
+                            .offset(y: -4)
                     }
                     HStack(spacing: 40) {
                         slot
@@ -385,11 +418,15 @@ struct ShapePuzzle: View {
                         layout {
                             StudyShape(kind: pieces[i].kind, tint: pieces[i].tint)
                                 .frame(width: compact ? 31 : 50, height: compact ? 31 : 50)
-                            Text(question.options[i]).duoFont(compact ? .caption : .body).foregroundStyle(DuoColors.ink)
+                            Text(question.options[i]).duoFont(compact ? .caption : .body, weight: .bold)
                                 .multilineTextAlignment(.center)
                         }
                         .frame(maxWidth: .infinity)
                         .optionCard(state: state)
+                        .overlay(alignment: .topTrailing) {
+                            lessonChoiceMark(for: state)
+                                .padding(6).accessibilityHidden(true)
+                        }
                     }
                     .buttonStyle(OptionCardButtonStyle(state: state))
                     .fixedSize(horizontal: false, vertical: true)
@@ -405,12 +442,21 @@ struct ShapePuzzle: View {
         }
     }
 
+    private var window: some View {
+        RoundedRectangle(cornerRadius: 2).fill(.white)
+            .frame(width: 13, height: 13)
+            .overlay {
+                Rectangle().fill(DuoColors.macaw).frame(width: 2)
+                Rectangle().fill(DuoColors.macaw).frame(height: 2)
+            }
+    }
+
     @ViewBuilder private var slot: some View {
         let width: CGFloat = car ? 46 : 92
         if let i = pieces.indices.first(where: { letter($0) == answer }) {
             StudyShape(kind: pieces[i].kind, tint: pieces[i].tint)
                 .frame(width: width, height: house ? (compact ? 52 : 61) : width)
-                .id(i).transition(.scale.combined(with: .opacity))
+                .id(i).transition(reduced ? .identity : .scale.combined(with: .opacity))
         } else {
             RoundedRectangle(cornerRadius: 12)
                 .strokeBorder(DuoColors.linkInk.opacity(0.65), style: StrokeStyle(lineWidth: 2, dash: [5, 4]))
@@ -431,6 +477,6 @@ struct ShapePuzzle: View {
         withAnimation(reduced ? nil : Motion.reveal) { onChange(letter(i)) }
         HapticEngine.shared.tap()
         SFXEngine.shared.play(.tap)
-        if let options = question.audio?.options, options.indices.contains(i) { AudioPlayer.shared.play(path: options[i]) }
+        AudioPlayer.shared.playOption(question, index: i)
     }
 }

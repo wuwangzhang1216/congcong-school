@@ -1,0 +1,455 @@
+{
+  "subject": "english",
+  "bookId": "english-g3up-hujiao-2026",
+  "textbook": "沪教版小学英语三年级上册（沪教版·2026秋版）",
+  "passages": [
+    {
+      "id": "english-g3up-hujiao-2026-p1",
+      "bookId": "english-g3up-hujiao-2026",
+      "unitNumber": 1,
+      "lessonNumber": 1,
+      "title": "Unit 1 How do we feel? · 词汇与原创对话",
+      "language": "English",
+      "kind": "dialogue",
+      "author": "聪聪学堂",
+      "curriculumRole": "revision",
+      "sentences": [
+        {
+          "text": "happy",
+          "audio": "/audio/71/71c5f1ab21a7a9ed912b1e2d68db60d1eeb7fdd4b86412622cd779a7ab43bf77.mp3"
+        },
+        {
+          "text": "sad",
+          "audio": "/audio/4b/4b7d8158facb7dd1d83108b17642541782fee4783ad99ce222a67d9b860f52fa.mp3"
+        },
+        {
+          "text": "angry",
+          "audio": "/audio/f0/f0328d66fdf083fd3e46b8ba3f94089712aed57fd4be5a0d7c38216c1511d15d.mp3"
+        },
+        {
+          "text": "tired",
+          "audio": "/audio/3c/3c23043eaf9d3c3272303f56b1e301596b25268c9ae6206add045668368d7992.mp3"
+        },
+        {
+          "text": "How do you feel, Ben?",
+          "audio": "/audio/78/7813ce588d67363751e5920b77586e9b0fc4fd5970b3497b20797b9f84036f50.mp3"
+        },
+        {
+          "text": "I am sad. I can't find my toy.",
+          "audio": "/audio/a0/a085365a6b5983188debf2752e606d5b2cf15418e1364cea12945b4772d60fc6.mp3"
+        },
+        {
+          "text": "Look! It's under the chair.",
+          "audio": "/audio/2b/2b1dedd85930664137c540e29d276e8daa7d820bc642e3ad28342933b5eaa99f.mp3"
+        },
+        {
+          "text": "Thank you! Now I am happy.",
+          "audio": "/audio/ac/acd87f8129e6574d77406b79af1b10de61c2a269c82c2a06492ed95182368a52.mp3"
+        }
+      ],
+      "pageImages": []
+    },
+    {
+      "id": "english-g3up-hujiao-2026-p2",
+      "bookId": "english-g3up-hujiao-2026",
+      "unitNumber": 2,
+      "lessonNumber": 2,
+      "title": "Unit 2 What's interesting about families? · 词汇与原创对话",
+      "language": "English",
+      "kind": "dialogue",
+      "author": "聪聪学堂",
+      "curriculumRole": "revision",
+      "sentences": [
+        {
+          "text": "grandfather",
+          "audio": "/audio/53/535d20eb6474f71e6f34a85662ac97637b0fba80342dbc4dab3afa852074f142.mp3"
+        },
+        {
+          "text": "grandmother",
+          "audio": "/audio/23/23aade650f0f7854e8da6baae6d4f917ef211ff805ac8ddc7326975ea3d93123.mp3"
+        },
+        {
+          "text": "father",
+          "audio": "/audio/b0/b09733c081ea9c740b43a15aa162666c394ef8bc28c0ebca459f7a4d7fa5906c.mp3"
+        },
+        {
+          "text": "mother",
+          "audio": "/audio/4e/4e15069c0a4e54bca9efb2a9618078d2811b5d60864c1db1908941fc3e7971d3.mp3"
+        },
+        {
+          "text": "sister",
+          "audio": "/audio/69/69088e93c969802ae6e4ddc81f50ea0bff933b3b865d986ab078efea43573c1c.mp3"
+        },
+        {
+          "text": "brother",
+          "audio": "/audio/5b/5b9bad63e6dedd12001acf33846228546644dc5e9c01058d5d69699059ba92f1.mp3"
+        },
+        {
+          "text": "Who is he?",
+          "audio": "/audio/e0/e04253270b048741e0779c49d5b99fe72b7795c1c027a288db9927ffe3d40f3e.mp3"
+        },
+        {
+          "text": "He is my brother.",
+          "audio": "/audio/e1/e14ec19bd2e4c9dae00d2ca757d6ed7528236f7fc7fbd38c3573ab4011f338f0.mp3"
+        },
+        {
+          "text": "Is this your sister?",
+          "audio": "/audio/d4/d4ed8cd9a5483f971007c701bf4b1982bf3b570af83dccfb71c2f0654a21d19b.mp3"
+        },
+        {
+          "text": "Yes. We like to read together.",
+          "audio": "/audio/f6/f60118e81b0210014ff251024f8c8116489c6ab3ffd3c8ace7a97aa6ef3cd3ef.mp3"
+        }
+      ],
+      "pageImages": []
+    },
+    {
+      "id": "english-g3up-hujiao-2026-p3",
+      "bookId": "english-g3up-hujiao-2026",
+      "unitNumber": 3,
+      "lessonNumber": 3,
+      "title": "Unit 3 What do we look like? · 词汇与原创对话",
+      "language": "English",
+      "kind": "dialogue",
+      "author": "聪聪学堂",
+      "curriculumRole": "revision",
+      "sentences": [
+        {
+          "text": "head",
+          "audio": "/audio/79/79d3b946c930be13aefb25dcf9ce24fcd844ffef81c14e4a640f491d4cd704ab.mp3"
+        },
+        {
+          "text": "hair",
+          "audio": "/audio/47/47134ac3191006dbfabae55e4c506f63aa2057578e54e795fb368d9a2ee2c28a.mp3"
+        },
+        {
+          "text": "eye",
+          "audio": "/audio/8e/8eb481f68adfc33d66a7b308ad46c6326edcd3ee2195774c83155931338993f5.mp3"
+        },
+        {
+          "text": "ear",
+          "audio": "/audio/fb/fbe7599a886b4eef56316347a2e5a7bbc449173c3e9e8d174217f581fee7bb2b.mp3"
+        },
+        {
+          "text": "nose",
+          "audio": "/audio/16/16ea088ac0e740262e29848fe41a84dd2064d945831f81eabfb58be143dfe695.mp3"
+        },
+        {
+          "text": "mouth",
+          "audio": "/audio/b5/b55bda97e80c3120dd9346199bff5c28fa6c27342b35a32f3c6120bf855a2efb.mp3"
+        },
+        {
+          "text": "face",
+          "audio": "/audio/88/8817880cab369ad8693908c3ddb1784594352b7d5ef5d0daf768fd2dd0bf9005.mp3"
+        },
+        {
+          "text": "Look at my snowman!",
+          "audio": "/audio/90/901b9dd5d2bea6a47f6148358f58f03b900243e5e5678862ffbb258de12e8f18.mp3"
+        },
+        {
+          "text": "He has a long nose.",
+          "audio": "/audio/39/39576fbc00fa7c66aa4e21b8daeda3dc12997f52960d2e28148ef9a167f6e7e9.mp3"
+        },
+        {
+          "text": "He has two big eyes, too.",
+          "audio": "/audio/95/95d99e4f5ce946334a0e47b46ba04ce75efd5990462841e713c4aa8b171f817c.mp3"
+        },
+        {
+          "text": "And a small red mouth!",
+          "audio": "/audio/c4/c4c40b65f41cb4158d821fc1b10b9770424fc693aa6268feb789538cea8f09fc.mp3"
+        }
+      ],
+      "pageImages": []
+    },
+    {
+      "id": "english-g3up-hujiao-2026-p4",
+      "bookId": "english-g3up-hujiao-2026",
+      "unitNumber": 4,
+      "lessonNumber": 4,
+      "title": "Unit 4 How do we have fun? · 词汇与原创对话",
+      "language": "English",
+      "kind": "dialogue",
+      "author": "聪聪学堂",
+      "curriculumRole": "revision",
+      "sentences": [
+        {
+          "text": "skip",
+          "audio": "/audio/6f/6f1e66f620483e5d6ff09347cd45358a8a8cb994a38f93285f5a42c7fe78f5af.mp3"
+        },
+        {
+          "text": "run",
+          "audio": "/audio/1a/1a6e2634b921672969a7229d997cca7260f9f046b5bd23170bc0b748846f4826.mp3"
+        },
+        {
+          "text": "fly a kite",
+          "audio": "/audio/4e/4e94148340a5ced5b504bec6151d22e430169cfce51a8817b7971fd3daaa0e55.mp3"
+        },
+        {
+          "text": "skateboard",
+          "audio": "/audio/74/74eb03fc1593083fdb33361287d4eff49d0d7e037c2ec183e00920bbc6d25a6d.mp3"
+        },
+        {
+          "text": "ride a bike",
+          "audio": "/audio/21/214bd9caa23a97143be8600e2a5fb437ce887edb2d97fd01c1a364f007c5044f.mp3"
+        },
+        {
+          "text": "Can you ride a bike?",
+          "audio": "/audio/1f/1f9ae4209b12b01f0e5e70a6a7461ce0437b49914be0fab52542bbc1056ced9f.mp3"
+        },
+        {
+          "text": "Yes, I can. Can you?",
+          "audio": "/audio/a8/a8cccc23e4ee94d7616689ba75b023fe21171dd90be30b53d746e8d3d1beea04.mp3"
+        },
+        {
+          "text": "No, but I can fly a kite.",
+          "audio": "/audio/c0/c0c6196711e0ecaea1a5eaef2d901ec026128027f9ed16837b66f1f9beee2fe0.mp3"
+        },
+        {
+          "text": "Let's go to the park!",
+          "audio": "/audio/ef/ef1df9aadf8ddf5753d974fdb3185d4eb43904757814cd23d6bf21289eb4d4d5.mp3"
+        }
+      ],
+      "pageImages": []
+    },
+    {
+      "id": "english-g3up-hujiao-2026-p5",
+      "bookId": "english-g3up-hujiao-2026",
+      "unitNumber": 5,
+      "lessonNumber": 5,
+      "title": "Unit 5 What do we eat? · 词汇与原创对话",
+      "language": "English",
+      "kind": "dialogue",
+      "author": "聪聪学堂",
+      "curriculumRole": "revision",
+      "sentences": [
+        {
+          "text": "milk",
+          "audio": "/audio/9e/9eabf3b7433ead08ef3884159390e7fac4db0ce6ee6fc4c31880eb6d9924b730.mp3"
+        },
+        {
+          "text": "juice",
+          "audio": "/audio/33/33426bede2e604854538ab0ee6c537a490900aee7d141026bbf5734a9e0dbe6a.mp3"
+        },
+        {
+          "text": "apple",
+          "audio": "/audio/94/940614743f31fe555855cd97ac35a457dec51797ea0d110a7d14df68fa6a47c6.mp3"
+        },
+        {
+          "text": "banana",
+          "audio": "/audio/b7/b71409d0c7a2e2f3e8e6361fdf7b6cc3920808709f32005d137763c12d67a39d.mp3"
+        },
+        {
+          "text": "grape",
+          "audio": "/audio/2e/2ec34af856992995519a5c0cd2e26aa52f0ff41969cc6cc1d63861690c591996.mp3"
+        },
+        {
+          "text": "tomato",
+          "audio": "/audio/76/769fb040255f9bf9f7d0ed26ec48eb53daf17e5803e8e0ff48c2f9c886c9651f.mp3"
+        },
+        {
+          "text": "carrot",
+          "audio": "/audio/c2/c21111f0b6ab51079bd25a66a8b1269a19883d5a9b37109df0b2e77a2b3a961a.mp3"
+        },
+        {
+          "text": "fish",
+          "audio": "/audio/cc/ccef2bf7749633af234a01e78610ea2c5ed02c95fe4d4a7d869ac9fcf781e770.mp3"
+        },
+        {
+          "text": "meat",
+          "audio": "/audio/c0/c06222063087f14ff9b49fc02735bf708852e4ada6e48ef6c8fa66b7a940e08d.mp3"
+        },
+        {
+          "text": "What do you like, Lily?",
+          "audio": "/audio/47/47022195243b7f0d9824e53d2d8f0f9dd7d741f7d5a750313b87fbb951472c6b.mp3"
+        },
+        {
+          "text": "I like apples. What about you?",
+          "audio": "/audio/19/19caba3d9d533c9f90f184c20638e340e413ea26ca20d7767dfd2bd7431b4283.mp3"
+        },
+        {
+          "text": "I like bananas.",
+          "audio": "/audio/d4/d46847c23f64b298d55b663392ceac444e29618a25432d533b86a12c281531af.mp3"
+        },
+        {
+          "text": "Let's make a fruit salad!",
+          "audio": "/audio/b7/b74858616be149ef37dfbcd4799c4f9c3e5379089facc71a7ffe4263e691c593.mp3"
+        }
+      ],
+      "pageImages": []
+    },
+    {
+      "id": "english-g3up-hujiao-2026-p6",
+      "bookId": "english-g3up-hujiao-2026",
+      "unitNumber": 6,
+      "lessonNumber": 6,
+      "title": "Unit 6 What do we like about small animals? · 词汇与原创对话",
+      "language": "English",
+      "kind": "dialogue",
+      "author": "聪聪学堂",
+      "curriculumRole": "revision",
+      "sentences": [
+        {
+          "text": "squirrel",
+          "audio": "/audio/df/dff23425ccf76979fd3474b50ec2cc7546eaf6dd00af101f45d7e435b9633941.mp3"
+        },
+        {
+          "text": "rabbit",
+          "audio": "/audio/fe/fe867d3404146bb837c123944a1287aada706dc74cb6175b36838ce3e9b6e8e0.mp3"
+        },
+        {
+          "text": "cat",
+          "audio": "/audio/4b/4b2a969484faea72cee3dbd48d8642c28b7cade2e85894763618a500b5b85e8f.mp3"
+        },
+        {
+          "text": "mouse",
+          "audio": "/audio/64/648d6fca4598ad7f18bb48a4e802ffab0376b7e5cbdea22f5f6367ecc5b0fcbb.mp3"
+        },
+        {
+          "text": "dog",
+          "audio": "/audio/c7/c7ce09ef569de4c3601e2851d7b2b0c571ba0c0660551b4d679b11cf24ce67ea.mp3"
+        },
+        {
+          "text": "frog",
+          "audio": "/audio/39/3958ad860fa81b6bf6483e61544a9992dfccdb5acd77a46ef95e0abcc494d23f.mp3"
+        },
+        {
+          "text": "What is it?",
+          "audio": "/audio/20/20253023ef782b2cb381aea146b5a292448028009ccbd7b8989ecc57a7adb0b6.mp3"
+        },
+        {
+          "text": "It has long ears. It can jump.",
+          "audio": "/audio/33/33bb614b0967abc7c2f9f12c425db077a9a975c2903224363f36a21897ebee15.mp3"
+        },
+        {
+          "text": "Is it a rabbit?",
+          "audio": "/audio/22/22ae0de6c04c9495407d28701ad81f5974fa8128046362a75754759270e904f5.mp3"
+        },
+        {
+          "text": "Yes! Here is a carrot for it.",
+          "audio": "/audio/9c/9cfa8a5b56511bd5c2f9f4118c8477b2a950506a0628e251413121874399dfe4.mp3"
+        }
+      ],
+      "pageImages": []
+    },
+    {
+      "id": "english-g3up-hujiao-2026-p7",
+      "bookId": "english-g3up-hujiao-2026",
+      "unitNumber": 7,
+      "lessonNumber": 7,
+      "title": "Unit 7 What do we know about weather? · 词汇与原创对话",
+      "language": "English",
+      "kind": "dialogue",
+      "author": "聪聪学堂",
+      "curriculumRole": "revision",
+      "sentences": [
+        {
+          "text": "sunny",
+          "audio": "/audio/91/9133f88ff7582f3b4c59dde07f30a6a50b86d266ed4f7acc5b9b17a216a75d8a.mp3"
+        },
+        {
+          "text": "sun",
+          "audio": "/audio/5c/5c599f056fa5ae276d57e2d77a4f2f033b268ab777b826c6aa79952415486fb5.mp3"
+        },
+        {
+          "text": "cloudy",
+          "audio": "/audio/66/66e29777581e6680e4b1173c747c29fd716f98f914c2adec720d3f6e30ac1ed7.mp3"
+        },
+        {
+          "text": "cloud",
+          "audio": "/audio/2f/2f3a254ed28900e7e511c51852b8d3acebb435946e327e9a3dfc6637cc3dcb25.mp3"
+        },
+        {
+          "text": "rainy",
+          "audio": "/audio/bb/bb2bc18d0c970a557a7948b52f7298361b1331160a3a2d6394e2ccca1a50cd06.mp3"
+        },
+        {
+          "text": "rain",
+          "audio": "/audio/52/52fc0cf5e1eac6f01c58bae26312c7ea0a5428d49392a06e8a832d89841bdb2f.mp3"
+        },
+        {
+          "text": "windy",
+          "audio": "/audio/92/923dfa3f3950f313b58bcaeb32d735a82671ecb4f1c0bc600ad6bfb5c9089959.mp3"
+        },
+        {
+          "text": "wind",
+          "audio": "/audio/c2/c2baa48a06b31a94240fe8a8b576c3b96c986f1f612a05e90341ab2336832ce9.mp3"
+        },
+        {
+          "text": "How is the weather today?",
+          "audio": "/audio/f1/f1013a4d95bf3f31f76d8b8dcc14245fc7db808be2726023695fdaea080d8c5e.mp3"
+        },
+        {
+          "text": "It's windy.",
+          "audio": "/audio/a8/a8a5369d24c3046530b22b74e79268e8a0bb57c8ac0d8ed077cb625c83bf8a9c.mp3"
+        },
+        {
+          "text": "Where is my kite?",
+          "audio": "/audio/52/526328423f8269c747a78f9e125d896a88955655297d5e466988cdaa1de0532c.mp3"
+        },
+        {
+          "text": "Here it is. Let's go!",
+          "audio": "/audio/2c/2c507d77017032f072ebbf7471327c219316aebbb275d3c4bb28f5123d1511ca.mp3"
+        }
+      ],
+      "pageImages": []
+    },
+    {
+      "id": "english-g3up-hujiao-2026-p8",
+      "bookId": "english-g3up-hujiao-2026",
+      "unitNumber": 8,
+      "lessonNumber": 8,
+      "title": "Unit 8 Why do we like birthdays? · 词汇与原创对话",
+      "language": "English",
+      "kind": "dialogue",
+      "author": "聪聪学堂",
+      "curriculumRole": "revision",
+      "sentences": [
+        {
+          "text": "cake",
+          "audio": "/audio/2e/2e1c4ade8d5641724e4c8694141b5a16e5f3298d0f045ad2ec3b2669813615c4.mp3"
+        },
+        {
+          "text": "candle",
+          "audio": "/audio/c6/c68b3a7acc4c6a14152f6ba773232a68869597f433ba4aeee5bdf23d733bf2cd.mp3"
+        },
+        {
+          "text": "gift",
+          "audio": "/audio/03/039a6d60bb635d407b05508b3f68003b62c0102ac2ba64078e29e0a92631b080.mp3"
+        },
+        {
+          "text": "toy plane",
+          "audio": "/audio/51/514b1b6dafed7b46d3f780b385982844617a4a770c60b0280868ae04433d9b80.mp3"
+        },
+        {
+          "text": "doll",
+          "audio": "/audio/68/68af442fb514b1b8c37e19906819c3258c729e0cf26b03fa2cbafad5e6ee63a7.mp3"
+        },
+        {
+          "text": "card",
+          "audio": "/audio/ac/ac5d2a7c0de2c1a48ce2ced74175aada899357a63a49e78a093f79f2033482a5.mp3"
+        },
+        {
+          "text": "noodles",
+          "audio": "/audio/cb/cbe9956ada84fe284739c361577e74e83cae2b8e439a58ca7ba9561e00f4a07c.mp3"
+        },
+        {
+          "text": "Happy birthday, Tom!",
+          "audio": "/audio/0d/0d76ef62ccca38779926e14c1c70e50c0a36fb7c6ba800920a1d6580814ac2a2.mp3"
+        },
+        {
+          "text": "Thank you!",
+          "audio": "/audio/31/3198d762117b38984891cc289a4f8521cf25afeb213058c1008dbe5c8bfcc4d5.mp3"
+        },
+        {
+          "text": "This is a gift for you.",
+          "audio": "/audio/11/11dfd93afa398bf598f7e687a15e1a751c80c8c74c68f0157c06baa7aa3a987a.mp3"
+        },
+        {
+          "text": "A toy plane! I love it!",
+          "audio": "/audio/40/40bdbeea243e9434eee8d2c08a42dcf67560d5da68dd3586406393dc1bf331dd.mp3"
+        }
+      ],
+      "pageImages": []
+    }
+  ]
+}

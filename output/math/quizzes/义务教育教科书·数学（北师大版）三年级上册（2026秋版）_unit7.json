@@ -1,0 +1,1169 @@
+{
+  "textbook": "（根据2022年版课程标准修订）义务教育教科书·数学三年级上册（北师大版·2026秋版）",
+  "unit": "认识小数",
+  "unit_number": 7,
+  "unit_test": {
+    "title": "认识小数·配套练习",
+    "total_score": 360,
+    "time_minutes": 36,
+    "questions": [
+      {
+        "type": "choice",
+        "question": "一袋葡萄的价签写着5.06元。它表示哪种钱数？",
+        "options": [
+          "5元6角6分",
+          "5元6角",
+          "5元0角6分",
+          "56元"
+        ],
+        "answer": "C",
+        "explanation": "小数点左边的5表示5元；小数点后第一位是0，表示0角；第二位是6，表示6分。",
+        "knowledge_point": "水果店",
+        "difficulty": 1,
+        "score": 10,
+        "id": 70001,
+        "hint": "先看小数点后两位，分别对应角和分。",
+        "audio": {
+          "question": "/audio/f0/f091ad76691f5e273e4c4271fc981c429b588705d558e2a6ebdc408aa769629b.mp3",
+          "explanation": "/audio/00/00a01c2cd68ca54f7359650515312c1542574f0acc38e9cc7e92e3fd58013c8d.mp3",
+          "options": [
+            "/audio/3e/3e3f1e08c90d97c5bbe361c3a57c948ea12f2b95f8f624fe60fcb555e807af9c.mp3",
+            "/audio/7e/7eb8550d7cd564bbc66fd7e46c57d00ae89a409135db482a81806ef0d9061f5d.mp3",
+            "/audio/50/50d436665e620b65a6c8e348d3d3f534da7918b373459b1fd112eb69c63c01ed.mp3",
+            "/audio/de/de9de96bb14ffa9ff48be98780009cedd8953f73ace136b349e224b940ca9a44.mp3"
+          ]
+        }
+      },
+      {
+        "type": "fill_blank",
+        "question": "一盒草莓卖8元4角。把这个价钱写成以元为单位的小数：____元。",
+        "options": [],
+        "answer": "8.4",
+        "explanation": "4角是元的小数部分第一位，所以8元4角写成8.4元。",
+        "knowledge_point": "水果店",
+        "difficulty": 1,
+        "score": 10,
+        "id": 70002,
+        "hint": "想一想，角在以元为单位的小数中对应哪一位。",
+        "audio": {
+          "question": "/audio/76/7689b9e2236053e4f5eee041fdc0f17cdae232fc1524ac6e66a18d6a498d6f37.mp3",
+          "explanation": "/audio/05/057771243f99ff734f5f750210d7c7326ea6259fb701c8eda837c33c75598540.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "matching",
+        "question": "把前四个价签分别和后四个钱数描述配对。",
+        "options": [
+          "2.30元",
+          "4.08元",
+          "6.50元",
+          "7.02元",
+          "七元二分",
+          "四元八分",
+          "六元五角",
+          "二元三角"
+        ],
+        "answer": "A-4,B-2,C-3,D-1",
+        "explanation": "2.30元是2元3角，4.08元是4元8分，6.50元是6元5角，7.02元是7元2分。逐个核对元、角、分的位置即可。",
+        "knowledge_point": "水果店",
+        "difficulty": 1,
+        "score": 10,
+        "id": 70003,
+        "hint": "先看每个价签小数点后的第一位和第二位，再找对应的角、分描述。",
+        "audio": {
+          "question": "/audio/c0/c0f996d6c1edab18d9d60fad0ee2b3d79094cb54903886281824b26aef0f550f.mp3",
+          "explanation": "/audio/8b/8b183f8c9c3a0e625269b6eabf4dbf3ce00b4be61bc2bf4e8b1dd701dfc10d5a.mp3",
+          "options": [
+            "/audio/3d/3d423c63ea49fa48266188d7938f5fc3f4b2f7600f9bd47e25434db3a4e1f6d7.mp3",
+            "/audio/4e/4eb64a6a04583a15870c7f9b85ffa0ab87f0904a698c2507aa33db347853b376.mp3",
+            "/audio/86/865bcc1a8974f11d4b6b9c5f30f4b566a7b2bbef60f08365ba0f18916b754693.mp3",
+            "/audio/b5/b5f0ce558faa50127f7a23eb79b859645ee20054c16f0c75c4b8b778ac4230dc.mp3",
+            "/audio/fc/fce84991f7ea73422a847c440d57bfb9ed69265183ee1fed4cfde6535fd491d6.mp3",
+            "/audio/a3/a32e8341a9c57a96a0e20439205cf4372e9c81f3e2106c459819bc82852aaf07.mp3",
+            "/audio/28/28a2b414b252b65c31a246636e29fcfcb02e608d19f74dc16f5a64e7279f0288.mp3",
+            "/audio/6a/6a8f76d64d72a30342976344100fe8790a1581b3e7751b8539d80486e7eb2ccc.mp3"
+          ]
+        }
+      },
+      {
+        "type": "calculation",
+        "question": "零钱袋里有9元、3角和5分。把这些钱合计写成以元为单位的小数：____元。",
+        "options": [],
+        "answer": "9.35",
+        "explanation": "9元写在小数点左边，3角写在小数点后第一位，5分写在第二位，所以合计是9.35元。",
+        "knowledge_point": "水果店",
+        "difficulty": 1,
+        "score": 10,
+        "id": 70004,
+        "hint": "先确定元、角、分分别写在小数点的哪一边或哪一位。",
+        "audio": {
+          "question": "/audio/3a/3a5aeb9fdbdf23fd4423d3365a38f093b64022ddbaef87c1b33f77a27daa11b1.mp3",
+          "explanation": "/audio/43/4340402ff5c54dbd2c8f320f23d24e5dff266ea0303844b0e058a36b9b573742.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "word_order",
+        "question": "价签3.04元。请按“价签、表示、元、角、分”的顺序，把词块排成一句完整的话。",
+        "options": [
+          "表示",
+          "3元",
+          "0角",
+          "4分",
+          "3.04元"
+        ],
+        "answer": "3.04元,表示,3元,0角,4分",
+        "explanation": "按给出的顺序组合，句子说明价签代表的钱数。小数点后第一位是角，第二位是分，因此角为0、分为4。",
+        "knowledge_point": "水果店",
+        "difficulty": 1,
+        "score": 10,
+        "id": 70005,
+        "hint": "先把价签和“表示”连起来，再按元、角、分的顺序排列钱数。",
+        "audio": {
+          "question": "/audio/95/95ce791b86f3b58e4e958f67370fb090399bbda11eedf82d2949895e0115beee.mp3",
+          "explanation": "/audio/78/788cc33bc488ad8bfaccf5ee8234565d0614c507f7899ebc242dc69728654a6c.mp3",
+          "options": [
+            "/audio/cd/cd9c6889c6cd32bc4fe2905365e098fee0ddd40e2a5bb8a90b62d49e8b2420d3.mp3",
+            "/audio/9f/9f2d5fb2eb6eadfde953658d0bcfa41486643a4cd99fe45409e451a2c080ae1d.mp3",
+            "/audio/6d/6d231b99b2c5068275074c3c9cd554bda43cdec74d66e9ad22bb8e7ed7db50cc.mp3",
+            "/audio/bb/bb0ba291595b2ca856c0568671f5000d18cd8fa77ad57e9586ac8a13ca6cd9b4.mp3",
+            "/audio/45/45b036ed09049abcb6a63346578793e1c32f93e78d2b6b1c487827ad2d1cb004.mp3"
+          ]
+        }
+      },
+      {
+        "type": "choice",
+        "question": "小明把价签2.09元读成2元9角。下面哪句话能正确指出他的错误？",
+        "options": [
+          "小数点后第一位是角，第二位是分，所以2.09元是2元9分。",
+          "小数点后第二位是角，所以2.09元是2元9角。",
+          "小数点左边表示角，所以2.09元是9元2角。"
+        ],
+        "answer": "A",
+        "explanation": "以元为单位时，小数点后第一位表示角，第二位表示分。2.09元表示2元0角9分，也就是2元9分。",
+        "knowledge_point": "水果店",
+        "difficulty": 1,
+        "score": 10,
+        "id": 70006,
+        "hint": "检查小数点后第一位和第二位分别表示什么。",
+        "audio": {
+          "question": "/audio/bc/bc910dd3e5e44a74b85b1dceb3c968dc3a22559db5fd55008a094bbd3e3a85f8.mp3",
+          "explanation": "/audio/bc/bc03dccda784286ddf1f57cf8e2f27fb4be2db7e4ec3132b1dea998835d41f07.mp3",
+          "options": [
+            "/audio/b4/b4a3e14a5a56343b3abcef07edc93e311913859137db01459e2841a7b9850ca6.mp3",
+            "/audio/d5/d5f00e541f1771993671982ed90e0d51cac34e97a97b440fe2e8c3ce3962070e.mp3",
+            "/audio/4d/4d5d55ea5e9fcf82425225912dc9d6a72a4ad2d5f7fede69077148e9ed6a3a17.mp3"
+          ]
+        }
+      },
+      {
+        "type": "fill_blank",
+        "question": "小禾量身高是1米32厘米。换算成米，填空：____米。",
+        "options": [],
+        "answer": "1.32",
+        "explanation": "1米32厘米就是1米加32厘米。32厘米是0.32米，所以合起来是1.32米。",
+        "knowledge_point": "量身高",
+        "difficulty": 1,
+        "score": 10,
+        "id": 70101,
+        "hint": "先把厘米部分换成米，再和1米合起来。",
+        "audio": {
+          "question": "/audio/1e/1e7687cf054eba58ea69ddc836b9620e5bb5c5e64086a9475591b870f1987e57.mp3",
+          "explanation": "/audio/22/2256f6f7e365b446158006040e240324f4055b5210813c714c8887d4b4bad1aa.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "matching",
+        "question": "前四项是用厘米表示的身高，后四项是用米表示的身高。请把相同的身高配对。",
+        "options": [
+          "112厘米",
+          "1米9厘米",
+          "126厘米",
+          "1米35厘米",
+          "1.26米",
+          "1.09米",
+          "1.35米",
+          "1.12米"
+        ],
+        "answer": "A-4,B-2,C-1,D-3",
+        "explanation": "1米等于100厘米。112厘米是1.12米，1米9厘米是1.09米，126厘米是1.26米，1米35厘米是1.35米。",
+        "knowledge_point": "量身高",
+        "difficulty": 1,
+        "score": 10,
+        "id": 70102,
+        "hint": "先把每项身高都换成厘米数，再找相同的。",
+        "audio": {
+          "question": "/audio/af/af2841916866bc20344632294df846303fa3e41c05e8fba45c1a6e909a288002.mp3",
+          "explanation": "/audio/85/85c7e852b558284e83a38db37ae1ac44c22c30d7de6ddf471930700f1193836c.mp3",
+          "options": [
+            "/audio/ff/ff14d22579b73f7800dfbdd153a7a0cff121125282cdb2a514d3f3b23c2c973a.mp3",
+            "/audio/40/409c043de21961c48a79f84b934d082fd5ac9cc63e8fd18b671abbf35a7cea42.mp3",
+            "/audio/4a/4af698497097ba2f6734ed630664ed5a9d45c921f0fde7b231a90649ac14ecac.mp3",
+            "/audio/be/be48e4fe5e1b133ee9ffe5d328b4883e8037edcdd47368766543e6e1421c5aab.mp3",
+            "/audio/16/16895a3ece92062cce10ac12f4d89838f9bec59e41580558a8e54ccf8d358e02.mp3",
+            "/audio/a1/a1c4fd6db62201db0952eb533dcfa8a28d2cc6c679f4d085082e17cf5abb0d54.mp3",
+            "/audio/7a/7a376fb973e6b74112e69f56b8ca94ffd0ffb9821b72856f519d1f84013780de.mp3",
+            "/audio/03/0398709006753ee0dc083292966e19ccfb53feb29c7c9f0f34b92d399c2af032.mp3"
+          ]
+        }
+      },
+      {
+        "type": "choice",
+        "question": "四位同学的身高分别是：小禾1米8厘米，小齐108厘米，小安1.08米，小雨1米80厘米。谁最高？",
+        "options": [
+          "小禾",
+          "小齐",
+          "小安",
+          "小雨"
+        ],
+        "answer": "D",
+        "explanation": "小禾、小齐和小安的身高都是108厘米；小雨的身高是180厘米，所以小雨最高。",
+        "knowledge_point": "量身高",
+        "difficulty": 1,
+        "score": 10,
+        "id": 70103,
+        "hint": "先把四个身高都看成厘米数，再比较大小。",
+        "audio": {
+          "question": "/audio/34/34eb5b6ae25e2e87db53436474346ed3771cde021292f78b77a0c4f7855a6440.mp3",
+          "explanation": "/audio/f5/f5f624c7ea16d875ce0f614cb856142a2eff9042d3d2c181d1146dfb2c561762.mp3",
+          "options": [
+            "/audio/8b/8be64d640874586b0b2b2706ce5d46604d857ef2f12c690023d6a4cb57c587ed.mp3",
+            "/audio/c5/c5864fec5c1b1a478d2645bf12ad787226448e0c235b6e31e84b33212c04b99f.mp3",
+            "/audio/8c/8c38ad5f6e4a43915cd6362b748d2f8ef97de2bc2bb5c1272eb7da45beab214d.mp3",
+            "/audio/ab/ab0874252e87eda5875761c3730c9cb7d511fa6c923c64714a5984470c4b044b.mp3"
+          ]
+        }
+      },
+      {
+        "type": "calculation",
+        "question": "舞蹈队两名队员身高分别是1米28厘米和1米15厘米。两人的身高相差多少厘米？",
+        "options": [],
+        "answer": "13",
+        "explanation": "1米28厘米是128厘米，1米15厘米是115厘米。128减115等于13，所以相差13厘米。",
+        "knowledge_point": "量身高",
+        "difficulty": 1,
+        "score": 10,
+        "id": 70104,
+        "hint": "先把两人的身高都换算成厘米，再求相差多少。",
+        "audio": {
+          "question": "/audio/6b/6b85b8b8fdf6a1b7a68767a7b33094c27e5de6a0b2b570216a9c1f84a581fec3.mp3",
+          "explanation": "/audio/93/93866b90d0afa854b73c5c6a84a9c0b1a85de44829e37f447309cdf73c427297.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "true_false",
+        "question": "把1米4厘米记作1.4米，这种记录是正确的。",
+        "options": [],
+        "answer": "错",
+        "explanation": "1米4厘米是104厘米，也就是1.04米；1.4米是140厘米，二者不相等。",
+        "knowledge_point": "量身高",
+        "difficulty": 1,
+        "score": 10,
+        "id": 70105,
+        "hint": "想一想，1.4米比1米多多少厘米。",
+        "audio": {
+          "question": "/audio/8b/8b806f030117439d33637378c3073418ab3dbd3f615c08e0199b75b75284397d.mp3",
+          "explanation": "/audio/d0/d0e62236678936dba0b08f936688813dc88c317f33e444cb6f5de382517475b3.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "word_order",
+        "question": "请把1米23厘米的换算步骤排好：先换成厘米数，再写成米数。",
+        "options": [
+          "再改写为",
+          "1.23米",
+          "1米23厘米",
+          "123厘米",
+          "先改写为"
+        ],
+        "answer": "1米23厘米,先改写为,123厘米,再改写为,1.23米",
+        "explanation": "1米等于100厘米，所以1米23厘米是123厘米；123厘米换成米是1.23米。按题目要求，先写厘米数，再写米数。",
+        "knowledge_point": "量身高",
+        "difficulty": 1,
+        "score": 10,
+        "id": 70106,
+        "hint": "先确定换算过程中的厘米数，再按题目给出的先后排列。",
+        "audio": {
+          "question": "/audio/28/28557d3389848f2ec5fbfa43ffe1739e1246e70310db025b6f5e48b1cb0cee7a.mp3",
+          "explanation": "/audio/02/02006987b2fdef3d651a91adf366f7122ca49f204cd69e2d02fe7fba0a00950b.mp3",
+          "options": [
+            "/audio/7d/7d17a5b958f266d1e880ee08622ba40078863d1a69435adadac1c838509f70a1.mp3",
+            "/audio/2b/2bbcc292da1296be72fcda51185db28421a5f208eabc4afab352d7b4c316715d.mp3",
+            "/audio/64/64163bfbe92e6ac9b3e17e81440c76b4d8ed1ce07d2a9216987ad5e973a6ea79.mp3",
+            "/audio/60/60405337ed110682e592fa8d81a2d72acc95830811f1918a6c4e5c2eea1de640.mp3",
+            "/audio/fb/fb6d9a1ad29da16368c7994768adb94b8fe5ea51ea1fd3af3dccb9d59a28cb21.mp3"
+          ]
+        }
+      },
+      {
+        "type": "choice",
+        "question": "体育课跑步记录里，安安周一跑了3.7千米，周二跑了3.5千米。哪天跑得更远？",
+        "options": [
+          "两天一样远",
+          "周二",
+          "周一",
+          "无法判断"
+        ],
+        "answer": "C",
+        "explanation": "两个数的整数部分都是3，再比十分位，7大于5，所以周一跑得更远。",
+        "knowledge_point": "货比三家",
+        "difficulty": 1,
+        "score": 10,
+        "id": 70201,
+        "hint": "先比较两个数的整数部分；相同再看十分位。",
+        "audio": {
+          "question": "/audio/75/75ec2ac17353963ba747a077561a77a281be555d6ba6958c53d692de2bb963e6.mp3",
+          "explanation": "/audio/d3/d3c87e3dd7d8f854213cb1b7e45cffbf120f5f1c2f166a4f779a3383f3585253.mp3",
+          "options": [
+            "/audio/f5/f5d2503726963cd349afe3ba8bc443b5aca119562103996fe2088241460dbf8a.mp3",
+            "/audio/cb/cba1c24fb9c9f5f121195c0b2a6135d08b4d3c784271bb23b1a2bf96a060f0d0.mp3",
+            "/audio/1f/1fe5964f9bcf3e86738e3b71ce730c721e3e9f24393bfedd0a76df290fbf68ad.mp3",
+            "/audio/f4/f4b763a1000c10ccce89c1d34a55eebab3daf5a152ff519da9a2d41083387e6d.mp3"
+          ]
+        }
+      },
+      {
+        "type": "fill_blank",
+        "question": "在5.4＞5.□中，□里填哪个最大的数字，才能使不等式成立？",
+        "options": [],
+        "answer": "3",
+        "explanation": "整数部分相同，要比较十分位。填3时，5.4大于5.3；填4时两数相等，所以最大的数字是3。",
+        "knowledge_point": "货比三家",
+        "difficulty": 1,
+        "score": 10,
+        "id": 70202,
+        "hint": "整数部分一样，先比较十分位。",
+        "audio": {
+          "question": "/audio/c1/c17df0d00f3324f65636366b6cf14191d6499a90a1a0bd7d8dd48a9f47a2bb7a.mp3",
+          "explanation": "/audio/d5/d597ff97f746db8a18239bccadab6b2bbecab90f7eccffaf7df841d3a01fc373.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "matching",
+        "question": "把每种食品的两种标价与其中较高的价格配对。",
+        "options": [
+          "饼干：2.8元和2.6元",
+          "果汁：5.1元和5.4元",
+          "酸奶：3.7元和3.2元",
+          "蛋糕：6.3元和6.8元",
+          "6.8元",
+          "2.8元",
+          "3.7元",
+          "5.4元"
+        ],
+        "answer": "A-2,B-4,C-3,D-1",
+        "explanation": "每组先比较整数部分；相同再比较十分位。较高的价格分别是饼干2.8元、果汁5.4元、酸奶3.7元、蛋糕6.8元。",
+        "knowledge_point": "货比三家",
+        "difficulty": 1,
+        "score": 10,
+        "id": 70203,
+        "hint": "每组先比整数部分，再比十分位；较大的标价就是要配的项。",
+        "audio": {
+          "question": "/audio/f1/f1ba3269c6d02cd7a5176a6075b970e530caa953a2c64dd2aefb68463758446d.mp3",
+          "explanation": "/audio/59/59215f338bd3b0418b99298c85eb5dd6884fb87e5eaec3eeb7075b8d78828644.mp3",
+          "options": [
+            "/audio/3c/3c126602d15333358ed4e7f048b7c269ed7ec12ec2a4f469e8536aa10b8b1e6e.mp3",
+            "/audio/1b/1ba4202d6af50945f86fe81140fffc74f9b335a28762865c338e2fd43e488a5e.mp3",
+            "/audio/61/61b801b52551aee4186eb8c5728ad2eff37e297446f75ed87afde8951053d1b6.mp3",
+            "/audio/78/78d3eaac5bd0a1bb58b25e56a111d85a51aa4969d6bc88abc600aafdb93e87d4.mp3",
+            "/audio/f2/f239012164284ce783bebef51642857029a9dc8751d99079c5eeaa17896eebce.mp3",
+            "/audio/89/898e3f95781954ee159db00dd65a7a9ec8722ddf49df22b6aa1ff672a495c6d4.mp3",
+            "/audio/c1/c1050b85ea34617e2e265b83c8e246ef3164d047614daa45235fe36f7befb273.mp3",
+            "/audio/8d/8d409fb0c4bcd4243d76a06a14625c9b1dae9dc24b21452cc80fe372fa705af2.mp3"
+          ]
+        }
+      },
+      {
+        "type": "true_false",
+        "question": "比较8.1和7.9时，整数部分8大于7，所以8.1大于7.9。",
+        "options": [],
+        "answer": "对",
+        "explanation": "8大于7，比较到整数部分就能确定8.1大于7.9，不必再比较小数部分。",
+        "knowledge_point": "货比三家",
+        "difficulty": 1,
+        "score": 10,
+        "id": 70204,
+        "hint": "从小数点左边的部分开始比较，再判断整句话是否成立。",
+        "audio": {
+          "question": "/audio/7d/7d63b947b1acde49234db9ffa470115c56713adc3b6c562d5f01d9a8e2ffe915.mp3",
+          "explanation": "/audio/c7/c7dc1c46b67f8ea6e5b01380726d4e6e8706f5d3ed9f6492247c700e10d7fee0.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "word_order",
+        "question": "按正确顺序排列词块，组成一句比较小数的方法。",
+        "options": [
+          "相同时",
+          "再比较",
+          "十分位",
+          "整数部分"
+        ],
+        "answer": "整数部分,相同时,再比较,十分位",
+        "explanation": "先确定整数部分是否相同；相同时，再从十分位开始比较小数部分。",
+        "knowledge_point": "货比三家",
+        "difficulty": 1,
+        "score": 10,
+        "id": 70205,
+        "hint": "先找出表示比较条件的词块。",
+        "audio": {
+          "question": "/audio/03/03f0e25eea519254600a49b60aa3424c8c818a0521da56270f075e3a91a2079e.mp3",
+          "explanation": "/audio/07/070f994e2e57fedfe8dffc6a97ae58e2c260ef2acccfbf77b7f92f649b4b3d0c.mp3",
+          "options": [
+            "/audio/7d/7df39be096008e32fb5d3bc81ceb5b016c2b47358bda3f27c9330faf2141f48a.mp3",
+            "/audio/1f/1f784d00a2f9c34b2ff11e3dbfd033d60d15ea813ec256ecf877f5c7bee834b1.mp3",
+            "/audio/7a/7a95e3d3c217afc03acddad0ce79f2577017991af82adc984b3b1c83e6cfffdb.mp3",
+            "/audio/f3/f3cfdaeafb9e72887225f196ccb890f6e12f014fa096940465902966631dd21a.mp3"
+          ]
+        }
+      },
+      {
+        "type": "choice",
+        "question": "把3.6米、3.2米、3.9米按从短到长排列，选出正确的一项。",
+        "options": [
+          "3.2米，3.6米，3.9米",
+          "3.6米，3.2米，3.9米",
+          "3.9米，3.6米，3.2米",
+          "3.2米，3.9米，3.6米"
+        ],
+        "answer": "A",
+        "explanation": "三个数的整数部分相同，十分位上的数从小到大是2、6、9，因此顺序是3.2米、3.6米、3.9米。",
+        "knowledge_point": "货比三家",
+        "difficulty": 1,
+        "score": 10,
+        "id": 70206,
+        "hint": "先比较整数部分；相同的话，再按十分位从小到大排。",
+        "audio": {
+          "question": "/audio/0a/0a75c9384ad71fd7147533e4934a13545aa131b517dc179404d4606d20fd7c7b.mp3",
+          "explanation": "/audio/65/65834887dc594a844d629589ad173ecb4e3adfcd0141ebe1803c05155eb3e87f.mp3",
+          "options": [
+            "/audio/91/917f840f1ffbed9a06570545b7da19aee1bb133de11ea944fabaa09dab5942ce.mp3",
+            "/audio/9a/9a646af9c03845a6bc4415bc4a9ea6fa6e789701d1c19624632e7074bf62bd3a.mp3",
+            "/audio/dd/dd7a6fbb21ad80c8f600e9f3a10f178477f1ab7d04cbb47bc50079ced63a4ad8.mp3",
+            "/audio/3a/3ae7d6239b640d644d5b74224c9c680c195cb385fb686e49880a70bdc50b852b.mp3"
+          ]
+        }
+      },
+      {
+        "type": "fill_blank",
+        "question": "玲玲把攒下的2.4元和奶奶给的0.7元放进存钱罐。现在一共多少元？填空：____元",
+        "options": [],
+        "answer": "3.1",
+        "explanation": "把小数点对齐，十分位的4加7得11个十分之一，也就是1.1元；再加上2元，共3.1元。3.1元比2.4元多，结果合理。",
+        "knowledge_point": "存零用钱",
+        "difficulty": 1,
+        "score": 10,
+        "id": 70301,
+        "hint": "先把两个数的小数点对齐，再从十分位开始相加。",
+        "audio": {
+          "question": "/audio/f8/f8508f7d92653890a236563bb85cf06fc772c0b758523d80b899eafa9ebf0c23.mp3",
+          "explanation": "/audio/13/13d91a200e63cc4c5de14951c73bc3519ca7d33c0639ce62720909eaf33392d0.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "matching",
+        "question": "把每道存零钱算式和相对应的合计金额配成一对。",
+        "options": [
+          "A. 1.4元+0.5元",
+          "B. 2.3元+0.6元",
+          "C. 4.1元+0.8元",
+          "D. 5.2元+0.7元",
+          "1. 1.9元",
+          "2. 4.9元",
+          "3. 2.9元",
+          "4. 5.9元"
+        ],
+        "answer": "A-1,B-3,C-2,D-4",
+        "explanation": "将每道算式的小数点对齐后相加：A得1.9元，B得2.9元，C得4.9元，D得5.9元。逐项计算并核对金额，可检查配对是否正确。",
+        "knowledge_point": "存零用钱",
+        "difficulty": 1,
+        "score": 10,
+        "id": 70302,
+        "hint": "先把每道算式的小数点对齐，再看十分位相加的结果。",
+        "audio": {
+          "question": "/audio/ad/ad8ab875728af9f36a66762a0c04f5db1276034d8353664f6eda4c7fa79823b7.mp3",
+          "explanation": "/audio/19/19c89d2df7a9fe739bf3a0e33c0e0af89fef09f89dadddee7571b944ca63f308.mp3",
+          "options": [
+            "/audio/eb/ebdf85cceb77debe41d04f57b92cda7f851b0066054ba6f5de6bb015e5bd2cc1.mp3",
+            "/audio/39/398b2f3ff072901695d83a18deaf7dfaf5102fe721a7ccb9d238dd9e7f1d3f4f.mp3",
+            "/audio/aa/aaaaf17a4ba60822f4f0269b7a797d49f33db61088d97f3d8270ad0336824169.mp3",
+            "/audio/fc/fc96c3e9c3767786955a167792ae0403a1e5e9c7de194de3f13889bebdb31ea1.mp3",
+            "/audio/21/21fd9e4a43a72899d14d151f5d2cb597fc86f4b0cab8a2c2b9a6bbf29b763257.mp3",
+            "/audio/1e/1e5085c8afb0c40b8135a08e8945b2229ff25b70793abd0b7506dc72e4ff7dbc.mp3",
+            "/audio/90/9077b139593f15e5034f143822ac6d32a3b7fb4f7dbf3458e559b555be2bf818.mp3",
+            "/audio/ab/ab985ac7bd66c1a6c017ba6bfc002a8b7a53d98d997be3283f2da87c81fd17dc.mp3"
+          ]
+        }
+      },
+      {
+        "type": "true_false",
+        "question": "小乐上午存进3.6元，下午存进0.5元。他说今天一共存了4.1元。",
+        "options": [],
+        "answer": "对",
+        "explanation": "把3.6元和0.5元的小数点对齐相加，十分位上的6加5得11个十分之一，合起来是4.1元。4.1元比3.6元多，符合又存进钱的情况。",
+        "knowledge_point": "存零用钱",
+        "difficulty": 1,
+        "score": 10,
+        "id": 70303,
+        "hint": "先把两个金额的小数点对齐，再相加。",
+        "audio": {
+          "question": "/audio/19/1917e031a195e01c8fcaa151e935ad88647f7183704ab744d1f7994e811d9d61.mp3",
+          "explanation": "/audio/32/3272ad0c716474c1730c911ce4313111bffdc39d17455575e080e0d1f7851f11.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "calculation",
+        "question": "佳佳在义卖时先收到了4.8元，又收到1.5元。两次一共收到多少元？____元",
+        "options": [],
+        "answer": "6.3",
+        "explanation": "小数点对齐后相加：十分位上的8加5得13个十分之一，向个位进1，结果是6.3元。6.3元比4.8元多，且比4.8元多1.5元，计算合理。",
+        "knowledge_point": "存零用钱",
+        "difficulty": 1,
+        "score": 10,
+        "id": 70304,
+        "hint": "把两个金额的小数点对齐，从十分位开始相加。",
+        "audio": {
+          "question": "/audio/41/4141ca517cfdfad5d89485cebecf5dfb8d893802c753b309dd8ebee924cd8647.mp3",
+          "explanation": "/audio/51/5198532d7564354f57bf3232c3df1070f1cbfcf6505ba22e262446e657773b07.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "word_order",
+        "question": "存钱罐原有2.6元，又放入0.8元。把这些数和符号排成表示存入后总额的算式。",
+        "options": [
+          "＋",
+          "0.8元",
+          "＝",
+          "3.4元",
+          "2.6元"
+        ],
+        "answer": "2.6元,＋,0.8元,＝,3.4元",
+        "explanation": "原有金额和新放入的金额要相加，所以先写2.6元，再写加号和0.8元，最后写等号及总额3.4元。将算式反向检查，3.4元比2.6元多0.8元。",
+        "knowledge_point": "存零用钱",
+        "difficulty": 1,
+        "score": 10,
+        "id": 70305,
+        "hint": "先按“原有金额加上放入的金额”的顺序排列。",
+        "audio": {
+          "question": "/audio/35/359ec8e64927f26551c533e6dd0a585ddbb952c4a57ea286a2b58b824790a388.mp3",
+          "explanation": "/audio/7a/7a7b5dd7c5aa730a3b0df172e0e66c0777e118e37ec6d3e042acccf87701e794.mp3",
+          "options": [
+            "/audio/fb/fbfb2d15d8b13b5ffdd16b37f30d00c0c90c65be01dd3112566d11c7a6840d71.mp3",
+            "/audio/0c/0c2dfbe8e36e852f27216fb52eecae2af2352e23adea104ff11d4ac9928e28e9.mp3",
+            "/audio/94/94fe9ad2812e8257c5355ac580e5fc8d0dc82ff754d71e6539c27ad37b92b05f.mp3",
+            "/audio/72/720284a4cea2a648bddb0f991241918d41c859fdb901a335082a950b301348d7.mp3",
+            "/audio/c5/c5129f348ad6676265a6546731f85032a0238fbb794c7081d0bbca0d6ae34027.mp3"
+          ]
+        }
+      },
+      {
+        "type": "choice",
+        "question": "小舟把1.7元和0.8元相加，写成17+8=25，再记作25元。下面哪种改法正确？",
+        "options": [
+          "去掉小数点计算，结果记作25元",
+          "先把个位相加，结果记作1.5元",
+          "把十分位上的数字直接拼在一起，结果记作1.15元",
+          "小数点对齐后相加，结果记作2.5元"
+        ],
+        "answer": "D",
+        "explanation": "小数加法要把小数点对齐。1.7元和0.8元相加，7个十分之一加8个十分之一得15个十分之一，结果是2.5元。估一估，两个不到2元的钱数相加不可能是25元。",
+        "knowledge_point": "存零用钱",
+        "difficulty": 1,
+        "score": 10,
+        "id": 70306,
+        "hint": "先检查两个小数相加时，小数点是否对齐。",
+        "audio": {
+          "question": "/audio/6e/6ed64a4ff366712e91b0846d3ef22d8bf03ff3d20bf200b9dce7d7c648a6ef7a.mp3",
+          "explanation": "/audio/25/25674fb8aa3abf7fc7123efc1dab6bef1db31658d1db6644fd191255e94406f3.mp3",
+          "options": [
+            "/audio/02/0226937eda5598c48e46b731a035a9aefe21c095657cf900813ede9105258e75.mp3",
+            "/audio/67/679c2596e97c025d51ecf9894ec7ac89c0896e177394c961e693a7d826df7899.mp3",
+            "/audio/80/809c6b5857b12d650946e833f1e2a142219974459a05061a1cd2d9754ded03fd.mp3",
+            "/audio/79/79b61f3d5827cd5786fae9928128f2b18dd6753cb1abe0400db32827b556fe07.mp3"
+          ]
+        }
+      },
+      {
+        "type": "choice",
+        "question": "一段彩带长5.6米，做装饰用去0.3米，还剩多少米？",
+        "options": [
+          "5.9",
+          "5.3",
+          "5.03",
+          "5.6"
+        ],
+        "answer": "B",
+        "explanation": "剩下的长度等于原长减去用掉的长度：5.6－0.3=5.3（米）。把用掉的0.3米加回去，5.3+0.3=5.6，可以检查结果。",
+        "knowledge_point": "竹子的生长",
+        "difficulty": 1,
+        "score": 10,
+        "id": 70401,
+        "hint": "先找出彩带原来的长度和用掉的长度。",
+        "audio": {
+          "question": "/audio/52/5287f1d8f9e3eb2c2a65b9eb576a8faa8561ce1fe793bce047e51b7b8a760251.mp3",
+          "explanation": "/audio/be/be638b88dcf334f5992c6faf29d1dda5a667b49952f10ccf8ad7304a6e89e618.mp3",
+          "options": [
+            "/audio/b5/b5ac2e460c2b93ab5ea7ac8b931a36f73c41bb5c3822174c1287e7f8524697a6.mp3",
+            "/audio/2e/2e579d963da42590d1851c63680872ce3930be28a350cc974c9be41f4b39a7f7.mp3",
+            "/audio/98/98beb60971cdbd0051741152fe471bcc95e12f71a245359f02f8554dfe84b229.mp3",
+            "/audio/97/977dc7f300529bf8b1e34b527b598fa574a7cfe139ac0b1a7554bf0842bc9dac.mp3"
+          ]
+        }
+      },
+      {
+        "type": "true_false",
+        "question": "一根细竹枝长7.6分米，剪去0.2分米后还剩7.2分米。这个结果正确。",
+        "options": [],
+        "answer": "错",
+        "explanation": "小数点对齐后计算，7.6－0.2=7.4，不是7.2。加回剪去的0.2分米，7.4+0.2=7.6，也能检查出正确的剩余长度。",
+        "knowledge_point": "竹子的生长",
+        "difficulty": 1,
+        "score": 10,
+        "id": 70402,
+        "hint": "把小数点对齐，再按相同数位计算。",
+        "audio": {
+          "question": "/audio/9d/9d67be102e18ba9f702784295027adde68affc6c82d0cf185ce608c9e95184c4.mp3",
+          "explanation": "/audio/8e/8eb5b7dfcb6842f121c4fd1e96be971b66cbe0e3e0d14f8f78a24cb442927852.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "fill_blank",
+        "question": "一根竹竿长6.8米，修整后剩下5.3米。修掉的部分长多少米？___米。",
+        "options": [],
+        "answer": "1.5",
+        "explanation": "修掉的长度等于总长减去剩下的长度：6.8－5.3=1.5（米）。检查：5.3+1.5=6.8，符合竹竿的总长。",
+        "knowledge_point": "竹子的生长",
+        "difficulty": 1,
+        "score": 10,
+        "id": 70403,
+        "hint": "已知总长和剩下的长度，想想要比较哪两个数。",
+        "audio": {
+          "question": "/audio/cd/cd68e734ae976aaa8f716f0d0796eae6647b578f93e7473f8dc6cb2e35b1a1f5.mp3",
+          "explanation": "/audio/9f/9f087b2d431fa10367a4370c642aad087764f3653f13cc8d112e2428736d615a.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "matching",
+        "question": "请把前四个减法算式分别和后四个得数配对。",
+        "options": [
+          "5.8－0.3",
+          "7.6－0.2",
+          "9.4－0.1",
+          "3.9－0.5",
+          "3.4",
+          "7.4",
+          "5.5",
+          "9.3"
+        ],
+        "answer": "A-3,B-2,C-4,D-1",
+        "explanation": "先把每个算式的小数点对齐再相减：5.8－0.3=5.5，7.6－0.2=7.4，9.4－0.1=9.3，3.9－0.5=3.4。",
+        "knowledge_point": "竹子的生长",
+        "difficulty": 1,
+        "score": 10,
+        "id": 70404,
+        "hint": "逐个算出前四个算式的得数，再找相同的数。",
+        "audio": {
+          "question": "/audio/34/347020b424be0680ec36056018e16b0600ea08f81a9e974c56d9a201b61cef44.mp3",
+          "explanation": "/audio/ee/eefd824f3404cb3ecee31993d400f82558546c07f43680ecf1073195306c04e5.mp3",
+          "options": [
+            "/audio/2f/2f86ac3faff526fd0e7bfaf664caa23d2b06b847c4b54e3fb5c15b9b9dc883d9.mp3",
+            "/audio/0e/0ea6026f66da50630b023a147bd7e47f77f0379a4d60d033188842f0208d26cc.mp3",
+            "/audio/45/456ec3cfbbe1b57df3f1876101ce7aac3cb0be319bda4e724d95659380de3f40.mp3",
+            "/audio/ad/adc094798e32933e04c535dbfcbbc8a82e72b6a31e0e399c38c40bc514396398.mp3",
+            "/audio/39/39bade393bfd77cb5dfe7c8cdbfee26ee96b00db13307f2289b6906a11fa71bf.mp3",
+            "/audio/42/42428761e46c78b520ef4f11b1d22dcd57ab5ad8ee9dd147a1a7b05fec5753ae.mp3",
+            "/audio/5d/5d3628f8c8bf2aed7dcb008c23b40b9251eb1049cf30db51dcad6ceb829cfa88.mp3",
+            "/audio/62/62b282d8da75e007cb3c2eea7b3a03dc1b4eba53a8179d45dbdb51efe6e3610c.mp3"
+          ]
+        }
+      },
+      {
+        "type": "word_order",
+        "question": "请按计算步骤的先后顺序排列这些词块。先读清题意；写出减法后对齐小数点；对齐后按位相减；相减后检查得数。",
+        "options": [
+          "写出减法",
+          "小数点对齐",
+          "按位相减",
+          "检查得数",
+          "读清题意"
+        ],
+        "answer": "读清题意,写出减法,小数点对齐,按位相减,检查得数",
+        "explanation": "先弄清题目条件并写出减法，再对齐小数点按相同数位相减，最后检查得数是否合理。",
+        "knowledge_point": "竹子的生长",
+        "difficulty": 1,
+        "score": 10,
+        "id": 70405,
+        "hint": "先根据题目中的先后条件找出第一步。",
+        "audio": {
+          "question": "/audio/64/6413c4954401e0b8d5ee39301b5e15ce55c1f78626a4da4cd74636aae1728ac1.mp3",
+          "explanation": "/audio/9d/9de194b0162396ce9cdf664e4f5c94f7ba987f60b918ecdfc99efc5754688762.mp3",
+          "options": [
+            "/audio/62/62806ab10750e316415cff84520ea0b42b75a482d4005dfff5605f2b08054070.mp3",
+            "/audio/6c/6c0a4362ecdd6c7f275f9324727e3bedfed3f1e378c69d0286b6943fd080eaf1.mp3",
+            "/audio/e2/e26dee547f14886c8918b2364919cdd5fc6260b6b415625e6a6210f57f877ee3.mp3",
+            "/audio/54/54544edd057b8817672b3057f2253f11026b419870e020ba019ab7d8da03922c.mp3",
+            "/audio/71/71b816e1d977bf9fd9167300641519be6770b56dd07c092ce5c805e166814d14.mp3"
+          ]
+        }
+      },
+      {
+        "type": "calculation",
+        "question": "早晨量得一株竹苗高4.3分米，傍晚量得4.9分米。傍晚比早晨高多少分米？",
+        "options": [],
+        "answer": "0.6",
+        "explanation": "求傍晚比早晨高多少，用傍晚的高度减去早晨的高度：4.9－4.3=0.6（分米）。检查：4.3+0.6=4.9。",
+        "knowledge_point": "竹子的生长",
+        "difficulty": 1,
+        "score": 10,
+        "id": 70406,
+        "hint": "比较两次高度，用较大的高度减去较小的高度。",
+        "audio": {
+          "question": "/audio/96/960261832d45455e8ca3adbfbc3d75a598a170e56a2c07efcddf2aa34fcaff26.mp3",
+          "explanation": "/audio/60/609032196ca6a6c5894773205dbc51d486820f863e0a69e3edd8076e6d2bf929.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "matching",
+        "question": "把货架上四张价签和相同金额的口头说法配起来。",
+        "options": [
+          "2.5元",
+          "4.1元",
+          "6.8元",
+          "3.0元",
+          "三元整",
+          "六元八角",
+          "两元五角",
+          "四元一角"
+        ],
+        "answer": "A-3,B-4,C-2,D-1",
+        "explanation": "小数点左边表示整元，右边第一位表示角。2.5元是两元五角，4.1元是四元一角，6.8元是六元八角，3.0元是三元整。逐项核对，四组都能一一对应。",
+        "knowledge_point": "生活中的小数",
+        "difficulty": 1,
+        "score": 10,
+        "id": 70501,
+        "hint": "先看小数点左边的元数，再看右边第一位表示几角。",
+        "audio": {
+          "question": "/audio/e8/e866842dbb53c47a2e7b488f9314df93fccf90003f622f7199c191c20aa4c579.mp3",
+          "explanation": "/audio/2a/2aa98fae368a4baa81bf870aa344154f67151e30aaec7e1b4661fd9882439ced.mp3",
+          "options": [
+            "/audio/07/07801377cde3a572d7aab3f89a3e2c393e3f71135a4aa781334621850972e561.mp3",
+            "/audio/63/632589b9b5e6fa882cda69eb092f02258f8e51a22e3a4d8295765a58cdeb580d.mp3",
+            "/audio/f2/f239012164284ce783bebef51642857029a9dc8751d99079c5eeaa17896eebce.mp3",
+            "/audio/f2/f26f11790a9a1850e245617c1314a226b1437a430bf94873aa93620205132d9e.mp3",
+            "/audio/a1/a18a9003ed05a2438e860a5b4ae5e68c39c6293a9713a3f8a2048869639ca33c.mp3",
+            "/audio/1c/1ccaad044d206e0da065ca836e9e26d784a4c6e639e266473b43eabe2a2577ed.mp3",
+            "/audio/9a/9a7167af25d818e6a2a8051a5776e288d16e133d87456e44d3e952f2fdefec24.mp3",
+            "/audio/6c/6cbd708d40853189ac17bb72f212887f91dff0c911426e909e16d385b05d1618.mp3"
+          ]
+        }
+      },
+      {
+        "type": "fill_blank",
+        "question": "摊主收下3元和5角。账本用元记金额：3.□元。□里应填几？",
+        "options": [],
+        "answer": "5",
+        "explanation": "1元等于10角，5角是0.5元，所以3元和5角合起来写成3.5元。检查小数点后的一位表示角数，填5正确。",
+        "knowledge_point": "生活中的小数",
+        "difficulty": 1,
+        "score": 10,
+        "id": 70502,
+        "hint": "先想5角占1元的几分之几，再把它写在小数点后。",
+        "audio": {
+          "question": "/audio/a4/a443370358a964e2e3c5d71f749bc3e449a2682eb6b6763459a04ec511bef98c.mp3",
+          "explanation": "/audio/ed/edd7ea602378d3c5edf854dc17280acc19ee652acdea888e05748068f6a2be72.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "true_false",
+        "question": "把3元8角记成3.08元，金额没有变化。",
+        "options": [],
+        "answer": "错",
+        "explanation": "1元等于10角，8角应写在小数点后第一位，所以3元8角要记成3.8元。3.08元表示3元零8分，不是3元8角。",
+        "knowledge_point": "生活中的小数",
+        "difficulty": 1,
+        "score": 10,
+        "id": 70503,
+        "hint": "先用10角等于1元判断角数应写在小数点后的哪一位。",
+        "audio": {
+          "question": "/audio/c9/c9cb58029c34e57c10fd98f181344baed28500f36c0b6c258be672d683a6a618.mp3",
+          "explanation": "/audio/9b/9b38ff4ecc821b64b3584db35c6876ea31dcb4e166b96ebc0702f70cc5117f7c.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "word_order",
+        "question": "把词块排成一句完整的话，表达读小数时怎样读小数点。",
+        "options": [
+          "小数点",
+          "读作",
+          "点",
+          "。",
+          "读小数时"
+        ],
+        "answer": "读小数时,小数点,读作,点,。",
+        "explanation": "小数点在读数时读作“点”。按“什么时候—读什么—读作什么”的顺序排列，句子完整通顺。",
+        "knowledge_point": "生活中的小数",
+        "difficulty": 1,
+        "score": 10,
+        "id": 70504,
+        "hint": "先找表示读法的“读作”，再把要读的符号和读音放在它两边。",
+        "audio": {
+          "question": "/audio/8b/8b7d7d7118c7689b303799599b872c4f6ba99df2dedb5b05dda576c8381ae319.mp3",
+          "explanation": "/audio/2e/2e93bed75814fcdbd33c4e12305829d6054bcce8100a43592fed52070a973d56.mp3",
+          "options": [
+            "/audio/0c/0ca99ee2c0c1fc3f036c5299b8b385ce9345196479089aa086f829480223e030.mp3",
+            "/audio/04/0418b091beabe4cfd8fa45ff9b324a8321c195fcc81e1e41745dfcdaf9aaf376.mp3",
+            "/audio/52/529a24390ce12d4c16ceb1102804240ebac698c937d5b50b34ca0bdf42d4fd88.mp3",
+            "/audio/a0/a05a8f2730e0ca1dc92b6ceeb9bd78f2308eecadf60d99757788fce935c90420.mp3",
+            "/audio/e9/e9de560b0ecbadd65f3187a216a1e8f95cc5401dec0402e89028fe596946e717.mp3"
+          ]
+        }
+      },
+      {
+        "type": "choice",
+        "question": "菜市场称出梨重“五点二千克”。记录员要把它写成数字，哪种写法合适？",
+        "options": [
+          "5.02千克",
+          "52千克",
+          "5.2千克",
+          "2.5千克"
+        ],
+        "answer": "C",
+        "explanation": "“五点二”中，5在小数点左边，2在小数点右边第一位，写成5.2。52没有小数点，5.02和2.5的数位也不符合“五点二”。",
+        "knowledge_point": "生活中的小数",
+        "difficulty": 1,
+        "score": 10,
+        "id": 70505,
+        "hint": "先确定“点”前的整数部分，再把“点”后的数字放在小数点右边第一位。",
+        "audio": {
+          "question": "/audio/9f/9fa88f1865464daf413dc5ededf31dfe492054ac5299ead3b40c33754858f41b.mp3",
+          "explanation": "/audio/69/69f5eedfc21388628702529dc5d1069500056f50a20d19b8ccb3388ad5162c0f.mp3",
+          "options": [
+            "/audio/f1/f1e1fb2ea88b12bd3de11b0ccc00bb7482c7e363b1474de2e4d63e12201ae153.mp3",
+            "/audio/bf/bfc9fd4498232f397bc09845a708ce1970b410c0fb34fee5f7de4fa27dfa4159.mp3",
+            "/audio/94/944f154d2b00809cf5bcda4e489f1e10dc18cea5bee1c1a8d4aabf2bcd5e346c.mp3",
+            "/audio/6a/6ac7e3aa10a044ef976f62c8b2cc3c5479cdc8acef667948df04df748c1db622.mp3"
+          ]
+        }
+      },
+      {
+        "type": "calculation",
+        "question": "一把零钱合计42角，记成以元为单位是多少元？",
+        "options": [],
+        "answer": "4.2",
+        "explanation": "10角等于1元，40角是4元，剩下2角是0.2元，所以42角等于4.2元。把4.2元再换回角，4元是40角，加2角正好是42角。",
+        "knowledge_point": "生活中的小数",
+        "difficulty": 1,
+        "score": 10,
+        "id": 70506,
+        "hint": "先把整十角换成元，再把剩下的角写成元的小数部分。",
+        "audio": {
+          "question": "/audio/2a/2a6facb9143821e637cbd8e4662c7e31b752783338b2af58c58f911a3e4945b2.mp3",
+          "explanation": "/audio/ff/ffe49f829ceca00843bbf84b175776f49fcd35da2649b2e2406990e33b5042d4.mp3",
+          "options": []
+        }
+      }
+    ]
+  },
+  "exam": {
+    "title": "认识小数·单元挑战",
+    "total_score": 60,
+    "time_minutes": 15,
+    "questions": [
+      {
+        "type": "choice",
+        "question": "木工把一根木条量成3米4厘米。下面哪一个长度用米作单位表示得正确？",
+        "options": [
+          "3.4米",
+          "3.04米",
+          "3.004米",
+          "0.34米"
+        ],
+        "answer": "B",
+        "explanation": "1米等于100厘米，4厘米是0.04米，所以3米4厘米是3.04米。可检查：3.04米中，整数部分表示3米，小数部分表示4厘米。",
+        "knowledge_point": "水果店",
+        "difficulty": 2,
+        "score": 10,
+        "id": 79001,
+        "hint": "先把3米和4厘米分别换算成米，再合起来。",
+        "audio": {
+          "question": "/audio/7c/7c26834965d1523be7056bc6764e6114cfc1e633ff91db79e0fbc613ceeb6224.mp3",
+          "explanation": "/audio/db/db6fbec21762e4984e32c0b92e4661cbaad6c4aca7095672368b00877ed741ac.mp3",
+          "options": [
+            "/audio/cb/cb9b4ff2c0d072d78a6d87e2288bf3592a3a3c08ce1be18e335a8ff3596f7937.mp3",
+            "/audio/85/85a1fb7089bc58a4e25264f5a5e77fea5443cc18ea159beefd6261d1e055be91.mp3",
+            "/audio/aa/aa48bf330c06551b7c7cc6d5f7167fbf211ef76199090bfb1211172f5a92ec3a.mp3",
+            "/audio/5f/5f46e6ba0eec589f9702c15090dc086b608e8e36c79f7be640bbc1600dd2778c.mp3"
+          ]
+        }
+      },
+      {
+        "type": "matching",
+        "question": "把每个小数和它的读法配起来。",
+        "options": [
+          "A 2.5",
+          "B 0.08",
+          "C 4.3",
+          "D 1.06",
+          "1 零点零八",
+          "2 一点零六",
+          "3 四点三",
+          "4 二点五"
+        ],
+        "answer": "A-4,B-1,C-3,D-2",
+        "explanation": "读小数时，先读小数点左边的整数部分，再读“点”，最后按顺序读小数点右边的数字。",
+        "knowledge_point": "量身高",
+        "difficulty": 2,
+        "score": 10,
+        "id": 79002,
+        "hint": "先读小数点左边的部分，再逐位读小数点右边的数字。",
+        "audio": {
+          "question": "/audio/05/055b91be4d5ce70f39689bab01c0ba1ec09eb719ac548474c5866abbe5413cd2.mp3",
+          "explanation": "/audio/aa/aa5d556f49058c7c0ea499c76ac6d7589be1bea4e2460f499c0d934882845c5e.mp3",
+          "options": [
+            "/audio/60/60569eb2c8af724a7cab6e766f51695824f4d8455cb6fe7d169a319487b71c0b.mp3",
+            "/audio/21/217c4f2e25dc51d1a928d06fa2c08c0ffd712227db7126b0767304c0b0f40bdf.mp3",
+            "/audio/69/6974d8d27b8fb6f665c8f2c26642ce26ad47cd5bd807dcab8e2395e6984c8de9.mp3",
+            "/audio/95/956b79564a564e52823a69ca151f23cd0e6f74b4357f8a5ecec05795a78ec3bc.mp3",
+            "/audio/3d/3d789f21a4ac9a24b3701a55849d174119d55e397a5ac3fa222da7800b4ac4da.mp3",
+            "/audio/03/0395c314e55d8c10c0164878635fa2b3b7aeea00876ce9348c433915640a6981.mp3",
+            "/audio/0b/0b1055e73ecc85c3a765d0c65f3dc1fcf25dc23958bb917e8bab3c8c12256cbb.mp3",
+            "/audio/4c/4c0f25fba1d7475726692772db700a5f19d0c75938b4ebf5c9c9e50abac6d70a.mp3"
+          ]
+        }
+      },
+      {
+        "type": "calculation",
+        "question": "美术课做长条画，先接上1.6米蓝纸，再接上2.7米黄纸。两段纸一共长多少米？",
+        "options": [],
+        "answer": "4.3",
+        "explanation": "把小数点对齐后计算1.6加2.7，得到4.3。两段纸合起来比2.7米长，结果合理。",
+        "knowledge_point": "货比三家",
+        "difficulty": 2,
+        "score": 10,
+        "id": 79003,
+        "hint": "把两个长度的小数点对齐，再把相同数位相加。",
+        "audio": {
+          "question": "/audio/52/5283a324a0b2b2c3ee914a9b0822ffe67511cbe4863e29ce96e89aa8761c402d.mp3",
+          "explanation": "/audio/b5/b58f749ba94c6570dd86fa6fde4a47476b929986481a20718cdda721fd629063.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "true_false",
+        "question": "比较5.06和5.6时，5.06比5.6大。",
+        "options": [],
+        "answer": "错",
+        "explanation": "两个数的整数部分都是5。比较小数部分时，5.6可以写成5.60；因为6个十分之一大于0个十分之一，所以5.06小于5.6。",
+        "knowledge_point": "存零用钱",
+        "difficulty": 2,
+        "score": 10,
+        "id": 79004,
+        "hint": "整数部分相同，就从小数点后的第一位开始比较。",
+        "audio": {
+          "question": "/audio/48/486ce1e6fecb319e0990a1bc5047c9405ae4bc3e67957e23b8814cbce524d8f0.mp3",
+          "explanation": "/audio/d1/d1f294b179e078e451eda5ed90b0b997bdc52b38eed4a84ec361054ba66964b5.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "fill_blank",
+        "question": "量杯里有2.4升清水，加入一些水后达到4.1升。加入了____升水。",
+        "options": [],
+        "answer": "1.7",
+        "explanation": "加入的水量等于最后的水量减去原有水量：4.1减2.4等于1.7。检查时，2.4加1.7正好是4.1。",
+        "knowledge_point": "竹子的生长",
+        "difficulty": 2,
+        "score": 10,
+        "id": 79005,
+        "hint": "用量杯里的总水量减去原有水量。",
+        "audio": {
+          "question": "/audio/30/3029fdaabb39a5c8d2785333230426324214e1439cef2a8f5cefa077a80d0999.mp3",
+          "explanation": "/audio/1c/1c3af7f0f0fe803fe7d9b42db6954db4c12a4af5a093e7a17f26a6ef4233e678.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "choice",
+        "question": "阿杰把2.7+1.8算成3.15。选出正确的订正说法。",
+        "options": [
+          "把小数点向左移动一位，结果是0.45。",
+          "把两个小数点后面的数字直接接在一起，结果是2.718。",
+          "只把整数部分相加，结果是3.0。",
+          "小数点对齐计算，十分位相加满十向个位进一，结果是4.5。"
+        ],
+        "answer": "D",
+        "explanation": "计算小数加法要先对齐小数点。7个十分之一加8个十分之一是15个十分之一，需要向个位进一，所以2.7加1.8等于4.5。把4.5减去1.8可以检查，结果是2.7。",
+        "knowledge_point": "生活中的小数",
+        "difficulty": 2,
+        "score": 10,
+        "id": 79006,
+        "hint": "先让小数点对齐，再检查十分位相加后是否需要进一。",
+        "audio": {
+          "question": "/audio/a3/a36e3f0e3d1772d4a412ca9a4ab709640f7099a319946902bc9eb158cc2da768.mp3",
+          "explanation": "/audio/a3/a3fb67a03f6452358a493a85060d697cd9185d8de2a7655d5c8bd4ff39a506e2.mp3",
+          "options": [
+            "/audio/48/487ec4de8915ba45d9191e84370cc2a00f67014ce1bd118cfaf29de1758d99db.mp3",
+            "/audio/12/12f4ea14f149c3391e4000b35ebd5a7dbace70925482c550bc4bf29b0b555310.mp3",
+            "/audio/c1/c1cd195d7a1f7f063363d36029f75e745c6dd96e972464c9bb9e1f0c12bcd835.mp3",
+            "/audio/61/61144a057a860ec93a6c03683c03fab3b70bc2e1ef0cbf4aaa54d483949001b4.mp3"
+          ]
+        }
+      }
+    ]
+  },
+  "knowledge_summary": [
+    {
+      "point": "水果店",
+      "core_concept": "以元为单位时，整数部分表示元，小数点后第一位表示角，第二位表示分。",
+      "key_formula": "如3.2元就是3元2角",
+      "tips": "先读清题目条件，再列式计算，最后检查结果是否合理。",
+      "common_mistakes": [
+        "没有读清题目条件就列式。",
+        "计算后忘记检查或写单位。"
+      ],
+      "audio": {
+        "point": "/audio/04/04405b38f65e2db9ad7803208e909ec016c3b99ad394984438d7470459594f7b.mp3",
+        "core_concept": "/audio/03/039adf51ea9d53e7b4d696efd05054a6163f373aef90cc91633527a6963f7f63.mp3",
+        "key_formula": "/audio/bb/bba9b882e415df9a13e036cdfe5fb03bfa357a1c23fd55148302f7c31208f1c7.mp3",
+        "tips": "/audio/09/094cd5ce3b680de52e3e7ba1b327e42c57b59bdfca15438377eeb07fbaf28c03.mp3",
+        "common_mistakes": [
+          "/audio/bb/bb18f26de0af9cf4cadfeb96184b167db6e3c7de6a872141fd52fdb578db2a13.mp3",
+          "/audio/8c/8c3635bd689d9ff4a7ba8b57c07c344d1c4c1376c64d78bc5d0379e05c02eed0.mp3"
+        ]
+      }
+    },
+    {
+      "point": "量身高",
+      "core_concept": "身高用米作单位时，1米30厘米可以写成1.30米。",
+      "key_formula": "1米＝100厘米",
+      "tips": "先读清题目条件，再列式计算，最后检查结果是否合理。",
+      "common_mistakes": [
+        "没有读清题目条件就列式。",
+        "计算后忘记检查或写单位。"
+      ],
+      "audio": {
+        "point": "/audio/fd/fd8133839f68c4a663df113c2e5eaf269ba6e5f9b67e0c4e96f789c89f69b4fc.mp3",
+        "core_concept": "/audio/0d/0da06f5544b110146021ced7c363190be917a1320ae4fcfb02a0cea9c41dbbd0.mp3",
+        "key_formula": "/audio/f3/f377638e4e7e20e788a44e81031f8efa6798a13bd652e98237a4b6bdf1cdacf8.mp3",
+        "tips": "/audio/09/094cd5ce3b680de52e3e7ba1b327e42c57b59bdfca15438377eeb07fbaf28c03.mp3",
+        "common_mistakes": [
+          "/audio/bb/bb18f26de0af9cf4cadfeb96184b167db6e3c7de6a872141fd52fdb578db2a13.mp3",
+          "/audio/8c/8c3635bd689d9ff4a7ba8b57c07c344d1c4c1376c64d78bc5d0379e05c02eed0.mp3"
+        ]
+      }
+    },
+    {
+      "point": "货比三家",
+      "core_concept": "比小数大小，先比整数部分，整数部分相同，再从十分位起逐位比较。",
+      "key_formula": "先比整数部分，再比小数部分",
+      "tips": "先读清题目条件，再列式计算，最后检查结果是否合理。",
+      "common_mistakes": [
+        "没有读清题目条件就列式。",
+        "计算后忘记检查或写单位。"
+      ],
+      "audio": {
+        "point": "/audio/22/22fde269d273983c2450858da61327dad3dc976eafbe5d62f3a4e9e1ec89db0a.mp3",
+        "core_concept": "/audio/65/65830264c9440ed9adffbd4995fd3d46ef81f63dd1f66d226abec33c334e6418.mp3",
+        "key_formula": "/audio/a0/a023bb0ba61fd76811fdc0061fe798cb878f6cc30a5923f6f97a18bae76a8ece.mp3",
+        "tips": "/audio/09/094cd5ce3b680de52e3e7ba1b327e42c57b59bdfca15438377eeb07fbaf28c03.mp3",
+        "common_mistakes": [
+          "/audio/bb/bb18f26de0af9cf4cadfeb96184b167db6e3c7de6a872141fd52fdb578db2a13.mp3",
+          "/audio/8c/8c3635bd689d9ff4a7ba8b57c07c344d1c4c1376c64d78bc5d0379e05c02eed0.mp3"
+        ]
+      }
+    },
+    {
+      "point": "存零用钱",
+      "core_concept": "小数加法要把小数点对齐，再按整数加法计算。",
+      "key_formula": "小数点对齐再相加",
+      "tips": "先读清题目条件，再列式计算，最后检查结果是否合理。",
+      "common_mistakes": [
+        "没有读清题目条件就列式。",
+        "计算后忘记检查或写单位。"
+      ],
+      "audio": {
+        "point": "/audio/f0/f0f7a315ac9401d696a43f29a2a3dd7df3a5340e43fcf51066d4572a1ac6a534.mp3",
+        "core_concept": "/audio/e8/e8925d2258f00e8c96c304638914a6a2882206965b1c88c1570679c6b2d0e9a4.mp3",
+        "key_formula": "/audio/bc/bc16170ea2f84ac9b10137ee0d77330cf28eb1827d9978aee9912bb52c48abe5.mp3",
+        "tips": "/audio/09/094cd5ce3b680de52e3e7ba1b327e42c57b59bdfca15438377eeb07fbaf28c03.mp3",
+        "common_mistakes": [
+          "/audio/bb/bb18f26de0af9cf4cadfeb96184b167db6e3c7de6a872141fd52fdb578db2a13.mp3",
+          "/audio/8c/8c3635bd689d9ff4a7ba8b57c07c344d1c4c1376c64d78bc5d0379e05c02eed0.mp3"
+        ]
+      }
+    },
+    {
+      "point": "竹子的生长",
+      "core_concept": "小数减法也要把小数点对齐，再按整数减法计算。",
+      "key_formula": "小数点对齐再相减",
+      "tips": "先读清题目条件，再列式计算，最后检查结果是否合理。",
+      "common_mistakes": [
+        "没有读清题目条件就列式。",
+        "计算后忘记检查或写单位。"
+      ],
+      "audio": {
+        "point": "/audio/ef/ef3f1b2fd3212953931876bb61909807816197008c0179c3ddfa5849ad2d21ef.mp3",
+        "core_concept": "/audio/45/45a981e74d9abb95c6cbdee24b27c8cf2b150ed007111371add81f5f9af10ea5.mp3",
+        "key_formula": "/audio/57/57757579bdb7ab8c0c4bfd41263bfc549f821b1c848b7a02d3dccd21a9f89bb0.mp3",
+        "tips": "/audio/09/094cd5ce3b680de52e3e7ba1b327e42c57b59bdfca15438377eeb07fbaf28c03.mp3",
+        "common_mistakes": [
+          "/audio/bb/bb18f26de0af9cf4cadfeb96184b167db6e3c7de6a872141fd52fdb578db2a13.mp3",
+          "/audio/8c/8c3635bd689d9ff4a7ba8b57c07c344d1c4c1376c64d78bc5d0379e05c02eed0.mp3"
+        ]
+      }
+    },
+    {
+      "point": "生活中的小数",
+      "core_concept": "生活中价格、身高、体重常用小数表示，读小数时小数点读作“点”。",
+      "key_formula": "如4.4读作四点四",
+      "tips": "先读清题目条件，再列式计算，最后检查结果是否合理。",
+      "common_mistakes": [
+        "没有读清题目条件就列式。",
+        "计算后忘记检查或写单位。"
+      ],
+      "audio": {
+        "point": "/audio/a0/a089a236de3e801879c08e7c05cbf49447423327fee4a2af4b33f8f68cf9a7a5.mp3",
+        "core_concept": "/audio/75/75588db54a5201bfff7c6cee00c3cee75ef2890fcc67ac4a14dc46622d3bb1a5.mp3",
+        "key_formula": "/audio/e3/e329245a5a8ad96871301392295731f97e0efedf327422562538f4a28c7d8ef7.mp3",
+        "tips": "/audio/09/094cd5ce3b680de52e3e7ba1b327e42c57b59bdfca15438377eeb07fbaf28c03.mp3",
+        "common_mistakes": [
+          "/audio/bb/bb18f26de0af9cf4cadfeb96184b167db6e3c7de6a872141fd52fdb578db2a13.mp3",
+          "/audio/8c/8c3635bd689d9ff4a7ba8b57c07c344d1c4c1376c64d78bc5d0379e05c02eed0.mp3"
+        ]
+      }
+    }
+  ],
+  "exam_knowledge": {
+    "point": "认识小数·单元挑战",
+    "core_concept": "小数挑战：比大小先比整数部分，加减法小数点对齐。",
+    "key_formula": "小数点对齐再计算",
+    "tips": "先读清题目条件，再列式计算，最后检查结果是否合理。",
+    "common_mistakes": [
+      "没有读清题目条件就列式。",
+      "计算后忘记检查或写单位。"
+    ],
+    "audio": {
+      "point": "/audio/02/02dd49bc65fc929aeca3d14e63e2ee248cc720916315c81557e58cca67a12007.mp3",
+      "core_concept": "/audio/f4/f4dc97f2a00b747d01d96b693d5ab9a7f11ab880fda4c7ab465f07c3bce3470c.mp3",
+      "key_formula": "/audio/70/70f1533c0943b404b097d0c61c4fb66a73affe886af3bc57ae9763aa6a3c9bcb.mp3",
+      "tips": "/audio/09/094cd5ce3b680de52e3e7ba1b327e42c57b59bdfca15438377eeb07fbaf28c03.mp3",
+      "common_mistakes": [
+        "/audio/bb/bb18f26de0af9cf4cadfeb96184b167db6e3c7de6a872141fd52fdb578db2a13.mp3",
+        "/audio/8c/8c3635bd689d9ff4a7ba8b57c07c344d1c4c1376c64d78bc5d0379e05c02eed0.mp3"
+      ]
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "voices": {
+    "zh": "zh-CN-XiaoxiaoNeural",
+    "en": "en-US-AnaNeural"
+  },
+  "rate": "-5%",
+  "clips": 74788,
+  "uniqueByLanguage": {
+    "zh": 68506,
+    "en": 6282
+  },
+  "prompts": 40086,
+  "replacements": 45144,
+  "documents": 3301,
+  "parts": 16,
+  "retired": 36011,
+  "incomplete": 0,
+  "partial": false,
+  "artifacts": {
+    "catalog.sqlite": "f927e7438a4bfc7671ef75b43091782d51c433d23461a4b46616cc4aaf61a4e6",
+    "voice-0.csta": "91ec7ea368da60a92b63d1804bbfc8e78cb8962e54d0504ab73995bafd409bd9",
+    "voice-1.csta": "93a9458de7f56da0509a64659f001e3216f9b3466da3bcaf463f4cb1a934d4ec",
+    "voice-10.csta": "07e6a8cffbbbaa7e45a9496ca999cbd017d5e9ee0ff718d32cca91050819dde8",
+    "voice-11.csta": "08faf680b72d98453ccfad8b49c07fa9de462df3400ed4df64636321dbc3a5d2",
+    "voice-12.csta": "7aa53837f973573427a44ef6f9a6476c8ab1ff2fb1e22ddfc99bfc26b84e012b",
+    "voice-13.csta": "377b425d8c6da2140564cbff46349a877e4e83f66a55d37b4d47346b7d06f7b6",
+    "voice-14.csta": "b6d8ef130c5a0e7e995708503e83164e98a2446d7f78e50494a5eafd9fe58204",
+    "voice-15.csta": "7c2663f0bb04aca3be933c2bb85e2559842a300383a002443e19bbf13a281298",
+    "voice-2.csta": "b70a2ac2889ed2cdffb4c30d15b422aa0f92aa2d83e0eb27000d7bd71c5f120c",
+    "voice-3.csta": "51dc263e9e62d14e47dbe682e2a824b0ced529b195b909a459162d1182fe2678",
+    "voice-4.csta": "56bed9b24fb7ec0afa44e0167b40de73c9977cfd258ef94ff0551f019c79f62d",
+    "voice-5.csta": "7c22541acff236f305bff592d3893276836b1aafa5740ba2250fb04850dfefed",
+    "voice-6.csta": "303c91358202b195775171653210268348a339d78cb80f3c32364842b4d0954a",
+    "voice-7.csta": "e992566a147c56f6390a262fc5c868b69135340cad7eb1eb4f0050f525489068",
+    "voice-8.csta": "903f52088f4dd214da10bae469d934e77c0bcadab2db6997ba242f91216223b9",
+    "voice-9.csta": "95e5916b4f8712a7149474bc2a0715e97d5eac528d97a36e159f926e1a428377"
+  },
+  "bytes": 1447581921,
+  "books": 97,
+  "fields": 441743
+}

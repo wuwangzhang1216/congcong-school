@@ -6,6 +6,7 @@ enum AppRoute: Hashable {
     case bookList(grade: Int)
     case bookDetail(bookId: String)
     case lesson(bookId: String, lessonId: String)
+    case resumeLesson(bookId: String, lessonId: String)
     case lessonResult(LessonRunResult)
     case review
     case reviewRunner
@@ -16,7 +17,7 @@ enum AppRoute: Hashable {
     case reading(bookId: String)
     case passageReader(bookId: String, passageId: String)
     case shop
-    case profile
+    case quests
     case settings
     /// 单元知识手册（Wave E2）：聚合该单元各课 knowledge 的左右滑卡片页。
     case guide(bookId: String, unitNumber: Int)
@@ -55,6 +56,7 @@ struct LessonRunResult: Hashable {
     let questionCount: Int
     let correctCount: Int
     var outcome: LessonOutcome = LessonOutcome()
+    var missedIDs: Set<Int> = []
     var accuracy: Double {
         guard questionCount > 0 else { return 0 }
         return Double(correctCount) / Double(questionCount)

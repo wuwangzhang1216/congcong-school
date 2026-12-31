@@ -51,34 +51,43 @@
 
 ## 教材与语音
 
-截图中的 iOS 开发版配套 [v1.9.1 教材与语音包](https://github.com/wuwangzhang1216/congcong-school/releases/tag/v1.9.1-ios-resources)。**内置一年级上册数学的旧版和修订版，含完整练习与语音**。其余 93 册按需下载。在「我的 → 下载管理」里搜索年级、学科或书名，下载完成后就能离线使用。移除下载会保留学习记录。
+当前源码配套 [v1.9.6 iOS 教材与语音包](https://github.com/wuwangzhang1216/congcong-school/releases/tag/v1.9.6-ios-resources)。内置一年级上册数学的旧版和修订版，以及三年级上册北师大版数学和沪教版英语。其余 93 册可在「我的 → 下载管理」中按需下载，移除下载会保留进度。
 
 | 学科 | 六三制 | 五四制 | 册数 |
 | --- | --- | --- | ---: |
-| 数学 | 人教版，一至六年级 | 青岛版，一至五年级 | 31 |
+| 数学 | 人教版，一至六年级，另有北师大版三上 | 青岛版，一至五年级 | 32 |
 | 语文 | 统编版，一至六年级 | 一至五年级专题练习 | 25 |
-| 英语 | 人教版 PEP，三至六年级，另有精通版五上 | 鲁科版，三至五年级 | 16 |
+| 英语 | 人教版 PEP，三至六年级，另有精通版五上和沪教版三上 | 鲁科版，三至五年级 | 17 |
 | 科学 | 教科版，一至六年级 | 青岛版，一至五年级 | 23 |
 
-共 **95 册**，六三制 59 册，五四制 36 册，合计包含 14 册兼容旧版。5,158 节常规课有 32,108 道练习，721 组单元挑战有 7,452 道题。题干、选项和解析均配有语音。部分语文和英语课本另有插画故事，共 284 篇。跨教材复用的内容按册统计，五四制语文按单元选编练习和听读。
+[新增三年级上册两册教材](docs/grade-three-editions.md)，含 504 道课堂练习与挑战题、80 篇故事和 640 道阅读理解题。
 
-[下载 v1.9.1 逐册目录（JSON）](https://github.com/wuwangzhang1216/congcong-school/releases/download/v1.9.1-ios-resources/seed-index.json) · [五四制教材来源](docs/five-four-2026-10-27/README.md) · [五四制语文与精通英语补充说明](docs/local-content-2026-12-22.md)
+全书架 **97 册**，其中六三制 61 册、五四制 36 册，包含 14 册兼容旧版。5,223 节常规课有 32,498 道练习，740 组单元挑战有 7,566 道题。另有 3,404 篇阅读故事、27,048 道阅读理解题。全部练习合计 67,112 道，跨教材复用的内容按册统计。
+
+构建 8 起优先通过 CloudFront 下载东京 S3 中的资源。遇到网络超时、预算保护返回 503、其他 HTTP 错误或文件校验失败时，自动切换到 GitHub Releases 官方地址。构建 7 的顺序相反。两条线路使用相同的资源包，安装前会校验 SHA-256。[查看 iPhone 和 iPad 验收记录](apps/mobile/store-next/验收报告.md)
+
+旧版 [v1.9.3 教材与语音包](https://github.com/wuwangzhang1216/congcong-school/releases/tag/v1.9.3-ios-resources) 覆盖 95 册教材。按生成记录，35,285 道练习标记为改写，4,275 道标记为保留。选择题占比从约 47% 降至约 27%。全部 39,560 道题的题干、选项与解析均有配音。[查看验收明细](docs/ios-resources-v1.9.3.md) · [查看逐册统计](docs/ios-resources-v1.9.3.csv)
+
+新版题库按题干重新比对，发现 v1.9.3 中另有 4,003 道标记为改写的练习仍沿用最初的题干。两组共 8,278 道已用 Luna High 重新出题并配音，保留原题目 ID。配对与排序在这批题中由 132 道增至 3,188 道。[查看 24 道新旧题对照](docs/luna-stems-8278.md)
+
+[下载 v1.9.6 逐册目录（JSON）](https://github.com/wuwangzhang1216/congcong-school/releases/download/v1.9.6-ios-resources/seed-index.json) · [五四制教材来源](docs/five-four-2026-10-27/README.md) · [五四制语文与精通英语补充说明](docs/local-content-2026-12-22.md)
 
 ## 从源码运行 iOS 版
 
-原生客户端用 SwiftUI 开发，需要 macOS、Xcode 16+ 和 [XcodeGen](https://github.com/yonaskolb/XcodeGen)。下面用 Homebrew 安装 XcodeGen。首次构建需要联网获取 ZIPFoundation。运行内置课程无需安装 Web 环境或下载全套资源。
+原生客户端用 SwiftUI 开发，需要 macOS、Xcode 16+ 和 [XcodeGen](https://github.com/yonaskolb/XcodeGen)。下面用 Homebrew 安装 XcodeGen。首次构建需要 Python 3、curl 和网络连接。先恢复约 1.75 GB 的内置资源，再生成工程。恢复脚本校验 SHA-256，跳过已验证的文件，保留本地修改。Xcode 会获取 ZIPFoundation。
 
 ```sh
 git clone https://github.com/wuwangzhang1216/congcong-school.git
 cd congcong-school/apps/mobile
 brew install xcodegen
+python3 ../../scripts/restore-ios-resources.py
 xcodegen generate
 open ChinaTextbookStudy.xcodeproj
 ```
 
 在 Xcode 中选择 `ChinaTextbookStudy` 和一个 iPhone 或 iPad 模拟器，按 **⌘R** 运行，按 **⌘U** 测试。首次打开时选一年级上册数学修订版，设好每日目标，跳过提醒就能开始第一课。
 
-直接安装请用 [App Store](https://apps.apple.com/cn/app/id6826962612)。GitHub 上的 `v1.9.1` 是教材和语音资源版本号，分册压缩包供 App 按需下载。另见[商店构建与验证记录](apps/mobile/APPSTORE.md)。
+直接安装请用 [App Store](https://apps.apple.com/cn/app/id6826962612)。GitHub 上的 `v1.9.6` 是教材和语音资源版本号，分册压缩包供 App 按需下载。另见[商店构建与验证记录](apps/mobile/APPSTORE.md)。
 
 <details>
 <summary>开发入口与测试</summary>

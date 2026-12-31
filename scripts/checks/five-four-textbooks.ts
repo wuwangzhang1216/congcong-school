@@ -1,7 +1,9 @@
 /** Verify real generated five-four resources, grading and isolated progress keys. */
+import { checkSingleChoice } from './choice-key';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
 import { gradeAnswer } from '../../packages/core/src/grade';
 import { computeChestsForBook } from '../../packages/core/src/chestLogic';
 import { readingId } from '../../packages/core/src/reading';
@@ -11,10 +13,10 @@ const root = process.argv[2] ?? 'apps/web/public';
 const read = (p: string) => JSON.parse(readFileSync(p, 'utf8'));
 const catalog = read('content/editions/five-four/catalog.json');
 const books: Book[] = read(`${root}/data/index.json`).books;
-const parallel = books.filter(b => b.schoolSystem === '5-4');
+const parallel = books.filter(b => b.schoolSystem === '5-4' && !b.id.endsWith('-54-practice'));
 assert.equal(parallel.length, 26);
 assert.deepEqual(parallel.map(b => b.id).sort(), catalog.books.map((b: any) => b.id).sort());
-assert.equal(books.filter(b => !b.supersededBy && b.schoolSystem !== '5-4').length, 44 + (existsSync('content/editions/jingtong/english-g5up-2026.json') ? 1 : 0));
+assert.equal(books.filter(b => !b.supersededBy && b.schoolSystem !== '5-4').length, 44 + read('content/editions/parallel.json').length);
 const legacyIds = new Set(books.filter(b => b.schoolSystem !== '5-4').map(b => b.id));
 let lessons = 0, questions = 0, readings = 0;
 const audio = (value: string | undefined) => {
@@ -68,10 +70,7 @@ for (const plan of catalog.books) {
         studentProse(q.explanation);
         assert.equal(gradeAnswer(q,''),false);
         if(q.type === 'choice') {
-          assert.equal(q.options.length,4);assert.equal(new Set(q.options).size,4);
-          const results = q.options.map((_,i)=>gradeAnswer(q,String.fromCharCode(65+i)));
-          assert.equal(results.filter(Boolean).length,1,q.question);
-          assert.equal(q.options[results.findIndex(Boolean)],q.answer,q.question);
+          checkSingleChoice(q);
         } else {
           assert.equal(gradeAnswer(q,q.answer),true,q.question);
           if(q.type === 'true_false') assert.equal(gradeAnswer(q,q.answer === '对' ? '错':'对'),false,q.question);
@@ -95,6 +94,12 @@ for (const plan of catalog.books) {
     }
   }
 }
+// Preserve the original recording check and the reviewed replacement in the Luna library.
+function checkCorrectionVoice(url: string | undefined, original: string, lunaDigest: string) {
+  if (url === original) return;
+  assert.ok(url && url.endsWith(`.edge-${lunaDigest.slice(0,12)}.mp3`));
+  assert.equal(createHash('sha256').update(readFileSync(path.join(root, url))).digest('hex'), lunaDigest);
+}
 // A model-reviewed draft had a wrong total despite correct intermediate prices.
 // Keep an independently solved regression, including the replacement narration.
 const fixedLesson: Lesson = read(`${root}/data/books/g3up-54-qingdao/lessons/g3up-54-qingdao-u104-kp17.json`);
@@ -104,7 +109,7 @@ assert.equal(gradeAnswer(fixedPrice, '1680'), true);
 assert.equal(gradeAnswer(fixedPrice, '1440'), false);
 const correction = read('content/editions/five-four/source-corrections.json').corrections.find((r: any) => r.questionId === 1040098);
 assert.equal(correction.status, 'corrected_content_and_replacement_edge_aac_verified');
-assert.equal(fixedPrice.audio?.explanation, correction.replacementAudio[0].url);
+checkCorrectionVoice(fixedPrice.audio?.explanation, correction.replacementAudio[0].url, 'd972641775d588162d61b991818bff76945f54e59124b580631ee135a9b951f7');
 // Three face pairs: 2 × (45 + 18 + 10) is 146, rather than the draft's 158.
 const surfaceLesson: Lesson = read(`${root}/data/books/g5up-54-qingdao/lessons/g5up-54-qingdao-u3-kp15.json`);
 const surfaceArea = surfaceLesson.questions.find(q => q.id === 30087)!;
@@ -113,5 +118,5 @@ assert.equal(gradeAnswer(surfaceArea, '146'), true);
 assert.equal(gradeAnswer(surfaceArea, '158'), false);
 const surfaceCorrection = read('content/editions/five-four/source-corrections.json').corrections.find((r: any) => r.questionId === 30087 && r.bookId === 'g5up-54-qingdao');
 assert.equal(surfaceCorrection.status, 'corrected_content_and_replacement_edge_aac_verified');
-assert.equal(surfaceArea.audio?.explanation, surfaceCorrection.replacementAudio[0].url);
+checkCorrectionVoice(surfaceArea.audio?.explanation, surfaceCorrection.replacementAudio[0].url, '48c8f7694009b9e8d419c2b8a7cb38fdf786893b5c79fcafb506297ed98985e1');
 console.log(`PASS five-four textbooks: 26 independent books, ${lessons} lessons, ${questions} questions with actual grading, ${readings} source readings, MP3 coverage and unchanged six-three fallbacks.`);

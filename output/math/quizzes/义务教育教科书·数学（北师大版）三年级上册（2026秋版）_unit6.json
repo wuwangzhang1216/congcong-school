@@ -1,0 +1,829 @@
+{
+  "textbook": "（根据2022年版课程标准修订）义务教育教科书·数学三年级上册（北师大版·2026秋版）",
+  "unit": "乘除法的应用（二）",
+  "unit_number": 6,
+  "unit_test": {
+    "title": "乘除法的应用（二）·配套练习",
+    "total_score": 240,
+    "time_minutes": 24,
+    "questions": [
+      {
+        "type": "fill_blank",
+        "question": "园艺社每行插23株秧苗，插了3行。把23×3拆成20×3＋3×3，先求个位部分，3×3＝____（株）。",
+        "options": [],
+        "answer": "9",
+        "explanation": "个位部分是3×3＝9株。检查时，整十部分20×3＝60，60＋9＝69，与23×3相符。",
+        "knowledge_point": "包饺子",
+        "difficulty": 1,
+        "score": 10,
+        "id": 60001,
+        "hint": "先看23的个位，再乘行数3。",
+        "audio": {
+          "question": "/audio/6f/6f615e0bf229ac11e0a9e6a08bad5f8aaf824e2fe2bea48dfcbd8a5551619221.mp3",
+          "explanation": "/audio/28/285f4226503abc1003489375efbf742811b4a5a106142bb28c7110fd835aa8e2.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "matching",
+        "question": "把前四个算式依次标为A、B、C、D，后四个依次标为1、2、3、4。将每个乘法算式与相应的拆分算式配对。",
+        "options": [
+          "26×3",
+          "14×5",
+          "32×2",
+          "23×4",
+          "30×2＋2×2",
+          "20×4＋3×4",
+          "10×5＋4×5",
+          "20×3＋6×3"
+        ],
+        "answer": "A-4,B-3,C-1,D-2",
+        "explanation": "把每个两位数拆成整十数和个位数，再分别乘同一个一位数。例如，26×3要拆成20×3和6×3。逐项核对两部分相加，四组都能对应。",
+        "knowledge_point": "包饺子",
+        "difficulty": 1,
+        "score": 10,
+        "id": 60002,
+        "hint": "先看每个乘法算式的整十部分和个位部分。",
+        "audio": {
+          "question": "/audio/6d/6d27046720b3c91da8a609bb86c5db8fc60f70689a78749e8a0ba344f31e29c8.mp3",
+          "explanation": "/audio/0f/0ff1bbaa6c9efecaaedae35b91cfcc83c49d3f2cc082ede183ebed2748f66def.mp3",
+          "options": [
+            "/audio/2b/2bf7a081f7f4028df4bf3172a7f0b2bf0eca3a03703fffee79d2f5ba60d62973.mp3",
+            "/audio/51/51ce69f10904498b1bb9db7546c28aa2dfbb3f872f645d58ebd49bbf23bfbecd.mp3",
+            "/audio/45/457408392e0d962218127f8b8f0286acba5f2cef026fa0a9024c26634edab020.mp3",
+            "/audio/12/127a32e65ad77e1ee420e56af20daaa96a537c56cbe1811cdc76e8a516709e3f.mp3",
+            "/audio/21/21e1ef8f10149dda534edcabae72062461e23e50f5e89f9265e2977022cb1e3c.mp3",
+            "/audio/5a/5aea797f5c929077d3e20ca4672e34d7daa82c3c45b8b5bfdad0170894dcf624.mp3",
+            "/audio/07/0726c1b70588fc40d26f30a478fa2c525355b612c9c99ecd303dc146e53470d6.mp3",
+            "/audio/be/be0ab402da05e820101648bb000728a8f53e03db621e9388a0886d946909ddc4.mp3"
+          ]
+        }
+      },
+      {
+        "type": "calculation",
+        "question": "用拆分法计算：34×3＝30×3＋4×3＝____。",
+        "options": [],
+        "answer": "102",
+        "explanation": "30×3＝90，4×3＝12，90＋12＝102。34接近30，乘3的结果应接近90；102是合理的。",
+        "knowledge_point": "包饺子",
+        "difficulty": 1,
+        "score": 10,
+        "id": 60003,
+        "hint": "先分别求出两个乘积，再把它们相加。",
+        "audio": {
+          "question": "/audio/e4/e4d6b4cf398ab5eaed4910c355fe4f54a5a157d9f0c01ca8b69e6948bf864e63.mp3",
+          "explanation": "/audio/ad/ad4ac7182140b2d2fd1b5fb4003b0bbead184b9dede46487d631450edfb6a93c.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "choice",
+        "question": "小禾写道：28×3＝20×3＋8＝68。下面哪条改法能把乘法分拆正确？",
+        "options": [
+          "20×3＋8×2＝76",
+          "20×3＋8＝68",
+          "20×3＋8×3＝68",
+          "20×3＋8×3＝84"
+        ],
+        "answer": "D",
+        "explanation": "28要拆成20和8，两部分都要乘3，所以应算20×3＋8×3＝60＋24＝84。用28接近30来检查，28×3应略小于90，84合理。",
+        "knowledge_point": "包饺子",
+        "difficulty": 1,
+        "score": 10,
+        "id": 60004,
+        "hint": "把28拆成20和8后，两个部分都要乘3。",
+        "audio": {
+          "question": "/audio/60/60e760f4e87a2b379826c921a13f373fd115f8023158565c0366d12cc4a9ada0.mp3",
+          "explanation": "/audio/3f/3f9c5cdee5296e343906b967a50d3f4fcc958b8969ac36cd2e3eed5320a3f6e7.mp3",
+          "options": [
+            "/audio/a7/a73de70f322db84861dea2d6f6bb48178ee498b7407d7dd4cc899ac6ecbc8d44.mp3",
+            "/audio/01/019ac1c8a22ef34d90a6e378787bfe9c85aeb3a5e4cd74c5870b2dc67619f393.mp3",
+            "/audio/b4/b4473c510f73576d74743e2fb62e45d5c9093691743e86e19b6ce7e70724584e.mp3",
+            "/audio/c3/c38b3dba3388dc999fd72bff10ea4de18a1be50e1861f0077daf061099e2bc52.mp3"
+          ]
+        }
+      },
+      {
+        "type": "true_false",
+        "question": "把19×4拆成10×4＋9×4，结果是76。",
+        "options": [],
+        "answer": "对",
+        "explanation": "10×4＝40，9×4＝36，40＋36＝76，所以这句话正确。两部分合起来是19，计算结果也与19×4相符。",
+        "knowledge_point": "包饺子",
+        "difficulty": 1,
+        "score": 10,
+        "id": 60005,
+        "hint": "先分别检查10×4和9×4的积。",
+        "audio": {
+          "question": "/audio/e3/e33549d729dc28ed02ce1963c231c79cc2f1615ed1cba5cdbd884daa70332d02.mp3",
+          "explanation": "/audio/4f/4fc9f14943dfd5a6cc4f2249668f57dee65e03fdedd0abb6b9d50da76cb5a8d2.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "word_order",
+        "question": "按计算26×3的先后顺序排列步骤，组成从拆分到求积的完整过程。",
+        "options": [
+          "分别算20×3和6×3",
+          "把两个积相加",
+          "得到78",
+          "把26拆成20和6"
+        ],
+        "answer": "把26拆成20和6,分别算20×3和6×3,把两个积相加,得到78",
+        "explanation": "先把26拆成20和6，再分别乘3，得到60和18；把两个积相加，结果是78。检查：26×3应略小于30×3＝90，78合理。",
+        "knowledge_point": "包饺子",
+        "difficulty": 1,
+        "score": 10,
+        "id": 60006,
+        "hint": "先找出把26分成整十数和个位数的步骤。",
+        "audio": {
+          "question": "/audio/f2/f28bf62006c60cba9ccb08b78ec9e8087fcb4d17ce68629d0ec19ea83e3d2dc8.mp3",
+          "explanation": "/audio/ed/edba600445a9698633d0e190e1363abfecfede87e135318d382e0ab1efb41f71.mp3",
+          "options": [
+            "/audio/e3/e32b78724aa81a0b8ff395f899d321c7cdd73098b7223ab4226413578b9c8a5d.mp3",
+            "/audio/3e/3e3e24b1a47fba0dd42d822c32277f406cd18b9a7d09aa53b9b1bfa2a0df27f0.mp3",
+            "/audio/45/45197e62cec7e39e56e25cb943b4d8b04791ae42f9a3aa1175ce1807c30a40a0.mp3",
+            "/audio/26/267b954f6ccff8a5157d0006b61118b9012bf6849f63956c4c14306b95de0d65.mp3"
+          ]
+        }
+      },
+      {
+        "type": "choice",
+        "question": "展览馆的儿童导览册每本23元，老师要给4名讲解员各领一本。核对清单时，应记下哪项总价？",
+        "options": [
+          "92元",
+          "82元",
+          "96元",
+          "102元"
+        ],
+        "answer": "A",
+        "explanation": "每本23元，买4本就是23×4。3×4得12，个位写2并向十位进1；2×4再加进位1得9，所以总价是92元。",
+        "knowledge_point": "需要多少钱",
+        "difficulty": 1,
+        "score": 10,
+        "id": 60101,
+        "hint": "先用每本的价钱乘册数，再核对乘法中的进位。",
+        "audio": {
+          "question": "/audio/1a/1a25ece45e43584c91dd54be34869db2bdf873bbf754fa88c57da39979e6bd03.mp3",
+          "explanation": "/audio/ed/eda414d6cda06fbe4617908efef345bedc57be778ef8cad55f65ee7702a860f2.mp3",
+          "options": [
+            "/audio/d4/d46a478cbf7c8c24cbd6a6b3e5f04d30a794238f378666c46f4361a216dbebba.mp3",
+            "/audio/97/97314d43ffeac136469e7d2c9df73856a46ae2d8dbb0f42738eaf657dd8d916e.mp3",
+            "/audio/be/be45aaf6b47ab076f1894d8c907e7b7ec958b5d25fe4e340a5e4324ada9315c4.mp3",
+            "/audio/39/394779a7259e9e0dc2a28f5fd44fd5c3f3529b53877545dab370cf278c1c020a.mp3"
+          ]
+        }
+      },
+      {
+        "type": "calculation",
+        "question": "舞台布置要买3卷灯带，每卷29元。总价是多少元？",
+        "options": [],
+        "answer": "87",
+        "explanation": "用单价乘数量：29×3。9×3得27，个位写7并向十位进2；2×3再加进位2得8，所以总价是87元。",
+        "knowledge_point": "需要多少钱",
+        "difficulty": 1,
+        "score": 10,
+        "id": 60102,
+        "hint": "把每卷的价钱重复相加3次，也可以用乘法计算。",
+        "audio": {
+          "question": "/audio/4d/4db747305372933d30f994bd2fb9d1c26ce48b05ac4c6e6984fe9ee50a5328b3.mp3",
+          "explanation": "/audio/4c/4c74f9ad91230dbcacb55314d6d88ae63e7bed7991f8c276b86501629581809f.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "matching",
+        "question": "把每种物品的单价和数量与总价配对。前四项依次标为A、B、C、D，后四项依次编号1、2、3、4。",
+        "options": [
+          "16元×4盒",
+          "23元×3袋",
+          "28元×5支",
+          "37元×2本",
+          "74元",
+          "64元",
+          "140元",
+          "69元"
+        ],
+        "answer": "A-2,B-4,C-3,D-1",
+        "explanation": "分别计算：16×4=64，23×3=69，28×5=140，37×2=74。因此A配2，B配4，C配3，D配1。",
+        "knowledge_point": "需要多少钱",
+        "difficulty": 1,
+        "score": 10,
+        "id": 60103,
+        "hint": "先算出每个左项的总价，再在右项中寻找相同的金额。",
+        "audio": {
+          "question": "/audio/9d/9d9d88adead44f58da7f29a53ede04d7ad08a0bce15156c7e0b0e5266bcbb8e1.mp3",
+          "explanation": "/audio/4f/4fcdd8e6daa8ef79f0d6bb1bdcfb44cd5a0b3cdc96de52400aaf67df3bc66e03.mp3",
+          "options": [
+            "/audio/91/91ac300e2484dd2bbb39a347572198c989ee1f5e2b5073db09b3b5bb75400d72.mp3",
+            "/audio/aa/aa598137c39cdd54f4b641fe5f69609bcd8205180ffef2178e0154060f123372.mp3",
+            "/audio/7e/7ea08645378ae2484126ceeedcd95ad13a47c73d2e8ae88cc0a9e1806f915660.mp3",
+            "/audio/31/3116b7f4a1572e93a99f224465836ee8c8c28fa31b73b8384a441a4d485ff8e6.mp3",
+            "/audio/f3/f3803c6d897519400f0e0fc6bff2a61beaeb71e43b506416a83fea3fb3c082ba.mp3",
+            "/audio/39/39547e0a65ab0e819e889b8a3321bf469f21ebb14db8f6006fdae7c4f7ce0cb9.mp3",
+            "/audio/68/6855eb31e358d38eac4ff769ffeacc88f4c9f555cf8b9c5fb9e681b372f369e1.mp3",
+            "/audio/af/af9a0f1c4ffe01cb5c2ebb1c3b29d247643595da6023031a45c22df7b59ab29b.mp3"
+          ]
+        }
+      },
+      {
+        "type": "fill_blank",
+        "question": "社区书角给7个班各订一套棋类活动包，每套26元，共需____元。",
+        "options": [],
+        "answer": "182",
+        "explanation": "总价等于单价乘数量，列式为26×7。6×7得42，个位写2并向十位进4；2×7再加进位4得18，所以共需182元。",
+        "knowledge_point": "需要多少钱",
+        "difficulty": 1,
+        "score": 10,
+        "id": 60104,
+        "hint": "先用每套的价钱乘套数，注意个位满十要向十位进位。",
+        "audio": {
+          "question": "/audio/0b/0b361a9e6d48801469e0b07d116c64dc695dc74a4acbe7f2d80103f15642b13a.mp3",
+          "explanation": "/audio/cf/cff07504e5996b00c8395b61568cedbc76cb49aebbdd6bab0fc036dfaeb8e2c5.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "true_false",
+        "question": "花店买4束同价的小花，每束18元。收银条写了68元，这张收银条的总价正确。",
+        "options": [],
+        "answer": "错",
+        "explanation": "每束18元，买4束应付18×4=72元，不是68元，所以收银条的总价不正确。",
+        "knowledge_point": "需要多少钱",
+        "difficulty": 1,
+        "score": 10,
+        "id": 60105,
+        "hint": "先算出4束小花应付的钱，再和收银条上的金额比较。",
+        "audio": {
+          "question": "/audio/d4/d43a05c9e7a1be987256a66f6397318ee4905a71a465daa08a8bffc7abff787a.mp3",
+          "explanation": "/audio/52/5211875082a8345740d86f9f2d9b9f2e97dc2792aa44a978f1ddf6899e295158.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "choice",
+        "question": "班级订了5个同款风筝，单个售价24元。小组把总价记录成120元。哪条乘法算式能核对这笔记录？",
+        "options": [
+          "120+24=5",
+          "120×5=24",
+          "24×5=120",
+          "24+5=120"
+        ],
+        "answer": "C",
+        "explanation": "核对总价要用单价乘数量。24×5=120，计算结果与记录的总价相同，所以第一条算式可以核对这笔记录。",
+        "knowledge_point": "需要多少钱",
+        "difficulty": 1,
+        "score": 10,
+        "id": 60106,
+        "hint": "用单个风筝的价钱乘订购数量，再看结果是否等于记录的总价。",
+        "audio": {
+          "question": "/audio/18/183b5f95ec2202e0d719aecc65b454be8b24077720a9c02b7550588fcd977c52.mp3",
+          "explanation": "/audio/b4/b45dc20bb4433c9bf3c806adf60c529a70a6ab657000c3fb8185981c7a1c6171.mp3",
+          "options": [
+            "/audio/03/0301631d608b74552d9fe183d6fcaf8ebe1549414e379749cac16e354bc94d09.mp3",
+            "/audio/09/095b554cd32a629eee055aab349c8c2edfa47acd7b166a9c9e0f0d44d0c2e12f.mp3",
+            "/audio/3d/3d1c7871d24557bdeafb2a12a11af8eb663225c832a7d90685fc74c326792028.mp3",
+            "/audio/5d/5d783385e54eb8d556a7c4c331a903e3860e2ba0d86c1a8b99bf9dea1580ca88.mp3"
+          ]
+        }
+      },
+      {
+        "type": "choice",
+        "question": "要检查540÷9的商是60，哪条乘法等式能作证？",
+        "options": [
+          "9×6＝54",
+          "9×600＝5400",
+          "9×50＝450",
+          "9×60＝540"
+        ],
+        "answer": "D",
+        "explanation": "除法可以用乘法验算。9×60＝540，所以540÷9＝60。",
+        "knowledge_point": "丰收了",
+        "difficulty": 1,
+        "score": 10,
+        "id": 60201,
+        "hint": "先把要检查的商和除数相乘。",
+        "audio": {
+          "question": "/audio/6f/6f15321342db316d34975aae2486c70f9828da414212bdd8fa1cea9b31cc1528.mp3",
+          "explanation": "/audio/7e/7e7fcbf69340021bd6db48bce9a69178aa4def538bceb58a96926998d30bcdba.mp3",
+          "options": [
+            "/audio/99/994f16c67ad39f400adc696bbcd28734ac2bdf7ec92ebce839613a803b67ef25.mp3",
+            "/audio/40/400850ae6d54c9d0cc274264ed67a7e657edf68c9411349a450e2d00d78c731e.mp3",
+            "/audio/c1/c17fc516c552b6f280368fab57fbee65d41d96f45d851b9f3aaa03913be6988e.mp3",
+            "/audio/50/505da79bd389d12125335762b4b40fe4f1d873e7657540410cfc9820e61fd795.mp3"
+          ]
+        }
+      },
+      {
+        "type": "fill_blank",
+        "question": "8×□＝560，□里应填几？",
+        "options": [],
+        "answer": "70",
+        "explanation": "560是56个十，56个十除以8是7个十，所以空格里填70。检查：8×70＝560。",
+        "knowledge_point": "丰收了",
+        "difficulty": 1,
+        "score": 10,
+        "id": 60202,
+        "hint": "先把560看成几个十，再想这个数除以8是多少。",
+        "audio": {
+          "question": "/audio/5c/5c46f6d6de8c52718210ed893c518734ee7a7c1ee169265439f68d241621d022.mp3",
+          "explanation": "/audio/dd/dde1e6eca283c6b2bac21077fb7a031321dde2771aa303ad7f05a4e38b3016bc.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "fill_blank",
+        "question": "育苗时，480粒种子平均放进6个育苗盘。每盘放几粒？填空：___粒。",
+        "options": [],
+        "answer": "80",
+        "explanation": "用种子总数除以育苗盘数，480÷6＝80，所以每盘放80粒。用6×80＝480可以验算。",
+        "knowledge_point": "丰收了",
+        "difficulty": 1,
+        "score": 10,
+        "id": 60203,
+        "hint": "先用种子总数除以育苗盘数。",
+        "audio": {
+          "question": "/audio/06/0602ab5a377b96022e50ebdf7d2508ff8b38e6ec3e31c8f71d1965b3fcc0c23a.mp3",
+          "explanation": "/audio/0e/0eccbffd2a7dbe3739896ba2af901b9ffaa1d02300fece906f38e729f84ccc00.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "matching",
+        "question": "把每个除法算式和对应的商配起来。",
+        "options": [
+          "A 160÷4",
+          "B 300÷6",
+          "C 420÷7",
+          "D 630÷9",
+          "1 60",
+          "2 40",
+          "3 70",
+          "4 50"
+        ],
+        "answer": "A-2,B-4,C-1,D-3",
+        "explanation": "160÷4＝40，300÷6＝50，420÷7＝60，630÷9＝70。分别用除数乘商，都能得到对应的被除数。",
+        "knowledge_point": "丰收了",
+        "difficulty": 1,
+        "score": 10,
+        "id": 60204,
+        "hint": "想一想，哪个数乘除数能得到算式里的被除数。",
+        "audio": {
+          "question": "/audio/39/39be9f657892ac055f1d0dc76179750c4536a045282612ec140da83255d85978.mp3",
+          "explanation": "/audio/67/674b88ce1c0851740757cd4bbe4a7f4b49667ed6f05b68ec699dae79347ccf5d.mp3",
+          "options": [
+            "/audio/4b/4b95f32160f49852c0505a25edee41358facd13805741abf00a8adc09198f548.mp3",
+            "/audio/2e/2e051687fe60e1fe057abbb41d4d882a1e56d7f554772ba4626d09ff09089e7c.mp3",
+            "/audio/6a/6a998ed826f9cf34c98e812f983b46e232bdfdca6beea197cadf0e68dc8f5f8e.mp3",
+            "/audio/91/91fc1431e9364b8d28d1fe4960cad1a7cb820b00951a4172f11d318ee651d7c7.mp3",
+            "/audio/1d/1d4541affc7fa34c4d7a4db0028e6cfa99d5b56676a44805ddc3fdc5f56434ec.mp3",
+            "/audio/be/bea73ce3def3cacce1514d64ffd168b1f9933c61ce0bb47adcd431a6c80d8d1c.mp3",
+            "/audio/51/51236858d2f17d8876b5f91814566af5acadeeb33b23c56b58049e85bbe337c5.mp3",
+            "/audio/a7/a75ed7b32102e42ded0daa5a9c8eaafe5949830e9a2fdcb61e941d4ddce54fc8.mp3"
+          ]
+        }
+      },
+      {
+        "type": "word_order",
+        "question": "280株幼苗平均放进7个苗床，每床多少株？按“幼苗总株数÷苗床数＝每床株数”的顺序，用词块组成算式。",
+        "options": [
+          "7",
+          "＝",
+          "40",
+          "280",
+          "÷"
+        ],
+        "answer": "280,÷,7,＝,40",
+        "explanation": "总株数除以苗床数，算式是280÷7＝40。因为7×40＝280，所以每床40株。",
+        "knowledge_point": "丰收了",
+        "difficulty": 1,
+        "score": 10,
+        "id": 60205,
+        "hint": "先找出总株数和苗床数，再按题目给出的算式顺序排列。",
+        "audio": {
+          "question": "/audio/86/86f129791952ddd54f8537df03cb4c88903b8c0d6c6f845cfa29dccc63123d40.mp3",
+          "explanation": "/audio/e0/e0d47f5752a45d78c44cc31ac95c624c0df876ac5214736f9873705f1d351081.mp3",
+          "options": [
+            "/audio/3a/3a1925ae6f936f06757a5f764752efe7586f95af457527097ae6da9355dc8342.mp3",
+            "/audio/94/94fe9ad2812e8257c5355ac580e5fc8d0dc82ff754d71e6539c27ad37b92b05f.mp3",
+            "/audio/72/72c158da36bb14381f953d6ae7dd8f8cfb0ae65851e4697f8c3db08d3b7f87d1.mp3",
+            "/audio/86/86996a5862d5f251aa25fd9447b2a7a1decc31e3f06010be5c4b78ac52c7da22.mp3",
+            "/audio/fc/fc95e9a1d2ca9c8c5b989cf93a69bb38d04a470a9a276bf06966affb42214d91.mp3"
+          ]
+        }
+      },
+      {
+        "type": "true_false",
+        "question": "小乐用乘法验算450÷9＝50，写下9×50＝45。他写的验算式正确。",
+        "options": [],
+        "answer": "错",
+        "explanation": "9乘5个十，得到45个十，也就是450。正确的验算式是9×50＝450。",
+        "knowledge_point": "丰收了",
+        "difficulty": 1,
+        "score": 10,
+        "id": 60206,
+        "hint": "把算出的商与除数相乘，看看能否还原被除数。",
+        "audio": {
+          "question": "/audio/d8/d87e9227ec50fcdea98de8a96f5a62e20b803be8c5dbb880044f876cc5ef700d.mp3",
+          "explanation": "/audio/69/69209206dea4d8d765abb6262540b2d1ea08798b107b4d12ed2a850f26485c75.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "choice",
+        "question": "算86÷2时，哪道算式按整十数和个位拆分，结果也正确？",
+        "options": [
+          "80÷2＋6÷2＝43",
+          "80÷2＋6÷2＝46",
+          "80÷2＋6＝46",
+          "80÷2－6÷2＝37"
+        ],
+        "answer": "A",
+        "explanation": "86可以拆成80和6。80÷2＝40，6÷2＝3，40＋3＝43，所以第一道算式正确。",
+        "knowledge_point": "植树",
+        "difficulty": 1,
+        "score": 10,
+        "id": 60301,
+        "hint": "先把86拆成80和6，再分别除以2。",
+        "audio": {
+          "question": "/audio/38/38b2ded7ea93c2451fc22659cb05feab963e67d027b7ff6d036d29f4dc68f90c.mp3",
+          "explanation": "/audio/72/727cb13476020db00ed6974884d83d8e0116eeec14f1b956476e778e52233c5b.mp3",
+          "options": [
+            "/audio/b1/b1d86f52c5a0b16e6f4c7ebc4b8f14d18a31478df09db109d706340b04a41c0c.mp3",
+            "/audio/63/63ed9c62fc791e183d7ec382a4b1076d6c5f746a15945886b3abed3c6ba24780.mp3",
+            "/audio/6a/6a5d2bdb29a3dd3552cfaa7c7e981ea23acf7657eea1eb77826048b4efd89947.mp3",
+            "/audio/72/7205c9748d7a3b13298e7d1c674ccc84befa11dc1d5c2cad609ed97d546db6bb.mp3"
+          ]
+        }
+      },
+      {
+        "type": "fill_blank",
+        "question": "先把58拆成50和8，再分别除以2：50÷2＋8÷2＝____。",
+        "options": [],
+        "answer": "29",
+        "explanation": "50÷2＝25，8÷2＝4，25＋4＝29。再用29×2＝58检查，结果正确。",
+        "knowledge_point": "植树",
+        "difficulty": 1,
+        "score": 10,
+        "id": 60302,
+        "hint": "先分别算出50÷2和8÷2，再把两个商相加。",
+        "audio": {
+          "question": "/audio/dc/dc0805e8f66a694478f20b9f39de4ba7acf4d74c52bec232cd1f2cfde529e3c9.mp3",
+          "explanation": "/audio/f9/f9950f168326defa451236b7f787c41f37c10e048275410152ffd2c42f3bf91b.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "matching",
+        "question": "把每道除法算式和对应的商配起来。",
+        "options": [
+          "A. 68÷2",
+          "B. 75÷5",
+          "C. 99÷9",
+          "D. 64÷2",
+          "1. 32",
+          "2. 11",
+          "3. 34",
+          "4. 15"
+        ],
+        "answer": "A-3,B-4,C-2,D-1",
+        "explanation": "68÷2＝34，75÷5＝15，99÷9＝11，64÷2＝32，分别对应3、4、2、1。",
+        "knowledge_point": "植树",
+        "difficulty": 1,
+        "score": 10,
+        "id": 60303,
+        "hint": "先算出每道除法的商，再找相同的数。",
+        "audio": {
+          "question": "/audio/a8/a80d5f310e2b2576853a0e2c02b929c8d547bf0e8d78dff42d89936348c12a2d.mp3",
+          "explanation": "/audio/9c/9c6c73b64627f2740d6a46ddd40652290ff8630717c14cba4eee2633c88e161b.mp3",
+          "options": [
+            "/audio/4e/4e6811c11ce5f9db9e92e9234ee7b68c041e35858e765594c7f8e09924e6c6bc.mp3",
+            "/audio/57/5706e44437125d73406973ec2ac666cd0a74cb416952b68f6bc43da8d11da9ff.mp3",
+            "/audio/a6/a6e55c3cc52b4826614ada1f24dd869c24cdab203a91d33e514615af79160d51.mp3",
+            "/audio/06/06441bb6336a7a3dd58d76480e966fbc501fdbacdf4a4f6bd16b020076078d73.mp3",
+            "/audio/c1/c109b8f6cf0ab07fa8816bcf54397fd28e159ba47ebf5f152ab7aa96841deb64.mp3",
+            "/audio/83/83e5458be3e6d4c057d54008d4a4f2f03c3fdf450fd354c38d585e30de9b962e.mp3",
+            "/audio/98/98893e9d84e05b1468d624ccf330f4bfcfe4b590a6b0a0cbe755101d15d8bec7.mp3",
+            "/audio/17/17728f0433de36d600cd1119c6bbfb8c271e4c68e7fd1f6fd1c1b371428df6dd.mp3"
+          ]
+        }
+      },
+      {
+        "type": "word_order",
+        "question": "把88÷4的计算词块按先写原算式、再写整十数和个位分别除、最后写商的顺序排成完整算式。",
+        "options": [
+          "80÷4",
+          "＋",
+          "8÷4",
+          "＝",
+          "22",
+          "88÷4＝"
+        ],
+        "answer": "88÷4＝,80÷4,＋,8÷4,＝,22",
+        "explanation": "88拆成80和8，分别除以4后再相加：80÷4＋8÷4＝20＋2＝22。",
+        "knowledge_point": "植树",
+        "difficulty": 1,
+        "score": 10,
+        "id": 60304,
+        "hint": "先找出写着原算式的词块，再按要求放入两个除法部分。",
+        "audio": {
+          "question": "/audio/9a/9a798d8840f3f2be814dc401316012cb1bee536c0246ff05ec7cb42ff26a5deb.mp3",
+          "explanation": "/audio/0b/0ba948d7e726c9e31107abc7b4d4f33dabad26b6a0a89bc1308bb2b35997e959.mp3",
+          "options": [
+            "/audio/c2/c2e4d5653cee6a1d73e334690d26cfd97ac55184358e5d2c0fccb1544761f99b.mp3",
+            "/audio/fb/fbfb2d15d8b13b5ffdd16b37f30d00c0c90c65be01dd3112566d11c7a6840d71.mp3",
+            "/audio/12/12c09ada35a39925012e0e87c5e1a6ddf022a0ce3325c926364692882c2beb7c.mp3",
+            "/audio/94/94fe9ad2812e8257c5355ac580e5fc8d0dc82ff754d71e6539c27ad37b92b05f.mp3",
+            "/audio/ef/ef0d861f465bc6570ea2b539e7501c34b0c7fcb622943f318bc031e132cd57c4.mp3",
+            "/audio/79/7988d742707e691c6491490583201991a7af4c9d428aca6544655d6846c1a3af.mp3"
+          ]
+        }
+      },
+      {
+        "type": "true_false",
+        "question": "判断：小林算出72÷4＝18，并用18×4＝72验算；这说明商18正确。",
+        "options": [],
+        "answer": "对",
+        "explanation": "除数乘商等于被除数，18×4＝72，所以用乘法验算成立，商18正确。",
+        "knowledge_point": "植树",
+        "difficulty": 1,
+        "score": 10,
+        "id": 60305,
+        "hint": "用除数乘商，看看能不能得到被除数。",
+        "audio": {
+          "question": "/audio/ec/ecee96e189775e267b580fc61f19a33053a1387a2e830cbf236d013001dbed12.mp3",
+          "explanation": "/audio/6f/6f97f7c100538e5b09840bf3d7de3a71885cb52fcfcdb023a7931da4eca386a1.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "calculation",
+        "question": "69枚贴纸按每份3枚装进奖励信封，可以装满多少份？填整数。",
+        "options": [],
+        "answer": "23",
+        "explanation": "把69拆成60和9，60÷3＝20，9÷3＝3，20＋3＝23。检查：23×3＝69。",
+        "knowledge_point": "植树",
+        "difficulty": 1,
+        "score": 10,
+        "id": 60306,
+        "hint": "把69拆成能分别被3整除的整十数和个位数，再分别除以3。",
+        "audio": {
+          "question": "/audio/2a/2a570aa2e5662823759da24fe0171e74eda278d71dcb5cf08a08f2926d435df2.mp3",
+          "explanation": "/audio/9a/9a48457ef29975c8e7f4d5312ac1ef1d44ebb0b800984bca1b635955833eb27a.mp3",
+          "options": []
+        }
+      }
+    ]
+  },
+  "exam": {
+    "title": "乘除法的应用（二）·单元挑战",
+    "total_score": 60,
+    "time_minutes": 15,
+    "questions": [
+      {
+        "type": "calculation",
+        "question": "包饺子时，85个饺子要装盒，每盒最多放9个。最多能装满几盒？",
+        "options": [],
+        "answer": "9",
+        "explanation": "9盒装了9×9=81个，还剩85−81=4个。因为剩下的不到一盒，最多装满9盒。",
+        "knowledge_point": "包饺子",
+        "difficulty": 2,
+        "score": 10,
+        "id": 69001,
+        "hint": "先找不超过85的最大一个9的倍数。",
+        "audio": {
+          "question": "/audio/12/1239c6f7c92f97126047a88192503c89757e5d1cf6cd4e815a4429dffcbd40ec.mp3",
+          "explanation": "/audio/65/65586c306d152deed9bf9450a818d94d51d1d1667087d7406aaa8a9c0b5e4fb6.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "fill_blank",
+        "question": "美术组用100元付款买3盒颜料，每盒24元，售货员应找回多少元？填空：应找回____元。",
+        "options": [],
+        "answer": "28",
+        "explanation": "先算颜料总价：24×3=72元；再算找回的钱：100−72=28元。用72+28=100检查，正好等于付款数。",
+        "knowledge_point": "需要多少钱",
+        "difficulty": 2,
+        "score": 10,
+        "id": 69002,
+        "hint": "先算三盒颜料一共多少钱，再从付款数里减去。",
+        "audio": {
+          "question": "/audio/57/57b84866cf6be9db3746a350225a08c1bc871d2e34cc4c34d41cac868241b4c8.mp3",
+          "explanation": "/audio/ab/abeff3de667183c8eaf533519593a8282183ac0f11171225a8e0e15f01b97172.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "matching",
+        "question": "把四条收成计算式与得数配成一对。",
+        "options": [
+          "36千克÷3",
+          "24筐×2",
+          "96千克÷4",
+          "27千克×3",
+          "81千克",
+          "24千克",
+          "48筐",
+          "12千克"
+        ],
+        "answer": "A-4,B-3,C-2,D-1",
+        "explanation": "36÷3=12，24×2=48，96÷4=24，27×3=81。每个算式都能拆成整十数和个位数来计算，单位也要与题目中的数量对应。",
+        "knowledge_point": "丰收了",
+        "difficulty": 2,
+        "score": 10,
+        "id": 69003,
+        "hint": "先把每个算式拆成整十数和个位数，再算结果。",
+        "audio": {
+          "question": "/audio/98/988ff144362bd767d85eba08a4ad37a9f87abcc29c6b72f85eb3b5ce4b7371b6.mp3",
+          "explanation": "/audio/81/816df6a78f5cefaadb6efd6729fbf3c01b7a551d8ca3c603b2f337035a9f7aaf.mp3",
+          "options": [
+            "/audio/1c/1ce477e26fa3a381f79dc45230a36e47ed99f700153ec045193b0c804f095f8e.mp3",
+            "/audio/b1/b1952c5359bff5b9990e814bfa147d961df1ecf08fad2edfc4b00f777ed86556.mp3",
+            "/audio/24/24058d59213c54641161a5e892fd7db86de1a20f18d1419893ed87de8d5b55d2.mp3",
+            "/audio/32/32b9352aebceebd70f768984be8699c7be0b2069a6cd3b1c62aff1cef084036b.mp3",
+            "/audio/84/840dac0ac363d42f094b7a956b6260818e0f64f8291a3af08010e79cd0d346a0.mp3",
+            "/audio/3f/3ffd19d3a6dd57425f12b05cf782605638b61bceba1cfe2b00f3bcab75f85c14.mp3",
+            "/audio/fe/fe5a761adb65e451bb3f3731fc97321e67014ab60a073e7d5b27025ed7bda85e.mp3",
+            "/audio/08/088275ba04755b4e482111431d251726ff32bcd781759320dcda43533b1c2208.mp3"
+          ]
+        }
+      },
+      {
+        "type": "word_order",
+        "question": "按照“每行棵数×行数=总棵数”的格式，排列树苗算式。",
+        "options": [
+          "×",
+          "4行",
+          "=",
+          "84棵",
+          "每行种21棵"
+        ],
+        "answer": "每行种21棵,×,4行,=,84棵",
+        "explanation": "先写每行种的棵数，再乘行数，得到总棵数：每行种21棵×4行=84棵。用84÷4=21可以检查每行的数量。",
+        "knowledge_point": "植树",
+        "difficulty": 2,
+        "score": 10,
+        "id": 69004,
+        "hint": "先把表示每行棵数的卡片放在最前面。",
+        "audio": {
+          "question": "/audio/1a/1ace5df6a315a36aeda97d345a6182380d4bc1361cc24c53f83bb6db7ad37546.mp3",
+          "explanation": "/audio/8e/8e74c8f6756952c56562594b0b3d71c941bc9dd19b3233d9961e2ed0aba6e045.mp3",
+          "options": [
+            "/audio/e2/e22052f2a8e2869c30916a045efe359a67b2ee5b9d348d34a503ec0c4e922b95.mp3",
+            "/audio/47/476fe8c062ba6195d1645bcfd1b3a524c3376837cafee500d9daefe46ee24ba3.mp3",
+            "/audio/94/94fe9ad2812e8257c5355ac580e5fc8d0dc82ff754d71e6539c27ad37b92b05f.mp3",
+            "/audio/5f/5f09dbf180ba8af311182401826a7faa4f7aa6b23053fe0bf6fff9547121c094.mp3",
+            "/audio/4c/4c481853589f2375ad02bf0e6f0449124bdafca06b613e0b4154be98a5935ce6.mp3"
+          ]
+        }
+      },
+      {
+        "type": "true_false",
+        "question": "每盒彩泥26元，买3盒。明明说总价是66元，并用20×3+6计算；他的算法正确。",
+        "options": [],
+        "answer": "错",
+        "explanation": "26拆成20和6后，两部分都要乘3：20×3+6×3=60+18=78元。原算法漏乘了个位上的6。",
+        "knowledge_point": "包饺子",
+        "difficulty": 2,
+        "score": 10,
+        "id": 69005,
+        "hint": "把26拆成20和6，分别检查两部分都乘了几盒。",
+        "audio": {
+          "question": "/audio/01/011c9ddf0bfa85e2e299486f79fc75edcf645389126766a0c6866562309ff009.mp3",
+          "explanation": "/audio/21/21dfd6ab7ca3a5e4289be7d951d9982456b559a82701f527ee0f0dc88ab130d4.mp3",
+          "options": []
+        }
+      },
+      {
+        "type": "choice",
+        "question": "园艺社买花盆托盘，每个28元，买3个。下面哪种拆分计算能正确求总价？",
+        "options": [
+          "20×3+8×3=86（元）",
+          "20×3+8=68（元）",
+          "28+3=31（元）",
+          "20×3+8×3=84（元）"
+        ],
+        "answer": "D",
+        "explanation": "28拆成20和8，总价应算20×3+8×3=60+24=84元。其余算法漏乘了个位数，或算式、得数不正确。",
+        "knowledge_point": "需要多少钱",
+        "difficulty": 2,
+        "score": 10,
+        "id": 69006,
+        "hint": "先把28拆成整十数和个位数，两部分都要乘3。",
+        "audio": {
+          "question": "/audio/ca/ca4484e7af8dfaacf58ca0d1b1b528eb37fd209b33d26be8f8c34ccc230c8b4d.mp3",
+          "explanation": "/audio/c3/c388edf9834ea0def0d4cf010fcc71125db08ea2b847a94b4cfb6318e2d3a434.mp3",
+          "options": [
+            "/audio/e8/e84e44db0f18e6cbd70ca8c219e02ce3a075fc91e336768f04dd0f573b875287.mp3",
+            "/audio/00/0089b85483a740e91bd998cc9100952cd80519f46e732fd113ffc64df7107fbb.mp3",
+            "/audio/f6/f6f89ef03858e1a8b0c0cae8ef93be292c26f8f2e63fae413e941b758ee8c520.mp3",
+            "/audio/eb/ebd209e5409740ea6213edf3ac4622455fd4886c5d0fa0548a664c7fae7220df.mp3"
+          ]
+        }
+      }
+    ]
+  },
+  "knowledge_summary": [
+    {
+      "point": "包饺子",
+      "core_concept": "两位数乘一位数，可以把两位数拆成整十数和一位数分别乘，再相加。",
+      "key_formula": "如28×4：20×4＋8×4＝112",
+      "tips": "先读清题目条件，再列式计算，最后检查结果是否合理。",
+      "common_mistakes": [
+        "没有读清题目条件就列式。",
+        "计算后忘记检查或写单位。"
+      ],
+      "audio": {
+        "point": "/audio/ce/ce0965e4c86a1deb85785ef6048b101031aef42acc233b1897ba8cbb9eed74d3.mp3",
+        "core_concept": "/audio/36/36644f1b727b1a7c98d8064b86cfa95f32658182056864b82a0a7c101d6c3143.mp3",
+        "key_formula": "/audio/db/db33bbdb1d3686a0e36ed096952df36f7bb7f27879dc70d7131c4ac65ed1c285.mp3",
+        "tips": "/audio/09/094cd5ce3b680de52e3e7ba1b327e42c57b59bdfca15438377eeb07fbaf28c03.mp3",
+        "common_mistakes": [
+          "/audio/bb/bb18f26de0af9cf4cadfeb96184b167db6e3c7de6a872141fd52fdb578db2a13.mp3",
+          "/audio/8c/8c3635bd689d9ff4a7ba8b57c07c344d1c4c1376c64d78bc5d0379e05c02eed0.mp3"
+        ]
+      }
+    },
+    {
+      "point": "需要多少钱",
+      "core_concept": "买东西需要的钱＝单价×数量，计算时注意进位。",
+      "key_formula": "总价＝单价×数量",
+      "tips": "先读清题目条件，再列式计算，最后检查结果是否合理。",
+      "common_mistakes": [
+        "没有读清题目条件就列式。",
+        "计算后忘记检查或写单位。"
+      ],
+      "audio": {
+        "point": "/audio/b5/b5012eb5f8d8f7b41fbf8e6b89f8bcbde0f97ff2ae51b1c101234fe9e55aa9bf.mp3",
+        "core_concept": "/audio/1d/1d62a2b96fdcd3bff6eadc021a8c5ec7d1e3d5a87e016cdbde4bcdb87aef2876.mp3",
+        "key_formula": "/audio/bf/bfd6add7641553091e5c13364df5167609581f64fcbff9629c9b2952f2e075fb.mp3",
+        "tips": "/audio/09/094cd5ce3b680de52e3e7ba1b327e42c57b59bdfca15438377eeb07fbaf28c03.mp3",
+        "common_mistakes": [
+          "/audio/bb/bb18f26de0af9cf4cadfeb96184b167db6e3c7de6a872141fd52fdb578db2a13.mp3",
+          "/audio/8c/8c3635bd689d9ff4a7ba8b57c07c344d1c4c1376c64d78bc5d0379e05c02eed0.mp3"
+        ]
+      }
+    },
+    {
+      "point": "丰收了",
+      "core_concept": "整十、整百数除以一位数，先想乘法口诀：几乘除数等于被除数。",
+      "key_formula": "如240÷6，想6×40＝240",
+      "tips": "先读清题目条件，再列式计算，最后检查结果是否合理。",
+      "common_mistakes": [
+        "没有读清题目条件就列式。",
+        "计算后忘记检查或写单位。"
+      ],
+      "audio": {
+        "point": "/audio/54/5474e5b22c4a7b54abdf4cc178b08765c286dc9637292500e2dba988bffd7a4a.mp3",
+        "core_concept": "/audio/4a/4ab802c47c0b87151cd082baf0b3d9ebcad9669e0fcfa3da12a4aab6983b1dff.mp3",
+        "key_formula": "/audio/9d/9d44e0b92c2b4957245604889dc5d43a4ee6e199faf6c815cd6a3a3c1bda956d.mp3",
+        "tips": "/audio/09/094cd5ce3b680de52e3e7ba1b327e42c57b59bdfca15438377eeb07fbaf28c03.mp3",
+        "common_mistakes": [
+          "/audio/bb/bb18f26de0af9cf4cadfeb96184b167db6e3c7de6a872141fd52fdb578db2a13.mp3",
+          "/audio/8c/8c3635bd689d9ff4a7ba8b57c07c344d1c4c1376c64d78bc5d0379e05c02eed0.mp3"
+        ]
+      }
+    },
+    {
+      "point": "植树",
+      "core_concept": "两位数除以一位数，可以把两位数拆成整十数和一位数分别除，再相加。",
+      "key_formula": "如84÷4：80÷4＋4÷4＝21",
+      "tips": "先读清题目条件，再列式计算，最后检查结果是否合理。",
+      "common_mistakes": [
+        "没有读清题目条件就列式。",
+        "计算后忘记检查或写单位。"
+      ],
+      "audio": {
+        "point": "/audio/0c/0c184300076fc37b0b0dcace401bcbc33fde08787ee2f2b8a6bb13daff8fa8a5.mp3",
+        "core_concept": "/audio/3c/3c4e2e34dc4965b066aacdaac1ed056c20e6a5945f23dfeae7d6a9e00d6c2aec.mp3",
+        "key_formula": "/audio/84/84b9407a8d35b7cbb8a247be0aa764a9c50c7f86107e3a44182774097029c871.mp3",
+        "tips": "/audio/09/094cd5ce3b680de52e3e7ba1b327e42c57b59bdfca15438377eeb07fbaf28c03.mp3",
+        "common_mistakes": [
+          "/audio/bb/bb18f26de0af9cf4cadfeb96184b167db6e3c7de6a872141fd52fdb578db2a13.mp3",
+          "/audio/8c/8c3635bd689d9ff4a7ba8b57c07c344d1c4c1376c64d78bc5d0379e05c02eed0.mp3"
+        ]
+      }
+    }
+  ],
+  "exam_knowledge": {
+    "point": "乘除法的应用（二）·单元挑战",
+    "core_concept": "乘除法挑战：两位数乘除一位数，可以拆成整十数和一位数分别算。",
+    "key_formula": "拆数分别算，再相加",
+    "tips": "先读清题目条件，再列式计算，最后检查结果是否合理。",
+    "common_mistakes": [
+      "没有读清题目条件就列式。",
+      "计算后忘记检查或写单位。"
+    ],
+    "audio": {
+      "point": "/audio/f2/f2e794104c5f2e7709c0d2938d05a847fc91ca998ebe7d4088370a44d4d32fc4.mp3",
+      "core_concept": "/audio/40/40958729a1ce41431a1864e7aef132294ec52e0c74de2b9c3671ae50b2f6f5cf.mp3",
+      "key_formula": "/audio/f2/f2ffa88a587c41cfb2adcd794ac6c5cd4b6e57bbb2d28b350e65f6ba94e2c6c1.mp3",
+      "tips": "/audio/09/094cd5ce3b680de52e3e7ba1b327e42c57b59bdfca15438377eeb07fbaf28c03.mp3",
+      "common_mistakes": [
+        "/audio/bb/bb18f26de0af9cf4cadfeb96184b167db6e3c7de6a872141fd52fdb578db2a13.mp3",
+        "/audio/8c/8c3635bd689d9ff4a7ba8b57c07c344d1c4c1376c64d78bc5d0379e05c02eed0.mp3"
+      ]
+    }
+  }
+}
